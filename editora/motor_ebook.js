@@ -3408,7 +3408,7 @@ async function empacotar(livro, o, logos, editoriais, opcoes) {
   function add(caminho, dados, mime, id, props) { zip.file('OEBPS/' + caminho, dados); manifesto.push({ id: id, href: caminho, mime: mime, props: props }); arquivos[caminho] = true; }
 
   // CSS e fontes
-  var css = await (await fetch(BASE + 'livro.css?v=' + VERSAO)).text();
+  var css = await (await fetch(BASE + 'livro.css?v=' + VERSAO + '-20261202')).text();
   add('css/livro.css', css, 'text/css', 'css');
   for (var i = 0; i < FONTES_EPUB.length; i++) {
     var fb = new Uint8Array(await (await fetch(BASE + 'fontes/' + FONTES_EPUB[i])).arrayBuffer());
