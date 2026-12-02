@@ -3842,7 +3842,11 @@ function htmlImpressao(livro, logos, o, opc) {
     // entradas com número de página: título justificado à esquerda, número alinhado à margem direita na última linha
     '.com-pag{display:grid!important;grid-template-columns:1fr auto;column-gap:.7em;padding-left:0!important;text-indent:0!important}' +
     '.com-pag .s-tit{display:block;text-align:justify;text-align-last:left}nav.sumario .com-pag .s-tit{padding-left:3em;text-indent:-3em}nav.sumario .s-parte .com-pag .s-tit{padding-left:0;text-indent:0}' +
-    '.s-pag{align-self:end;text-align:right;width:2.2em;font-variant-numeric:tabular-nums lining-nums;font-weight:400;color:#1c140c}.s-pag.reserva{visibility:hidden}';
+    '.s-pag{align-self:end;text-align:right;width:2.2em;font-variant-numeric:tabular-nums lining-nums;font-weight:400;color:#1c140c}.s-pag.reserva{visibility:hidden}' +
+    // no PDF nada pode rolar: a caixa da tabela com rolagem (overflow-x:auto, para telas estreitas) virava, ao imprimir no Windows,
+    // uma barra de rolagem cinza sobre o texto e cortava a margem direita; tudo flui normalmente na página
+    '@media print{html,body,.pg,section,.tabela{overflow:visible!important}.tabela{max-width:100%}::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}' +
+    'table{max-width:100%!important}td,th{overflow-wrap:anywhere}img,svg{max-width:100%!important}}';
   var corpo = livro.paginas.filter(function (p) { return !p.s.naoLinear; }).map(function (p) {
     var h = corpoDe(p.arq).replace(/href="[\w\-]+\.xhtml#/g, 'href="#').replace(/href="([\w\-]+)\.xhtml"/g, 'href="#pgf-$1"').replace(/<table>\s*<caption>([\s\S]*?)<\/caption>/g, '<p class="cap-tab">$1</p><table>');
     if (/^(sumario|lista)/.test(p.s.tipo) && (opc.paginas || opc.reservar)) {
