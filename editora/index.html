@@ -98,6 +98,7 @@ section{position:relative;z-index:1}
 .obra .ir{display:inline-block;margin-top:12px;font-family:var(--disp);font-weight:800;font-size:.86rem;border-bottom:3px solid var(--magenta)}
 .obra.breve{box-shadow:6px 6px 0 var(--amarelo);border-style:dashed;place-items:center;grid-template-columns:1fr;text-align:center;min-height:220px}
 .obra.breve h3{font-size:1.1rem}
+.obra .ir2{margin-left:18px;border-bottom-color:var(--azul)}
 @media(max-width:520px){.obra{grid-template-columns:110px 1fr}}
 
 /* princípios */
@@ -585,6 +586,17 @@ footer img{height:70px;margin:0 auto 16px}
           <span class="ir" data-t="o1_ir">Ler o livro →</span>
         </div>
       </a>
+      <div class="obra rv">
+        <a href="../docs/consultorias/focams-programa-integrado/leitor/integral/" aria-label="Ler o livro Brasil Indígena Integrado"><img src="../docs/consultorias/focams-programa-integrado/leitor/integral/p/001.webp" alt="Capa do livro Brasil Indígena Integrado" loading="lazy"></a>
+        <div>
+          <div class="tg" data-t="o2_tg">1ª edição · 2026 · Leitura aberta</div>
+          <h3>Brasil Indígena Integrado</h3>
+          <p data-t="o2_p">Políticas públicas para os povos indígenas, 2027 a 2030: saúde, educação, propriedade intelectual e proteção dos conhecimentos tradicionais, inovação e empreendedorismo, produção sustentável e governança dos recursos naturais. Programa aprovado por aclamação pelas lideranças indígenas de Mato Grosso do Sul em 31 de outubro de 2026.</p>
+          <div class="meta">249 p. · ISBN 978-65-970714-0-1</div>
+          <a class="ir" href="../docs/consultorias/focams-programa-integrado/leitor/integral/" data-t="o1_ir">Ler o livro →</a>
+          <a class="ir ir2" href="../docs/consultorias/focams-programa-integrado/declaracao-isbn-brasil-indigena-integrado.pdf" target="_blank" rel="noopener" data-t="o2_decl">Declaração do ISBN ↗</a>
+        </div>
+      </div>
       <div class="obra breve rv"><div><div class="prep" aria-hidden="true"><i></i><i></i><i></i><i></i><svg><use href="#flor"/></svg></div><div class="tg" style="color:var(--magenta)" data-t="br_tg">Em preparação</div><h3 data-t="br_h">Próximas obras de autoria indígena</h3><p data-t="br_p">Novos títulos chegam pelo Prêmio Literário Saberes Originários e pelas comunidades parceiras.</p></div></div>
     </div>
   </div>
@@ -930,6 +942,9 @@ var T = {
  cat_lead:{en:'Every book from the Publisher can be read free of charge on this page, with full-text search and read-aloud.',es:'Cada libro de la Editorial puede leerse gratis en esta página, con búsqueda en todo el texto y lectura en voz alta.',fr:'Chaque livre de la maison se lit gratuitement sur cette page, avec recherche plein texte et lecture à voix haute.'},
  o1_tg:{en:'1st edition · 2026 · Open access',es:'1ª edición · 2026 · Lectura abierta',fr:'1re édition · 2026 · Accès ouvert'},
  o1_p:{en:'Indigenous Bioeconomy and Geographical Indication and their Impacts on Language, Health and Education. Historical and legal foundations of Terena ceramics and Arawak ancestry. In Portuguese.',es:'Bioeconomía e Indicación Geográfica Indígena y sus impactos en la lengua, la salud y la educación. Fundamentos históricos y jurídicos de la cerámica terena y de la ascendencia arawak. En portugués.',fr:'Bioéconomie et indication géographique autochtones et leurs effets sur la langue, la santé et l’éducation. Fondements historiques et juridiques de la céramique terena et de l’ascendance arawak. En portugais.'},
+ o2_tg:{en:'1st edition · 2026 · Open access',es:'1ª edición · 2026 · Lectura abierta',fr:'1re édition · 2026 · Accès ouvert'},
+ o2_p:{en:'Public policies for Indigenous peoples, 2027 to 2030: health, education, intellectual property and protection of traditional knowledge, innovation and entrepreneurship, sustainable production and governance of natural resources. Program approved by acclamation by the Indigenous leaders of Mato Grosso do Sul on 31 October 2026. In Portuguese.',es:'Políticas públicas para los pueblos indígenas, 2027 a 2030: salud, educación, propiedad intelectual y protección de los conocimientos tradicionales, innovación y emprendimiento, producción sostenible y gobernanza de los recursos naturales. Programa aprobado por aclamación por los liderazgos indígenas de Mato Grosso do Sul el 31 de octubre de 2026. En portugués.',fr:'Politiques publiques pour les peuples autochtones, 2027 à 2030 : santé, éducation, propriété intellectuelle et protection des savoirs traditionnels, innovation et entrepreneuriat, production durable et gouvernance des ressources naturelles. Programme approuvé par acclamation par les dirigeants autochtones du Mato Grosso do Sul le 31 octobre 2026. En portugais.'},
+ o2_decl:{en:'ISBN registration certificate ↗',es:'Declaración del ISBN ↗',fr:'Déclaration d’ISBN ↗'},
  o1_ir:{en:'Read the book →',es:'Leer el libro →',fr:'Lire le livre →'},
  br_tg:{en:'In preparation',es:'En preparación',fr:'En préparation'}, br_h:{en:'Upcoming Indigenous-authored books',es:'Próximas obras de autoría indígena',fr:'Prochains ouvrages d’auteurs autochtones'},
  br_p:{en:'New titles will come through the Original Knowledge Literary Prize and partner communities.',es:'Nuevos títulos llegarán por el Premio Literario Saberes Originarios y las comunidades aliadas.',fr:'De nouveaux titres viendront du Prix littéraire Savoirs originaires et des communautés partenaires.'},
@@ -975,6 +990,7 @@ fetch('catalogo.json?t=' + Date.now(), { cache: 'no-store' }).then(function(r){ 
   var ref = document.querySelector('.obra.breve'), cs = ['#00A8E8','#F5AA19','#4FA862','#EE1A8C'];
   var esc = function(t){ return String(t || '').replace(/[&<>"]/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]; }); };
   c.analise.forEach(function(o, i){
+    if (o.isbn || o.situacao === 'publicada' || document.querySelector('.obra h3') && [].some.call(document.querySelectorAll('.obra h3'), function(h){ return h.textContent.trim() === o.titulo; })) return;
     var a = document.createElement('article'); a.className = 'obra analise rv in'; a.style.setProperty('--cc', cs[(i + 1) % 4]);
     var capa = o.capa ? '<img src="' + esc(o.capa) + '" alt="" loading="lazy">' :
       '<div class="capa-gen" aria-hidden="true"><svg class="cg-flor"><use href="#flor"/></svg><b>' + esc(o.titulo) + '</b><i></i></div>';

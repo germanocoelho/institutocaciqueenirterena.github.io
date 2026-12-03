@@ -159,7 +159,20 @@ var OBRA_PADRAO = {
 };
 var obra = clone(OBRA_PADRAO);
 var _origemIA = {};
-function obraCarregar() { try { var o = JSON.parse(localStorage.getItem(LS_OBRA) || 'null'); if (o) obra = mesclar(clone(OBRA_PADRAO), o); } catch (e) {} obra.correcoes = mesclar({ tabelas: {}, refsNovas: [], refsEdit: {}, citIgnorar: {}, textos: [] }, obra.correcoes || {}); }
+/* ISBN já atribuídos pela Agência Brasileira do ISBN (CBL) às obras da Editora. Ao abrir ou gerar
+   uma obra com o mesmo título, o motor preenche o número e deixa de emitir a versão "ISBN em registro". */
+var ISBN_REGISTRADOS = [
+  { titulo: 'Brasil Indígena Integrado', isbn: '978-65-970714-0-1', registro: '2026-12-02', agencia: 'Câmara Brasileira do Livro (CBL)', codigo: 'DECISBN-26120310852',
+    declaracao: 'https://institutocaciqueenirterena.com.br/docs/consultorias/focams-programa-integrado/declaracao-isbn-brasil-indigena-integrado.pdf' }
+];
+function normTitulo(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
+function isbnRegistrado(titulo) { var n = normTitulo(titulo); return ISBN_REGISTRADOS.find(function (r) { return n && normTitulo(r.titulo) === n; }) || null; }
+function aplicarIsbnRegistrado() {
+  var r = isbnRegistrado(obra.titulo); if (!r) return null;
+  if (!isbnValido(obra.isbn)) { obra.isbn = r.isbn; obra.preparacaoSemIsbn = false; }
+  return r;
+}
+function obraCarregar() { try { var o = JSON.parse(localStorage.getItem(LS_OBRA) || 'null'); if (o) obra = mesclar(clone(OBRA_PADRAO), o); } catch (e) {} obra.correcoes = mesclar({ tabelas: {}, refsNovas: [], refsEdit: {}, citIgnorar: {}, textos: [] }, obra.correcoes || {}); aplicarIsbnRegistrado(); }
 function obraGuardar() { var o = clone(obra); if (o.capaPropria && o.capaPropria.length > 1500000) o.capaPropria = ''; Object.keys(o.traducoes || {}).forEach(function (b) { var t = o.traducoes[b]; if (t && t.capa && t.capa.length > 1500000) t.capa = ''; }); try { localStorage.setItem(LS_OBRA, JSON.stringify(o)); } catch (e) {} }
 
 function pessoas(s) {
@@ -4561,6 +4574,7 @@ async function logosDaObra() {
   return lista;
 }
 async function produzir(opcoesExtras) {
+  aplicarIsbnRegistrado();
   if (estado.rodando) return;
   if (!estado.entrada) { ui.msg('Envie um manuscrito primeiro.', 'err'); return; }
   estado.rodando = true; iaReset(); ui.travar(true);
@@ -4904,6 +4918,7 @@ function montarUI(alvo) {
   Q('[data-a="anunciar"]').addEventListener('click', function () {
     if (!ghOk()) { ui.msg('Entre como ADM para anunciar a obra na página.', 'err'); return; }
     if (!obra.titulo) { ui.msg('Preencha o título da obra em “Dados da obra” antes de anunciar.', 'err'); return; }
+    var reg = isbnRegistrado(obra.titulo); if (reg) { ui.msg('“' + obra.titulo + '” já tem ISBN ' + reg.isbn + ' (' + reg.agencia + ', ' + reg.registro.split('-').reverse().join('/') + ') e está no catálogo como obra publicada; não precisa ser anunciada como obra em análise.', 'ok'); return; }
     var id = slug(obra.titulo), ps = pessoas(obra.autores).concat(pessoas(obra.organizadores));
     var item = { id: id, titulo: obra.titulo, subtitulo: obra.subtitulo || '', autores: ps.map(function (p) { return p.nome + (p.povo ? ' (' + p.povo + ')' : ''); }),
       sinopse: String(obra.sinopse || '').replace(/\s+/g, ' ').trim().slice(0, 420), situacao: 'analise', capa: '' };
