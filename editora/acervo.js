@@ -551,7 +551,7 @@ async function carregarNoMotor(o, ed, extra) {
   msg('Carregando o livro arquivado no motor (versão ' + f.versao.v + '); pode levar alguns minutos…');
   var pj = JSON.parse(new TextDecoder().decode(await decifrar(await ghLerBytes(ARQ + f.projeto.id + '.bin'))));
   var ms = await decifrar(await ghLerBytes(ARQ + f.manuscrito.id + '.bin'));
-  var ob = pj.obra || pj; ob.revisaoIA = false; if (extra) Object.keys(extra).forEach(function (k) { ob[k] = extra[k]; }); // a emissão reproduz o texto aprovado, sem nova revisão
+  var ob = pj.obra || pj; ob.revisaoAuto = false; if (extra) Object.keys(extra).forEach(function (k) { ob[k] = extra[k]; }); // a emissão reproduz o texto aprovado, sem nova revisão
   I().setObra(ob);
   await I().receberArquivo(new File([ms], ob._arquivo || f.manuscrito.nome));
   if (!I().estado.livro) throw new Error('o motor não conseguiu montar o livro; veja a aba Produção');

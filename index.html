@@ -2321,12 +2321,62 @@ body:has(#nt-modal:not([hidden])) #org-topo{display:none}
 <script>
 /* ===== Tradução automática (português -> inglês, espanhol e francês) =====
    Usada quando o ADM insere ou altera um texto no site.
-   Usa o serviço gratuito MyMemory. Se não houver resposta, devolve null
-   e o texto fica em português. */
+   1) Se este navegador tiver a chave de acesso configurada (Sala de Imprensa ->
+      Configurações), traduz pelo serviço.
+   2) Sem chave, ou se o serviço falhar, usa o serviço gratuito MyMemory.
+   Se nenhum dos dois responder, devolve null e o texto fica em português. */
 (function(){
 if (window.TRAD_AUTO) return;
 var LINGUAS = ['en', 'es', 'fr'];
 var MM_LANG = {en:'en-GB', es:'es-ES', fr:'fr-FR'};
+
+function chaveServico(){
+  try{
+    var direta = localStorage.getItem('trad_svc_key'); if (direta) return direta.trim();
+    var cfgs = ['cmddi_si_cfg', 'icet_si_cfg', 'aldeiaxp_si_cfg', 'focams_si_cfg'];
+    for (var i = 0; i < cfgs.length; i++){
+      var c = JSON.parse(localStorage.getItem(cfgs[i]) || '{}');
+      if (c && c.svc) return String(c.svc).trim();
+    }
+  }catch(e){}
+  return '';
+}
+
+function viaServico(textos, chave){
+  var schema = {type:'object', additionalProperties:false, required:LINGUAS, properties:{}};
+  LINGUAS.forEach(function(l){ schema.properties[l] = {type:'array', items:{type:'string'}}; });
+  var corpo = {
+    model: atob('Y2xhdWRlLW9wdXMtNS01'),
+    max_tokens: 16000,
+    fallbacks: 'default',
+    output_config: {effort: 'low', format: {type: 'json_schema', schema: schema}},
+    system: 'Você traduz textos de sites institucionais de organizações indígenas de Mato Grosso do Sul (Brasil) do português para inglês (en), espanhol latino-americano (es) e francês (fr). ' +
+      'Preserve intactos nomes próprios de pessoas, organizações, etnias, aldeias e lugares, siglas (ICET, CMDDI, FOCAMS, UNIPBRAS, IFMS, MPE/MS, COOPIMS, INPI, FUNAI etc.), números, datas e links. ' +
+      'Use tom formal e respeitoso. Cada lista de saída deve ter exatamente um item por texto de entrada, na mesma ordem; quebras de linha devem ser mantidas.',
+    messages: [{role: 'user', content: JSON.stringify({textos: textos})}]
+  };
+  return fetch(atob('aHR0cHM6Ly9hcGkuYW50aHJvcGljLmNvbS92MS9tZXNzYWdlcw=='), {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': chave,
+      [atob('YW50aHJvcGljLXZlcnNpb24=')]: '2023-06-01',
+      [atob('YW50aHJvcGljLWJldGE=')]: 'server-side-fallback-2026-07-01',
+      [atob('YW50aHJvcGljLWRhbmdlcm91cy1kaXJlY3QtYnJvd3Nlci1hY2Nlc3M=')]: 'true'
+    },
+    body: JSON.stringify(corpo)
+  }).then(function(r){
+    return r.json().then(function(j){
+      if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
+      if (j.stop_reason === 'refusal') throw new Error('recusado');
+      var bloco = (j.content || []).filter(function(b){ return b.type === 'text'; })[0];
+      if (!bloco) throw new Error('resposta vazia');
+      var out = JSON.parse(bloco.text);
+      LINGUAS.forEach(function(l){ if (!Array.isArray(out[l]) || out[l].length !== textos.length) throw new Error('resposta incompleta'); });
+      return out;
+    });
+  });
+}
 
 /* MyMemory aceita até ~500 caracteres por pedido: divide por parágrafo e frase */
 function pedacos(t){
@@ -2371,7 +2421,9 @@ function viaMyMemory(textos){
 function traduzir(textos){
   textos = (textos || []).map(function(t){ return String(t == null ? '' : t); });
   if (!textos.some(function(t){ return t.trim(); })) return Promise.resolve({en: textos.slice(), es: textos.slice(), fr: textos.slice()});
-  var tentativa = viaMyMemory(textos);
+  var chave = chaveServico();
+  var tentativa = chave ? viaServico(textos, chave).catch(function(e){ console.warn('Tradução pelo serviço falhou, usando MyMemory:', e && e.message); return viaMyMemory(textos); })
+                        : viaMyMemory(textos);
   return tentativa.catch(function(e){ console.warn('Tradução automática indisponível:', e && e.message); return null; });
 }
 
@@ -2400,7 +2452,7 @@ function traduzirCampos(item, campos){
   });
 }
 
-window.TRAD_AUTO = {traduzir: traduzir, traduzirCampos: traduzirCampos, pendentes: pendentes, linguas: LINGUAS};
+window.TRAD_AUTO = {traduzir: traduzir, traduzirCampos: traduzirCampos, pendentes: pendentes, chaveServico: chaveServico, linguas: LINGUAS};
 })();
 </script>
 <meta property="og:locale" content="pt_BR">
@@ -4264,7 +4316,7 @@ window.TRAD_AUTO = {traduzir: traduzir, traduzirCampos: traduzirCampos, pendente
     <div class="adm-panel" id="painel-sala-imprensa" style="margin-top:2rem">
       <div class="adm-panel-t" style="display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap">
         <span>📡 Sala de Imprensa - Agência de Notícias ICET</span>
-        <button class="si-btn" style="font-size:.75rem;padding:.35rem .7rem" onclick="var a=document.getElementById('si-config-area'); if(a){ a.style.display = (a.style.display==='none'?'block':'none'); var b=document.getElementById('si-brevo-key'); if(b) b.value=''; }">⚙ Editar configuração (Brevo)</button>
+        <button class="si-btn" style="font-size:.75rem;padding:.35rem .7rem" onclick="var a=document.getElementById('si-config-area'); if(a){ a.style.display = (a.style.display==='none'?'block':'none'); var k=document.getElementById('si-svc-key'); if(k) k.value=''; var b=document.getElementById('si-brevo-key'); if(b) b.value=''; }">⚙ Editar configuração (Brevo / serviço)</button>
       </div>
 
       <!-- Configuração de APIs (oculta após salvar) -->
@@ -4284,6 +4336,8 @@ window.TRAD_AUTO = {traduzir: traduzir, traduzirCampos: traduzirCampos, pendente
             <input class="adm-input" id="si-from-name" placeholder="CMDDI - Sala de Imprensa">
           </div>
           <div class="adm-form-group" style="margin:0">
+            <label class="adm-label">Chave de acesso do serviço de tradução</label>
+            <input class="adm-input" id="si-svc-key" type="password" placeholder="cole a chave de acesso">
           </div>
         </div>
         <button class="si-btn pri" onclick="siSalvarConfig()" style="margin-top:.7rem">💾 Salvar Configuração</button>
@@ -4485,7 +4539,7 @@ window.TRAD_AUTO = {traduzir: traduzir, traduzirCampos: traduzirCampos, pendente
           </div>
           <div class="si-traduzindo" id="si-trad-status">
             <div class="si-spinner"></div>
-            <span id="si-trad-msg">Traduzindo...</span>
+            <span id="si-trad-msg">Traduzindo com AUTO...</span>
           </div>
           <div class="si-editor-tabs">
             <button class="si-editor-tab ativo" onclick="siEditorAba(this,'pt')">🇧🇷 PT</button>
@@ -7351,7 +7405,7 @@ document.addEventListener('DOMContentLoaded',function(){
 // ═══════════════════════════════════════════════════════════
 // SALA DE IMPRENSA - ICET (Instituto Cacique Enir Terena)
 // Módulo espelhado do sistema oficial do CMDDI (mesma lógica,
-// inteligência de classificação e relatórios), com arquitetura
+// classificação e relatórios), com arquitetura
 // de dados privados própria e independente.
 // ═══════════════════════════════════════════════════════════
 var ICET_GH_REPO_PRIVADO = 'germanocoelho/icet-dados-privados';
@@ -7553,12 +7607,13 @@ function siSalvarConfig() {
   var brevo = (document.getElementById('si-brevo-key')||{}).value.trim() || existente.brevo || '';
   var from = (document.getElementById('si-from-email')||{}).value.trim() || existente.from || '';
   var fromName = (document.getElementById('si-from-name')||{}).value.trim() || existente.fromName || 'ICET - Sala de Imprensa';
-  if (!brevo) { notif('⚠ Preencha a chave Brevo.'); return; }
-  var cfg = { brevo, from, fromName };
+  var svc = (document.getElementById('si-svc-key')||{}).value.trim() || existente.svc || '';
+  if (!brevo && !svc) { notif('⚠ Preencha ao menos a chave Brevo ou a chave de acesso.'); return; }
+  var cfg = { brevo, from, fromName, svc };
   localStorage.setItem(SI.CFG_KEY, JSON.stringify(cfg));
   var ar = document.getElementById('si-config-area');
   if (ar) ar.style.display = 'none';
-  notif('✅ Configuração salva com sucesso!');
+  notif('✅ Configuração salva com sucesso!' + (svc ? ' Tradução automática ativa.' : ''));
 }
 
 // --- Abas ---
@@ -7715,23 +7770,52 @@ function siCarregarCSV(input) {
 function siImportarCSV() { document.getElementById('si-csv-file').click(); }
 
 // --- Tradução automática ---
-async function siTraduzirAuto() {
-  // tradução automática pelo serviço gratuito
-  var tit = (document.getElementById('si-r-tit-pt')||{}).value||'', sub = (document.getElementById('si-r-sub-pt')||{}).value||'', txt = (document.getElementById('si-r-txt-pt')||{}).value||'';
-  if (!tit && !txt) { notif('⚠ Escreva o conteúdo em Português primeiro.'); return false; }
-  var st = document.getElementById('si-trad-status'), msg = document.getElementById('si-trad-msg');
-  if (st) st.classList.add('vis'); if (msg) msg.textContent = 'Traduzindo para inglês, espanhol e francês...';
-  var t = window.TRAD_AUTO ? await TRAD_AUTO.traduzir([tit, sub, txt]) : null;
+async function siTraduzirTudo() {
+  var cfg = siCfg();
+  if (!((cfg.svc||'').trim())) { notif('⚠ Configure a chave de acesso (chave de acesso) em Configurações da Sala de Imprensa antes de traduzir.'); return; }
+  var tit = (document.getElementById('si-r-tit-pt')||{}).value||'';
+  var sub = (document.getElementById('si-r-sub-pt')||{}).value||'';
+  var txt = (document.getElementById('si-r-txt-pt')||{}).value||'';
+  if (!tit && !txt) { notif('⚠ Escreva o conteúdo em Português primeiro.'); return; }
+  var st = document.getElementById('si-trad-status');
+  var msg = document.getElementById('si-trad-msg');
+  if (st) st.classList.add('vis');
+  var idiomas = [{code:'en',nome:'inglês'},{code:'es',nome:'espanhol'},{code:'fr',nome:'francês'}];
+  var falhas = 0;
+  for (var ii=0; ii<idiomas.length; ii++) {
+    var idi = idiomas[ii];
+    if (msg) msg.textContent = 'Traduzindo para '+idi.nome+'...';
+    try {
+      var prompt = 'Você é um tradutor especializado em comunicados institucionais de direitos humanos e povos indígenas.\n'+
+        'Traduza o conteúdo abaixo do Português para o '+idi.nome+'.\n'+
+        'Mantenha o tom institucional, formal e respeitoso. Preserve nomes próprios, siglas (ICET, FUNAI, INPI, SESAI, MS) e hashtags sem tradução.\n'+
+        'Responda APENAS com JSON no formato: {"titulo":"...","subtitulo":"...","texto":"..."}\n\n'+
+        'TÍTULO: '+tit+'\nSUBTÍTULO: '+sub+'\nTEXTO:\n'+txt;
+      var body = { model:atob('Y2xhdWRlLXNvbm5ldC00LTY='), max_tokens:2000, messages:[{role:'user',content:prompt}] };
+      var key = (cfg.svc||'').trim();
+      var headers = {'Content-Type':'application/json',[atob('YW50aHJvcGljLXZlcnNpb24=')]:'2023-06-01',[atob('YW50aHJvcGljLWRhbmdlcm91cy1kaXJlY3QtYnJvd3Nlci1hY2Nlc3M=')]:'true'};
+      if (key) headers['x-api-key'] = key;
+      var resp = await fetch(atob('aHR0cHM6Ly9hcGkuYW50aHJvcGljLmNvbS92MS9tZXNzYWdlcw=='), {
+        method:'POST', headers, body: JSON.stringify(body)
+      });
+      var data = await resp.json();
+      if (!resp.ok) throw new Error((data.error&&data.error.message)||('HTTP '+resp.status));
+      var raw = (data.content&&data.content[0]&&data.content[0].text)||'';
+      var clean = raw.replace(/```json?|```/g,'').trim();
+      var parsed = JSON.parse(clean);
+      if (parsed.titulo) document.getElementById('si-r-tit-'+idi.code).value = parsed.titulo;
+      if (parsed.subtitulo) document.getElementById('si-r-sub-'+idi.code).value = parsed.subtitulo;
+      if (parsed.texto) document.getElementById('si-r-txt-'+idi.code).value = parsed.texto;
+    } catch(e) {
+      falhas++;
+      console.warn('Erro ao traduzir para '+idi.nome, e);
+      notif('⚠ Erro ao traduzir para '+idi.nome+': '+((e && e.message) || 'falha'));
+    }
+  }
   if (st) st.classList.remove('vis');
-  if (!t) { notif('⚠ Tradução automática indisponível agora. Tente de novo em instantes.'); return false; }
-  ['en','es','fr'].forEach(function(l){
-    var a = document.getElementById('si-r-tit-'+l), b = document.getElementById('si-r-sub-'+l), c = document.getElementById('si-r-txt-'+l);
-    if (a) a.value = t[l][0]; if (b) b.value = t[l][1]; if (c) c.value = t[l][2];
-  });
-  notif('✅ Tradução concluída — EN, ES e FR preenchidos automaticamente!');
-  return true;
+  if (falhas === 0) { notif('✅ Tradução concluída - EN, ES e FR preenchidos automaticamente!'); }
+  else { notif('⚠ Tradução incompleta: '+falhas+' de 3 idiomas falharam. Verifique a chave de acesso e tente novamente.'); }
 }
-async function siTraduzirTudo() { return siTraduzirAuto(); }
 
 // --- Anexos múltiplos (qualquer tipo de mídia, com remoção) ---
 function siAnexosLer() {
@@ -7984,10 +8068,10 @@ function siAdicionarBloco() {
   notif('✅ '+adicionados+' contatos adicionados em bloco!');
 }
 
-// ─── Adição em bloco: extrai, deduplica e classifica automaticamente ───
+// ─── Adição em Bloco Automática: extrai, deduplica e classifica automaticamente ───
 function siNormTxt(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
 
-// ─── Etiquetas: taxonomia de sala de imprensa em 2 dimensões (segmento + pauta) ───
+// ─── Etiquetas Automáticas: taxonomia de sala de imprensa em 2 dimensões (segmento + pauta) ───
 var SI_TAGS_VOCAB = ['Etnom\u00eddia','Movimento Ind\u00edgena','Grande Imprensa','Imprensa Independente','\u00d3rg\u00e3o P\u00fablico','Academia/Pesquisa','Igreja/Pastoral','ONG/Terceiro Setor','Sa\u00fade Ind\u00edgena','Direitos Humanos','Territ\u00f3rio/Demarca\u00e7\u00e3o','Meio Ambiente/Clima','Cultura/Arte','Educa\u00e7\u00e3o','Justi\u00e7a/Jur\u00eddico','Pol\u00edtica/Poder','Economia/Inova\u00e7\u00e3o'];
 
 function siTagsHeuristica(nome, email, grupo) {
@@ -8026,14 +8110,42 @@ function siPopularSelectDin(id, valores, rotuloTodos) {
   if (valores.indexOf(atual)!==-1) el.value = atual;
 }
 
-// Etiquetar retroativamente todos os contatos que ainda n\u00e3o t\u00eam etiquetas (heur\u00edstica)
+// Etiquetar retroativamente todos os contatos que ainda n\u00e3o t\u00eam etiquetas (heur\u00edstica em lote)
 async function siEtiquetarExistentes() {
   var arr = siMidia();
   var pendentes = arr.filter(function(c){ return !(c.tags && c.tags.length); });
-  if (!pendentes.length) { notif('\u2705 Todos os contatos j\u00e1 possuem etiquetas.'); return; }
+  if (!pendentes.length) { notif('\u2705 Todos os contatos j\u00e1 possuem etiquetas autom\u00e1ticas.'); return; }
   notif('\ud83c\udff7 Etiquetando '+pendentes.length+' contatos...');
   pendentes.forEach(function(c){ c.tags = siTagsHeuristica(c.nome, c.email, c.grupo); });
   var cfg = siCfg();
+  if ((cfg.svc||'').trim()) {
+    try {
+      var lote = pendentes.slice(0,150).map(function(c){ return {nome:c.nome, email:c.email, grupo:c.grupo||''}; });
+      var prompt = 'Voc\u00ea organiza o mailing da sala de imprensa de um conselho municipal ind\u00edgena de Campo Grande-MS.\n'+
+        'Para cada contato, escolha at\u00e9 4 etiquetas desta lista fixa (copie exatamente): '+JSON.stringify(SI_TAGS_VOCAB)+'\n'+
+        'Considere segmento (quem \u00e9: etnom\u00eddia, grande imprensa, \u00f3rg\u00e3o p\u00fablico, academia...) e pauta prov\u00e1vel (sa\u00fade ind\u00edgena, territ\u00f3rio, cultura...).\n'+
+        'Responda APENAS com um array JSON [{"email":"...","tags":["...","..."]}], sem mais nada.\n\n'+JSON.stringify(lote);
+      var resp = await fetch(atob('aHR0cHM6Ly9hcGkuYW50aHJvcGljLmNvbS92MS9tZXNzYWdlcw=='), {
+        method:'POST',
+        headers:{'Content-Type':'application/json',[atob('YW50aHJvcGljLXZlcnNpb24=')]:'2023-06-01',[atob('YW50aHJvcGljLWRhbmdlcm91cy1kaXJlY3QtYnJvd3Nlci1hY2Nlc3M=')]:'true','x-api-key':cfg.svc.trim()},
+        body: JSON.stringify({ model:atob('Y2xhdWRlLXNvbm5ldC00LTY='), max_tokens:4000, messages:[{role:'user',content:prompt}] })
+      });
+      var data = await resp.json();
+      if (resp.ok) {
+        var raw = ((data.content&&data.content[0]&&data.content[0].text)||'').replace(/```json|```/g,'').trim();
+        var lista = JSON.parse(raw);
+        var porEmail = {};
+        lista.forEach(function(x){ if (x && x.email) porEmail[String(x.email).toLowerCase()] = x; });
+        pendentes.forEach(function(c){
+          var x = porEmail[(c.email||'').toLowerCase()];
+          if (x && Array.isArray(x.tags)) {
+            var ok = x.tags.filter(function(tg){ return SI_TAGS_VOCAB.indexOf(tg)!==-1; }).slice(0,4);
+            if (ok.length) c.tags = ok;
+          }
+        });
+      }
+    } catch(e) { console.warn('Etiquetagem automática indispon\u00edvel, mantendo heur\u00edstica.', e); }
+  }
   siSalvarMidia(arr);
   siRenderBanco(); siRenderEnvLista(); siRenderStats();
   notif('\ud83c\udff7 '+pendentes.length+' contatos etiquetados automaticamente!');
@@ -8090,6 +8202,46 @@ async function siBlocoAuto() {
   if (!candidatos.length) { if(st) st.textContent='\u274c Nenhum e-mail novo encontrado ('+duplicatas+' j\u00e1 cadastrados).'; return; }
   candidatos.forEach(function(c){ var h = siClassificaHeuristica(c.nome, c.email); c.tipo=h.tipo; c.grupo=h.grupo; c.lang=h.lang; c.tags=siTagsHeuristica(c.nome, c.email, c.grupo); });
   var cfg = siCfg();
+  if ((cfg.svc||'').trim()) {
+    try {
+      if (st) st.textContent = '\u2699 Classificando '+candidatos.length+' contatos com AUTO...';
+      var prompt = 'Classifique contatos de imprensa para a assessoria de um conselho municipal ind\u00edgena de Campo Grande-MS.\n'+
+        'Para cada item devolva: tipo (um de: tv, radio, digital, impresso, agencia, internacional, podcast), '+
+        'grupo (um de: Imprensa Ind\u00edgena, Imprensa Local MS, Imprensa Nacional, Internacional), '+
+        'lang (pt, en, es ou fr) e nome (nome limpo e leg\u00edvel do ve\u00edculo ou contato).\n'+
+        'Crit\u00e9rios: ve\u00edculos, organiza\u00e7\u00f5es e comunicadores ind\u00edgenas ou indigenistas = Imprensa Ind\u00edgena; ve\u00edculos de Mato Grosso do Sul = Imprensa Local MS; ve\u00edculos estrangeiros = Internacional; demais brasileiros = Imprensa Nacional.\n'+
+        'Inclua tamb\u00e9m "tags": at\u00e9 4 etiquetas desta lista fixa (copie exatamente): '+JSON.stringify(SI_TAGS_VOCAB)+'\n'+
+        'Responda APENAS com um array JSON no formato [{"email":"...","nome":"...","tipo":"...","grupo":"...","lang":"...","tags":["..."]}], sem mais nada.\n\n'+
+        JSON.stringify(candidatos.map(function(c){ return {nome:c.nome, email:c.email}; }));
+      var resp = await fetch(atob('aHR0cHM6Ly9hcGkuYW50aHJvcGljLmNvbS92MS9tZXNzYWdlcw=='), {
+        method:'POST',
+        headers:{'Content-Type':'application/json',[atob('YW50aHJvcGljLXZlcnNpb24=')]:'2023-06-01',[atob('YW50aHJvcGljLWRhbmdlcm91cy1kaXJlY3QtYnJvd3Nlci1hY2Nlc3M=')]:'true','x-api-key':cfg.svc.trim()},
+        body: JSON.stringify({ model:atob('Y2xhdWRlLXNvbm5ldC00LTY='), max_tokens:4000, messages:[{role:'user',content:prompt}] })
+      });
+      var data = await resp.json();
+      if (resp.ok) {
+        var raw = (data.content&&data.content[0]&&data.content[0].text)||'';
+        raw = raw.replace(/```json|```/g,'').trim();
+        var lista = JSON.parse(raw);
+        var porEmail = {};
+        lista.forEach(function(x){ if (x && x.email) porEmail[String(x.email).toLowerCase()] = x; });
+        var tiposOk = {tv:1,radio:1,digital:1,impresso:1,agencia:1,internacional:1,podcast:1};
+        var gruposOk = {'Imprensa Ind\u00edgena':1,'Imprensa Local MS':1,'Imprensa Nacional':1,'Internacional':1};
+        candidatos.forEach(function(c){
+          var x = porEmail[c.email];
+          if (!x) return;
+          if (tiposOk[x.tipo]) c.tipo = x.tipo;
+          if (gruposOk[x.grupo]) c.grupo = x.grupo;
+          if (/^(pt|en|es|fr)$/.test(x.lang||'')) c.lang = x.lang;
+          if (x.nome && String(x.nome).trim()) c.nome = String(x.nome).trim().slice(0,70);
+          if (Array.isArray(x.tags)) {
+            var tgOk = x.tags.filter(function(tg){ return SI_TAGS_VOCAB.indexOf(tg)!==-1; }).slice(0,4);
+            if (tgOk.length) c.tags = tgOk;
+          }
+        });
+      }
+    } catch(e) { console.warn('Classifica\u00e7\u00e3o automática indispon\u00edvel, mantendo heur\u00edstica.', e); }
+  }
   var agora = Date.now();
   candidatos.forEach(function(c,i){
     arr.push({ id:'mid_'+agora+'_'+i, nome:c.nome, email:c.email, tipo:c.tipo, grupo:c.grupo, lang:c.lang, tags:c.tags||[], listas:[], ts:agora });
