@@ -16,15 +16,14 @@ Painel no ADM do site do ICET (seção “Editora Cacique Enir Terena”, visív
 - Normaliza a tipografia: aspas, travessões, reticências, intervalos e espaços.
 - Gera EPUB 3 acessível (metadados EPUB Accessibility 1.1), com as fontes livres Literata e Cinzel embutidas.
 - Faz a auditoria: política do selo (autoria indígena), ISBN (Lei 10.753/2003), ficha, marcas, citações × referências, acessibilidade e integridade técnica.
-- Com a chave do Assistente configurada no site, sugere metadados (título, sinopse, palavras-chave, termos do índice) e faz a revisão linguística. As sugestões vão para o relatório e nada é alterado no texto sem decisão humana.
 
 ## Painel de correções e projeto
-- Depois de cada geração, o filtro **🛠 a corrigir** mostra só as ocorrências que têm conserto pelo próprio painel: dar título a uma tabela, corrigir ou incluir uma referência (com formatação ABNT pela automação), corrigir o ano ou a grafia de uma citação, marcar falsos alarmes como “não é citação” e aplicar sugestões da revisão linguística. Os itens de configuração levam direto ao campo ou à aba certa.
+- Depois de cada geração, o filtro **🛠 a corrigir** mostra só as ocorrências que têm conserto pelo próprio painel: dar título a uma tabela, corrigir ou incluir uma referência, corrigir o ano ou a grafia de uma citação, marcar falsos alarmes como “não é citação” e aplicar sugestões da revisão linguística. Os itens de configuração levam direto ao campo ou à aba certa.
 - As decisões ficam guardadas no projeto e são reaplicadas a cada geração. O manuscrito original nunca é alterado.
 - **💾 Salvar projeto** baixa um arquivo `.json` com os dados da obra e todas as correções. **📂 Abrir projeto** retoma o trabalho em qualquer computador: abra o projeto e envie o mesmo manuscrito.
 - O motor também faz sozinho:
   - dá destaque ao título das referências (NBR 6023) e padroniza a grafia da autoria nas citações (opção “Citações”);
-  - propõe título para tabelas sem título, pela automação ou pelo cabeçalho;
+  - propõe título para tabelas sem título, a partir do cabeçalho;
   - extrai a sinopse da apresentação e as palavras-chave dos assuntos da ficha;
   - seleciona os termos do índice a partir do glossário, das siglas e dos nomes recorrentes.
   Tudo isso é sinalizado para revisão.
@@ -36,10 +35,6 @@ Painel no ADM do site do ICET (seção “Editora Cacique Enir Terena”, visív
 - Para o índice, informe os termos (um por linha) em “Dados da obra”.
 
 Bibliotecas incluídas: JSZip (MIT) e mammoth.js (BSD-2). Fontes: Literata e Cinzel (SIL OFL 1.1).
-
-## Etapas de automação (metadados, revisão e tradução)
-
-Quando a chave da API do Assistente está guardada, a produção usa a automação para sugerir metadados, títulos de tabelas e a revisão linguística. Cada chamada tem prazo: se a automação não responde, a chamada é repetida uma vez e, se continuar sem resposta, as etapas de automação são desligadas e o livro é gerado sem elas. O mesmo acontece, já na primeira resposta, com chave inválida ou conta sem crédito, e o motivo aparece na lista de etapas. Durante a produção, o botão **Continuar sem automação** interrompe as etapas de automação a qualquer momento.
 
 ## Formatos de manuscrito aceitos
 
@@ -53,7 +48,7 @@ O motor reconhece o formato pelo conteúdo do arquivo. Uma extensão errada (um 
 | RTF | Estilos de título, itálico, negrito, tabelas, notas e imagens PNG/JPEG |
 | EPUB | Texto de cada capítulo, com imagens |
 | PDF com texto | Títulos pelo corpo de letra, negrito e numeração; itálicos pelo nome da fonte; notas de rodapé ligadas às chamadas; cabeçalhos, rodapés e números de página retirados; hifenização de fim de linha desfeita; fotografias e figuras extraídas na posição em que aparecem (transparências sobre fundo branco). Tabelas chegam como texto |
-| PDF digitalizado e fotos das páginas (.jpg, .png, .webp, .gif, .bmp, .tif) | Transcrição fiel pelo Assistente (visão), com títulos, itálicos, tabelas e notas; exige a chave da API |
+| PDF digitalizado | Reconhecimento de texto (OCR) no próprio navegador, página por página; confira nomes próprios, números e palavras em línguas indígenas |
 | Apple Pages | Lido pela prévia em PDF embutida no arquivo |
 | LaTeX .tex | Capítulos e seções, itálico, negrito, notas, citações, listas e tabelas |
 | Markdown, texto e HTML | Títulos de Markdown e HTML; no texto puro, títulos inferidos (CAPÍTULO N, seções conhecidas, numeração 1, 1.1) |
@@ -103,57 +98,6 @@ O botão **"HTML de leitura (cópia controlada)"** gera um arquivo único que ab
 - **Senha:** envie-a à pessoa por um canal diferente do arquivo.
 - **ISBN:** cada formato distribuído separadamente tem ISBN próprio (ISO 2108). Enquanto a versão HTML não tiver número registrado na Agência Brasileira do ISBN, o arquivo se identifica como cópia de leitura da edição em EPUB. Ao registrar, informe o número em "ISBN da versão HTML", na aba "Dados da obra".
 
-## Tradução especializada (inglês, francês, espanhol e alemão)
-
-A aba **Tradução** gera, a partir do livro já produzido em português, edições completas nos quatro idiomas, com a mesma estrutura e o mesmo projeto gráfico: capítulos, notas, tabelas, ilustrações, siglas, índice remissivo, sumário, páginas editoriais, EPUB, PDF e HTML de leitura (inclusive exemplares controlados com senha).
-
-**Como usar**
-
-1. Gere a edição em português na aba Produção. A tradução parte do texto já corrigido pelo editor.
-2. Na aba Tradução, marque os idiomas e escolha a variante: en-US ou en-GB, fr-FR ou fr-CA, es-419 ou es-ES, de-DE.
-3. Para cada idioma, preencha:
-   - **Tradução:** nome que vai aos créditos.
-   - **Revisor nativo:** quem revisou a tradução.
-   - **ISBN próprio:** cada idioma e cada formato têm o seu.
-   - **Título e subtítulo no idioma:** opcionais; em branco, o motor traduz.
-   - **Glossário da Editora:** termos obrigatórios, um por linha (`Terra Indígena = Indigenous Land`).
-4. Clique em **Estimar custo** e depois em **Traduzir os idiomas marcados**. Mantenha a página aberta durante o processo.
-
-**O que o motor faz**
-
-- **Glossário pesquisado.** O motor reúne candidatos no livro: siglas, termos do índice, títulos, legislação, nomes de órgãos e palavras em itálico. O Assistente, com pesquisa na web, define o equivalente de cada um e registra a fonte. A prioridade são as denominações oficiais de instrumentos e órgãos internacionais (ONU, OIT, OEA, Corte Interamericana, UNESCO, OMPI). Para leis e órgãos brasileiros sem equivalente, usa a tradução descritiva consagrada. Etnônimos e palavras em línguas indígenas ficam como no original. O glossário fica guardado no projeto; use **Refazer o glossário** para pesquisá-lo de novo.
-- **Tradução por segmentos.** A formatação vai em marcas numeradas: itálico, negrito, links, chamadas de nota, âncoras do índice e rótulos de tabela. O texto volta para o mesmo lugar do livro. Rótulos ("Table 2.1", "Chapter 3"), páginas editoriais e conectivos das referências ("Available at:", "Accessed on:") são traduzidos de forma fixa pelo motor. As referências bibliográficas ficam como no original (ABNT NBR 6023).
-- **Verificação automática de cada segmento:**
-  - todas as marcas presentes;
-  - números preservados (com os separadores do idioma);
-  - chamadas autor-data intactas;
-  - nenhum português remanescente;
-  - extensão compatível com o original;
-  - nenhum travessão como pontuação.
-  Segmento reprovado é refeito com o problema apontado.
-- **Revisão bilíngue independente.** Um segundo passe, com papel de revisor nativo especialista, compara original e tradução e corrige sentido, terminologia, gramática e tipografia. Correção que quebre a formatação é recusada.
-- **Tipografia do idioma.** Inglês usa “ ”. Francês usa « » e espaços inseparáveis antes de ; : ! ?. Espanhol usa « ». Alemão usa „ “. O hífen é o do próprio idioma, definido pelo atributo `lang`.
-- **Nota da tradução.** Página automática que descreve as convenções adotadas, com a lista de termos-chave jurídicos e institucionais (português e idioma da edição).
-
-**Resultados e controle de qualidade**
-
-- **Relatório da tradução**, com:
-  - o registro do processo;
-  - os segmentos com apontamento;
-  - as correções da revisão (antes e depois, com o motivo);
-  - o glossário com as fontes;
-  - a planilha bilíngue completa para a revisão humana;
-  - o consumo e o custo estimado da API.
-- **Auditoria da edição.** Aponta, além do que já se verifica em português:
-  - revisor humano não registrado;
-  - ISBN igual ao da edição em português;
-  - trechos que ficaram sem tradução.
-- **Memória de tradução.** Fica no navegador (IndexedDB). Use **Memória de tradução** para baixá-la e enviá-la ao revisor, que corrige o campo `traducao` mantendo as marcas. Depois use **Importar correções** e traduza de novo: os trechos corrigidos entram sem nova chamada à API.
-
-**Limites**
-
-- A tradução não tem fé pública. A tradução juramentada só pode ser feita e assinada por tradutor e intérprete público matriculado em Junta Comercial (Lei nº 14.195/2021).
-- A ficha catalográfica (CIP) continua em português, com o título da edição traduzida. A ficha de cada edição deve ser elaborada pelo bibliotecário.
 
 ## Acervo da Editora (aba 📚 Acervo)
 
@@ -167,7 +111,7 @@ Controle dos livros publicados, como numa editora de e-books: títulos, ediçõe
 - **ISBN**: lote de números recebidos da Agência Brasileira do ISBN, com validação do dígito verificador. Um ISBN nunca é atribuído a dois formatos ou edições, e um ISBN cancelado não volta a ser usado.
 - **Exemplares numerados**: numeração sequencial por edição, com destinatário, contato, finalidade, formato e versão. Com o livro aberto no motor, **🎫 Emitir exemplar** gera o HTML de leitura numerado e protegido por senha e guarda uma cópia no acervo. Exemplar cancelado mantém o número, que não é reutilizado.
 - **Senhas dos exemplares**: a senha de leitura de cada exemplar em HTML fica guardada no registro do exemplar, dentro do catálogo cifrado (botão 🔑; cada consulta vai para o histórico). Exemplares antigos sem senha registrada têm o botão “registrar senha”.
-- **Emissão a partir do livro arquivado**: se a versão tem o projeto (.json) e o manuscrito arquivados, **🎫 Emitir exemplar** carrega o livro sozinho no motor (sem nova revisão por automação), gera o HTML com o próximo número e uma senha forte, guarda a cópia e a senha e baixa o arquivo. O botão **⚙ Carregar no motor** faz só o carregamento. No motor, o botão do HTML de leitura usa o acervo quando o título está cadastrado, para que a numeração seja uma só.
+- **Emissão a partir do livro arquivado**: se a versão tem o projeto (.json) e o manuscrito arquivados, **🎫 Emitir exemplar** carrega o livro sozinho no motor, gera o HTML com o próximo número e uma senha forte, guarda a cópia e a senha e baixa o arquivo. O botão **⚙ Carregar no motor** faz só o carregamento. No motor, o botão do HTML de leitura usa o acervo quando o título está cadastrado, para que a numeração seja uma só.
 - **Do motor para o acervo**: depois de gerar o livro, **📚 Registrar no acervo** (aba Produção) guarda EPUB, relatório e projeto como nova versão. O projeto pode ser reaberto no motor pelo botão “abrir no motor”.
 - **📄 Documentos**: arquivo cifrado dos documentos oficiais da Editora (resolução de criação, atos do conselho) e de cada obra (aprovação do conselho, declaração de ISBN da CBL, depósito legal, direitos autorais, contratos, autorizações de marca). Ao arquivar, as informações são aplicadas: o ISBN declarado entra no lote e na edição; a aprovação preenche a aprovação da edição; o depósito legal e os direitos vão para a edição; a resolução ou o ato do conselho pode atualizar o texto “Constituído e …” que sai nos créditos de todos os livros gerados pelo motor.
 - **📜 Portaria de aprovação**: ao marcar o título como “aprovada” (ou ao importar um título aprovado), o Acervo emite sozinho a portaria de aprovação do Conselho Editorial no modelo da Portaria nº 01/2025, com o próximo número do ano (01/2026, 02/2026…), arquiva o PDF como documento “aguardando assinatura” e baixa o arquivo. Assine no gov.br (assinador.iti.br) e use “✍ anexar versão assinada”: o Acervo confere a assinatura digital embutida, mostra o titular e a data, e só então registra a aprovação da edição. PDF sem assinatura é recusado. O botão “📜 Emitir portaria de aprovação” na edição emite manualmente. O texto da portaria fica em `editora/portaria.js` (fundamentos legais, nome da Editora Cacique Enir Terena, signatário e cargo).

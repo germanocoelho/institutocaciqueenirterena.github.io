@@ -676,7 +676,7 @@ function kitProposta(i,inst){
    +'<style>body{font-family:Georgia,serif;max-width:760px;margin:36px auto;padding:0 22px;line-height:1.55;color:#222}h1{font-size:1.1rem;color:#8B3A2A}h2{font-size:.95rem;color:#8B3A2A;border-bottom:2px solid #C9A24A;padding-bottom:3px;margin:22px 0 8px}p{margin:6px 0}.dica{background:#faf3e3;border-left:4px solid #C9A24A;padding:8px 12px;font-size:.85rem}.pb{position:fixed;top:14px;right:14px;padding:9px 16px;background:#8B3A2A;color:#fff;border:none;border-radius:8px;cursor:pointer}@media print{.pb{display:none}}</style></head><body>'
    +'<button class="pb" onclick="window.print()">🖨 Imprimir / PDF</button>'
    +'<h1>ESQUELETO DE PROPOSTA — '+esc(e.titulo)+'</h1>'
-   +'<p class="dica">Este kit organiza o rascunho com os dados institucionais já preenchidos. A proposta final precisa ser adaptada às exigências ESPECÍFICAS do edital — leve o PDF do edital e este esqueleto para o Assistente e construam juntos a versão final.</p>'
+   +'<p class="dica">Este kit organiza o rascunho com os dados institucionais já preenchidos. A proposta final precisa ser adaptada às exigências ESPECÍFICAS do edital — reúna a equipe com o PDF do edital e este esqueleto e construam juntos a versão final.</p>'
    +'<h2>1. Identificação da proponente</h2><p><b>'+esc(o.nome)+'</b><br>'+esc(o.cidade)+(o.presidencia?'<br>'+esc(o.presidencia):'')+'</p>'
    +'<h2>2. Perfil institucional</h2><p>'+esc(o.perfil)+'</p>'
    +(o.alerta?'<p class="dica" style="border-left-color:#8B3A2A"><b>⚠ '+esc(o.alerta)+'</b></p>':'')

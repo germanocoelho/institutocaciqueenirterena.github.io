@@ -2321,62 +2321,12 @@ body:has(#nt-modal:not([hidden])) #org-topo{display:none}
 <script>
 /* ===== Tradução automática (português -> inglês, espanhol e francês) =====
    Usada quando o ADM insere ou altera um texto no site.
-   1) Se este navegador tiver a chave do Assistente configurada (Sala de Imprensa ->
-      Configurações), traduz pelo Assistente.
-   2) Sem chave, ou se o Assistente falhar, usa o serviço gratuito MyMemory.
-   Se nenhum dos dois responder, devolve null e o texto fica em português. */
+   Usa o serviço gratuito MyMemory. Se não houver resposta, devolve null
+   e o texto fica em português. */
 (function(){
 if (window.TRAD_AUTO) return;
 var LINGUAS = ['en', 'es', 'fr'];
 var MM_LANG = {en:'en-GB', es:'es-ES', fr:'fr-FR'};
-
-function chaveAssistente(){
-  try{
-    var direta = localStorage.getItem('trad_Assistente_key'); if (direta) return direta.trim();
-    var cfgs = ['cmddi_si_cfg', 'icet_si_cfg', 'aldeiaxp_si_cfg', 'focams_si_cfg'];
-    for (var i = 0; i < cfgs.length; i++){
-      var c = JSON.parse(localStorage.getItem(cfgs[i]) || '{}');
-      if (c && c.Assistente) return String(c.Assistente).trim();
-    }
-  }catch(e){}
-  return '';
-}
-
-function viaAssistente(textos, chave){
-  var schema = {type:'object', additionalProperties:false, required:LINGUAS, properties:{}};
-  LINGUAS.forEach(function(l){ schema.properties[l] = {type:'array', items:{type:'string'}}; });
-  var corpo = {
-    model: 'Assistente-opus-5-5',
-    max_tokens: 16000,
-    fallbacks: 'default',
-    output_config: {effort: 'low', format: {type: 'json_schema', schema: schema}},
-    system: 'Você traduz textos de sites institucionais de organizações indígenas de Mato Grosso do Sul (Brasil) do português para inglês (en), espanhol latino-americano (es) e francês (fr). ' +
-      'Preserve intactos nomes próprios de pessoas, organizações, etnias, aldeias e lugares, siglas (ICET, CMDDI, FOCAMS, UNIPBRAS, IFMS, MPE/MS, COOPIMS, INPI, FUNAI etc.), números, datas e links. ' +
-      'Use tom formal e respeitoso. Cada lista de saída deve ter exatamente um item por texto de entrada, na mesma ordem; quebras de linha devem ser mantidas.',
-    messages: [{role: 'user', content: JSON.stringify({textos: textos})}]
-  };
-  return fetch('https://api.invalid/v1/messages', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-api-key': chave,
-      'x-version': '2023-06-01',
-      'provedor-beta': 'server-side-fallback-2026-07-01',
-      'x-dangerous-direct-browser-access': 'true'
-    },
-    body: JSON.stringify(corpo)
-  }).then(function(r){
-    return r.json().then(function(j){
-      if (!r.ok) throw new Error((j && j.error && j.error.message) || ('HTTP ' + r.status));
-      if (j.stop_reason === 'refusal') throw new Error('recusado');
-      var bloco = (j.content || []).filter(function(b){ return b.type === 'text'; })[0];
-      if (!bloco) throw new Error('resposta vazia');
-      var out = JSON.parse(bloco.text);
-      LINGUAS.forEach(function(l){ if (!Array.isArray(out[l]) || out[l].length !== textos.length) throw new Error('resposta incompleta'); });
-      return out;
-    });
-  });
-}
 
 /* MyMemory aceita até ~500 caracteres por pedido: divide por parágrafo e frase */
 function pedacos(t){
@@ -2421,9 +2371,7 @@ function viaMyMemory(textos){
 function traduzir(textos){
   textos = (textos || []).map(function(t){ return String(t == null ? '' : t); });
   if (!textos.some(function(t){ return t.trim(); })) return Promise.resolve({en: textos.slice(), es: textos.slice(), fr: textos.slice()});
-  var chave = chaveAssistente();
-  var tentativa = chave ? viaAssistente(textos, chave).catch(function(e){ console.warn('Tradução pelo Assistente falhou, usando MyMemory:', e && e.message); return viaMyMemory(textos); })
-                        : viaMyMemory(textos);
+  var tentativa = viaMyMemory(textos);
   return tentativa.catch(function(e){ console.warn('Tradução automática indisponível:', e && e.message); return null; });
 }
 
@@ -2452,7 +2400,7 @@ function traduzirCampos(item, campos){
   });
 }
 
-window.TRAD_AUTO = {traduzir: traduzir, traduzirCampos: traduzirCampos, pendentes: pendentes, chaveAssistente: chaveAssistente, linguas: LINGUAS};
+window.TRAD_AUTO = {traduzir: traduzir, traduzirCampos: traduzirCampos, pendentes: pendentes, linguas: LINGUAS};
 })();
 </script>
 <meta property="og:locale" content="pt_BR">
@@ -3895,7 +3843,7 @@ window.TRAD_AUTO = {traduzir: traduzir, traduzirCampos: traduzirCampos, pendente
       </div>
       <div class="ts-reveal ts-holofote" style="background:rgba(255,255,255,.04);border:1px solid rgba(226,169,59,.2);border-radius:8px;padding:1rem 1.1rem">
         <div style="font-size:1.4rem;margin-bottom:.4rem"><span class="ts-icon"><svg class="ts-icon-svg" width="48" height="48" viewBox="0 0 120 120" aria-hidden="true"><use href="#icone-rede"/></svg></span></div>
-        <div style="font-family:Arial,sans-serif;font-weight:bold;color:var(--cr);font-size:.9rem;margin-bottom:.3rem" data-i18n="ts_c6t">Plataforma Digital Inteligente</div>
+        <div style="font-family:Arial,sans-serif;font-weight:bold;color:var(--cr);font-size:.9rem;margin-bottom:.3rem" data-i18n="ts_c6t">Plataforma Digital Integrada</div>
         <div style="font-size:.78rem;color:rgba(244,238,227,0.87);line-height:1.55" data-i18n="ts_c6d">Site traduzido de forma permanente em quatro idiomas - Português, Inglês, Espanhol e Francês -, inclusive para todo conteúdo novo publicado, com identidade visual e logomarca desenvolvidas sob medida, central de mídia interativa exclusiva que funciona como agência de notícias, central de documentos oficiais e central de registros audiovisuais.</div>
       </div>
     </div>
@@ -3933,7 +3881,7 @@ window.TRAD_AUTO = {traduzir: traduzir, traduzirCampos: traduzirCampos, pendente
       <div class="ts-reveal">
         <b style="color:var(--cr)" data-i18n="ts_l4t">Central de Mídia Interativa (agência de notícias própria)</b>
         <ul style="margin:.4rem 0 0 1rem;padding:0" data-i18n-html="ts_l4d">
-          <li>Banco de mídia com classificação inteligente por automação (17 etiquetas)</li>
+          <li>Banco de mídia com classificação automática (17 etiquetas)</li>
           <li>Cadastro de contatos em bloco, listas de distribuição, editor de releases com anexos múltiplos</li>
           <li>Envio direto à imprensa com timbrado institucional, histórico e estatísticas</li>
         </ul>
@@ -4316,7 +4264,7 @@ window.TRAD_AUTO = {traduzir: traduzir, traduzirCampos: traduzirCampos, pendente
     <div class="adm-panel" id="painel-sala-imprensa" style="margin-top:2rem">
       <div class="adm-panel-t" style="display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap">
         <span>📡 Sala de Imprensa - Agência de Notícias ICET</span>
-        <button class="si-btn" style="font-size:.75rem;padding:.35rem .7rem" onclick="var a=document.getElementById('si-config-area'); if(a){ a.style.display = (a.style.display==='none'?'block':'none'); var k=document.getElementById('si-Assistente-key'); if(k) k.value=''; var b=document.getElementById('si-brevo-key'); if(b) b.value=''; }">⚙ Editar configuração (Brevo / Assistente)</button>
+        <button class="si-btn" style="font-size:.75rem;padding:.35rem .7rem" onclick="var a=document.getElementById('si-config-area'); if(a){ a.style.display = (a.style.display==='none'?'block':'none'); var b=document.getElementById('si-brevo-key'); if(b) b.value=''; }">⚙ Editar configuração (Brevo)</button>
       </div>
 
       <!-- Configuração de APIs (oculta após salvar) -->
@@ -4336,8 +4284,6 @@ window.TRAD_AUTO = {traduzir: traduzir, traduzirCampos: traduzirCampos, pendente
             <input class="adm-input" id="si-from-name" placeholder="CMDDI - Sala de Imprensa">
           </div>
           <div class="adm-form-group" style="margin:0">
-            <label class="adm-label">Chave Assistente (provedor)</label>
-            <input class="adm-input" id="si-Assistente-key" type="password" placeholder="chave">
           </div>
         </div>
         <button class="si-btn pri" onclick="siSalvarConfig()" style="margin-top:.7rem">💾 Salvar Configuração</button>
@@ -4412,7 +4358,7 @@ window.TRAD_AUTO = {traduzir: traduzir, traduzirCampos: traduzirCampos, pendente
           </div>
           <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem">
             <button class="si-btn pri" onclick="siAdicionarMidia()">➕ Adicionar Contato</button>
-            <button class="si-btn" onclick="siEtiquetarExistentes()">🏷 Etiquetar Contatos (automação)</button>
+            <button class="si-btn" onclick="siEtiquetarExistentes()">🏷 Etiquetar Contatos</button>
             <button class="si-btn" onclick="siExportarCSV()">📥 Exportar CSV</button>
             <label class="si-btn" for="si-csv-file" style="cursor:pointer">📂 Importar CSV</label>
             <input type="file" id="si-csv-file" accept=".csv" style="display:none" onchange="siCarregarCSV(this)">
@@ -4539,7 +4485,7 @@ window.TRAD_AUTO = {traduzir: traduzir, traduzirCampos: traduzirCampos, pendente
           </div>
           <div class="si-traduzindo" id="si-trad-status">
             <div class="si-spinner"></div>
-            <span id="si-trad-msg">Traduzindo com automação...</span>
+            <span id="si-trad-msg">Traduzindo...</span>
           </div>
           <div class="si-editor-tabs">
             <button class="si-editor-tab ativo" onclick="siEditorAba(this,'pt')">🇧🇷 PT</button>
@@ -6642,7 +6588,7 @@ document.addEventListener('DOMContentLoaded',function(){
       ts_c3t: {pt:'Indica\u00e7\u00e3o Geogr\u00e1fica e de Proced\u00eancia', en:'Geographical Indication & Appellation of Origin', es:'Indicaci\u00f3n Geogr\u00e1fica y de Procedencia', fr:'Indication G\u00e9ographique et de Provenance'},
       ts_c4t: {pt:'Governan\u00e7a & Compliance', en:'Governance & Compliance', es:'Gobernanza y Compliance', fr:'Gouvernance & Conformit\u00e9'},
       ts_c5t: {pt:'Gest\u00e3o Inovadora do Terceiro Setor', en:'Innovative Third-Sector Management', es:'Gesti\u00f3n Innovadora del Tercer Sector', fr:'Gestion Innovante du Tiers Secteur'},
-      ts_c6t: {pt:'Plataforma Digital Inteligente', en:'Intelligent Digital Platform', es:'Plataforma Digital Inteligente', fr:'Plateforme Num\u00e9rique Intelligente'},
+      ts_c6t: {pt:'Plataforma Digital Integrada', en:'Integrated Digital Platform', es:'Plataforma Digital Integrada', fr:'Plateforme Num\u00e9rique Int\u00e9gr\u00e9e'},
       ts_c6d: {pt:'Site traduzido de forma permanente em quatro idiomas \u2014 Portugu\u00eas, Ingl\u00eas, Espanhol e Franc\u00eas \u2014, inclusive para todo conte\u00fado novo publicado, com identidade visual e logomarca desenvolvidas sob medida, central de m\u00eddia interativa exclusiva que funciona como ag\u00eancia de not\u00edcias, central de documentos oficiais e central de registros audiovisuais.', en:'A site permanently translated into four languages \u2014 Portuguese, English, Spanish and French \u2014, including all newly published content, with custom-designed visual identity and logo, an exclusive interactive media center that functions as a news agency, an official documents center and an audiovisual records center.', es:'Sitio traducido de forma permanente en cuatro idiomas \u2014portugu\u00e9s, ingl\u00e9s, espa\u00f1ol y franc\u00e9s\u2014, incluso para todo el contenido nuevo publicado, con identidad visual y logotipo desarrollados a medida, central de medios interactiva exclusiva que funciona como agencia de noticias, central de documentos oficiales y central de registros audiovisuales.', fr:'Site traduit de fa\u00e7on permanente en quatre langues \u2014 portugais, anglais, espagnol et fran\u00e7ais \u2014, y compris pour tout nouveau contenu publi\u00e9, avec identit\u00e9 visuelle et logo con\u00e7us sur mesure, centre de m\u00e9dias interactif exclusif fonctionnant comme une agence de presse, centre de documents officiels et centre d\u2019archives audiovisuelles.'},
       ts_case_titulo: {pt:'Case: o que foi desenvolvido para o CMDDI', en:'Case study: what was developed for CMDDI', es:'Caso: lo desarrollado para el CMDDI', fr:'\u00c9tude de cas : ce qui a \u00e9t\u00e9 d\u00e9velopp\u00e9 pour le CMDDI'},
       ts_l1t: {pt:'Consultoria em Inova\u00e7\u00e3o e Gest\u00e3o de Projetos', en:'Innovation and Project Management Consultancy', es:'Consultor\u00eda en Innovaci\u00f3n y Gesti\u00f3n de Proyectos', fr:'Conseil en Innovation et Gestion de Projets'},
@@ -6652,7 +6598,7 @@ document.addEventListener('DOMContentLoaded',function(){
       ts_l3t: {pt:'Tradu\u00e7\u00e3o permanente do site', en:'Permanent site translation', es:'Traducci\u00f3n permanente del sitio', fr:'Traduction permanente du site'},
       ts_l3d: {pt:'<li>Site inteiramente traduzido em 4 idiomas</li><li>Todo conte\u00fado novo \u00e9 traduzido automaticamente e permanece traduzido nas quatro vers\u00f5es</li>', en:'<li>Site fully translated into 4 languages</li><li>All new content is automatically translated and remains translated across all four versions</li>', es:'<li>Sitio \u00edntegramente traducido en 4 idiomas</li><li>Todo contenido nuevo se traduce autom\u00e1ticamente y permanece traducido en las cuatro versiones</li>', fr:'<li>Site enti\u00e8rement traduit en 4 langues</li><li>Tout nouveau contenu est traduit automatiquement et reste traduit dans les quatre versions</li>'},
       ts_l4t: {pt:'Central de M\u00eddia Interativa (ag\u00eancia de not\u00edcias pr\u00f3pria)', en:'Interactive Media Center (in-house news agency)', es:'Central de Medios Interactiva (agencia de noticias propia)', fr:'Centre de M\u00e9dias Interactif (agence de presse propre)'},
-      ts_l4d: {pt:'<li>Banco de m\u00eddia com classifica\u00e7\u00e3o inteligente por automação (17 etiquetas)</li><li>Cadastro de contatos em bloco, listas de distribui\u00e7\u00e3o, editor de releases com anexos m\u00faltiplos</li><li>Envio direto \u00e0 imprensa com timbrado institucional, hist\u00f3rico e estat\u00edsticas</li>', en:'<li>Media bank with AI-powered intelligent classification (17 tags)</li><li>Bulk contact registration, distribution lists, release editor with multiple attachments</li><li>Direct sending to the press with institutional letterhead, history and statistics</li>', es:'<li>Banco de medios con clasificaci\u00f3n inteligente por automação (17 etiquetas)</li><li>Registro de contactos en bloque, listas de distribuci\u00f3n, editor de comunicados con m\u00faltiples adjuntos</li><li>Env\u00edo directo a la prensa con membrete institucional, historial y estad\u00edsticas</li>', fr:'<li>Base de m\u00e9dias avec classification intelligente par automação (17 \u00e9tiquettes)</li><li>Enregistrement de contacts en masse, listes de diffusion, \u00e9diteur de communiqu\u00e9s avec pi\u00e8ces jointes multiples</li><li>Envoi direct \u00e0 la presse avec en-t\u00eate institutionnel, historique et statistiques</li>'},
+      ts_l4d: {pt:'<li>Banco de m\u00eddia com classifica\u00e7\u00e3o autom\u00e1tica (17 etiquetas)</li><li>Cadastro de contatos em bloco, listas de distribui\u00e7\u00e3o, editor de releases com anexos m\u00faltiplos</li><li>Envio direto \u00e0 imprensa com timbrado institucional, hist\u00f3rico e estat\u00edsticas</li>', en:'<li>Media bank with automatic classification (17 tags)</li><li>Bulk contact registration, distribution lists, release editor with multiple attachments</li><li>Direct sending to the press with institutional letterhead, history and statistics</li>', es:'<li>Banco de medios con clasificaci\u00f3n autom\u00e1tica (17 etiquetas)</li><li>Registro de contactos en bloque, listas de distribuci\u00f3n, editor de comunicados con m\u00faltiples adjuntos</li><li>Env\u00edo directo a la prensa con membrete institucional, historial y estad\u00edsticas</li>', fr:'<li>Base de m\u00e9dias avec classification automatique (17 \u00e9tiquettes)</li><li>Enregistrement de contacts en masse, listes de diffusion, \u00e9diteur de communiqu\u00e9s avec pi\u00e8ces jointes multiples</li><li>Envoi direct \u00e0 la presse avec en-t\u00eate institutionnel, historique et statistiques</li>'},
       ts_l5t: {pt:'Central de Documentos Oficiais', en:'Official Documents Center', es:'Central de Documentos Oficiales', fr:'Centre de Documents Officiels'},
       ts_l5d: {pt:'<li>15+ tipos de documentos, numera\u00e7\u00e3o autom\u00e1tica, timbrado em todas as p\u00e1ginas</li><li>Fluxo de assinatura e transpar\u00eancia audit\u00e1vel</li>', en:'<li>15+ document types, automatic numbering, letterhead on every page</li><li>Signature workflow and auditable transparency</li>', es:'<li>M\u00e1s de 15 tipos de documentos, numeraci\u00f3n autom\u00e1tica, membrete en todas las p\u00e1ginas</li><li>Flujo de firma y transparencia auditable</li>', fr:'<li>Plus de 15 types de documents, num\u00e9rotation automatique, en-t\u00eate sur toutes les pages</li><li>Flux de signature et transparence auditable</li>'},
       ts_l6t: {pt:'Central de Registros Audiovisuais', en:'Audiovisual Records Center', es:'Central de Registros Audiovisuales', fr:'Centre d\u2019Archives Audiovisuelles'},
@@ -7607,13 +7553,12 @@ function siSalvarConfig() {
   var brevo = (document.getElementById('si-brevo-key')||{}).value.trim() || existente.brevo || '';
   var from = (document.getElementById('si-from-email')||{}).value.trim() || existente.from || '';
   var fromName = (document.getElementById('si-from-name')||{}).value.trim() || existente.fromName || 'ICET - Sala de Imprensa';
-  var Assistente = (document.getElementById('si-Assistente-key')||{}).value.trim() || existente.Assistente || '';
-  if (!brevo && !Assistente) { notif('⚠ Preencha ao menos a chave Brevo ou a chave Assistente.'); return; }
-  var cfg = { brevo, from, fromName, Assistente };
+  if (!brevo) { notif('⚠ Preencha a chave Brevo.'); return; }
+  var cfg = { brevo, from, fromName };
   localStorage.setItem(SI.CFG_KEY, JSON.stringify(cfg));
   var ar = document.getElementById('si-config-area');
   if (ar) ar.style.display = 'none';
-  notif('✅ Configuração salva com sucesso!' + (Assistente ? ' Tradução automática ativa.' : ''));
+  notif('✅ Configuração salva com sucesso!');
 }
 
 // --- Abas ---
@@ -7770,52 +7715,23 @@ function siCarregarCSV(input) {
 function siImportarCSV() { document.getElementById('si-csv-file').click(); }
 
 // --- Tradução automática ---
-async function siTraduzirTudo() {
-  var cfg = siCfg();
-  if (!((cfg.Assistente||'').trim())) { notif('⚠ Configure a chave Assistente (chave) em Configurações da Sala de Imprensa antes de traduzir.'); return; }
-  var tit = (document.getElementById('si-r-tit-pt')||{}).value||'';
-  var sub = (document.getElementById('si-r-sub-pt')||{}).value||'';
-  var txt = (document.getElementById('si-r-txt-pt')||{}).value||'';
-  if (!tit && !txt) { notif('⚠ Escreva o conteúdo em Português primeiro.'); return; }
-  var st = document.getElementById('si-trad-status');
-  var msg = document.getElementById('si-trad-msg');
-  if (st) st.classList.add('vis');
-  var idiomas = [{code:'en',nome:'inglês'},{code:'es',nome:'espanhol'},{code:'fr',nome:'francês'}];
-  var falhas = 0;
-  for (var ii=0; ii<idiomas.length; ii++) {
-    var idi = idiomas[ii];
-    if (msg) msg.textContent = 'Traduzindo para '+idi.nome+'...';
-    try {
-      var prompt = 'Você é um tradutor especializado em comunicados institucionais de direitos humanos e povos indígenas.\n'+
-        'Traduza o conteúdo abaixo do Português para o '+idi.nome+'.\n'+
-        'Mantenha o tom institucional, formal e respeitoso. Preserve nomes próprios, siglas (ICET, FUNAI, INPI, SESAI, MS) e hashtags sem tradução.\n'+
-        'Responda APENAS com JSON no formato: {"titulo":"...","subtitulo":"...","texto":"..."}\n\n'+
-        'TÍTULO: '+tit+'\nSUBTÍTULO: '+sub+'\nTEXTO:\n'+txt;
-      var body = { model:'Assistente-sonnet-4-6', max_tokens:2000, messages:[{role:'user',content:prompt}] };
-      var key = (cfg.Assistente||'').trim();
-      var headers = {'Content-Type':'application/json','x-version':'2023-06-01','x-dangerous-direct-browser-access':'true'};
-      if (key) headers['x-api-key'] = key;
-      var resp = await fetch('https://api.invalid/v1/messages', {
-        method:'POST', headers, body: JSON.stringify(body)
-      });
-      var data = await resp.json();
-      if (!resp.ok) throw new Error((data.error&&data.error.message)||('HTTP '+resp.status));
-      var raw = (data.content&&data.content[0]&&data.content[0].text)||'';
-      var clean = raw.replace(/```json?|```/g,'').trim();
-      var parsed = JSON.parse(clean);
-      if (parsed.titulo) document.getElementById('si-r-tit-'+idi.code).value = parsed.titulo;
-      if (parsed.subtitulo) document.getElementById('si-r-sub-'+idi.code).value = parsed.subtitulo;
-      if (parsed.texto) document.getElementById('si-r-txt-'+idi.code).value = parsed.texto;
-    } catch(e) {
-      falhas++;
-      console.warn('Erro ao traduzir para '+idi.nome, e);
-      notif('⚠ Erro ao traduzir para '+idi.nome+': '+((e && e.message) || 'falha'));
-    }
-  }
+async function siTraduzirAuto() {
+  // tradução automática pelo serviço gratuito
+  var tit = (document.getElementById('si-r-tit-pt')||{}).value||'', sub = (document.getElementById('si-r-sub-pt')||{}).value||'', txt = (document.getElementById('si-r-txt-pt')||{}).value||'';
+  if (!tit && !txt) { notif('⚠ Escreva o conteúdo em Português primeiro.'); return false; }
+  var st = document.getElementById('si-trad-status'), msg = document.getElementById('si-trad-msg');
+  if (st) st.classList.add('vis'); if (msg) msg.textContent = 'Traduzindo para inglês, espanhol e francês...';
+  var t = window.TRAD_AUTO ? await TRAD_AUTO.traduzir([tit, sub, txt]) : null;
   if (st) st.classList.remove('vis');
-  if (falhas === 0) { notif('✅ Tradução concluída - EN, ES e FR preenchidos automaticamente!'); }
-  else { notif('⚠ Tradução incompleta: '+falhas+' de 3 idiomas falharam. Verifique a chave Assistente e tente novamente.'); }
+  if (!t) { notif('⚠ Tradução automática indisponível agora. Tente de novo em instantes.'); return false; }
+  ['en','es','fr'].forEach(function(l){
+    var a = document.getElementById('si-r-tit-'+l), b = document.getElementById('si-r-sub-'+l), c = document.getElementById('si-r-txt-'+l);
+    if (a) a.value = t[l][0]; if (b) b.value = t[l][1]; if (c) c.value = t[l][2];
+  });
+  notif('✅ Tradução concluída — EN, ES e FR preenchidos automaticamente!');
+  return true;
 }
+async function siTraduzirTudo() { return siTraduzirAuto(); }
 
 // --- Anexos múltiplos (qualquer tipo de mídia, com remoção) ---
 function siAnexosLer() {
@@ -8068,10 +7984,10 @@ function siAdicionarBloco() {
   notif('✅ '+adicionados+' contatos adicionados em bloco!');
 }
 
-// ─── Adição em Bloco Inteligente: extrai, deduplica e classifica automaticamente ───
+// ─── Adição em bloco: extrai, deduplica e classifica automaticamente ───
 function siNormTxt(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
 
-// ─── Etiquetas Inteligentes: taxonomia de sala de imprensa em 2 dimensões (segmento + pauta) ───
+// ─── Etiquetas: taxonomia de sala de imprensa em 2 dimensões (segmento + pauta) ───
 var SI_TAGS_VOCAB = ['Etnom\u00eddia','Movimento Ind\u00edgena','Grande Imprensa','Imprensa Independente','\u00d3rg\u00e3o P\u00fablico','Academia/Pesquisa','Igreja/Pastoral','ONG/Terceiro Setor','Sa\u00fade Ind\u00edgena','Direitos Humanos','Territ\u00f3rio/Demarca\u00e7\u00e3o','Meio Ambiente/Clima','Cultura/Arte','Educa\u00e7\u00e3o','Justi\u00e7a/Jur\u00eddico','Pol\u00edtica/Poder','Economia/Inova\u00e7\u00e3o'];
 
 function siTagsHeuristica(nome, email, grupo) {
@@ -8110,42 +8026,14 @@ function siPopularSelectDin(id, valores, rotuloTodos) {
   if (valores.indexOf(atual)!==-1) el.value = atual;
 }
 
-// Etiquetar retroativamente todos os contatos que ainda n\u00e3o t\u00eam etiquetas (heur\u00edstica + automação em lote)
+// Etiquetar retroativamente todos os contatos que ainda n\u00e3o t\u00eam etiquetas (heur\u00edstica)
 async function siEtiquetarExistentes() {
   var arr = siMidia();
   var pendentes = arr.filter(function(c){ return !(c.tags && c.tags.length); });
-  if (!pendentes.length) { notif('\u2705 Todos os contatos j\u00e1 possuem etiquetas inteligentes.'); return; }
+  if (!pendentes.length) { notif('\u2705 Todos os contatos j\u00e1 possuem etiquetas.'); return; }
   notif('\ud83c\udff7 Etiquetando '+pendentes.length+' contatos...');
   pendentes.forEach(function(c){ c.tags = siTagsHeuristica(c.nome, c.email, c.grupo); });
   var cfg = siCfg();
-  if ((cfg.Assistente||'').trim()) {
-    try {
-      var lote = pendentes.slice(0,150).map(function(c){ return {nome:c.nome, email:c.email, grupo:c.grupo||''}; });
-      var prompt = 'Voc\u00ea organiza o mailing da sala de imprensa de um conselho municipal ind\u00edgena de Campo Grande-MS.\n'+
-        'Para cada contato, escolha at\u00e9 4 etiquetas desta lista fixa (copie exatamente): '+JSON.stringify(SI_TAGS_VOCAB)+'\n'+
-        'Considere segmento (quem \u00e9: etnom\u00eddia, grande imprensa, \u00f3rg\u00e3o p\u00fablico, academia...) e pauta prov\u00e1vel (sa\u00fade ind\u00edgena, territ\u00f3rio, cultura...).\n'+
-        'Responda APENAS com um array JSON [{"email":"...","tags":["...","..."]}], sem mais nada.\n\n'+JSON.stringify(lote);
-      var resp = await fetch('https://api.invalid/v1/messages', {
-        method:'POST',
-        headers:{'Content-Type':'application/json','x-version':'2023-06-01','x-dangerous-direct-browser-access':'true','x-api-key':cfg.Assistente.trim()},
-        body: JSON.stringify({ model:'Assistente-sonnet-4-6', max_tokens:4000, messages:[{role:'user',content:prompt}] })
-      });
-      var data = await resp.json();
-      if (resp.ok) {
-        var raw = ((data.content&&data.content[0]&&data.content[0].text)||'').replace(/```json|```/g,'').trim();
-        var lista = JSON.parse(raw);
-        var porEmail = {};
-        lista.forEach(function(x){ if (x && x.email) porEmail[String(x.email).toLowerCase()] = x; });
-        pendentes.forEach(function(c){
-          var x = porEmail[(c.email||'').toLowerCase()];
-          if (x && Array.isArray(x.tags)) {
-            var ok = x.tags.filter(function(tg){ return SI_TAGS_VOCAB.indexOf(tg)!==-1; }).slice(0,4);
-            if (ok.length) c.tags = ok;
-          }
-        });
-      }
-    } catch(e) { console.warn('Etiquetagem automação indispon\u00edvel, mantendo heur\u00edstica.', e); }
-  }
   siSalvarMidia(arr);
   siRenderBanco(); siRenderEnvLista(); siRenderStats();
   notif('\ud83c\udff7 '+pendentes.length+' contatos etiquetados automaticamente!');
@@ -8202,46 +8090,6 @@ async function siBlocoAuto() {
   if (!candidatos.length) { if(st) st.textContent='\u274c Nenhum e-mail novo encontrado ('+duplicatas+' j\u00e1 cadastrados).'; return; }
   candidatos.forEach(function(c){ var h = siClassificaHeuristica(c.nome, c.email); c.tipo=h.tipo; c.grupo=h.grupo; c.lang=h.lang; c.tags=siTagsHeuristica(c.nome, c.email, c.grupo); });
   var cfg = siCfg();
-  if ((cfg.Assistente||'').trim()) {
-    try {
-      if (st) st.textContent = '\u2699 Classificando '+candidatos.length+' contatos com automação...';
-      var prompt = 'Classifique contatos de imprensa para a assessoria de um conselho municipal ind\u00edgena de Campo Grande-MS.\n'+
-        'Para cada item devolva: tipo (um de: tv, radio, digital, impresso, agencia, internacional, podcast), '+
-        'grupo (um de: Imprensa Ind\u00edgena, Imprensa Local MS, Imprensa Nacional, Internacional), '+
-        'lang (pt, en, es ou fr) e nome (nome limpo e leg\u00edvel do ve\u00edculo ou contato).\n'+
-        'Crit\u00e9rios: ve\u00edculos, organiza\u00e7\u00f5es e comunicadores ind\u00edgenas ou indigenistas = Imprensa Ind\u00edgena; ve\u00edculos de Mato Grosso do Sul = Imprensa Local MS; ve\u00edculos estrangeiros = Internacional; demais brasileiros = Imprensa Nacional.\n'+
-        'Inclua tamb\u00e9m "tags": at\u00e9 4 etiquetas desta lista fixa (copie exatamente): '+JSON.stringify(SI_TAGS_VOCAB)+'\n'+
-        'Responda APENAS com um array JSON no formato [{"email":"...","nome":"...","tipo":"...","grupo":"...","lang":"...","tags":["..."]}], sem mais nada.\n\n'+
-        JSON.stringify(candidatos.map(function(c){ return {nome:c.nome, email:c.email}; }));
-      var resp = await fetch('https://api.invalid/v1/messages', {
-        method:'POST',
-        headers:{'Content-Type':'application/json','x-version':'2023-06-01','x-dangerous-direct-browser-access':'true','x-api-key':cfg.Assistente.trim()},
-        body: JSON.stringify({ model:'Assistente-sonnet-4-6', max_tokens:4000, messages:[{role:'user',content:prompt}] })
-      });
-      var data = await resp.json();
-      if (resp.ok) {
-        var raw = (data.content&&data.content[0]&&data.content[0].text)||'';
-        raw = raw.replace(/```json|```/g,'').trim();
-        var lista = JSON.parse(raw);
-        var porEmail = {};
-        lista.forEach(function(x){ if (x && x.email) porEmail[String(x.email).toLowerCase()] = x; });
-        var tiposOk = {tv:1,radio:1,digital:1,impresso:1,agencia:1,internacional:1,podcast:1};
-        var gruposOk = {'Imprensa Ind\u00edgena':1,'Imprensa Local MS':1,'Imprensa Nacional':1,'Internacional':1};
-        candidatos.forEach(function(c){
-          var x = porEmail[c.email];
-          if (!x) return;
-          if (tiposOk[x.tipo]) c.tipo = x.tipo;
-          if (gruposOk[x.grupo]) c.grupo = x.grupo;
-          if (/^(pt|en|es|fr)$/.test(x.lang||'')) c.lang = x.lang;
-          if (x.nome && String(x.nome).trim()) c.nome = String(x.nome).trim().slice(0,70);
-          if (Array.isArray(x.tags)) {
-            var tgOk = x.tags.filter(function(tg){ return SI_TAGS_VOCAB.indexOf(tg)!==-1; }).slice(0,4);
-            if (tgOk.length) c.tags = tgOk;
-          }
-        });
-      }
-    } catch(e) { console.warn('Classifica\u00e7\u00e3o automação indispon\u00edvel, mantendo heur\u00edstica.', e); }
-  }
   var agora = Date.now();
   candidatos.forEach(function(c,i){
     arr.push({ id:'mid_'+agora+'_'+i, nome:c.nome, email:c.email, tipo:c.tipo, grupo:c.grupo, lang:c.lang, tags:c.tags||[], listas:[], ts:agora });
@@ -8398,8 +8246,8 @@ function relGerar() {
     tabela('\ud83d\udc65 Novos contatos de imprensa por grupo', Object.keys(c.contatos).map(function(g){ return tr(String(c.contatos[g])+' contato(s)', escH(g)); }))+
     '<h3 style="color:'+TER+';font-size:15px;border-bottom:2px solid '+OURO+';padding-bottom:6px;margin:26px 0 10px">\u2699 Fun\u00e7\u00f5es oficiais ativas na plataforma</h3>'+
     '<ul style="font-size:13px;line-height:1.9;color:#333;padding-left:20px;margin:0">'+
-      '<li>Portal quadril\u00edngue (PT/EN/ES/FR) com tradu\u00e7\u00e3o autom\u00e1tica por intelig\u00eancia artificial</li>'+
-      '<li>Sala de Imprensa com banco de m\u00eddia, classifica\u00e7\u00e3o inteligente de contatos e envio de releases</li>'+
+      '<li>Portal quadril\u00edngue (PT/EN/ES/FR) com tradu\u00e7\u00e3o autom\u00e1tica</li>'+
+      '<li>Sala de Imprensa com banco de m\u00eddia, classifica\u00e7\u00e3o autom\u00e1tica de contatos e envio de releases</li>'+
       '<li>Central de Documentos Oficiais e Sala de Confer\u00eancias</li>'+
       '<li>Arquitetura de dados com separa\u00e7\u00e3o p\u00fablico/privado e privacidade por padr\u00e3o</li>'+
       '<li>Registro audit\u00e1vel de todas as publica\u00e7\u00f5es e envios institucionais</li>'+
