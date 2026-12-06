@@ -2593,7 +2593,7 @@ async function processarIlustracoes(livro) {
 
 function registrarTitulosAuto(livro) {
   (livro.titulosAuto || []).forEach(function (x) {
-    livro.A.add('aviso', 'Ilustrações', 'Tabela sem título no manuscrito. Título proposto ' + (x.sug ? 'pela serviço' : 'a partir do cabeçalho') + ': “' + x.no.nodeValue + '” (' + x.item.rotulo + '). Revise.', { onde: x.secao, norma: 'IBGE — Normas de apresentação tabular / NBR 6029', acao: { tipo: 'tabela-titulo', fp: x.fp, proposta: x.no.nodeValue } });
+    livro.A.add('aviso', 'Ilustrações', 'Tabela sem título no manuscrito. Título proposto ' + (x.sug ? 'automaticamente' : 'a partir do cabeçalho') + ': “' + x.no.nodeValue + '” (' + x.item.rotulo + '). Revise.', { onde: x.secao, norma: 'IBGE — Normas de apresentação tabular / NBR 6029', acao: { tipo: 'tabela-titulo', fp: x.fp, proposta: x.no.nodeValue } });
   });
   if ((livro.titulosAuto || []).length) livro.A.corr('Tabelas sem título receberam título proposto', livro.titulosAuto.length);
 }
@@ -2642,7 +2642,7 @@ function gerarIndice(livro, termos) {
   return entradas.sort(function (a, b) { return N(a.termo).localeCompare(N(b.termo), lingBase()); });
 }
 
-/* ───────────────────────── 8. serviço (serviço) ───────────────────────── */
+/* ───────────────────────── 8. Serviço automático ───────────────────────── */
 /* chave da API guardada no site, cifrada com a senha do ADM (PBKDF2-SHA-256, 600 mil iterações, AES-GCM 256),
    como o token do GitHub: só é decifrada, no navegador, quando o ADM entra com a senha; a senha fica apenas na
    memória da página e serve para cifrar a chave quando ela é trocada */
@@ -5253,7 +5253,7 @@ function montarUI(alvo) {
     var tem = !!chaveServico();
     var noSite = !!cfg.chaveCifrada;
     box.innerHTML = '<span style="font-size:.78rem">' + (tem ? '✓ Chave de acesso do serviço configurada' + (noSite ? ' e guardada no site (entra sozinha a cada login do ADM).' : ' neste navegador.') : noSite ? '⚠ A chave está guardada no site: entre como ADM com a senha para liberá-la.' : '⚠ Falta a chave da API do serviço (guarde uma vez; ela fica no site).') + '</span>' +
-      '<input type="password" data-tc="chave" placeholder="' + (tem ? 'Trocar a chave (chave de acesso)' : 'Cole aqui a chave da API (chave de acesso)') + '" style="font-size:.75rem;min-width:16rem" autocomplete="off"><button class="bt" type="button" data-tc="salvar">Guardar chave</button>';
+      '<input type="password" data-tc="chave" placeholder="' + (tem ? 'Trocar a chave' : 'Cole aqui a chave da API') + '" style="font-size:.75rem;min-width:16rem" autocomplete="off"><button class="bt" type="button" data-tc="salvar">Guardar chave</button>';
     box.querySelector('[data-tc="salvar"]').addEventListener('click', function () {
       var v = box.querySelector('[data-tc="chave"]').value.trim(); if (!new RegExp('^'+atob('c2stYW50LQ==')).test(v)) { ui.msg('A chave de acesso informada não tem o formato esperado.', 'err'); return; }
       try { localStorage.setItem('trad_svc_key', v); } catch (e) {}
@@ -5401,10 +5401,10 @@ function montarUI(alvo) {
       d.appendChild(nr);
       var l2 = document.createElement('div'); l2.className = 'linha';
       l2.appendChild(botao('Incluir nas referências', function () { if (!nr.value.trim()) return; corrAtual().refsNovas.push(nr.value.trim()); feito('Referência incluída'); }, true));
-      if (chaveServico()) l2.appendChild(botao('Formatar em ABNT ', function (e) {
+      if (chaveServico()) l2.appendChild(botao('Formatar em ABNT', function (e) {
         if (!nr.value.trim()) { ui.msg('Escreva ou cole os dados da obra no campo primeiro.', 'err'); return; }
         e.target.disabled = true;
-        autoFormatarReferencia(nr.value).then(function (r) { nr.value = r; }, function (er) { ui.msg('serviço: ' + er.message, 'err'); }).then(function () { e.target.disabled = false; });
+        autoFormatarReferencia(nr.value).then(function (r) { nr.value = r; }, function (er) { ui.msg('Falha na formatação: ' + er.message, 'err'); }).then(function () { e.target.disabled = false; });
       }));
       d.appendChild(l2);
     }

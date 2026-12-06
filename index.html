@@ -5275,7 +5275,7 @@ function trocarFoto(imgEl, callback){
 }
 
 // ══ HELPER: editar texto inline ══
-function editarTexto(el){
+function editarTexto(el, callback){
   var old=el.textContent;
   var orig=el.style.cssText;
   el.contentEditable='true';
@@ -7772,7 +7772,7 @@ function siImportarCSV() { document.getElementById('si-csv-file').click(); }
 // --- Tradução automática ---
 async function siTraduzirTudo() {
   var cfg = siCfg();
-  if (!((cfg.svc||'').trim())) { notif('⚠ Configure a chave de acesso (chave de acesso) em Configurações da Sala de Imprensa antes de traduzir.'); return; }
+  if (!((cfg.svc||'').trim())) { notif('⚠ Configure a chave de acesso em Configurações da Sala de Imprensa antes de traduzir.'); return; }
   var tit = (document.getElementById('si-r-tit-pt')||{}).value||'';
   var sub = (document.getElementById('si-r-sub-pt')||{}).value||'';
   var txt = (document.getElementById('si-r-txt-pt')||{}).value||'';
@@ -8016,6 +8016,63 @@ function siRenderEnvLista() {
     '</label>';
   }).join('');
   siAtualizarCount();
+}
+
+function siRenderHistorico() {
+  var el = document.getElementById('si-historico-lista'); if (!el) return;
+  var arr = siHist();
+  if (!arr.length) { el.innerHTML='<div style="text-align:center;color:rgba(249,245,237,.82);font-size:.8rem;padding:1.5rem">Nenhum envio registrado.</div>'; return; }
+  el.innerHTML = arr.slice(0,30).map(function(h){
+    return '<div class="si-historico-item">'+
+      '<div><div class="si-hist-titulo">'+escH(h.titulo||'(sem título)')+'</div>'+
+      '<div class="si-hist-meta">'+siFormatarData(h.ts)+' · ✅ '+h.enviados+' enviados'+(h.erros?' · ❌ '+h.erros+' erros':'')+' · '+h.total+' destinatários</div></div>'+
+    '</div>';
+  }).join('');
+}
+
+
+function siRenderStats() {
+  var midia = siMidia();
+  var hist = siHist();
+  var setN = function(id, n){ var el=document.getElementById(id); if(el) el.textContent=n; };
+  setN('si-st-contatos', midia.length);
+  setN('si-st-envios', hist.length);
+  setN('si-st-emails', hist.reduce(function(s,h){ return s+(h.enviados||0); }, 0));
+  // Por tipo
+  var tipos = {};
+  midia.forEach(function(c){ tipos[c.tipo]=(tipos[c.tipo]||0)+1; });
+  var elT = document.getElementById('si-stats-tipos');
+  if (elT) elT.innerHTML = Object.keys(tipos).map(function(t){
+    return '<span style="background:rgba(212,149,74,.15);border:1px solid rgba(212,149,74,.25);border-radius:12px;padding:.25rem .7rem;font-size:.75rem;color:var(--am)">'+(_tipoIco[t]||'')+(SI.tiposTrad.pt[t]||t)+' ('+tipos[t]+')</span>';
+  }).join('');
+  // Por idioma
+  var langs = {pt:0,en:0,es:0,fr:0};
+  midia.forEach(function(c){ langs[c.lang]=(langs[c.lang]||0)+1; });
+  var elL = document.getElementById('si-stats-langs');
+  if (elL) elL.innerHTML = Object.keys(langs).filter(function(k){ return langs[k]>0; }).map(function(k){
+    return '<span style="background:rgba(42,74,28,.2);border:1px solid rgba(42,74,28,.4);border-radius:12px;padding:.25rem .7rem;font-size:.75rem;color:#7bc67e">'+(_langIco[k]||k)+' '+langs[k]+'</span>';
+  }).join('');
+}
+
+
+function siCarregarReleasesNoSelect() {
+  var sel = document.getElementById('si-env-release'); if (!sel) return;
+  // Releases do banco de dados + rascunhos
+  var arr = siRascunhos();
+  var opts = arr.map(function(r){ return '<option value="'+r.rascunhoId+'">'+escH(r.titulos&&r.titulos.pt||'(sem título)')+' · '+siFormatarData(r.ts)+'</option>'; }).join('');
+  sel.innerHTML = '<option value="">— Selecione um release —</option>'+opts;
+}
+
+
+function siSelecionarTodos(sel) {
+  document.querySelectorAll('input[name="si-dest"]').forEach(function(cb){ cb.checked=sel; });
+  siAtualizarCount();
+}
+
+
+function siAtualizarCount() {
+  var n = document.querySelectorAll('input[name="si-dest"]:checked').length;
+  var el = document.getElementById('si-env-count'); if(el) el.textContent=n;
 }
 
 // Selecionar todos os contatos de uma lista específica (chamado do card da lista)
