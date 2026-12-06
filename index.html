@@ -4744,6 +4744,96 @@ window.TRAD_AUTO = {traduzir: traduzir, traduzirCampos: traduzirCampos, pendente
   </div>
 </section>
 
+<!-- DOCUMENTOS PRIVADOS (ICET) - visível apenas com ADM destravado; arquivos no repositório privado icet-dados-privados -->
+<section id="docs-privados-icet" class="adm" style="padding:3rem 1rem;background:var(--k2)">
+  <div style="max-width:920px;margin:0 auto">
+    <div class="eyb" style="color:var(--ou);font-size:.65rem;letter-spacing:.28em;text-transform:uppercase;margin-bottom:.6rem">Painel administrativo</div>
+    <h2 style="font-family:'Cinzel',serif;color:var(--cr);font-size:1.5rem;margin:0 0 .6rem">📁 Documentos privados - ICET</h2>
+    <p style="font-size:.8rem;color:rgba(249,245,237,.75);margin:0 0 1.2rem">Autorizações, atas e registros guardados no repositório privado <b>icet-dados-privados</b>. Não ficam visíveis nem acessíveis a quem visita o site.</p>
+    <div id="dpi-lista" style="font-size:.85rem;color:var(--cr)"></div>
+    <div style="border-top:1px dashed rgba(226,169,59,.3);margin-top:1.2rem;padding-top:1rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center">
+      <label style="font-size:.75rem;color:var(--am);flex-basis:100%">Enviar documentos (vários de uma vez) para a pasta:</label>
+      <input class="adm-input" id="dpi-pasta" value="autorizacoes-ompi-oreka" style="max-width:260px">
+      <input type="file" id="dpi-arq" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.odt" style="color:var(--cr);font-size:.75rem">
+      <button class="si-btn pri" id="dpi-enviar">⬆ Enviar</button>
+    </div>
+    <p id="dpi-status" style="font-size:.78rem;color:var(--am);margin-top:.8rem" hidden></p>
+  </div>
+</section>
+<style>
+#dpi-lista .dpi-pasta{font-family:'Cinzel',serif;color:var(--ou);font-size:.9rem;margin:1rem 0 .4rem}
+#dpi-lista .dpi-item{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.45rem 0;border-top:1px solid rgba(244,238,227,.12)}
+#dpi-lista .dpi-nome{flex:1 1 300px;word-break:break-word}
+#dpi-lista .dpi-tam{font-size:.72rem;color:rgba(249,245,237,.6);min-width:62px}
+</style>
+<script>
+/* Documentos privados do ICET: lista, abre, baixa, envia e exclui arquivos da pasta documentos/
+   do repositório PRIVADO germanocoelho/icet-dados-privados, com o token do painel ADM. */
+(function(){
+var REPO='germanocoelho/icet-dados-privados', RAIZ='documentos', carregado=false;
+function $(i){return document.getElementById(i);}
+function tok(){ try{ return (typeof GH!=='undefined' && GH.token) || ''; }catch(e){ return ''; } }
+function h(x){ var o={'Authorization':'token '+tok(),'Accept':'application/vnd.github+json'}; for(var k in (x||{})) o[k]=x[k]; return o; }
+function url(p){ return 'https://api.github.com/repos/'+REPO+'/contents/'+p.split('/').map(encodeURIComponent).join('/'); }
+function esc(x){ return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function st(m){ var e=$('dpi-status'); e.textContent=m||''; e.hidden=!m; }
+function tam(n){ return n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'; }
+function listar(){
+  var L=$('dpi-lista'); if(!tok()){ L.innerHTML='<p>Entre no painel ADM para ver os documentos.</p>'; return; }
+  L.innerHTML='<p>Carregando...</p>';
+  fetch('https://api.github.com/repos/'+REPO+'/git/trees/HEAD?recursive=1&t='+Date.now(),{cache:'no-store',headers:h()})
+  .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function(j){
+    var fs=(j.tree||[]).filter(function(x){ return x.type==='blob' && x.path.indexOf(RAIZ+'/')===0; });
+    if(!fs.length){ L.innerHTML='<p>Nenhum documento guardado ainda.</p>'; return; }
+    var g={}; fs.forEach(function(x){ var r=x.path.slice(RAIZ.length+1), i=r.lastIndexOf('/'), p=i<0?'(geral)':r.slice(0,i); (g[p]=g[p]||[]).push(x); });
+    L.innerHTML=Object.keys(g).sort().map(function(p){
+      return '<div class="dpi-pasta">📂 '+esc(p)+'</div>'+g[p].sort(function(a,b){return a.path.localeCompare(b.path,'pt');}).map(function(x){
+        var n=x.path.split('/').pop();
+        return '<div class="dpi-item"><span class="dpi-nome">'+esc(n)+'</span><span class="dpi-tam">'+tam(x.size||0)+'</span>'+
+          '<button class="si-btn pri" data-dpi-abrir="'+esc(x.path)+'">Abrir</button>'+
+          '<button class="si-btn" data-dpi-baixar="'+esc(x.path)+'">Baixar</button>'+
+          '<button class="si-btn" data-dpi-excluir="'+esc(x.path)+'" style="color:#f87171">Excluir</button></div>';
+      }).join('');
+    }).join('');
+  }).catch(function(e){ L.innerHTML='<p>Não foi possível acessar o repositório privado ('+esc(e.message)+'). Verifique se o token do painel tem acesso a <b>'+REPO+'</b>.</p>'; });
+}
+function blob(p){
+  return fetch(url(p)+'?t='+Date.now(),{cache:'no-store',headers:h({'Accept':'application/vnd.github.raw'})})
+  .then(function(r){ if(!r.ok) throw new Error(r.status); return r.blob(); })
+  .then(function(b){ var n=p.toLowerCase(); var t=n.endsWith('.pdf')?'application/pdf':/\.jpe?g$/.test(n)?'image/jpeg':n.endsWith('.png')?'image/png':n.endsWith('.webp')?'image/webp':(b.type||'application/octet-stream'); return new Blob([b],{type:t}); });
+}
+$('dpi-lista').addEventListener('click',function(e){
+  var a=e.target.closest('[data-dpi-abrir]'), d=e.target.closest('[data-dpi-baixar]'), x=e.target.closest('[data-dpi-excluir]');
+  if(a){ var w=window.open('','_blank'); st('Abrindo...'); blob(a.getAttribute('data-dpi-abrir')).then(function(b){ var u=URL.createObjectURL(b); if(w) w.location=u; else location.href=u; st(); }).catch(function(er){ if(w) w.close(); st('Não foi possível abrir ('+er.message+').'); }); }
+  if(d){ var p=d.getAttribute('data-dpi-baixar'); st('Baixando...'); blob(p).then(function(b){ var l=document.createElement('a'); l.href=URL.createObjectURL(b); l.download=p.split('/').pop(); document.body.appendChild(l); l.click(); l.remove(); st(); }).catch(function(er){ st('Não foi possível baixar ('+er.message+').'); }); }
+  if(x){ var q=x.getAttribute('data-dpi-excluir'); if(!confirm('Excluir definitivamente "'+q.split('/').pop()+'"?')) return;
+    fetch(url(q)+'?t='+Date.now(),{cache:'no-store',headers:h()}).then(function(r){ return r.json(); })
+    .then(function(c){ return fetch(url(q),{method:'DELETE',headers:h({'Content-Type':'application/json'}),body:JSON.stringify({message:'Exclui '+q,sha:c.sha})}); })
+    .then(function(r){ if(!r.ok) throw new Error(r.status); st('Documento excluído.'); listar(); }).catch(function(er){ st('Falha ao excluir ('+er.message+').'); }); }
+});
+function seguro(n){ return n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9._-]+/g,'_').replace(/_+/g,'_'); }
+function ler64(f){ return new Promise(function(ok,no){ var r=new FileReader(); r.onload=function(){ ok(String(r.result).split(',')[1]); }; r.onerror=no; r.readAsDataURL(f); }); }
+$('dpi-enviar').addEventListener('click',function(){
+  if(!tok()){ st('Entre no painel ADM primeiro.'); return; }
+  var fs=Array.prototype.slice.call($('dpi-arq').files||[]); if(!fs.length){ st('Selecione os arquivos primeiro.'); return; }
+  var pasta=seguro($('dpi-pasta').value.trim()||'geral'), i=0, falhas=[];
+  (function prox(){
+    if(i>=fs.length){ $('dpi-arq').value=''; st(falhas.length?'Falhou: '+falhas.join('; '):fs.length+' documento(s) guardado(s) no repositório privado.'); listar(); return; }
+    var f=fs[i], p=RAIZ+'/'+pasta+'/'+seguro(f.name); st('Enviando '+(i+1)+' de '+fs.length+'...');
+    Promise.all([ler64(f), fetch(url(p)+'?t='+Date.now(),{cache:'no-store',headers:h()}).then(function(r){ return r.ok?r.json():{}; })])
+    .then(function(v){ var b={message:'Envia '+p,content:v[0]}; if(v[1]&&v[1].sha) b.sha=v[1].sha; return fetch(url(p),{method:'PUT',headers:h({'Content-Type':'application/json'}),body:JSON.stringify(b)}); })
+    .then(function(r){ if(!r.ok) throw new Error(f.name+': '+r.status); })
+    .catch(function(e){ falhas.push(e.message); }).then(function(){ i++; prox(); });
+  })();
+});
+function checar(){ var on=document.body.classList.contains('adm-on'); if(on && !carregado){ carregado=true; listar(); } if(!on) carregado=false; }
+if(window.MutationObserver) new MutationObserver(checar).observe(document.body,{attributes:true,attributeFilter:['class']});
+checar();
+})();
+</script>
+
+
 <!-- EDITORA CACIQUE ENIR TERENA - motor de e-book (visível apenas com ADM destravado) -->
 <section id="editora-ebook-icet" class="adm notranslate" translate="no" style="padding:3rem 1rem;background:var(--k)">
   <div style="max-width:1100px;margin:0 auto">
