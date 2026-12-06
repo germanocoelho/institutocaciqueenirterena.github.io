@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano Nacional de Proteção dos Conhecimentos Tradicionais Indígenas 2027 a 2030 · Leitor</title>
+<link rel="stylesheet" href="/leitor/leitor.css?v=20261115">
+<style>html,body{margin:0;background:#0f1d33;color:#f4eee3;font-family:system-ui,sans-serif}.aviso{max-width:620px;margin:18vh auto;padding:0 20px;text-align:center;line-height:1.6}.aviso a{color:#e2a93b}</style>
+</head>
+<body>
+<p class="aviso" id="aviso">Abrindo o livro <b>Plano Nacional de Proteção dos Conhecimentos Tradicionais Indígenas 2027 a 2030</b>…<br><noscript>Ative o JavaScript para ler o livro.</noscript></p>
+<script src="/leitor/leitor.js?v=20261206"></script>
+<script>
+(function(){
+  var pdf = "/docs/consultorias/focams-programa-integrado/planos/plano-conhecimentos-tradicionais-indigenas-2027-2030.pdf";
+  function erro(){ document.getElementById('aviso').innerHTML = 'Não foi possível abrir o leitor agora.' + (pdf ? ' <a href="' + pdf + '">Baixe o PDF</a> ou ' : ' ') + '<a href="/editora/">volte à Editora</a>.'; }
+  if (!window.LeitorICET) { erro(); return; }
+  fetch('livro.json', {cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; }).catch(erro);
+  window.LeitorICET.abrir(location.pathname.replace(/[^\/]*$/, ''), pdf || null);
+  var vol = document.referrer && document.referrer.indexOf(location.host) > -1 ? document.referrer : '/editora/';
+  new MutationObserver(function(){
+    var l = document.querySelector('.ldoc');
+    if (l && !l.classList.contains('aberto') && l.dataset.foiAberto) location.href = vol;
+    if (l && l.classList.contains('aberto')) l.dataset.foiAberto = '1';
+  }).observe(document.body, {subtree:true, attributes:true, attributeFilter:['class']});
+})();
+</script>
+</body>
+</html>

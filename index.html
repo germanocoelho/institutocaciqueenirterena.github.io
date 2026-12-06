@@ -9316,7 +9316,7 @@ else setTimeout(iniciar, 0);
   ps.forEach(function(p, i){ p.addEventListener('pointerenter', function(){ ps.forEach(function(q){ q.classList.remove('on'); }); p.classList.add('on'); k = i; }); });
 })();
 </script>
-<script src="leitor/leitor.js?v=20261115"></script>
+<script src="leitor/leitor.js?v=20261206"></script>
 <script>
 /* medalhões GC e MA acendem alternadamente, como no motor da Editora */
 (function(){ document.querySelectorAll('.cons-autoria,.ti-autoria').forEach(function(box){ var ms=box.querySelectorAll('.aut-med2'); if(ms.length<2||matchMedia('(prefers-reduced-motion: reduce)').matches) return; var k=0; setInterval(function(){ ms.forEach(function(m){ m.classList.remove('on'); }); ms[k++%ms.length].classList.add('on'); },1800); }); })();

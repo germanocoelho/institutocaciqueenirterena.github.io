@@ -160,7 +160,7 @@ function falar(n){
 function ouvir(){ if(!synth) return; if(falando){ pararFala(); return; } carregarTexto(function(){ falando = true; $('.lt-ouvindo', ld).classList.add('on'); $('[data-a="ouvir"]', ld).classList.add('on'); falar(par(atual).filter(Boolean)[0]); }); }
 function abrirDoc(base, pdf){
   montarUI(); rotular();
-  fetch(base + 'livro.json').then(function(r){ return r.json(); }).then(function(j){
+  fetch(base + 'livro.json').then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){
     DOC = j; DOC.base = base; TEXTO = null;
     $('.tot', ld).textContent = '/ ' + DOC.paginas; $('#ldoc-ir').max = DOC.paginas;
     var bx = $('.lt-baixar', ld); if(pdf){ bx.href = pdf; bx.style.display = ''; } else bx.style.display = 'none';
@@ -171,6 +171,11 @@ function abrirDoc(base, pdf){
     var salvo = 1; try{ salvo = +localStorage.getItem('ldoc_' + base) || 1; }catch(e){}
     atual = 0; ir(salvo, false);
     setTimeout(function(){ $('.lt-seta.prox', ld).focus(); }, 50);
+  }).catch(function(){
+    /* falha ao carregar o livro: avisa no próprio leitor e oferece o PDF, em vez de não fazer nada */
+    var e = $('.espelho', ld); ld.classList.add('aberto'); document.documentElement.style.overflow = 'hidden';
+    $('.tot', ld).textContent = ''; $('.tt', ld).textContent = '';
+    if(e) e.innerHTML = '<p style="color:#f4eee3;text-align:center;max-width:520px;margin:20vh auto;line-height:1.6;font:16px/1.6 system-ui,sans-serif">Não foi possível carregar o livro agora. Verifique a conexão e tente de novo.' + (pdf ? '<br><a href="' + esc(pdf) + '" target="_blank" rel="noopener" style="color:#e2a93b">Abrir o PDF</a>' : '') + '</p>';
   });
 }
 /* capas em livro 3D: inclinação com o ponteiro e abertura do leitor */
