@@ -104,9 +104,12 @@ async function arquivarFichas() {
     try {
       var n = function (s) { return String(s || '').replace(/\s+/g, ' ').trim().toLowerCase(); };
       var o = st.cat.obras.find(function (x) { return n(x.titulo) === n(r.titulo); });
-      var resp = await fetch('/' + c.arquivo, { cache: 'no-store' }); if (!resp.ok) throw new Error('PDF da ficha indisponível (' + resp.status + ')');
       var d = { id: idAleatorio(), arquivado: hoje(), arquivos: [], tipo: 'ficha', titulo: 'Ficha catalográfica (CIP): ' + r.titulo, numero: c.numero, data: c.data, emissor: 'Câmara Brasileira do Livro (CBL)', obra: o ? o.id : '', edicao: o ? 1 : 0, isbn: '', formato: 'a definir', verificacao: '', resumo: 'CDD ' + c.cdd + '. ISBN ' + r.isbn + '. ' + c.bibliotecaria + ', ' + c.crb + '.', textoLivros: '' };
-      d.arquivos.push(await guardarArquivo(new Uint8Array(await resp.arrayBuffer()), c.arquivo.split('/').pop(), 'Documento'));
+      var arqs = [c.arquivo, c.original].filter(Boolean); // com a fonte da obra e o original emitido pela CBL
+      for (var k = 0; k < arqs.length; k++) {
+        var resp = await fetch('/' + arqs[k], { cache: 'no-store' }); if (!resp.ok) throw new Error('PDF da ficha indisponível (' + resp.status + ')');
+        d.arquivos.push(await guardarArquivo(new Uint8Array(await resp.arrayBuffer()), arqs[k].split('/').pop(), 'Documento'));
+      }
       if (o) { o.cdd = c.cdd; o.assuntos = c.assuntos.slice(); }
       (st.cat.documentos = st.cat.documentos || []).push(d);
       log('documento arquivado', d.obra, nomeTipoDoc('ficha') + ': ' + d.titulo);

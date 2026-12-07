@@ -165,7 +165,7 @@ var ISBN_REGISTRADOS = [
   { titulo: 'Brasil Indígena Integrado', isbn: '978-65-970714-0-1', registro: '2026-12-02', agencia: 'Câmara Brasileira do Livro (CBL)', codigo: 'DECISBN-26120310852',
     declaracao: 'https://institutocaciqueenirterena.com.br/docs/consultorias/focams-programa-integrado/declaracao-isbn-brasil-indigena-integrado.pdf',
     /* ficha catalográfica oficial da CBL: o texto é reproduzido sem alteração em todas as versões em português da 1ª edição */
-    cip: { numero: '26-423567.0', cdd: '323.4', data: '2026-12-06', bibliotecaria: 'Eliete Marques da Silva', crb: 'CRB-8/9380', arquivo: 'docs/consultorias/focams-programa-integrado/ficha-catalografica-cbl-brasil-indigena-integrado.pdf',
+    cip: { numero: '26-423567.0', cdd: '323.4', data: '2026-12-06', bibliotecaria: 'Eliete Marques da Silva', crb: 'CRB-8/9380', arquivo: 'docs/consultorias/focams-programa-integrado/ficha-catalografica-cbl-brasil-indigena-integrado.pdf', original: 'docs/consultorias/focams-programa-integrado/ficha-catalografica-cbl-brasil-indigena-integrado-original.pdf',
       titulo: 'Brasil indígena Integrado [livro eletrônico] : políticas públicas para os povos indígenas, 2027 a 2030: saúde, educação, propriedade intelectual e proteção dos conhecimentos tradicionais, inovação e empreendedorismo, produção sustentável e governança dos recursos naturais / Germano Coelho Ramos Rocha-Silva...[et al.]. -- 1. ed. -- Campo Grande, MS : Editora Cacique Enir Terena, 2026.',
       formato: 'ePub',
       notas: ['Outros autores: Cristina Ramos da Silva Ribeiro, Oswaldo Ribeiro da Silva, Delso Silva Neves, Alexandre Meira de Vasconcelos, Guilherme Maier de Barros.', 'Bibliografia.', 'ISBN 978-65-970714-0-1'],
