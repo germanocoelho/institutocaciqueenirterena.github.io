@@ -9,7 +9,7 @@ var DIR = 'editora/acervo/', CAT = DIR + 'catalogo.cifrado.json', ARQ = DIR + 'a
 var SITUACOES = ['em produção', 'em avaliação pelo conselho', 'aprovada', 'publicada', 'suspensa', 'esgotada', 'retirada de circulação'];
 var FORMATOS = [['epub', 'EPUB'], ['pdf', 'PDF'], ['html', 'HTML de leitura'], ['impresso', 'Impresso']];
 var TIPOS_VERSAO = [['preparacao', 'Preparação (arquivada antes do ISBN)'], ['lancamento', 'Lançamento da edição'], ['correcao', 'Correção (sem mudança de conteúdo)'], ['reimpressao', 'Reimpressão'], ['atualizacao', 'Atualização de arquivo (mesmo conteúdo)']];
-var TIPOS_DOC = [['resolucao', 'Resolução de criação da Editora'], ['ato-conselho', 'Ato ou portaria do Conselho Editorial'], ['aprovacao', 'Aprovação de obra pelo Conselho Editorial'], ['isbn', 'Declaração de registro de ISBN (CBL)'], ['deposito', 'Comprovante de depósito legal (Biblioteca Nacional)'], ['direitos', 'Registro de direitos autorais'], ['contrato', 'Contrato ou cessão de direitos'], ['marca', 'Autorização de uso de marca'], ['outro', 'Outro documento']];
+var TIPOS_DOC = [['resolucao', 'Resolução de criação da Editora'], ['ato-conselho', 'Ato ou portaria do Conselho Editorial'], ['aprovacao', 'Aprovação de obra pelo Conselho Editorial'], ['isbn', 'Declaração de registro de ISBN (CBL)'], ['ficha', 'Ficha catalográfica (CIP, CBL)'], ['deposito', 'Comprovante de depósito legal (Biblioteca Nacional)'], ['direitos', 'Registro de direitos autorais'], ['contrato', 'Contrato ou cessão de direitos'], ['marca', 'Autorização de uso de marca'], ['outro', 'Outro documento']];
 function nomeTipoDoc(t) { return (TIPOS_DOC.find(function (x) { return x[0] === t; }) || [0, t])[1]; }
 var FINALIDADES = ['venda', 'doação', 'cortesia', 'autor(a)', 'avaliação/parecer', 'depósito legal', 'imprensa', 'biblioteca', 'arquivo da editora', 'outra'];
 var I = function () { return window.EBOOK_ICET && window.EBOOK_ICET._interno; };
@@ -91,8 +91,28 @@ async function abrir0() {
     st.chave = k; st.envelope = r.dados; st.sha = r.sha;
     st.cat = JSON.parse(new TextDecoder().decode(await decifrar(deB64(r.dados.dados))));
     desenhar(); msg('Acervo aberto: ' + st.cat.obras.length + ' título(s).', 'ok');
+    await arquivarFichas();
   } catch (e) { msg('Não foi possível abrir o acervo: ' + e.message, 'err'); }
   finally { st.carregando = false; }
+}
+/* fichas catalográficas oficiais da CBL: na primeira abertura do acervo pelo ADM, o PDF é arquivado em Documentos, vinculado à obra */
+async function arquivarFichas() {
+  var L = (window.EBOOK_ICET && window.EBOOK_ICET.registradas || []).filter(function (r) { return r.cip; });
+  for (var i = 0; i < L.length; i++) {
+    var r = L[i], c = r.cip, antes = JSON.stringify(st.cat);
+    if ((st.cat.documentos || []).some(function (d) { return d.numero === c.numero; })) continue;
+    try {
+      var n = function (s) { return String(s || '').replace(/\s+/g, ' ').trim().toLowerCase(); };
+      var o = st.cat.obras.find(function (x) { return n(x.titulo) === n(r.titulo); });
+      var resp = await fetch('/' + c.arquivo, { cache: 'no-store' }); if (!resp.ok) throw new Error('PDF da ficha indisponível (' + resp.status + ')');
+      var d = { id: idAleatorio(), arquivado: hoje(), arquivos: [], tipo: 'ficha', titulo: 'Ficha catalográfica (CIP): ' + r.titulo, numero: c.numero, data: c.data, emissor: 'Câmara Brasileira do Livro (CBL)', obra: o ? o.id : '', edicao: o ? 1 : 0, isbn: '', formato: 'a definir', verificacao: '', resumo: 'CDD ' + c.cdd + '. ISBN ' + r.isbn + '. ' + c.bibliotecaria + ', ' + c.crb + '.', textoLivros: '' };
+      d.arquivos.push(await guardarArquivo(new Uint8Array(await resp.arrayBuffer()), c.arquivo.split('/').pop(), 'Documento'));
+      if (o) { o.cdd = c.cdd; o.assuntos = c.assuntos.slice(); }
+      (st.cat.documentos = st.cat.documentos || []).push(d);
+      log('documento arquivado', d.obra, nomeTipoDoc('ficha') + ': ' + d.titulo);
+      await salvar('Acervo: documento ' + nomeTipoDoc('ficha')); desenhar(); msg('Ficha catalográfica de “' + r.titulo + '” arquivada em Documentos.', 'ok');
+    } catch (e) { st.cat = JSON.parse(antes); desenhar(); msg('Acervo aberto, mas a ficha catalográfica de “' + r.titulo + '” não foi arquivada: ' + e.message, 'err'); }
+  }
 }
 async function criar() {
   if (!ghOk() || !senha()) return msg('Entre como ADM para criar o acervo.', 'err');

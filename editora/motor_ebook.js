@@ -19,7 +19,7 @@ var BASE = (function () {
   var s = document.currentScript && document.currentScript.src;
   return s ? s.replace(/[^\/?#]*([?#].*)?$/, '') : 'editora/';
 })();
-var VERSAO = '1.1', BUILD = '20261118b';
+var VERSAO = '1.1', BUILD = '20261207';
 /* caixa-preta: grava a última etapa da produção; se o navegador derrubar a página (falta de memória),
    o motor mostra, ao reabrir, onde a produção parou */
 function marco(txt) { try { var m = performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) + ' MB em uso (limite ' + Math.round(performance.memory.jsHeapSizeLimit / 1048576) + ' MB)' : ''; localStorage.setItem('icet_motor_marco', JSON.stringify({ t: new Date().toLocaleString('pt-BR'), txt: txt, mem: m, build: BUILD })); } catch (e) {} }
@@ -163,13 +163,26 @@ var _origemSug = {};
    uma obra com o mesmo título, o motor preenche o número e deixa de emitir a versão "ISBN em registro". */
 var ISBN_REGISTRADOS = [
   { titulo: 'Brasil Indígena Integrado', isbn: '978-65-970714-0-1', registro: '2026-12-02', agencia: 'Câmara Brasileira do Livro (CBL)', codigo: 'DECISBN-26120310852',
-    declaracao: 'https://institutocaciqueenirterena.com.br/docs/consultorias/focams-programa-integrado/declaracao-isbn-brasil-indigena-integrado.pdf' }
+    declaracao: 'https://institutocaciqueenirterena.com.br/docs/consultorias/focams-programa-integrado/declaracao-isbn-brasil-indigena-integrado.pdf',
+    /* ficha catalográfica oficial da CBL: o texto é reproduzido sem alteração em todas as versões em português da 1ª edição */
+    cip: { numero: '26-423567.0', cdd: '323.4', data: '2026-12-06', bibliotecaria: 'Eliete Marques da Silva', crb: 'CRB-8/9380', arquivo: 'docs/consultorias/focams-programa-integrado/ficha-catalografica-cbl-brasil-indigena-integrado.pdf',
+      titulo: 'Brasil indígena Integrado [livro eletrônico] : políticas públicas para os povos indígenas, 2027 a 2030: saúde, educação, propriedade intelectual e proteção dos conhecimentos tradicionais, inovação e empreendedorismo, produção sustentável e governança dos recursos naturais / Germano Coelho Ramos Rocha-Silva...[et al.]. -- 1. ed. -- Campo Grande, MS : Editora Cacique Enir Terena, 2026.',
+      formato: 'ePub',
+      notas: ['Outros autores: Cristina Ramos da Silva Ribeiro, Oswaldo Ribeiro da Silva, Delso Silva Neves, Alexandre Meira de Vasconcelos, Guilherme Maier de Barros.', 'Bibliografia.', 'ISBN 978-65-970714-0-1'],
+      assuntos: ['Conhecimentos tradicionais', 'Educação indígena', 'Meio ambiente', 'Mineração - Aspectos ambientais', 'Mineração - Aspectos sociais', 'Propriedade intelectual', 'Recursos naturais', 'Territorialidade'],
+      secundarias: 'I. Rocha-Silva, Germano Coelho Ramos. II. Ribeiro, Cristina Ramos da Silva. III. Silva, Oswaldo Ribeiro da. IV. Neves, Delso Silva. V. Vasconcelos, Alexandre Meira de. VI. Barros, Guilherme Maier de.',
+      indice: '1. Brasil : Povos indígenas : Direitos civis e políticos 323.4' } }
 ];
 function normTitulo(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
 function isbnRegistrado(titulo) { var n = normTitulo(titulo); return ISBN_REGISTRADOS.find(function (r) { return n && normTitulo(r.titulo) === n; }) || null; }
+function cipOficial(o) {
+  var r = o && !o._traducao && isbnRegistrado(o.titulo);
+  return r && r.cip && isbnLimpo(o.isbn) === isbnLimpo(r.isbn) && (String(o.edicao || '1').replace(/\D/g, '') || '1') === '1' ? r.cip : null;
+}
 function aplicarIsbnRegistrado() {
   var r = isbnRegistrado(obra.titulo); if (!r) return null;
   if (!isbnValido(obra.isbn)) { obra.isbn = r.isbn; obra.preparacaoSemIsbn = false; }
+  var c = cipOficial(obra); if (c) { obra.cdd = c.cdd; obra.assuntos = c.assuntos.join('\n'); }
   return r;
 }
 function obraCarregar() { try { var o = JSON.parse(localStorage.getItem(LS_OBRA) || 'null'); if (o) obra = mesclar(clone(OBRA_PADRAO), o); } catch (e) {} obra.correcoes = mesclar({ tabelas: {}, refsNovas: [], refsEdit: {}, citIgnorar: {}, textos: [] }, obra.correcoes || {}); aplicarIsbnRegistrado(); }
@@ -2197,7 +2210,7 @@ async function processar(entrada, opcoes, progresso) {
     var achEst = [];
     livro.secoes.filter(function (s) { return !/^(referencias|sumario|indice|lista|creditos|colofao|licencas|rosto|capa)/.test(s.tipo); }).forEach(function (s) {
       s.cont.querySelectorAll('p,li,td,dd,blockquote,aside').forEach(function (b) {
-        if (b.querySelector('p,li') || b.closest('.ficha')) return;
+        if (b.querySelector('p,li') || b.closest('.ficha,.ficha-cbl')) return;
         var t = txt(b), m, rx = /[^.;:!?]{0,50}(\s[—–]\s|—|[→←⇒⇐↔◆◇•✓✔★]|\s\|\s)[^.;:!?]{0,50}/g;
         while ((m = rx.exec(t)) && achEst.length < 60) achEst.push({ onde: s.titulo, trecho: m[0].trim() });
       });
@@ -3203,9 +3216,22 @@ async function montarEditoriais(livro, o, logos) {
     cred.cont.appendChild(el(doc, 'h2', null, [T('Equipe editorial')]));
     var ul2 = el(doc, 'ul'); linhasEq.forEach(function (x) { ul2.appendChild(el(doc, 'li', null, [T(x[0]) + ': ' + x[1]])); }); cred.cont.appendChild(ul2);
   }
-  var f = fichaCatalografica(o, livro);
+  var f = fichaCatalografica(o, livro), cip = cipOficial(o);
   if (o._traducao) cred.cont.appendChild(el(doc, 'p', { 'class': 'titulo-original' }, [T('Título original') + ': ', el(doc, 'i', null, [o._traducao.tituloOriginal])]));
   var ficha = el(doc, 'div', { 'class': 'ficha', role: 'region', 'aria-label': T('Ficha catalográfica') });
+  if (cip) {
+    var pc = function (c, t) { return el(doc, 'p', { 'class': c }, [t]); };
+    ficha.setAttribute('class', 'ficha-cbl');
+    ficha.appendChild(el(doc, 'p', { 'class': 'cip' }, linhas(doc, ['Dados Internacionais de Catalogação na Publicação (CIP)', '(Câmara Brasileira do Livro, SP, Brasil)'])));
+    var qd = el(doc, 'div', { 'class': 'quadro' });
+    qd.appendChild(pc('tit', cip.titulo)); qd.appendChild(pc('fmt', cip.formato));
+    cip.notas.forEach(function (n) { qd.appendChild(pc('nota', n)); });
+    qd.appendChild(pc('pistas', cip.assuntos.map(function (a, i) { return (i + 1) + '. ' + a; }).join(' ') + ' ' + cip.secundarias));
+    qd.appendChild(el(doc, 'p', { 'class': 'num' }, [el(doc, 'span', { 'class': 'cdd' }, ['CDD-' + cip.cdd]), cip.numero + ' ']));
+    ficha.appendChild(qd);
+    ficha.appendChild(pc('cip', 'Índices para catálogo sistemático:')); ficha.appendChild(pc('ind', cip.indice));
+    ficha.appendChild(pc('bib', cip.bibliotecaria + ' - Bibliotecária - ' + cip.crb));
+  } else {
   ficha.appendChild(el(doc, 'p', { 'class': 'cip' }, ['Dados Internacionais de Catalogação na Publicação (CIP)']));
   var corpo = el(doc, 'div', { 'class': 'corpo' });
   if (f.cutter) corpo.appendChild(el(doc, 'span', { 'class': 'cutter' }, [f.cutter]));
@@ -3217,8 +3243,10 @@ async function montarEditoriais(livro, o, logos) {
   var cl = [f.cdd ? 'CDD ' + f.cdd : '', f.cdu ? 'CDU ' + f.cdu : ''].filter(Boolean);
   if (cl.length) corpo.appendChild(el(doc, 'p', { 'class': 'cdd' }, linhas(doc, cl)));
   ficha.appendChild(corpo);
+  }
   cred.cont.appendChild(ficha);
-  if (eq.bibliotecario && eq.crb) cred.cont.appendChild(el(doc, 'p', { 'class': 'ficha-autoria' }, ['Ficha catalográfica elaborada por ' + eq.bibliotecario + ', ' + eq.crb]));
+  if (cip) { /* a ficha da CBL já traz a bibliotecária e o CRB */ }
+  else if (eq.bibliotecario && eq.crb) cred.cont.appendChild(el(doc, 'p', { 'class': 'ficha-autoria' }, ['Ficha catalográfica elaborada por ' + eq.bibliotecario + ', ' + eq.crb]));
   else if (o.emitirComPendencias && !o.ocultarResponsavelFicha) cred.cont.appendChild(el(doc, 'p', { 'class': 'ficha-autoria' }, ['Ficha catalográfica elaborada por: ' + (eq.bibliotecario ? eq.bibliotecario + ', com registro no CRB em desenvolvimento.' : 'em desenvolvimento (bibliotecário(a) responsável e registro no CRB).')]));
   var parceiros = logos.filter(function (l) { return !l.marcaEditora; });
   var semAut = parceiros.filter(function (l) { return !l.autorizado; });
@@ -3421,7 +3449,7 @@ async function empacotar(livro, o, logos, editoriais, opcoes) {
   function add(caminho, dados, mime, id, props) { zip.file('OEBPS/' + caminho, dados); manifesto.push({ id: id, href: caminho, mime: mime, props: props }); arquivos[caminho] = true; }
 
   // CSS e fontes
-  var css = await (await fetch(BASE + 'livro.css?v=' + VERSAO + '-20261202')).text();
+  var css = await (await fetch(BASE + 'livro.css?v=' + VERSAO + '-20261207')).text();
   add('css/livro.css', css, 'text/css', 'css');
   for (var i = 0; i < FONTES_EPUB.length; i++) {
     var fb = new Uint8Array(await (await fetch(BASE + 'fontes/' + FONTES_EPUB[i])).arrayBuffer());
@@ -3631,13 +3659,15 @@ function auditarObra(o, A, logos) {
   if (!cfg.conselho.length && cfg.editora.conselhoAto) A.add('info', 'Conselho', 'Conselho Editorial indicado pelo ato de constituição (' + cfg.editora.conselhoAto + '), sem a relação nominal dos membros.', { sug: 'Para publicar os nomes, cadastre-os na aba “Editora e conselho”.' });
   else if (!cfg.conselho.length && dec) A.add('info', 'Conselho', 'Conselho editorial declarado como “em desenvolvimento” no verso da folha de rosto (emissão com pendências declaradas).', { sug: 'Ao definir o conselho, cadastre-o na aba “Editora e conselho” e emita nova versão.' });
   else if (!cfg.conselho.length) A.add('bloqueante', 'Conselho', 'Conselho editorial não cadastrado. O selo exige a relação do conselho no verso da folha de rosto.', { norma: 'Política editorial da Editora', sug: 'Cadastre os membros na aba “Editora e conselho”.' });
-  if ((!cfg.equipe.bibliotecario || !cfg.equipe.crb) && o.ocultarResponsavelFicha) A.add('info', 'Ficha', 'Responsável pela ficha catalográfica omitido nesta versão por decisão do editor.', { norma: 'Lei 4.084/1962; Lei 10.753/2003, art. 6º' });
+  var cipA = cipOficial(o);
+  if (cipA) A.add('info', 'Ficha', 'Ficha catalográfica oficial da Câmara Brasileira do Livro, nº ' + cipA.numero + ', CDD ' + cipA.cdd + ', ' + cipA.bibliotecaria + ', ' + cipA.crb + '. O texto da CBL é reproduzido sem alteração.', { norma: 'Lei 4.084/1962; Lei 10.753/2003, art. 6º' });
+  else if ((!cfg.equipe.bibliotecario || !cfg.equipe.crb) && o.ocultarResponsavelFicha) A.add('info', 'Ficha', 'Responsável pela ficha catalográfica omitido nesta versão por decisão do editor.', { norma: 'Lei 4.084/1962; Lei 10.753/2003, art. 6º' });
   else if ((!cfg.equipe.bibliotecario || !cfg.equipe.crb) && dec) A.add('info', 'Ficha', 'Responsável pela ficha catalográfica declarado como “em desenvolvimento” (emissão com pendências declaradas).', { norma: 'Lei 4.084/1962; Lei 10.753/2003, art. 6º' });
   else if (!cfg.equipe.bibliotecario || !cfg.equipe.crb) A.add('grave', 'Ficha', 'Ficha catalográfica sem bibliotecário(a) responsável e registro no CRB.', { norma: 'Lei 4.084/1962 (profissão de bibliotecário); Lei 10.753/2003, art. 6º', sug: 'A ficha (CIP) deve ser elaborada e assinada por bibliotecário(a) com registro no CRB.' });
   if (!o.cdd && !o.cdu) A.add('grave', 'Ficha', 'Classificação (CDD ou CDU) não informada na ficha catalográfica.', { sug: 'O(a) bibliotecário(a) define a classificação.' });
   if (!String(o.assuntos || '').trim()) A.add('grave', 'Ficha', 'Assuntos (cabeçalhos de assunto) não informados na ficha catalográfica.', { sug: 'Cabeçalhos definidos pelo(a) bibliotecário(a), com vocabulário controlado.' });
-  if (aut.length > 3) A.add('info', 'Ficha', 'Obra com ' + aut.length + ' autores: pela AACR2, a entrada principal da ficha é pelo título, com os autores em entradas secundárias. Confirme com o(a) bibliotecário(a).', {});
-  if (!o.cutter) A.add('aviso', 'Ficha', 'Notação de autor (Cutter-Sanborn ou PHA) não informada.', {});
+  if (aut.length > 3 && !cipA) A.add('info', 'Ficha', 'Obra com ' + aut.length + ' autores: pela AACR2, a entrada principal da ficha é pelo título, com os autores em entradas secundárias. Confirme com o(a) bibliotecário(a).', {});
+  if (!o.cutter && !cipA) A.add('aviso', 'Ficha', 'Notação de autor (Cutter-Sanborn ou PHA) não informada.', {});
   if (!o.sinopse) A.add('aviso', 'Metadados', 'Sinopse não informada (usada pelas lojas e bibliotecas digitais).', {});
   if (!o.palavrasChave) A.add('aviso', 'Metadados', 'Palavras-chave não informadas.', {});
   if (!/^\d{4}$/.test(o.ano || '')) A.add('grave', 'Metadados', 'Ano de publicação inválido.', {});
@@ -3684,7 +3714,7 @@ function relatorioPendencias(ac, oAlt) {
   if (!o.sinopse) add('Dados da obra', 'Sinopse', 'Usada no catálogo e no pedido do ISBN.');
   if (!o.assuntos) add('Dados da obra', 'Assuntos', 'Definidos com o(a) bibliotecário(a).');
   if (!o.cdd && !o.cdu) add('Ficha catalográfica', 'Classificação CDD ou CDU', 'Definida pelo(a) bibliotecário(a).');
-  if (!cfg.equipe.bibliotecario || !cfg.equipe.crb) add('Ficha catalográfica', 'Bibliotecário(a) responsável e registro no CRB', 'Lei 4.084/1962.');
+  if (!cipOficial(o) && (!cfg.equipe.bibliotecario || !cfg.equipe.crb)) add('Ficha catalográfica', 'Bibliotecário(a) responsável e registro no CRB', 'Lei 4.084/1962.');
   if (!cfg.conselho.length && !cfg.editora.conselhoAto) add('Editora', 'Conselho Editorial', 'Aba Editora e conselho.');
   if (!isbnValido(o.isbn)) add('ISBN', 'ISBN do livro digital', o.preparacaoSemIsbn ? 'Em registro: esta é a versão de preparação. Envie o PDF e os dados à agência do ISBN.' : 'Solicite à agência do ISBN ou marque “Versão de preparação, sem ISBN”.');
   if (oAlt) { if (!E.arquivado) add('Produção', 'Projeto e manuscrito arquivados', 'Inclua o projeto (.json) e o manuscrito na mesma versão do Acervo.'); }
@@ -4992,6 +5022,8 @@ function montarUI(alvo) {
           ['Livro', liv ? esc(estado.res ? estado.res.status : 'gerado') : estado.rodando ? 'em produção…' : 'ainda não gerado nesta sessão'],
           ['ISBN', semIsbn ? 'sem ISBN: a versão sai com “ISBN em registro” na ficha' : 'ISBN ' + esc(isbnFormatado(obra.isbn))]
         ];
+        var cipP = cipOficial(obra);
+        if (cipP) linhasSt.push(['Ficha catalográfica', 'CBL nº ' + esc(cipP.numero) + ', CDD ' + esc(cipP.cdd) + ' · <a href="/' + esc(cipP.arquivo) + '" target="_blank" rel="noopener" style="color:inherit">abrir o documento</a>']);
         cards.push('<div class="pp-card"><small>Projeto aberto no motor' + ((cat.analise || []).some(function (x) { return mesmo(x.titulo); }) ? ' · anunciado na página (em análise)' : '') + '</small><h4>' + esc(tit) + '</h4>' + (obra.subtitulo ? '<p class="pp-sub">' + esc(obra.subtitulo) + '</p>' : '') +
           '<ul>' + linhasSt.map(function (l) { return '<li><b>' + l[0] + ':</b> ' + l[1] + '</li>'; }).join('') + '</ul>' +
           '<div class="acoes">' +
@@ -5452,6 +5484,7 @@ function iniciar(alvo) {
   cfgCarregar().then(function () { montarUI(alvo); });
 }
 window.EBOOK_ICET = {
+  registradas: ISBN_REGISTRADOS,
   versao: VERSAO, iniciar: iniciar, admEntrou: admEntrou,
   // API para testes e automação
   _interno: { relatorioPendencias: relatorioPendencias, irProducao: function () { if (ui.irProducao) ui.irProducao(); }, htmlLeitura: htmlLeitura, paginarEpub: paginarEpub, htmlImpressao: htmlImpressao, silabarPt: silabarPt, ajusteHifensJs: AJUSTE_HIFENS_JS, lerArquivo: lerArquivo, processar: processar, processarIlustracoes: processarIlustracoes, montarEditoriais: montarEditoriais, empacotar: empacotar, auditarObra: auditarObra, resumoAuditoria: resumoAuditoria, relatorioHtml: relatorioHtml, isbnValido: isbnValido, extrairCitacoes: extrairCitacoes, libs: libs, cfg: function () { return cfg; }, cfgSalvarNuvem: cfgSalvarNuvem, obra: function () { return obra; }, setObra: function (o) { obra = mesclar(clone(OBRA_PADRAO), o); obraGuardar(); if (ui.preencherForm) ui.preencherForm(); }, estado: estado, receberArquivo: receberArquivo, produzir: produzir, logosDaObra: logosDaObra, gerarCapa: gerarCapa, carimbarMarca: carimbarMarca, traduzirEdicao: traduzirEdicao, cifrarSegredo: cifrarSegredo, decifrarSegredo: decifrarSegredo, senhaAdm: function () { return _senhaAdm; }, bufParaB64: bufParaB64, baixar: baixar, slug: slug, setLingua: function (l) { LINGUA = l; }, setTermosInd: function (l) { TRAD_TERMOS_IND = l; }, deMarcacao: deMarcacao, verificarSeg: verificarSeg, auto: AUTO, autoParar: autoParar }

@@ -205,6 +205,18 @@ nav.sumario a { color: #1c140c; }
 .ficha .corpo { margin-left: 3.2em; }
 .ficha .cutter { float: left; width: 3em; margin-left: -3.2em; }
 .ficha .cdd { text-align: right; margin-top: .6em; }
+.ficha-cbl { margin: 1.2em 0 .6em; font-family: "Literata", Georgia, serif; font-size: .92em; line-height: 1.3; page-break-inside: avoid; }
+.ficha-cbl p { text-indent: 0; text-align: left; margin: 0; }
+.ficha-cbl .cip { text-align: center; font-weight: 700; margin: .3em 0; }
+.ficha-cbl .quadro { border: 1px solid #3d1d08; padding: .7em 1em .5em; }
+.ficha-cbl .tit { margin: 0 1.5em 0 3.5em; text-indent: -2em; }
+.ficha-cbl .fmt { margin: 0 1.5em .6em 3.5em; }
+.ficha-cbl .nota, .ficha-cbl .pistas { margin: 0 1.5em; text-indent: 2em; }
+.ficha-cbl .pistas { margin-top: .6em; }
+.ficha-cbl .num { margin-top: .9em; }
+.ficha-cbl .num .cdd { float: right; }
+.ficha-cbl .ind { margin: 0 2.5em .3em; }
+.ficha-cbl .bib { text-align: center; }
 .ficha-autoria { font-size: .9em; }
 .selo-politica { font-style: italic; }
 

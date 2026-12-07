@@ -27,6 +27,10 @@
       "dataRegistroIsbn": "2026-12-02",
       "declaracaoIsbn": "../docs/consultorias/focams-programa-integrado/declaracao-isbn-brasil-indigena-integrado.pdf",
       "codigoVerificacao": "DECISBN-26120310852",
+      "fichaCatalografica": "../docs/consultorias/focams-programa-integrado/ficha-catalografica-cbl-brasil-indigena-integrado.pdf",
+      "cip": "26-423567.0",
+      "cdd": "323.4",
+      "bibliotecaria": "Eliete Marques da Silva, CRB-8/9380",
       "leitura": "../docs/consultorias/focams-programa-integrado/leitor/integral/",
       "pdf": "../docs/consultorias/focams-programa-integrado/programa-integrado-2027-2030-texto-integral.pdf",
       "paginas": 253
