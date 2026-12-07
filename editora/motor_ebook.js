@@ -164,6 +164,7 @@ var _origemSug = {};
 var ISBN_REGISTRADOS = [
   { titulo: 'Brasil Indígena Integrado', isbn: '978-65-970714-0-1', registro: '2026-12-02', agencia: 'Câmara Brasileira do Livro (CBL)', codigo: 'DECISBN-26120310852',
     declaracao: 'https://institutocaciqueenirterena.com.br/docs/consultorias/focams-programa-integrado/declaracao-isbn-brasil-indigena-integrado.pdf',
+    editores: ['Maria Auxiliadora Bezerra', 'Lisio Lili', 'Aguinaldo Arruda Areco'],
     /* ficha catalográfica oficial da CBL: o texto é reproduzido sem alteração em todas as versões em português da 1ª edição */
     cip: { numero: '26-423567.0', cdd: '323.4', data: '2026-12-06', bibliotecaria: 'Eliete Marques da Silva', crb: 'CRB-8/9380', arquivo: 'docs/consultorias/focams-programa-integrado/ficha-catalografica-cbl-brasil-indigena-integrado.pdf', original: 'docs/consultorias/focams-programa-integrado/ficha-catalografica-cbl-brasil-indigena-integrado-original.pdf',
       titulo: 'Brasil indígena Integrado [livro eletrônico] : políticas públicas para os povos indígenas, 2027 a 2030: saúde, educação, propriedade intelectual e proteção dos conhecimentos tradicionais, inovação e empreendedorismo, produção sustentável e governança dos recursos naturais / Germano Coelho Ramos Rocha-Silva...[et al.]. -- 1. ed. -- Campo Grande, MS : Editora Cacique Enir Terena, 2026.',
@@ -175,6 +176,13 @@ var ISBN_REGISTRADOS = [
 ];
 function normTitulo(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
 function isbnRegistrado(titulo) { var n = normTitulo(titulo); return ISBN_REGISTRADOS.find(function (r) { return n && normTitulo(r.titulo) === n; }) || null; }
+/* nomes registrados como editores da obra: saem de “organizadores” e ficam em “editores” (linhas “Nome; Povo”) */
+function separarEditores(r, org, edt) {
+  var lim = function (l) { return l.replace(/Aguinaldo de Arruda Areco/g, 'Aguinaldo Arruda Areco'); }, nome = function (l) { return normTitulo(l.split(/[;(]/)[0]); };
+  var nomes = (r.editores || []).map(normTitulo), fica = [], ed = edt.map(lim);
+  org.map(lim).forEach(function (l) { if (nomes.indexOf(nome(l)) < 0) fica.push(l); else if (!ed.some(function (x) { return nome(x) === nome(l); })) ed.push(l); });
+  return { organizadores: fica, editores: ed };
+}
 function cipOficial(o) {
   var r = o && !o._traducao && isbnRegistrado(o.titulo);
   return r && r.cip && isbnLimpo(o.isbn) === isbnLimpo(r.isbn) && (String(o.edicao || '1').replace(/\D/g, '') || '1') === '1' ? r.cip : null;
@@ -182,6 +190,8 @@ function cipOficial(o) {
 function aplicarIsbnRegistrado() {
   var r = isbnRegistrado(obra.titulo); if (!r) return null;
   if (!isbnValido(obra.isbn)) { obra.isbn = r.isbn; obra.preparacaoSemIsbn = false; }
+  var ls = function (s) { return String(s || '').split('\n').filter(function (l) { return l.trim(); }); }, sp = separarEditores(r, ls(obra.organizadores), ls(obra.editores));
+  obra.organizadores = sp.organizadores.join('\n'); obra.editores = sp.editores.join('\n');
   var c = cipOficial(obra); if (c) { obra.cdd = c.cdd; obra.assuntos = c.assuntos.join('\n'); }
   return r;
 }
@@ -3165,7 +3175,7 @@ async function montarEditoriais(livro, o, logos) {
   rosto.cont.appendChild(el(doc, 'h1', { 'class': 'r-titulo' }, [o.titulo]));
   if (o.subtitulo) rosto.cont.appendChild(el(doc, 'p', { 'class': 'r-subtitulo' }, [o.subtitulo]));
   if (nomesAut.length && nomesOrg.length) rosto.cont.appendChild(el(doc, 'p', null, [T('Organização: {a}', { a: frase(nomesOrg) })]));
-  if (nomesEd.length) rosto.cont.appendChild(el(doc, 'p', null, [T('Edição: {a}', { a: frase(nomesEd) })]));
+  if (nomesEd.length) rosto.cont.appendChild(el(doc, 'p', null, [lingBase() === 'pt' && nomesEd.length > 1 ? 'Editores: ' + frase(nomesEd) : T('Edição: {a}', { a: frase(nomesEd) })]));
   rosto.cont.appendChild(el(doc, 'p', { 'class': 'r-edicao' }, [edicaoT(o.edicao)]));
   var imgsRosto = marcaImgs(doc, logos, varMarca(om.rosto, LUM_PAGINA, 'cor'), 'r-marca'), marcaCor = imgsRosto.length > 0;
   var selo = logos.find(function (l) { return l.id === 'icet' && l.arquivoEpub; });
@@ -3196,7 +3206,7 @@ async function montarEditoriais(livro, o, logos) {
   if (LI && !(o.direitosTexto || '').trim()) licTxt = /^cc-/.test(o.licenca) && LI[o.licenca] ? LI.frase.replace('{l}', LI[o.licenca]) : LI.todos;
   livro.direitos = '© ' + o.ano + ' ' + frase(autoresTodos) + '. ' + licTxt;
   cred.cont.appendChild(el(doc, 'p', { 'class': 'direitos' }, ['© ' + o.ano + ' ' + frase(autoresTodos), el(doc, 'br'), licTxt]));
-  var indig = aut.concat(org).filter(function (p) { return p.indigena; });
+  var indig = aut.concat(org, edt).filter(function (p) { return p.indigena; });
   cred.cont.appendChild(el(doc, 'p', { 'class': 'selo-politica' }, [T('{ed}, selo editorial de autoria indígena do {mant}.', { ed: cfg.editora.nome, mant: cfg.editora.mantenedora }) + (indig.length ? T(' Autoria indígena: {l}.', { l: frase(indig.map(function (p) { return p.nome + ' (' + p.povo + ')'; })) }) : '')]));
   if (o.ctDeclaracao && o.ctTexto) cred.cont.appendChild(el(doc, 'p', null, [TL(o.ctTexto)]));
   if (cfg.conselho.length) {
@@ -5484,7 +5494,7 @@ function iniciar(alvo) {
   cfgCarregar().then(function () { montarUI(alvo); });
 }
 window.EBOOK_ICET = {
-  registradas: ISBN_REGISTRADOS,
+  registradas: ISBN_REGISTRADOS, separarEditores: separarEditores,
   versao: VERSAO, iniciar: iniciar, admEntrou: admEntrou,
   // API para testes e automação
   _interno: { relatorioPendencias: relatorioPendencias, irProducao: function () { if (ui.irProducao) ui.irProducao(); }, htmlLeitura: htmlLeitura, paginarEpub: paginarEpub, htmlImpressao: htmlImpressao, silabarPt: silabarPt, ajusteHifensJs: AJUSTE_HIFENS_JS, lerArquivo: lerArquivo, processar: processar, processarIlustracoes: processarIlustracoes, montarEditoriais: montarEditoriais, empacotar: empacotar, auditarObra: auditarObra, resumoAuditoria: resumoAuditoria, relatorioHtml: relatorioHtml, isbnValido: isbnValido, extrairCitacoes: extrairCitacoes, libs: libs, cfg: function () { return cfg; }, cfgSalvarNuvem: cfgSalvarNuvem, obra: function () { return obra; }, setObra: function (o) { obra = mesclar(clone(OBRA_PADRAO), o); obraGuardar(); if (ui.preencherForm) ui.preencherForm(); }, estado: estado, receberArquivo: receberArquivo, produzir: produzir, logosDaObra: logosDaObra, gerarCapa: gerarCapa, carimbarMarca: carimbarMarca, traduzirEdicao: traduzirEdicao, cifrarSegredo: cifrarSegredo, decifrarSegredo: decifrarSegredo, senhaAdm: function () { return _senhaAdm; }, bufParaB64: bufParaB64, baixar: baixar, slug: slug, setLingua: function (l) { LINGUA = l; }, setTermosInd: function (l) { TRAD_TERMOS_IND = l; }, deMarcacao: deMarcacao, verificarSeg: verificarSeg, auto: AUTO, autoParar: autoParar }

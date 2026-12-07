@@ -100,10 +100,12 @@ async function arquivarFichas() {
   var L = (window.EBOOK_ICET && window.EBOOK_ICET.registradas || []).filter(function (r) { return r.cip; });
   for (var i = 0; i < L.length; i++) {
     var r = L[i], c = r.cip, antes = JSON.stringify(st.cat);
-    if ((st.cat.documentos || []).some(function (d) { return d.numero === c.numero; })) continue;
     try {
       var n = function (s) { return String(s || '').replace(/\s+/g, ' ').trim().toLowerCase(); };
-      var o = st.cat.obras.find(function (x) { return n(x.titulo) === n(r.titulo); });
+      var o = st.cat.obras.find(function (x) { return n(x.titulo) === n(r.titulo); }), sp = o && window.EBOOK_ICET.separarEditores(r, o.organizadores || [], o.editores || []);
+      var mudou = sp && (JSON.stringify(sp.organizadores) !== JSON.stringify(o.organizadores || []) || JSON.stringify(sp.editores) !== JSON.stringify(o.editores || []));
+      if (mudou) { o.organizadores = sp.organizadores; o.editores = sp.editores; log('dados do título corrigidos', o.id, 'organizadores passam a editores'); }
+      if ((st.cat.documentos || []).some(function (d) { return d.numero === c.numero; })) { if (mudou) { await salvar('Acervo: dados do título'); desenhar(); } continue; }
       var d = { id: idAleatorio(), arquivado: hoje(), arquivos: [], tipo: 'ficha', titulo: 'Ficha catalográfica (CIP): ' + r.titulo, numero: c.numero, data: c.data, emissor: 'Câmara Brasileira do Livro (CBL)', obra: o ? o.id : '', edicao: o ? 1 : 0, isbn: '', formato: 'a definir', verificacao: '', resumo: 'CDD ' + c.cdd + '. ISBN ' + r.isbn + '. ' + c.bibliotecaria + ', ' + c.crb + '.', textoLivros: '' };
       var arqs = [c.arquivo, c.original].filter(Boolean); // com a fonte da obra e o original emitido pela CBL
       for (var k = 0; k < arqs.length; k++) {
