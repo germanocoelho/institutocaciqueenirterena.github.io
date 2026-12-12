@@ -2511,6 +2511,39 @@ window.TRAD_AUTO = {traduzir: traduzir, traduzirCampos: traduzirCampos, pendente
 </nav>
 
 <!-- HERO -->
+<!-- FAIXA-ELOY:INICIO -->
+<div id="faixa-eloy" class="fxe" role="region" aria-label="Nota pública">
+<style>
+.fxe{position:fixed;left:0;right:0;top:64px;z-index:999;background:#9c3b1f url(imgs/galeria/inikone-friso.jpg) repeat-x center/auto 100%;box-shadow:0 6px 18px rgba(0,0,0,.25);transform:translateY(0);transition:transform .35s,opacity .35s}
+.fxe.some{transform:translateY(-140%);opacity:0;pointer-events:none}
+.fxe .fxe-in{background:rgba(120,40,18,.92);margin:5px 0;display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 46px 8px 14px;flex-wrap:wrap}
+.fxe a{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;color:#f7f0e3;text-decoration:none;font:600 .98rem Lora,Georgia,serif}
+.fxe .fxe-k{background:#f7f0e3;color:#9c3b1f;font:700 .68rem Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:4px 10px;border-radius:20px}
+.fxe .fxe-c{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #e9b66f;color:#ffe2b0;border-radius:30px;padding:4px 14px;font:700 .85rem Georgia,serif;animation:fxe-p 2.2s ease-in-out infinite}
+@keyframes fxe-p{0%,100%{box-shadow:0 0 0 0 rgba(233,182,111,.6)}50%{box-shadow:0 0 0 6px rgba(233,182,111,0)}}
+.fxe .fxe-x{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:rgba(247,240,227,.18);color:#f7f0e3;font-size:1.1rem;cursor:pointer;line-height:1}
+@media(max-width:600px){.fxe a{font-size:.86rem;gap:8px}.fxe .fxe-in{padding:6px 42px 6px 10px}}
+@media(prefers-reduced-motion:reduce){.fxe .fxe-c{animation:none}}
+</style>
+<div class="fxe-in"><a href="#nota-ministro-eloy-terena"><span class="fxe-k" data-fxe="0">Nota pública</span><span data-fxe="1">O ICET reafirma seu apoio ao Ministro Eloy Terena</span><span class="fxe-c"><span data-fxe="2">Leia a nota</span> ↓</span></a>
+<button type="button" class="fxe-x" aria-label="Fechar aviso" data-fxe-a="3">×</button></div>
+<script>
+(function(){
+var T={"pt": ["Nota pública", "O ICET reafirma seu apoio ao Ministro Eloy Terena", "Leia a nota", "Fechar aviso"], "en": ["Public note", "ICET reaffirms its support for Minister Eloy Terena", "Read the note", "Close notice"], "es": ["Nota pública", "El ICET reafirma su apoyo al Ministro Eloy Terena", "Lea la nota", "Cerrar aviso"], "fr": ["Note publique", "L’ICET réaffirme son soutien au Ministre Eloy Terena", "Lire la note", "Fermer l’avis"]}, el=document.getElementById('faixa-eloy');
+function lang(){ try{ var l=window.ICET_getLang?ICET_getLang():'pt'; return T[l]?l:'pt'; }catch(e){ return 'pt'; } }
+function aplicar(){ var d=T[lang()]; el.querySelectorAll('[data-fxe]').forEach(function(x){ x.textContent=d[+x.getAttribute('data-fxe')]; }); el.querySelector('.fxe-x').setAttribute('aria-label',d[3]); }
+function topo(){ var n=document.getElementById('nav'); if(n){ var r=n.getBoundingClientRect(); el.style.top=Math.max(0,r.bottom)+'px'; } }
+var fechada=false, hp=null;
+function espaco(){ var hero=document.getElementById('home'); if(!hero) return; if(hp===null) hp=parseFloat(getComputedStyle(hero).paddingTop)||0; hero.style.paddingTop=(fechada?hp:hp+el.offsetHeight)+'px'; }
+function rolar(){ topo(); var s=document.getElementById('nota-ministro-eloy-terena'); var passou=s && s.getBoundingClientRect().top < window.innerHeight*0.6; el.classList.toggle('some', fechada || passou); }
+el.querySelector('.fxe-x').addEventListener('click', function(e){ e.preventDefault(); fechada=true; rolar(); espaco(); });
+el.querySelector('a').addEventListener('click', function(e){ var s=document.getElementById('nota-ministro-eloy-terena'); if(!s) return; e.preventDefault(); var n=document.getElementById('nav'); var y=s.getBoundingClientRect().top+window.scrollY-((n&&n.offsetHeight)||0)-8; window.scrollTo({top:y,behavior:'smooth'}); });
+window.addEventListener('scroll', rolar, {passive:true}); window.addEventListener('resize', rolar);
+aplicar(); rolar(); espaco(); setTimeout(function(){ aplicar(); rolar(); espaco(); },800); setTimeout(aplicar,2500); document.addEventListener('click', function(){ setTimeout(aplicar,300); });
+})();
+</script>
+</div>
+<!-- FAIXA-ELOY:FIM -->
 <section class="hero" id="home">
   <div class="hero-bg"></div>
   <div class="grafismo-bg"></div>
