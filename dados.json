@@ -391,5 +391,20 @@
   "comenda": {
    "l": "A mais alta distinção concedida pelo Instituto Cacique Enir Terena. Instituída em homenagem à primeira mulher eleita Cacique no Mato Grosso do Sul, a comenda reconhece pessoas físicas e jurídicas que contribuíram de forma relevante para a defesa, promoção e valorização dos direitos, da cultura e da dignidade dos povos indígenas do Mato Grosso do Sul e do Brasil."
   }
+ },
+ "comenda": {
+  "cm_1797022800000": {
+   "key": "cm_1797022800000",
+   "nome": "Dra. Samia Roges Jordy Barbieri",
+   "foto": "imgs/galeria/inikone-kopenoti-samia-comenda.jpg",
+   "cargo": "Advogada, professora e escritora · 11 de dezembro de 2026",
+   "cargo_en": "Lawyer, professor and writer · December 11, 2026",
+   "cargo_es": "Abogada, profesora y escritora · 11 de diciembre de 2026",
+   "cargo_fr": "Avocate, professeure et écrivaine · 11 décembre 2026",
+   "bio": "Advogada atuante em direitos humanos e direito indígena, professora e escritora, recebeu a Comenda Cacique Enir Terena, com o título Ínikone Kopénoti, amiga do indígena, pela trajetória dedicada às causas dos povos indígenas de Mato Grosso do Sul e do Brasil.",
+   "bio_en": "A lawyer working in human rights and Indigenous law, a professor and a writer, she received the Cacique Enir Terena award, with the title Ínikone Kopénoti, friend of Indigenous peoples, for a career devoted to the causes of the Indigenous peoples of Mato Grosso do Sul and Brazil.",
+   "bio_es": "Abogada que actúa en derechos humanos y derecho indígena, profesora y escritora, recibió la Condecoración Cacique Enir Terena, con el título Ínikone Kopénoti, amiga del indígena, por una trayectoria dedicada a las causas de los pueblos indígenas de Mato Grosso do Sul y de Brasil.",
+   "bio_fr": "Avocate engagée dans les droits humains et le droit autochtone, professeure et écrivaine, elle a reçu la distinction Cacique Enir Terena, sous le titre Ínikone Kopénoti, amie des autochtones, pour un parcours consacré aux causes des peuples autochtones du Mato Grosso do Sul et du Brésil."
+  }
  }
 }
