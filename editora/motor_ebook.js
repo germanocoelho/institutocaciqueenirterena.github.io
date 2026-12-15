@@ -4610,6 +4610,7 @@ async function logosDaObra() {
   var sel = Array.isArray(obra.logosObra) && obra.logosObra.length ? obra.logosObra : null;
   for (var l of cfg.logos) {
     if (sel && sel.indexOf(l.id) < 0) continue;
+    if (l.porObra && !(sel && sel.indexOf(l.id) >= 0) && (obra.logosExtra || []).indexOf(l.id) < 0) continue;
     var d = await logoDados(l), x = Object.assign({}, l, { dados: d });
     if (d && d.mime !== 'image/svg+xml') { try { var bm = await decodificarImagem(d.bytes, d.mime); x.proporcao = bm.width / bm.height; } catch (e) {} }
     if (d) x.arquivoEpub = 'img/logo-' + l.id + '.' + (d.mime === 'image/png' ? 'png' : d.mime === 'image/svg+xml' ? 'svg' : 'jpg');

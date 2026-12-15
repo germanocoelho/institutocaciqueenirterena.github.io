@@ -9,7 +9,7 @@
 <meta name="description" content="Autodeterminação Cultural: Bioeconomia e Indicação Geográfica Indígena e seus Impactos na Língua, Saúde e Educação. Fundamentos históricos e jurídicos da cerâmica Terena e da ancestralidade Arawak. Livro digital da Editora Cacique Enir Terena, de leitura aberta.">
 <meta property="og:title" content="Autodeterminação Cultural · Editora Cacique Enir Terena">
 <meta property="og:description" content="Livro digital de autoria indígena sobre a cerâmica Terena, a ancestralidade Arawak, a bioeconomia e a indicação geográfica indígena. Leitura aberta e gratuita.">
-<meta property="og:image" content="capa.webp?v=20261215b">
+<meta property="og:image" content="capa.webp?v=20261215d">
 <meta name="theme-color" content="#FBF8F2">
 <link rel="icon" href="../logos/editora-cor.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -346,7 +346,7 @@ html{overflow-x:clip}.hero{overflow:hidden}
       <img class="espiral-giro r" src="../espiral.svg" alt="" aria-hidden="true">
       <div class="livro3d" id="livro3d" role="button" tabindex="0" aria-label="Abrir o leitor do livro" data-ler="1">
         <div class="lombada"></div><div class="miolo"></div>
-        <div class="capa"><img src="capa.webp?v=20261215b" alt="Capa do livro Autodeterminação Cultural, com cerâmica Terena sobre fundo de grafismos"></div>
+        <div class="capa"><img src="capa.webp?v=20261215d" alt="Capa do livro Autodeterminação Cultural, com cerâmica Terena sobre fundo de grafismos"></div>
         <div class="sombra"></div>
       </div>
       <img class="selo-ed" src="../logos/editora-cor.png" alt="">
@@ -494,7 +494,7 @@ var $$ = function(s, c){ return Array.prototype.slice.call((c || document).query
 function ls(k, v){ try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function pad(n){ n = String(n); while(n.length < 3) n = '0' + n; return n; }
-var VER = '20261215c'; /* muda a cada nova edição, para o navegador não mostrar páginas antigas guardadas */
+var VER = '20261215d'; /* muda a cada nova edição, para o navegador não mostrar páginas antigas guardadas */
 function src(n, mini){ return (mini ? 't/' : 'p/') + pad(n) + '.webp?v=' + VER; }
 
 /* ───── idiomas ───── */
@@ -834,6 +834,6 @@ fetch('livro.json?v=' + VER, { cache: 'no-cache' }).then(function(r){ return r.j
 observar();
 })();
 </script>
-<script src="../etnico.js?v=20261215c"></script>
+<script src="../etnico.js?v=20261215d"></script>
 </body>
 </html>

@@ -68,6 +68,16 @@
       "arquivo": "logos/focams.jpg",
       "fundo": "#ffffff",
       "autorizado": true
+    },
+    {
+      "id": "ifms",
+      "sigla": "IFMS",
+      "nome": "Instituto Federal de Educação, Ciência e Tecnologia de Mato Grosso do Sul",
+      "papel": "Parceria",
+      "arquivo": "logos/ifms.png",
+      "fundo": "#ffffff",
+      "autorizado": true,
+      "porObra": true
     }
   ],
   "chaveCifrada": {
