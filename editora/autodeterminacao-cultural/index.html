@@ -574,7 +574,7 @@ var T = {
  carregando:{pt:'Carregando o texto do livro…',en:'Loading the book text…',es:'Cargando el texto del libro…',fr:'Chargement du texte…'},
  res_n:{pt:'resultados',en:'results',es:'resultados',fr:'résultats'}
 };
-var lang = (function(){ var l = ls('icet_lang'); return /^(pt|en|es|fr)$/.test(l || '') ? l : 'pt'; })();
+var lang = (function(){ var l = ls('icet_lang'); return /^(pt|es|fr)$/.test(l || '') ? l : 'pt'; })();
 var PT = {};
 function t(k){ var e = T[k]; if(!e) return ''; return (e[lang] != null ? e[lang] : (e.pt != null ? e.pt : PT[k])) || PT[k] || ''; }
 function aplicar(){
@@ -584,7 +584,7 @@ function aplicar(){
   $$('.idiomas button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-lang') === lang); });
   var bx = $('#lt-busca'); if(bx) bx.placeholder = t('busca_ph');
 }
-$$('.idiomas button').forEach(function(b){ b.addEventListener('click', function(){ lang = b.getAttribute('data-lang'); ls('icet_lang', lang); aplicar(); }); });
+$$('.idiomas button').forEach(function(b){ b.addEventListener('click', function(){ if(b.getAttribute('data-lang') === 'en'){ location.href = 'en/'; return; } lang = b.getAttribute('data-lang'); ls('icet_lang', lang); aplicar(); }); });
 
 /* ───── céu de vagalumes ───── */
 (function(){

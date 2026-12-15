@@ -2852,7 +2852,7 @@ var I18N = {
     '(organizadores)': '(editors)', '(organização)': '(editor)', 'Organização: {a}': 'Edited by {a}', 'Edição: {a}': 'Edited by {a}',
     '{ed}, selo editorial de autoria indígena do {mant}.': '{ed}, the Indigenous-authorship publishing imprint of the {mant}.', ' Autoria indígena: {l}.': ' Indigenous authorship: {l}.',
     'Conselho Editorial': 'Editorial Board', 'Em desenvolvimento.': 'In preparation.', 'Equipe editorial': 'Editorial team',
-    'Edição': 'Editing', 'Revisão': 'Proofreading', 'Projeto gráfico': 'Book design', 'Coordenação Editorial Digital': 'Digital Publishing Coordination', 'Tradução': 'Translation', 'Revisão da tradução': 'Translation review', 'Título original': 'Original title',
+    'Edição': 'Editing', 'Revisão': 'Proofreading', 'Projeto gráfico': 'Book design', 'Coordenação Editorial Digital': 'Digital Publishing Coordination', 'Tradução': 'Translation', 'Revisão da tradução': 'Translation review', 'Título original': 'Original title', ' [recurso eletrônico]': ' [electronic resource]', '1 recurso online (EPUB)': '1 online resource (EPUB)', 'ISBN em registro': 'ISBN pending', 'Título': 'Title', 'Série': 'Series', 'tradução de ': 'translated by ', 'organizadores ': 'edited by ', 'organização ': 'edited by ', 'editores ': 'editors ', 'editor ': 'editor ', 'Dados Internacionais de Catalogação na Publicação (CIP)': 'International Cataloging-in-Publication (CIP) Data',
     'Logomarcas institucionais reproduzidas com autorização: {l}.': 'Institutional logos reproduced with permission: {l}.', 'Autorização de uso das marcas institucionais ({l}): em desenvolvimento.': 'Permission to use institutional logos ({l}): pending.',
     'Editora': 'Publisher', 'Logomarca: ': 'Logo: ', 'Selo: ': 'Imprint: ',
     'Realização': 'Produced by', 'Coedição': 'Co-published by', 'Apoio institucional': 'Institutional support', 'Apoio': 'Support', 'Parceria': 'Partnership', 'Patrocínio': 'Sponsorship', 'Fomento': 'Funding',
@@ -3109,28 +3109,33 @@ function tituloCaso(t) {
   }).join('').replace(/\b(Ii|Iii|Iv|Vi|Vii|Viii|Ix|Xi|Xii)\b/g, function (r) { return r.toUpperCase(); });
 }
 function frase(lista) { return lista.length <= 1 ? (lista[0] || '') : lista.slice(0, -1).join(', ') + ({ en: ' and ', fr: ' et ', es: ' y ', de: ' und ' }[lingBase()] || ' e ') + lista[lista.length - 1]; }
+function edCip(n) {
+  if (lingBase() !== 'en') return n + '. ed.';
+  var k = +n, s = (k % 100 >= 11 && k % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[k % 10] || 'th');
+  return k + s + ' ed.';
+}
 function fichaCatalografica(o, livro) {
   var aut = pessoas(o.autores), org = pessoas(o.organizadores), edt = pessoas(o.editores);
   var entradaTitulo = !aut.length || aut.length > 3;
   var principal = entradaTitulo ? '' : nomeFicha(aut[0].nome);
   var resp = aut.length ? frase(aut.map(function (p) { return p.nome; })) : '';
-  if (org.length) resp += (resp ? ' ; ' : '') + (org.length > 1 ? 'organizadores ' : 'organização ') + frase(org.map(function (p) { return p.nome; }));
-  if (edt.length) resp += (resp ? ' ; ' : '') + (edt.length > 1 ? 'editores ' : 'editor ') + frase(edt.map(function (p) { return p.nome; }));
-  if (o._traducao && o._traducao.tradutorInformado) resp += (resp ? ' ; ' : '') + 'tradução de ' + o._traducao.tradutorInformado;
-  var titulo = o.titulo + ' [recurso eletrônico]' + (o.subtitulo ? ' : ' + o.subtitulo : '') + (resp ? ' / ' + resp : '') + '.';
+  if (org.length) resp += (resp ? ' ; ' : '') + T(org.length > 1 ? 'organizadores ' : 'organização ') + frase(org.map(function (p) { return p.nome; }));
+  if (edt.length) resp += (resp ? ' ; ' : '') + T(edt.length > 1 ? 'editores ' : 'editor ') + frase(edt.map(function (p) { return p.nome; }));
+  if (o._traducao && o._traducao.tradutorInformado) resp += (resp ? ' ; ' : '') + T('tradução de ') + o._traducao.tradutorInformado;
+  var titulo = o.titulo + T(' [recurso eletrônico]') + (o.subtitulo ? ' : ' + o.subtitulo : '') + (resp ? ' / ' + resp : '') + '.';
   var ed = (o.edicao || '1').replace(/\D/g, '') || '1';
   var local = o.local || (cfg.editora.cidade + ', ' + cfg.editora.uf);
-  var imprenta = ed + '. ed. – ' + local + ' : ' + cfg.editora.nome + ', ' + o.ano + '.';
-  var desc = '1 recurso online (EPUB)' + (livro.ilustracoes.length ? ' : il.' : '') + (o.serie ? ' – (' + o.serie + ')' : '');
+  var imprenta = edCip(ed) + ' – ' + local + ' : ' + cfg.editora.nome + ', ' + o.ano + '.';
+  var desc = T('1 recurso online (EPUB)') + (livro.ilustracoes.length ? ' : il.' : '') + (o.serie ? ' – (' + o.serie + ')' : '');
   var assuntos = String(o.assuntos || '').split(/\n|;/).map(function (x) { return x.trim(); }).filter(Boolean);
   var secund = [];
   aut.slice(entradaTitulo ? 0 : 1).forEach(function (p) { secund.push(nomeFicha(p.nome)); });
   org.forEach(function (p) { secund.push(nomeFicha(p.nome) + ', org.'); });
   edt.forEach(function (p) { secund.push(nomeFicha(p.nome) + ', ed.'); });
-  if (!entradaTitulo) secund.push('Título');
-  if (o.serie) secund.push('Série');
+  if (!entradaTitulo) secund.push(T('Título'));
+  if (o.serie) secund.push(T('Série'));
   var pistas = assuntos.map(function (a, i) { return (i + 1) + '. ' + a.replace(/\.$/, '') + '.'; }).join(' ') + (secund.length ? ' ' + secund.map(function (s, i) { return romano(i + 1) + '. ' + s.replace(/\.$/, '') + '.'; }).join(' ') : '');
-  return { principal: principal, titulo: titulo, imprenta: imprenta, desc: desc, isbn: o.isbn ? 'ISBN ' + isbnFormatado(o.isbn) : (o.preparacaoSemIsbn ? 'ISBN em registro' : ''), pistas: pistas.trim(), cdd: o.cdd, cdu: o.cdu, cutter: o.cutter };
+  return { principal: principal, titulo: titulo, imprenta: imprenta, desc: desc, isbn: o.isbn ? 'ISBN ' + isbnFormatado(o.isbn) : (o.preparacaoSemIsbn ? T('ISBN em registro') : ''), pistas: pistas.trim(), cdd: o.cdd, cdu: o.cdu, cutter: o.cutter };
 }
 
 function orn(doc, nome, cls) { return el(doc, 'img', { 'class': cls, src: '../img/' + nome + '.svg', alt: '', role: 'presentation' }); }
@@ -3248,7 +3253,7 @@ async function montarEditoriais(livro, o, logos) {
     ficha.appendChild(pc('cip', 'Índices para catálogo sistemático:')); ficha.appendChild(pc('ind', cip.indice));
     ficha.appendChild(pc('bib', cip.bibliotecaria + ' - Bibliotecária - ' + cip.crb));
   } else {
-  ficha.appendChild(el(doc, 'p', { 'class': 'cip' }, ['Dados Internacionais de Catalogação na Publicação (CIP)']));
+  ficha.appendChild(el(doc, 'p', { 'class': 'cip' }, [T('Dados Internacionais de Catalogação na Publicação (CIP)')]));
   var corpo = el(doc, 'div', { 'class': 'corpo' });
   if (f.cutter) corpo.appendChild(el(doc, 'span', { 'class': 'cutter' }, [f.cutter]));
   if (f.principal) corpo.appendChild(el(doc, 'p', null, [f.principal]));
@@ -3989,7 +3994,7 @@ async function htmlLeitura(livro, logos, o, opc) {
    (4) revisão bilíngue independente; (5) composição da edição no idioma, com tipografia própria e nota
    da tradução. A memória de tradução fica no navegador (IndexedDB) e pode ser exportada e reimportada
    com as correções do revisor humano. */
-var TRAD_PADRAO = { variante: '', tradutor: '', revisor: '', isbn: '', isbnHtml: '', titulo: '', subtitulo: '', glossario: '', capa: '', glossarioSug: null };
+var TRAD_PADRAO = { variante: '', tradutor: '', revisor: '', assuntos: '', isbn: '', isbnHtml: '', titulo: '', subtitulo: '', glossario: '', capa: '', glossarioSug: null };
 var NOME_LINGUA = { 'en-US': 'inglês (Estados Unidos)', 'en-GB': 'inglês (Reino Unido)', 'fr-FR': 'francês (França)', 'fr-CA': 'francês (Canadá)', 'es-419': 'espanhol (América Latina)', 'es-ES': 'espanhol (Espanha)', 'de-DE': 'alemão (Alemanha)' };
 var TRAD_USO = { entrada: 0, cache: 0, saida: 0, chamadas: 0, web: 0 };
 function tradCfg(b) { var t = (obra.traducoes || {})[b] || {}; var c = mesclar(clone(TRAD_PADRAO), t); if (!c.variante) c.variante = IDIOMAS[b].variantes[0][0]; if (t.sel === undefined) c.sel = b === 'en'; if (!Array.isArray(c.sugeridos)) c.sugeridos = []; return c; }
@@ -4436,6 +4441,7 @@ async function traduzirEdicao(b, prog) {
     oT.titulo = tc.titulo || oT.titulo; oT.subtitulo = tc.subtitulo || (tc.titulo ? '' : oT.subtitulo);
     oT.palavrasChave = (oT._pc || []).filter(Boolean).join('; '); delete oT._pc;
     oT.termosIndice = termosT.join('\n');
+    if (tc.assuntos) oT.assuntos = tc.assuntos;
     oT.isbn = tc.isbn; oT.isbnHtml = tc.isbnHtml; oT.isbnImpresso = '';
     oT.capaPropria = tc.capa || ''; oT.capaGerada = !tc.capa;
     oT._traducao = { lingua: lng, tradutor: tc.tradutor || cfg.equipe.diagramacao || cfg.editora.nome, tradutorInformado: tc.tradutor, revisor: tc.revisor, tituloOriginal: obra.titulo + (obra.subtitulo ? ': ' + obra.subtitulo : ''), isbnOriginal: obra.isbn };
