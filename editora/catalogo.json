@@ -1,8 +1,32 @@
 {
   "versao": 1,
   "analise": [],
-  "atualizado": "2026-12-03T12:00:00.000Z",
+  "atualizado": "2026-12-15T12:00:00.000Z",
   "publicadas": [
+    {
+      "id": "autodeterminacao-cultural",
+      "titulo": "Autodeterminação Cultural",
+      "subtitulo": "Bioeconomia e Indicação Geográfica Indígena e seus Impactos na Língua, Saúde e Educação: fundamentos históricos e jurídicos da cerâmica Terena e da ancestralidade Arawak",
+      "edicao": "2",
+      "autores": [
+        "Germano Coelho Ramos Rocha-Silva (terena)",
+        "Cristina Ramos da Silva Ribeiro (terena)",
+        "Maria Auxiliadora Bezerra (terena)",
+        "Lisio Lili (terena)",
+        "Oswaldo Ribeiro da Silva",
+        "Delso Silva Neves",
+        "Alexandre Meira de Vasconcelos",
+        "Guilherme Maier de Barros"
+      ],
+      "sinopse": "Obra sobre a cerâmica Terena, a ancestralidade Arawak, a propriedade intelectual coletiva e a indicação geográfica indígena. A segunda edição acrescenta um capítulo inédito sobre a autorização comunitária para o uso das riquezas das terras Terena, o licenciamento ambiental e uma agricultura sustentável enraizada na tradição agrícola do povo.",
+      "situacao": "publicada",
+      "capa": "autodeterminacao-cultural/capa.webp",
+      "isbn": "",
+      "isbnPrimeiraEdicao": "978-65-84351-01-1",
+      "leitura": "autodeterminacao-cultural/",
+      "paginas": 405,
+      "capitulos": 23
+    },
     {
       "id": "brasil-indigena-integrado",
       "titulo": "Brasil Indígena Integrado",

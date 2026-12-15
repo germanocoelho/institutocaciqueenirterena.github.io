@@ -96,6 +96,7 @@ section{position:relative;z-index:1}
 .obra .tg{font-family:var(--disp);font-weight:800;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--verde)}
 .obra h3{font-family:var(--disp);font-weight:900;font-size:1.35rem;line-height:1.1;margin:6px 0 8px}
 .obra p{font-size:.88rem;color:var(--tinta2);line-height:1.5}
+.obra .autores{font-size:.8rem;line-height:1.5;color:var(--tinta2,#444);margin-top:10px}.obra .autores b{font-family:var(--disp);font-weight:700;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta3);margin-right:6px}
 .obra .meta{font-family:var(--disp);font-weight:600;font-size:.76rem;color:var(--tinta3);margin-top:10px}
 .obra .ir{display:inline-block;margin-top:12px;font-family:var(--disp);font-weight:800;font-size:.86rem;border-bottom:3px solid var(--magenta)}
 .obra.breve{box-shadow:6px 6px 0 var(--amarelo);border-style:dashed;place-items:center;grid-template-columns:1fr;text-align:center;min-height:220px}
@@ -579,11 +580,12 @@ footer img{height:70px;margin:0 auto 16px}
     <p class="lead rv" data-t="cat_lead">Cada livro da Editora pode ser lido gratuitamente nesta página, com busca em todo o texto e leitura em voz alta.</p>
     <div class="catalogo">
       <a class="obra rv" href="autodeterminacao-cultural/">
-        <img src="autodeterminacao-cultural/capa.webp" alt="Capa do livro Autodeterminação Cultural" loading="lazy">
+        <img src="autodeterminacao-cultural/capa.webp?v=20261215b" alt="Capa do livro Autodeterminação Cultural" loading="lazy">
         <div>
           <div class="tg" data-t="o1_tg">2ª edição · 2026 · Leitura aberta</div>
           <h3>Autodeterminação Cultural</h3>
           <p data-t="o1_p">Bioeconomia e Indicação Geográfica Indígena e seus Impactos na Língua, Saúde e Educação. Fundamentos históricos e jurídicos da cerâmica Terena e da ancestralidade Arawak.</p>
+          <p class="autores"><b data-t="o_aut">Autores</b>Germano Coelho Ramos Rocha-Silva, Cristina Ramos da Silva Ribeiro, Maria Auxiliadora Bezerra, Lisio Lili, Oswaldo Ribeiro da Silva, Delso Silva Neves, Alexandre Meira de Vasconcelos e Guilherme Maier de Barros</p>
           <div class="meta">405 p. · 23 cap. · ISBN da 2ª edição em registro</div>
           <span class="ir" data-t="o1_ir">Ler o livro →</span>
         </div>
@@ -594,6 +596,7 @@ footer img{height:70px;margin:0 auto 16px}
           <div class="tg" data-t="o2_tg">1ª edição · 2026 · Leitura aberta</div>
           <h3>Brasil Indígena Integrado</h3>
           <p data-t="o2_p">Políticas públicas para os povos indígenas, 2027 a 2030: saúde, educação, propriedade intelectual e proteção dos conhecimentos tradicionais, inovação e empreendedorismo, produção sustentável e governança dos recursos naturais. Programa aprovado por aclamação pelas lideranças indígenas de Mato Grosso do Sul em 31 de outubro de 2026.</p>
+          <p class="autores"><b data-t="o_aut">Autores</b>Germano Coelho Ramos Rocha-Silva, Cristina Ramos da Silva Ribeiro, Oswaldo Ribeiro da Silva, Delso Silva Neves, Alexandre Meira de Vasconcelos e Guilherme Maier de Barros</p>
           <div class="meta">253 p. · ISBN 978-65-970714-0-1 · CDD 323.4</div>
           <a class="ir" href="../docs/consultorias/focams-programa-integrado/leitor/integral/" data-t="o1_ir">Ler o livro →</a>
           <a class="ir ir2" href="../docs/consultorias/focams-programa-integrado/declaracao-isbn-brasil-indigena-integrado.pdf" target="_blank" rel="noopener" data-t="o2_decl">Declaração do ISBN ↗</a>
@@ -943,6 +946,7 @@ var T = {
  ler:{en:'Read our first book',es:'Leer el primer libro',fr:'Lire le premier livre'}, ver_cat:{en:'See the catalogue',es:'Ver el catálogo',fr:'Voir le catalogue'},
  cat_etq:{en:'Catalogue',es:'Catálogo',fr:'Catalogue'}, cat_tit:{en:'Our <em>books</em>',es:'Nuestras <em>obras</em>',fr:'Nos <em>ouvrages</em>'},
  cat_lead:{en:'Every book from the Publisher can be read free of charge on this page, with full-text search and read-aloud.',es:'Cada libro de la Editorial puede leerse gratis en esta página, con búsqueda en todo el texto y lectura en voz alta.',fr:'Chaque livre de la maison se lit gratuitement sur cette page, avec recherche plein texte et lecture à voix haute.'},
+ o_aut:{en:'Authors',es:'Autores',fr:'Auteurs'},
  o1_tg:{en:'2nd edition · 2026 · Open access',es:'2ª edición · 2026 · Lectura abierta',fr:'2e édition · 2026 · Accès ouvert'},
  o1_p:{en:'Indigenous Bioeconomy and Geographical Indication and their Impacts on Language, Health and Education. Historical and legal foundations of Terena ceramics and Arawak ancestry. In Portuguese.',es:'Bioeconomía e Indicación Geográfica Indígena y sus impactos en la lengua, la salud y la educación. Fundamentos históricos y jurídicos de la cerámica terena y de la ascendencia arawak. En portugués.',fr:'Bioéconomie et indication géographique autochtones et leurs effets sur la langue, la santé et l’éducation. Fondements historiques et juridiques de la céramique terena et de l’ascendance arawak. En portugais.'},
  o2_tg:{en:'1st edition · 2026 · Open access',es:'1ª edición · 2026 · Lectura abierta',fr:'1re édition · 2026 · Accès ouvert'},
