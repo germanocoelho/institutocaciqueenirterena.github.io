@@ -367,7 +367,7 @@ html{overflow-x:clip}.hero{overflow:hidden}
         <p>Escrita por autoras e autores indígenas e parceiros, com revisão do Conselho Editorial da Editora Cacique Enir Terena, é uma contribuição à autodeterminação cultural dos povos originários.</p>
       </div>
       <div class="rv">
-        <div class="citacao" id="epigrafe">“From the other side of the river came our weary kin, bringing war in their eyes, bringing in their feet the dust of flight. We lit the fire, shared the corn and the fish, because blood and memory unite us.”<small>Song of the Crossing, Terena oral tradition</small></div>
+        <div class="citacao" id="epigrafe">“From the other side of the river came our weary kin, bringing war in their eyes, bringing the dust of flight on their feet. We lit the fire, we shared the corn and the fish, because blood and memory unite us.”<small>Song of the Crossing, Terena oral tradition</small></div>
         <button class="bt pri" data-ler="1" style="margin-top:.6rem"><span data-t="abrir_leitor">Abrir o leitor</span></button>
       </div>
     </div>
@@ -494,7 +494,7 @@ var $$ = function(s, c){ return Array.prototype.slice.call((c || document).query
 function ls(k, v){ try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function pad(n){ n = String(n); while(n.length < 3) n = '0' + n; return n; }
-var VER = '20261215en1'; /* muda a cada nova edição, para o navegador não mostrar páginas antigas guardadas */
+var VER = '20261215en2'; /* muda a cada nova edição, para o navegador não mostrar páginas antigas guardadas */
 function src(n, mini){ return (mini ? 't/' : 'p/') + pad(n) + '.webp?v=' + VER; }
 
 /* ───── idiomas ───── */

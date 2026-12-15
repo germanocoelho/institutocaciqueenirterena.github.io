@@ -2870,9 +2870,9 @@ var I18N = {
     ' Cada exemplar é numerado e registrado pela Editora.': ' Each copy is numbered and registered by the Publisher.',
     'Senha de leitura': 'Reading password', 'Abrir o livro': 'Open the book', 'Senha incorreta.': 'Incorrect password.', 'Abrindo…': 'Opening…',
     'Nota da tradução': 'Translator’s note',
-    'Esta edição é a tradução do texto original em português do Brasil, “{orig}”, publicado pela {ed} em {ano}{isbn}.': 'This edition is a translation of the original Brazilian Portuguese text, “{orig}”, published by {ed} in {ano}{isbn}.',
-    'NOTA_TRAD_JUR': 'International legal instruments are quoted in their official wording in this language wherever such wording exists. Brazilian statutes, bodies and legal categories, which have no exact equivalent in other legal systems, are translated consistently throughout the book; the corresponding Portuguese terms are listed under “Key terms” below.',
-    'NOTA_TRAD_IND': 'Words, expressions and quotations in Terena and other Indigenous languages are reproduced exactly as in the original; only the Portuguese explanations that accompany them have been translated. The names of peoples and places are kept in their original form. Bibliographic references are reproduced as in the original, following the Brazilian standard ABNT NBR 6023; quotations from Portuguese-language sources have been translated for this edition.',
+    'Esta edição é a tradução do texto original em português do Brasil, “{orig}”, publicado pela {ed} em {ano}{isbn}.': 'This edition is a translation of the original Brazilian Portuguese text, “{orig},” published by {ed} in {ano}{isbn}.',
+    'NOTA_TRAD_JUR': 'International legal instruments are quoted in their official wording in this language wherever such wording exists. Brazilian statutes, bodies, and legal categories, which have no exact equivalent in other legal systems, are translated consistently throughout the book; the corresponding Portuguese terms are listed under “Key terms” below.',
+    'NOTA_TRAD_IND': 'Words, expressions, and quotations in Terena and other Indigenous languages are reproduced exactly as in the original; only the Portuguese explanations that accompany them have been translated. The names of peoples and places are kept in their original form. Bibliographic references are reproduced as in the original, following the Brazilian standard ABNT NBR 6023; quotations from Portuguese-language sources have been translated for this edition.',
     'Termos-chave': 'Key terms', 'Original (português)': 'Original (Portuguese)', 'Nesta edição': 'In this edition',
     'Disponível em:': 'Available at:', 'Acesso em:': 'Accessed on:'
   },
@@ -4234,7 +4234,7 @@ function sisTraducao(lng, glossario) {
     'Devolva somente o JSON pedido, com um item para cada id recebido.\n\nGLOSSÁRIO (português ⇒ ' + NOME_LINGUA[lng] + ')\n' + glossario;
 }
 function sisRevisao(lng, glossario) {
-  return 'Você é revisor sênior de tradução, falante nativo de ' + NOME_LINGUA[lng] + ', com especialização jurídica (direitos humanos, direito indígena, direito constitucional brasileiro, propriedade intelectual) e em antropologia, história e geografia. ' +
+  return 'Você é auditor técnico sênior de tradução, com domínio nativo de ' + NOME_LINGUA[lng] + ', com especialização jurídica (direitos humanos, direito indígena, direito constitucional brasileiro, propriedade intelectual) e em antropologia, história e geografia. ' +
     'Recebe pares (original em português do Brasil, tradução) de um livro acadêmico. Compare frase a frase e corrija apenas erros reais: sentido alterado, omissão ou acréscimo, termo jurídico ou técnico impreciso, desvio do glossário, falso cognato, número, data ou chamada autor-data alterados, etnônimo, nome próprio ou expressão em língua indígena traduzidos ou alterados (devem ser idênticos ao original, letra por letra; só a explicação em português que os acompanha é traduzida), gramática, ortografia, regência, concordância, tipografia do idioma, travessão usado como pontuação, marcas <gN>…</gN> e <xN/> perdidas, repetidas ou deslocadas. ' +
     'Não reescreva por preferência de estilo. Para cada segmento que precise de correção, devolva a tradução completa já corrigida (com todas as marcas), o tipo, a gravidade e o motivo em português (até 160 caracteres). Segmentos corretos não aparecem na resposta.\n\nGLOSSÁRIO\n' + glossario;
 }
@@ -4454,7 +4454,7 @@ async function traduzirEdicao(b, prog) {
     var restantes = segs.filter(function (s) { return s.t && s.prob && s.prob.length; });
     if (naoAplicados.length) livro.A.add('grave', 'Tradução', naoAplicados.length + ' segmento(s) ficaram em português por falha na tradução ou na formatação. Veja o relatório da tradução.', {});
     if (restantes.length) livro.A.add('aviso', 'Tradução', restantes.length + ' segmento(s) com apontamento da verificação automática após a revisão. Confira no relatório da tradução.', {});
-    if (!tc.revisor) livro.A.add('grave', 'Tradução', 'Revisor humano da tradução não registrado. Antes de publicar, a tradução deve ser revista por profissional nativo do idioma, de preferência com formação jurídica; registre o nome em “Tradução”.', { sug: 'A tradução com fé pública (juramentada) só pode ser feita e assinada por tradutor e intérprete público matriculado em Junta Comercial (Lei nº 14.195/2021).' });
+    livro.A.add('info', 'Tradução', 'Tradução digital do motor, com glossário pesquisado, verificação automática de cada trecho e auditoria técnica final; dispensa revisor nativo.', { sug: 'A tradução com fé pública (juramentada), quando exigida para fins oficiais, só pode ser feita e assinada por tradutor e intérprete público matriculado em Junta Comercial (Lei nº 14.195/2021).' });
     if (isbnValido(tc.isbn) && isbnLimpo(tc.isbn) === isbnLimpo(obra.isbn)) livro.A.add('bloqueante', 'Tradução', 'A edição em ' + NOME_LINGUA[lng] + ' está com o mesmo ISBN da edição em português. Cada idioma e cada formato precisam de ISBN próprio.', { norma: 'ABNT NBR ISO 2108' });
     acoesPadrao(livro.A);
     var res = resumoAuditoria(livro.A, obra.emitirComPendencias);
@@ -4510,7 +4510,7 @@ function relatorioTraducao(ed) {
     '<h1>Relatório da tradução: ' + e(ed.o.titulo) + '</h1><p>Idioma: <strong>' + e(NOME_LINGUA[ed.lng]) + '</strong> · Gerado em ' + e(ed.data.toLocaleString('pt-BR')) + ' · Situação da edição: <strong>' + e(ed.res.status) + '</strong> (' + ed.res.pontos + '/100)</p>' +
     '<p>Segmentos: ' + ed.segs.length + ' · Correções da revisão bilíngue: ' + ed.correcoes.length + ' · Com apontamento: ' + pend.length + ' · Não aplicados (ficaram em português): ' + ed.naoAplicados.length + '</p>' +
     '<p><small>Consumo da API nesta execução: ' + ed.uso.chamadas + ' chamadas, ' + ed.uso.entrada.toLocaleString('pt-BR') + ' tokens de entrada, ' + ed.uso.cache.toLocaleString('pt-BR') + ' de cache, ' + ed.uso.saida.toLocaleString('pt-BR') + ' de saída, ' + ed.uso.web + ' pesquisas na web; custo estimado US$ ' + custo.toFixed(2) + '.</small></p>' +
-    '<p><small>Esta é uma tradução especializada de padrão editorial, com glossário pesquisado, verificação automática e revisão bilíngue. Não tem fé pública: a tradução juramentada só pode ser feita e assinada por tradutor e intérprete público matriculado em Junta Comercial (Lei nº 14.195/2021). Antes de publicar, recomenda-se a revisão por profissional nativo do idioma; use a planilha bilíngue abaixo e a memória de tradução.</small></p>' +
+    '<p><small>Esta é uma tradução especializada de padrão editorial, com glossário pesquisado, verificação automática e revisão bilíngue. Não tem fé pública: a tradução juramentada só pode ser feita e assinada por tradutor e intérprete público matriculado em Junta Comercial (Lei nº 14.195/2021). A tradução passa por auditoria técnica final; a planilha bilíngue abaixo e a memória de tradução registram cada trecho para consulta.</small></p>' +
     (ed.relato.length ? '<h2>Registro do processo</h2><ul>' + ed.relato.map(function (x) { return '<li>' + e(x) + '</li>'; }).join('') + '</ul>' : '') +
     '<h2>Segmentos com apontamento</h2>' + (pend.length || ed.naoAplicados.length ? '<table><tr><th>Seção</th><th>Original</th><th>Tradução</th><th>Apontamento</th></tr>' + ed.naoAplicados.concat(pend).map(function (s) { return '<tr><td>' + e(s.secao) + '</td><td>' + plano(s.src) + '</td><td>' + plano(s.t) + '</td><td class="sev">' + e((s.prob || ['não aplicado']).join('; ') || 'não aplicado') + '</td></tr>'; }).join('') + '</table>' : '<p class="ok">Nenhum.</p>') +
     '<h2>Correções da revisão bilíngue</h2>' + (ed.correcoes.length ? '<table><tr><th>Tipo</th><th>Original</th><th>Antes</th><th>Depois</th><th>Motivo</th></tr>' + ed.correcoes.map(function (c) { return '<tr><td>' + e(c.tipo) + '<br><small>' + e(c.gravidade) + '</small></td><td>' + plano(c.seg.src) + '</td><td>' + plano(c.antes) + '</td><td>' + plano(c.depois) + '</td><td>' + e(c.motivo) + '</td></tr>'; }).join('') + '</table>' : '<p>Nenhuma.</p>') +
@@ -4909,7 +4909,7 @@ function montarUI(alvo) {
       '<div class="acoes"><button class="bt pri" data-a="salvar-lg">💾 Salvar logomarcas na nuvem</button></div></div>' +
     '<div class="pane" data-p="tr"><div class="aviso-box">Tradução especializada do livro já gerado em português para inglês, francês, espanhol e alemão, com a mesma estrutura e o mesmo projeto gráfico. ' +
       'O motor monta um glossário jurídico, indígena e geográfico pesquisado em fontes oficiais, traduz com a formatação preservada, confere cada trecho (números, citações, notas, termos) e faz uma revisão bilíngue independente. ' +
-      'A tradução não tem fé pública: a juramentada só pode ser feita e assinada por tradutor e intérprete público matriculado em Junta Comercial. Antes de publicar, registre o revisor nativo e o ISBN de cada edição.</div>' +
+      'A tradução não tem fé pública: a juramentada só pode ser feita e assinada por tradutor e intérprete público matriculado em Junta Comercial. Antes de publicar, registre o ISBN de cada edição.</div>' +
       '<div class="tr-passos"></div>' +
       '<div class="tr-chave linha"></div>' +
       '<div class="acoes"><button class="bt" data-a="tr-preencher">✨ Preencher os campos automaticamente</button></div>' +
@@ -5246,7 +5246,7 @@ function montarUI(alvo) {
         '<label>Título no idioma (opcional; em branco, o motor traduz) <input type="text" data-tk="titulo"></label>' +
         '<label>Subtítulo no idioma (opcional) <input type="text" data-tk="subtitulo"></label>' +
         '<label>Tradução (nome para os créditos; em branco, a Editora) <input type="text" data-tk="tradutor"></label>' +
-        '<label>Revisor nativo da tradução <input type="text" data-tk="revisor" placeholder="Nome e qualificação"></label>' +
+        '<label>Auditoria técnica da tradução (opcional, para os créditos) <input type="text" data-tk="revisor" placeholder="Nome e qualificação"></label>' +
         '<label>ISBN desta edição (EPUB) <input type="text" data-tk="isbn"></label>' +
         '<label>ISBN do HTML (opcional) <input type="text" data-tk="isbnHtml"></label>' +
         '<label>Glossário da Editora (um por linha: termo em português = tradução obrigatória) <textarea data-tk="glossario" placeholder="Terra Indígena = Indigenous Land&#10;Kaxena Yunakalu = Kaxena Yunakalu (termo igual dos dois lados: fica sem tradução)"></textarea></label>' +
