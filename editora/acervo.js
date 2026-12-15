@@ -212,6 +212,7 @@ function pendencias(o) {
   if (ed.portaria && ed.portaria.situacao === 'aguardando assinatura') p.push('portaria nº ' + ed.portaria.numero + ' aguardando assinatura gov.br');
   else if (!ed.aprovacao || !ed.aprovacao.data) p.push('aprovação do conselho');
   if (!ed.versoes.length || !verVigente(ed).arquivos.length) p.push('arquivos da versão');
+  if (ed.versoes.length && !fonteMotor(ed)) p.push('fonte editável (manuscrito e projeto) não arquivada: o livro não pode ser alterado no motor');
   else if (ed.versoes.every(function (v) { return v.tipo === 'preparacao'; })) p.push('lançamento: ao receber o ISBN, regerar com o número e registrar a versão ' + ed.n + '.0');
   return p;
 }
@@ -276,6 +277,7 @@ function vEdicao(o, ed) {
     campoF('Tiragem do impresso', 'tiragem', F.impresso && F.impresso.tiragem) + campoF('Preço de capa / licença (R$)', 'preco', ed.preco) +
     campoF('Notas da edição', 'notas', ed.notas, 'area') +
     '</div>' + (ed.portaria ? '<p class="' + (ed.portaria.situacao === 'assinada' ? 'okk' : 'alerta') + '" style="font-size:.76rem">Portaria nº ' + esc(ed.portaria.numero) + ' – ' + esc(ed.portaria.situacao) + '</p>' : '') + '<div class="acoes"><button class="bt pri" data-ac="salvar-ed" data-n="' + ed.n + '">💾 Salvar edição</button>' + (!ed.portaria || ed.portaria.situacao === 'cancelada' ? '<button class="bt" data-ac="emitir-portaria" data-n="' + ed.n + '">📜 Emitir portaria de aprovação</button>' : '') + (proximoIsbnLivre() ? '<button class="bt" data-ac="isbn-livre" data-n="' + ed.n + '" title="Preenche o primeiro formato sem ISBN com o próximo ISBN livre do lote">🔢 Usar ISBN livre do lote</button>' : '') + '</div>';
+  if (!fonteMotor(ed)) h += '<p class="alerta" style="font-size:.8rem;margin:.6rem 0">⚠ Esta edição não tem a fonte editável arquivada (manuscrito em .docx, .odt ou .rtf e o projeto .json do motor na mesma versão). Sem ela o livro não pode ser alterado no motor. Inclua os dois arquivos com “＋ arquivo” na versão vigente.</p>';
   // versões
   h += '<h4 style="margin-top:.8rem">Versões e arquivos <button class="bt mini" data-ac="nova-versao" data-n="' + ed.n + '">＋ Nova versão com arquivos</button>' + (I() && I().estado && I().estado.epub ? '<button class="bt mini" data-ac="registrar-motor" data-n="' + ed.n + '">📥 Versão a partir do motor</button>' : '') + '</h4>';
   h += ed.versoes.length ? '<table><tr><th>Versão</th><th>Data</th><th>Tipo</th><th>Notas</th><th>Arquivos</th><th></th></tr>' + ed.versoes.slice().reverse().map(function (v) {
@@ -628,10 +630,13 @@ async function registrarMotor(o, ed) {
   var base = slug(o.titulo), arqs = [{ nome: base + '.epub', bytes: new Uint8Array(await mot.epub.arrayBuffer()), formato: 'EPUB' }];
   if (mot.relatorio) arqs.push({ nome: 'auditoria-' + base + '.html', bytes: new TextEncoder().encode(mot.relatorio), formato: 'Relatório' });
   arqs.push({ nome: 'projeto-' + base + '.json', bytes: new TextEncoder().encode(JSON.stringify({ tipo: 'projeto-editora-cacique-enir-terena', versao: M.versao || '1.0', salvo: new Date().toISOString(), obra: ob })), formato: 'Projeto' });
+  // fonte editável: o manuscrito original segue junto do projeto, para que a obra possa sempre ser reaberta e alterada no motor
+  if (mot.arquivo) arqs.push({ nome: mot.arquivo.name, bytes: new Uint8Array(await mot.arquivo.arrayBuffer()), formato: 'Manuscrito' });
+  else throw new Error('O manuscrito não está aberto no motor. Envie o manuscrito na aba Produção e gere o livro antes de registrar a versão: sem ele a obra não pode ser alterada depois.');
   var prep = ob.preparacaoSemIsbn && !isbnOk(ob.isbn || '');
   var nv = await criarVersao(o, ed, prep ? 'preparacao' : ed.versoes.length && !ed.versoes.every(function (v) { return v.tipo === 'preparacao'; }) ? 'correcao' : 'lancamento', (prep ? 'Versão de preparação, sem ISBN (ficha: ISBN em registro). ' : '') + 'Gerada pelo motor editorial' + (mot.arquivo && mot.arquivo.name ? ' a partir de ' + mot.arquivo.name : ''), '', arqs);
   await salvar('Acervo: ' + o.id + ' versão ' + nv.v + ' (motor)');
-  st.obraId = o.id; st.vista = 'obra'; desenhar(); msg('Versão ' + nv.v + ' de “' + o.titulo + '” registrada com EPUB, relatório e projeto. O PDF para impressão pode ser incluído em “＋ arquivo”.', 'ok');
+  st.obraId = o.id; st.vista = 'obra'; desenhar(); msg('Versão ' + nv.v + ' de “' + o.titulo + '” registrada com EPUB, relatório, projeto e manuscrito. O PDF para impressão pode ser incluído em “＋ arquivo”.', 'ok');
 }
 
 /* pacote .zip: acervo.json + arquivos */
