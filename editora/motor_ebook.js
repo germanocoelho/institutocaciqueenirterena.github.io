@@ -154,7 +154,7 @@ function logoDados(l) {
 var OBRA_PADRAO = {
   titulo: '', subtitulo: '', autores: '', organizadores: '', editores: '', edicao: '1', ano: String(new Date().getFullYear()),
   local: '', isbn: '', isbnImpresso: '', isbnHtml: '', exemplares: [], cdd: '', cdu: '', cutter: '', assuntos: '', palavrasChave: '', serie: '',
-  sinopse: '', notasRevisao: '', logosObra: [], traducoes: {}, marcaEditora: { rosto: 'auto', falsaRosto: '', creditos: '', colofao: 'auto', capa: 'auto', capaAutores: '', capaPosicao: 'auto', html: 'auto' }, licenca: 'todos', direitosTexto: '', capaGerada: false, correcoes: { tabelas: {}, refsNovas: [], refsEdit: {}, citIgnorar: {}, textos: [] }, termosIndice: '', ctDeclaracao: false, ctTexto: '', dedicatoria: '', epigrafe: '',
+  sinopse: '', notaPrograma: '', notasRevisao: '', logosObra: [], traducoes: {}, marcaEditora: { rosto: 'auto', falsaRosto: '', creditos: '', colofao: 'auto', capa: 'auto', capaAutores: '', capaPosicao: 'auto', html: 'auto' }, licenca: 'todos', direitosTexto: '', capaGerada: false, correcoes: { tabelas: {}, refsNovas: [], refsEdit: {}, citIgnorar: {}, textos: [] }, termosIndice: '', ctDeclaracao: false, ctTexto: '', dedicatoria: '', epigrafe: '',
   numeracao: 'auto', estiloCitacao: 'maioria', emitirComPendencias: false, preparacaoSemIsbn: false, ocultarResponsavelFicha: false, semTravessao: true, revisaoAuto: true, indice: true, listas: 'auto', capaPropria: ''
 };
 var obra = clone(OBRA_PADRAO);
@@ -2855,7 +2855,7 @@ var I18N = {
     'Edição': 'Editing', 'Revisão': 'Proofreading', 'Projeto gráfico': 'Book design', 'Coordenação Editorial Digital': 'Digital Publishing Coordination', 'Tradução': 'Translation', 'Revisão da tradução': 'Translation review', 'Título original': 'Original title', ' [recurso eletrônico]': ' [electronic resource]', '1 recurso online (EPUB)': '1 online resource (EPUB)', 'ISBN em registro': 'ISBN pending', 'Título': 'Title', 'Série': 'Series', 'tradução de ': 'translated by ', 'organizadores ': 'edited by ', 'organização ': 'edited by ', 'editores ': 'editors ', 'editor ': 'editor ', 'Dados Internacionais de Catalogação na Publicação (CIP)': 'International Cataloging-in-Publication (CIP) Data',
     'Logomarcas institucionais reproduzidas com autorização: {l}.': 'Institutional logos reproduced with permission: {l}.', 'Autorização de uso das marcas institucionais ({l}): em desenvolvimento.': 'Permission to use institutional logos ({l}): pending.',
     'Editora': 'Publisher', 'Logomarca: ': 'Logo: ', 'Selo: ': 'Imprint: ',
-    'Realização': 'Produced by', 'Coedição': 'Co-published by', 'Apoio institucional': 'Institutional support', 'Apoio': 'Support', 'Parceria': 'Partnership', 'Patrocínio': 'Sponsorship', 'Fomento': 'Funding',
+    'Realização': 'Produced by', 'Coedição': 'Co-published by', 'Apoio institucional': 'Institutional support', 'Apoio': 'Support', 'Parceria': 'Partnership', 'Parceria institucional': 'Institutional partnership', 'Patrocínio': 'Sponsorship', 'Fomento': 'Funding',
     'Este livro foi editado pela {ed}, selo editorial do {mant}, em {cid}, {uf}, em {mes}.': 'This book was published by {ed}, the publishing imprint of the {mant}, in {cid}, {uf}, Brazil, in {mes}.',
     'Composto em Literata e Cinzel, fontes de licença livre (SIL Open Font License 1.1).': 'Set in Literata and Cinzel, typefaces released under the SIL Open Font License 1.1.',
     'Livro digital em EPUB 3, editado e revisado tecnicamente pela Coordenação Editorial Digital da Editora, conforme as normas da ABNT e as diretrizes de acessibilidade EPUB.': 'Digital book in EPUB 3, edited and technically reviewed by the Publisher’s Digital Publishing Coordination in accordance with the standards of the Brazilian Association of Technical Standards (ABNT) and the EPUB accessibility guidelines.',
@@ -3220,6 +3220,7 @@ async function montarEditoriais(livro, o, logos) {
   var indig = aut.concat(org, edt).filter(function (p) { return p.indigena; });
   cred.cont.appendChild(el(doc, 'p', { 'class': 'selo-politica' }, [T('{ed}, selo editorial de autoria indígena do {mant}.', { ed: cfg.editora.nome, mant: cfg.editora.mantenedora }) + (indig.length ? T(' Autoria indígena: {l}.', { l: frase(indig.map(function (p) { return p.nome + ' (' + p.povo + ')'; })) }) : '')]));
   if (o.ctDeclaracao && o.ctTexto) cred.cont.appendChild(el(doc, 'p', null, [TL(o.ctTexto)]));
+  if ((o.notaPrograma || '').trim()) cred.cont.appendChild(el(doc, 'p', { 'class': 'nota-programa' }, [TL(o.notaPrograma.trim())]));
   if (cfg.conselho.length) {
     cred.cont.appendChild(el(doc, 'h2', null, [T('Conselho Editorial')]));
     var ul = el(doc, 'ul');
@@ -4409,6 +4410,7 @@ async function traduzirEdicao(b, prog) {
     String(obra.palavrasChave || '').split(/;|\n/).map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (k, i) { meta('pc', k, function (t) { (oT._pc = oT._pc || [])[i] = t; }); });
     function livre(v) { if (v && String(v).trim()) meta('', v, function (t) { TRAD_LIVRE[v] = t; }); }
     if (obra.ctDeclaracao) livre(obra.ctTexto);
+    livre((obra.notaPrograma || '').trim());
     if ((obra.direitosTexto || '').trim()) livre(obra.direitosTexto.trim().replace(/^©\s*\d{4}\s*[^.]*\.\s*/, ''));
     if (cfg.editora.conselhoAto) livre('Constituído e ' + cfg.editora.conselhoAto.replace(/^\s*/, '').replace(/\.?\s*$/, '.'));
     cfg.conselho.forEach(function (m) { livre(m.vinculo); });
@@ -4894,6 +4896,7 @@ function montarUI(alvo) {
       campo('direitosTexto', 'Texto de direitos autorais (se preenchido, substitui a licença)', 'area') +
       '<div class="campo"><label>Logomarcas nesta obra (nenhuma marcada = todas)</label><div class="linha" data-logos-obra style="font-size:.76rem"></div></div>' +
       '<div class="campo"><label>Licença</label><select data-f="licenca"><option value="todos">Todos os direitos reservados</option><option value="cc-by">CC BY 4.0</option><option value="cc-by-sa">CC BY-SA 4.0</option><option value="cc-by-nc">CC BY-NC 4.0</option><option value="cc-by-nc-sa">CC BY-NC-SA 4.0</option><option value="cc-by-nc-nd">CC BY-NC-ND 4.0</option></select></div>' +
+      '<div class="campo"><label>Vínculo institucional da obra (programa, acordo ou convênio), impresso nos créditos</label><textarea data-f="notaPrograma"></textarea></div>' +
       '<div class="campo"><label><input type="checkbox" data-f="ctDeclaracao"> Incluir declaração sobre conhecimentos tradicionais</label><textarea data-f="ctTexto"></textarea></div>' +
       '<div class="campo"><label>Capa própria (opcional, JPG/PNG 1600×2560)</label><input type="file" accept="image/*" data-capa><div class="linha" style="margin-top:.4rem"><img class="capa-mini" alt="Capa atual" hidden><button class="bt" data-a="sem-capa" type="button">Usar capa gerada</button></div></div>' +
     '</div><div class="acoes"><button class="bt pri" data-a="regerar2">⟳ Aplicar e regerar o e-book</button></div></div>' +
