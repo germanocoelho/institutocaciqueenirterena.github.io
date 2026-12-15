@@ -1,7 +1,7 @@
 {
- "paginas": 390,
+ "paginas": 405,
  "prop": 0.7075,
- "capitulos": 22,
+ "capitulos": 23,
  "toc": [
   {
    "parte": "Abertura"
@@ -24,7 +24,7 @@
   {
    "n": "",
    "t": "Sumário",
-   "p": 15
+   "p": 14
   },
   {
    "n": "",
@@ -38,8 +38,13 @@
   },
   {
    "n": "",
-   "t": "Introdução",
+   "t": "Nota à segunda edição",
    "p": 34
+  },
+  {
+   "n": "",
+   "t": "Introdução",
+   "p": 35
   },
   {
    "parte": "Capítulos"
@@ -47,12 +52,12 @@
   {
    "n": "1",
    "t": "História do Povo Terena",
-   "p": 37
+   "p": 38
   },
   {
    "n": "2",
    "t": "Entre o Chaco e o Pantanal",
-   "p": 50
+   "p": 51
   },
   {
    "n": "3",
@@ -122,37 +127,42 @@
   {
    "n": "16",
    "t": "OREKA, a Primeira Marca Coletiva Indígena Brasileira",
-   "p": 219
+   "p": 218
   },
   {
    "n": "17",
    "t": "Empreendedorismo Indígena e Propriedade Intelectual Coletiva",
-   "p": 228
+   "p": 227
   },
   {
    "n": "18",
    "t": "Saúde Indígena, Governança Cultural e Franchising de Propriedade Intelectual",
-   "p": 237
+   "p": 236
   },
   {
    "n": "19",
    "t": "Língua Materna, Educação Indígena e Propriedade Intelectual Coletiva",
-   "p": 263
+   "p": 262
   },
   {
    "n": "20",
    "t": "Alimentação Indígena, Gastronomia Ancestral e Proteção da Propriedade Intelectual Coletiva",
-   "p": 285
+   "p": 284
   },
   {
    "n": "21",
    "t": "Medicina Tradicional Indígena, Regulamentação e Proteção da Propriedade Intelectual Terapêutica",
-   "p": 317
+   "p": 314
   },
   {
    "n": "22",
    "t": "Protocolo Comunitário para a Implementação de Indicação Geográfica e Bioeconomia",
-   "p": 331
+   "p": 328
+  },
+  {
+   "n": "23",
+   "t": "Autodeterminação, Terra e Sustentabilidade: o Consentimento Terena para o Uso das Riquezas do Território",
+   "p": 343
   },
   {
    "parte": "Encerramento"
@@ -160,27 +170,27 @@
   {
    "n": "",
    "t": "Considerações finais",
-   "p": 346
+   "p": 359
   },
   {
    "n": "",
    "t": "Referências",
-   "p": 351
+   "p": 364
   },
   {
    "n": "",
    "t": "Glossário de termos em Terena e termos técnicos",
-   "p": 372
+   "p": 387
   },
   {
    "n": "A",
    "t": "Apêndice A: Linha do tempo",
-   "p": 376
+   "p": 391
   },
   {
    "n": "",
    "t": "Índice remissivo",
-   "p": 379
+   "p": 394
   }
  ],
  "autores": [
@@ -211,8 +221,12 @@
   {
    "nome": "Alexandre Meira de Vasconcelos",
    "info": "Coautoria"
+  },
+  {
+   "nome": "Guilherme Maier de Barros",
+   "info": "Coautoria"
   }
  ],
- "ficha": "Dados Internacionais de Catalogação na Publicação (CIP)\n\nAutodeterminação Cultural [recurso eletrônico]: Bioeconomia e Indicação Geográfica Indígena e seus Impactos na Língua, Saúde e Educação. Fundamentos Históricos e Jurídicos da Cerâmica Terena e da Ancestralidade Arawak / Germano Coelho Ramos Rocha-Silva, Cristina Ramos da Silva Ribeiro, Maria Auxiliadora Bezerra, Lisio Lili, Oswaldo Ribeiro da Silva, Delso Silva Neves e Alexandre Meira de Vasconcelos. 1. ed. Campo Grande, Mato Grosso do Sul: Editora Cacique Enir Terena, 2026.\n\n1 recurso online (EPUB)\nISBN 978-65-84351-01-1\n\n1. Bioeconomia indígena. 2. Povo Terena. 3. Ancestralidade Arawak. 4. Marca coletiva. 5. Indicação geográfica. 6. Propriedade intelectual coletiva. 7. Saberes tradicionais. 8. Direito indígena. 9. Autodeterminação cultural.\n\nCDD 346.04898 · CDU 338.1:39(=622.2)",
- "isbn": "978-65-84351-01-1"
+ "ficha": "Dados Internacionais de Catalogação na Publicação (CIP)\n\nAutodeterminação Cultural [recurso eletrônico]: Bioeconomia e Indicação Geográfica Indígena e seus Impactos na Língua, Saúde e Educação. Fundamentos Históricos e Jurídicos da Cerâmica Terena e da Ancestralidade Arawak / Germano Coelho Ramos Rocha-Silva, Cristina Ramos da Silva Ribeiro, Maria Auxiliadora Bezerra, Lisio Lili, Oswaldo Ribeiro da Silva, Delso Silva Neves, Alexandre Meira de Vasconcelos e Guilherme Maier de Barros. 2. ed. Campo Grande, Mato Grosso do Sul: Editora Cacique Enir Terena, 2026.\n\n1 recurso online (EPUB)\nISBN em registro\n\n1. Bioeconomia indígena. 2. Povo Terena. 3. Ancestralidade Arawak. 4. Marca coletiva. 5. Indicação geográfica. 6. Propriedade intelectual coletiva. 7. Saberes tradicionais. 8. Direito indígena. 9. Autodeterminação cultural. 10. Terras indígenas. 11. Licenciamento ambiental. 12. Agroecologia. I. Rocha-Silva, Germano Coelho Ramos. II. Ribeiro, Cristina Ramos da Silva. III. Bezerra, Maria Auxiliadora. IV. Lili, Lisio. V. Silva, Oswaldo Ribeiro da. VI. Neves, Delso Silva. VII. Vasconcelos, Alexandre Meira de. VIII. Barros, Guilherme Maier de.\n\nCDD 346.04898 · CDU 338.1:39(=622.2)",
+ "isbn": ""
 }

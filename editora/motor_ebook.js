@@ -193,6 +193,8 @@ function cipOficial(o) {
 }
 function aplicarIsbnRegistrado() {
   var r = isbnRegistrado(obra.titulo); if (!r) return null;
+  // o ISBN registrado vale só para a edição em que foi registrado (1ª); edições seguintes exigem número próprio
+  if ((String(obra.edicao || '1').replace(/\D/g, '') || '1') !== '1') return null;
   if (!isbnValido(obra.isbn)) { obra.isbn = r.isbn; obra.preparacaoSemIsbn = false; }
   var ls = function (s) { return String(s || '').split('\n').filter(function (l) { return l.trim(); }); }, sp = separarEditores(r, ls(obra.organizadores), ls(obra.editores));
   obra.organizadores = sp.organizadores.join('\n'); obra.editores = sp.editores.join('\n');
@@ -2382,8 +2384,8 @@ async function processar(entrada, opcoes, progresso) {
 var RX_LEG = /^(Figura|Fotografia|Foto|Imagem|Mapa|Gr[aá]fico|Quadro|Desenho|Ilustra[cç][aã]o|Esquema|Fluxograma|Organograma|Infogr[aá]fico|Prancha|Retrato)\s*(\d+)?\s*[–—:.\-]\s*([\s\S]+)$/i;
 var RX_LEG_T = /^(Tabela)\s*(\d+)?\s*[–—:.\-]\s*([\s\S]+)$/i;
 var TIPOS_ROT = 'Figura|Fotografia|Foto|Imagem|Mapa|Gr[aá]fico|Quadro|Desenho|Ilustra[cç][aã]o|Esquema|Fluxograma|Organograma|Infogr[aá]fico|Prancha|Retrato|Tabela';
-var RX_ROT = new RegExp('^(' + TIPOS_ROT + ')\\s*(\\d+(?:\\.\\d+)*)?\\s*((?:\\.\\s*)?[–—:.,;\\-])?\\s+([\\s\\S]+)$', 'i');
-var RX_ROT_INI = new RegExp('^\\s*(' + TIPOS_ROT + ')\\s*(\\d+(?:\\.\\d+)*)?\\s*((?:\\.\\s*)?[–—:.,;\\-])?\\s+', 'i');
+var RX_ROT = new RegExp('^(' + TIPOS_ROT + ')\\s*((?:[A-Z]\\.)?\\d+(?:\\.\\d+)*)?\\s*((?:\\.\\s*)?[–—:.,;\\-])?\\s+([\\s\\S]+)$', 'i');
+var RX_ROT_INI = new RegExp('^\\s*(' + TIPOS_ROT + ')\\s*((?:[A-Z]\\.)?\\d+(?:\\.\\d+)*)?\\s*((?:\\.\\s*)?[–—:.,;\\-])?\\s+', 'i');
 var RX_FONTE = /^(Fontes?\s*:|Elabora[cç][aã]o\s+pr[oó]pria\b)/i;
 function tipoCap(s) { s = semAcento(s).toLowerCase(); return s.charAt(0).toUpperCase() + s.slice(1); }
 var NOME_TIPO = { Figura: 'Figura', Fotografia: 'Fotografia', Foto: 'Fotografia', Imagem: 'Imagem', Mapa: 'Mapa', Grafico: 'Gráfico', Quadro: 'Quadro', Desenho: 'Desenho', Ilustracao: 'Ilustração', Esquema: 'Esquema', Fluxograma: 'Fluxograma', Organograma: 'Organograma', Infografico: 'Infográfico', Prancha: 'Prancha', Retrato: 'Retrato', Tabela: 'Tabela' };
