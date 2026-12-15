@@ -142,7 +142,14 @@ $$('.selo .n img, .selo .nucleo img').forEach(function(im){
     '<ellipse cx="33.5" cy="33.5" rx="3.2" ry="6" transform="rotate(45 33.5 33.5)" fill="#fff" opacity=".35"/></g>' +
     '<circle cx="3.5" cy="3.5" r="2.6" fill="#111" stroke="#FBF8F2" stroke-width="1"/></svg>';
   var mr = document.createElement('div'); mr.id = 'maraca'; mr.innerHTML = SVG; document.body.appendChild(mr);
-  document.documentElement.classList.add('com-maraca');
+  /* o cursor do sistema só some quando o maracá está de fato na tela e se mexendo;
+     em tela cheia o maracá passa para dentro do elemento em tela cheia, senão ficaria invisível */
+  var raiz = function(){ return document.fullscreenElement || document.webkitFullscreenElement || document.body; };
+  var htmlEl = document.documentElement, ultQuadro = 0;
+  function mostrarSistema(sim){ htmlEl.classList.toggle('com-maraca', !sim); }
+  function acomodar(){ var r = raiz(); if(mr.parentNode !== r) r.appendChild(mr); }
+  document.addEventListener('fullscreenchange', acomodar); document.addEventListener('webkitfullscreenchange', acomodar);
+  setInterval(function(){ if(performance.now() - ultQuadro > 700) mostrarSistema(true); }, 500);
   var penas = mr.querySelector('.mr-penas'), CS = ['#00A8E8','#F5AA19','#4FA862','#EE1A8C'];
   var x = -200, y = -200, px = x, py = y, vx = 0, vy = 0, ang = 0, va = 0, pa = 0, vpa = 0, tremor = 0, ativo = false, ultSem = 0, k = 0, t = 0;
   var S = 46 / 64;
@@ -154,23 +161,24 @@ $$('.selo .n img, .selo .nucleo img').forEach(function(im){
     e.style.setProperty('--x', c[0] + 'px'); e.style.setProperty('--y', c[1] + 'px');
     e.style.setProperty('--dx', Math.cos(a) * d + 'px'); e.style.setProperty('--dy', (forte ? Math.sin(a) * d + 30 : 26 + Math.random() * 30) + 'px');
     e.style.setProperty('--r', (Math.random() * 540) + 'deg'); e.style.setProperty('--d', (forte ? .8 : 1.1) + 's');
-    document.body.appendChild(e); setTimeout(function(){ e.remove(); }, 1200);
+    raiz().appendChild(e); setTimeout(function(){ e.remove(); }, 1200);
   }
   function petala(){
     var c = centro(), p = document.createElement('div'); p.className = 'mr-petala';
     p.innerHTML = '<svg width="16" height="16" style="color:' + CS[k2++ % 4] + '"><use href="#etn-flor"/></svg>';
     p.style.setProperty('--x', c[0] - 8 + 'px'); p.style.setProperty('--y', c[1] - 8 + 'px');
     p.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px'); p.style.setProperty('--dy', (20 + Math.random() * 50) + 'px'); p.style.setProperty('--r', (Math.random() * 360) + 'deg');
-    document.body.appendChild(p); setTimeout(function(){ p.remove(); }, 1000);
+    raiz().appendChild(p); setTimeout(function(){ p.remove(); }, 1000);
   }
   var k2 = 0;
   addEventListener('pointermove', function(e){
     if(e.pointerType && e.pointerType !== 'mouse') return;
     x = e.clientX; y = e.clientY;
     if(!mr.classList.contains('vis')){ px = x; py = y; mr.classList.add('vis'); }
-    mr.classList.remove('oculto');
+    mr.classList.remove('oculto'); acomodar();
   }, { passive: true });
   document.addEventListener('mouseleave', function(){ mr.classList.add('oculto'); });
+  addEventListener('blur', function(){ mr.classList.add('oculto'); });
   document.documentElement.addEventListener('mouseleave', function(){ mr.classList.add('oculto'); });
   var ALVO = 'a,button,[role="button"],.obra,.pote,.med,.etn-card,label,summary,.cap,.lt-bt';
   document.addEventListener('pointerover', function(e){
@@ -182,7 +190,7 @@ $$('.selo .n img, .selo .nucleo img').forEach(function(im){
   addEventListener('pointerdown', function(e){
     if(e.pointerType && e.pointerType !== 'mouse') return;
     var c = centro();
-    for(var i = 0; i < 3; i++){ (function(i){ setTimeout(function(){ var o = document.createElement('i'); o.className = 'mr-onda'; o.style.setProperty('--c', CS[(k + i) % 4]); o.style.setProperty('--x', c[0] + 'px'); o.style.setProperty('--y', c[1] + 'px'); document.body.appendChild(o); setTimeout(function(){ o.remove(); }, 800); }, i * 110); })(i); }
+    for(var i = 0; i < 3; i++){ (function(i){ setTimeout(function(){ var o = document.createElement('i'); o.className = 'mr-onda'; o.style.setProperty('--c', CS[(k + i) % 4]); o.style.setProperty('--x', c[0] + 'px'); o.style.setProperty('--y', c[1] + 'px'); raiz().appendChild(o); setTimeout(function(){ o.remove(); }, 800); }, i * 110); })(i); }
     k++;
     for(var j = 0; j < 9; j++) semente(c, true);
   });
@@ -198,7 +206,9 @@ $$('.selo .n img, .selo .nucleo img').forEach(function(im){
     vpa += (ang - pa) * .05; vpa *= .85; pa += vpa;
     mr.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + (ang + chacoalho).toFixed(2) + 'deg)';
     penas.style.transform = 'rotate(' + ((pa - ang) * .9 - chacoalho * .8).toFixed(2) + 'deg)';
-    var agora = performance.now();
+    var agora = performance.now(); ultQuadro = agora;
+    /* esconde a seta do sistema só com o maracá visível e animando; em qualquer falha a seta volta */
+    mostrarSistema(!(mr.classList.contains('vis') && mr.style.display !== 'none' && mr.isConnected && mr.getBoundingClientRect().width > 0));
     if(vel > 2 && agora - ultSem > 55){ ultSem = agora; petala(); }
     requestAnimationFrame(quadro);
   })();
