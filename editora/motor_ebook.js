@@ -175,8 +175,8 @@ var ISBN_REGISTRADOS = [
       indice: '1. Brasil : Povos indígenas : Direitos civis e políticos 323.4' } },
   { titulo: 'Autodeterminação Cultural', isbn: '978-65-84351-01-1', registro: '2026-06-09', agencia: 'Câmara Brasileira do Livro (CBL)', codigo: 'DECISBN-26061009182',
     declaracao: 'https://institutocaciqueenirterena.com.br/docs/editora/declaracao-isbn-autodeterminacao-cultural.pdf',
-    /* a declaração da CBL lista seis autorias (sem Alexandre Meira de Vasconcelos) e grafa "Rocha da Silva": conferir com a Agência antes de nova edição */
-    autoriasCbl: ['Germano Coelho Ramos Rocha da Silva', 'Cristina Ramos da Silva Ribeiro', 'Maria Auxiliadora Bezerra', 'Lisio Lili', 'Oswaldo Ribeiro da Silva', 'Delso Silva Neves'] }
+    /* autoria registrada na CBL: seis nomes (sem Alexandre Meira de Vasconcelos); a obra adota Rocha-Silva */
+    autoriasCbl: ['Germano Coelho Ramos Rocha-Silva', 'Cristina Ramos da Silva Ribeiro', 'Maria Auxiliadora Bezerra', 'Lisio Lili', 'Oswaldo Ribeiro da Silva', 'Delso Silva Neves'] }
 ];
 function normTitulo(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
 function isbnRegistrado(titulo) { var n = normTitulo(titulo); return ISBN_REGISTRADOS.find(function (r) { return n && normTitulo(r.titulo) === n; }) || null; }
