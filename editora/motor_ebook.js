@@ -4526,10 +4526,17 @@ async function exportarMemoria(b) {
   await new Promise(function (ok) { var q = db.transaction('tm').objectStore('tm').openCursor(); q.onsuccess = function () { var c = q.result; if (!c) return ok(); if (String(c.value.lng || '').slice(0, 2) === b) lista.push({ k: c.key, tipo: c.value.tipo, original: desescMarc(c.value.src), traducao: desescMarc(c.value.t), origem: c.value.origem }); c.continue(); }; q.onerror = ok; });
   return lista;
 }
+/* memória completa: todos os registros do idioma, com os dados internos, para guardar no acervo junto do projeto
+   e reabrir a edição traduzida no motor sem traduzir de novo */
+async function exportarMemoriaCompleta(b) {
+  var db = await tmAbrir(), lista = []; if (!db) return lista;
+  await new Promise(function (ok) { var q = db.transaction('tm').objectStore('tm').openCursor(); q.onsuccess = function () { var c = q.result; if (!c) return ok(); if (String(c.value.lng || '').slice(0, 2) === b) lista.push({ k: c.key, v: c.value }); c.continue(); }; q.onerror = ok; });
+  return lista;
+}
 async function importarMemoria(lista) {
   var db = await tmAbrir(); if (!db) return 0;
   var atuais = await tmLer(lista.map(function (x) { return x.k; })), pares = [];
-  lista.forEach(function (x) { var a = atuais[x.k]; if (!a || !x.traducao) return; var t = escMarc(x.traducao).replace(/&lt;(\/?[gx]\d+\/?)&gt;/g, '<$1>'); if (t === a.t) return; pares.push({ k: x.k, v: Object.assign({}, a, { t: t, origem: 'humano', revisado: true, data: new Date().toISOString() }) }); });
+  lista.forEach(function (x) { if (x.v && x.k) { pares.push({ k: x.k, v: x.v }); return; } var a = atuais[x.k]; if (!a || !x.traducao) return; var t = escMarc(x.traducao).replace(/&lt;(\/?[gx]\d+\/?)&gt;/g, '<$1>'); if (t === a.t) return; pares.push({ k: x.k, v: Object.assign({}, a, { t: t, origem: 'humano', revisado: true, data: new Date().toISOString() }) }); });
   await tmGravar(pares); return pares.length;
 }
 /* preenche os campos da aba Tradução a partir da obra: título e subtítulo em cada idioma e um glossário
@@ -5513,7 +5520,7 @@ window.EBOOK_ICET = {
   registradas: ISBN_REGISTRADOS, separarEditores: separarEditores,
   versao: VERSAO, iniciar: iniciar, admEntrou: admEntrou,
   // API para testes e automação
-  _interno: { relatorioPendencias: relatorioPendencias, irProducao: function () { if (ui.irProducao) ui.irProducao(); }, htmlLeitura: htmlLeitura, paginarEpub: paginarEpub, htmlImpressao: htmlImpressao, silabarPt: silabarPt, ajusteHifensJs: AJUSTE_HIFENS_JS, lerArquivo: lerArquivo, processar: processar, processarIlustracoes: processarIlustracoes, montarEditoriais: montarEditoriais, empacotar: empacotar, auditarObra: auditarObra, resumoAuditoria: resumoAuditoria, relatorioHtml: relatorioHtml, isbnValido: isbnValido, extrairCitacoes: extrairCitacoes, libs: libs, cfg: function () { return cfg; }, cfgSalvarNuvem: cfgSalvarNuvem, obra: function () { return obra; }, setObra: function (o) { obra = mesclar(clone(OBRA_PADRAO), o); obraGuardar(); if (ui.preencherForm) ui.preencherForm(); }, estado: estado, receberArquivo: receberArquivo, produzir: produzir, logosDaObra: logosDaObra, gerarCapa: gerarCapa, carimbarMarca: carimbarMarca, traduzirEdicao: traduzirEdicao, cifrarSegredo: cifrarSegredo, decifrarSegredo: decifrarSegredo, senhaAdm: function () { return _senhaAdm; }, bufParaB64: bufParaB64, baixar: baixar, slug: slug, setLingua: function (l) { LINGUA = l; }, setTermosInd: function (l) { TRAD_TERMOS_IND = l; }, deMarcacao: deMarcacao, verificarSeg: verificarSeg, auto: AUTO, autoParar: autoParar }
+  _interno: { relatorioPendencias: relatorioPendencias, irProducao: function () { if (ui.irProducao) ui.irProducao(); }, htmlLeitura: htmlLeitura, paginarEpub: paginarEpub, htmlImpressao: htmlImpressao, silabarPt: silabarPt, ajusteHifensJs: AJUSTE_HIFENS_JS, lerArquivo: lerArquivo, processar: processar, processarIlustracoes: processarIlustracoes, montarEditoriais: montarEditoriais, empacotar: empacotar, auditarObra: auditarObra, resumoAuditoria: resumoAuditoria, relatorioHtml: relatorioHtml, isbnValido: isbnValido, extrairCitacoes: extrairCitacoes, libs: libs, cfg: function () { return cfg; }, cfgSalvarNuvem: cfgSalvarNuvem, obra: function () { return obra; }, setObra: function (o) { obra = mesclar(clone(OBRA_PADRAO), o); obraGuardar(); if (ui.preencherForm) ui.preencherForm(); }, estado: estado, receberArquivo: receberArquivo, produzir: produzir, logosDaObra: logosDaObra, gerarCapa: gerarCapa, carimbarMarca: carimbarMarca, traduzirEdicao: traduzirEdicao, exportarMemoriaCompleta: exportarMemoriaCompleta, importarMemoria: importarMemoria, cifrarSegredo: cifrarSegredo, decifrarSegredo: decifrarSegredo, senhaAdm: function () { return _senhaAdm; }, bufParaB64: bufParaB64, baixar: baixar, slug: slug, setLingua: function (l) { LINGUA = l; }, setTermosInd: function (l) { TRAD_TERMOS_IND = l; }, deMarcacao: deMarcacao, verificarSeg: verificarSeg, auto: AUTO, autoParar: autoParar }
 };
 function auto() {
   var alvo = document.getElementById('editora-ebook-motor');

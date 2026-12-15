@@ -484,7 +484,11 @@ async function acao(ac, b) {
       var ar = acharArquivo(b.getAttribute('data-arq'));
       var u = await decifrar(await ghLerBytes(ARQ + ar.id + '.bin')), pj = JSON.parse(new TextDecoder().decode(u));
       if (!pj.obra) throw new Error('Este arquivo não é um projeto do motor.');
-      I().setObra(pj.obra); msg('Projeto aberto no motor. Vá à aba Produção e envie o mesmo manuscrito para regerar.', 'ok'); return;
+      I().setObra(pj.obra);
+      var verM = null; st.cat.obras.forEach(function (ob) { (ob.edicoes || []).forEach(function (e) { (e.versoes || []).forEach(function (vv) { if ((vv.arquivos || []).some(function (x) { return x.id === ar.id; })) verM = vv; }); }); });
+      var mems = verM ? verM.arquivos.filter(function (x) { return x.formato === 'Memória de tradução'; }) : [], nm = 0;
+      for (var mi = 0; mi < mems.length; mi++) { var mj = JSON.parse(new TextDecoder().decode(await decifrar(await ghLerBytes(ARQ + mems[mi].id + '.bin')))); nm += await I().importarMemoria(mj.registros || mj); }
+      msg('Projeto aberto no motor' + (nm ? ', com ' + nm + ' trechos da memória de tradução' : '') + '. Vá à aba Produção e envie o manuscrito desta versão para regerar' + (nm ? '; a tradução sai da memória, sem novo custo de API' : '') + '.', 'ok'); return;
     }
     case 'doc-novo': return dialogo('Arquivar documento', formDoc(), async function (v) {
       var d = lerDocForm(v, { id: idAleatorio(), arquivado: hoje(), arquivos: [] }), arqs = await lerArquivos(v.arqs);
