@@ -172,7 +172,11 @@ var ISBN_REGISTRADOS = [
       notas: ['Outros autores: Cristina Ramos da Silva Ribeiro, Oswaldo Ribeiro da Silva, Delso Silva Neves, Alexandre Meira de Vasconcelos, Guilherme Maier de Barros.', 'Bibliografia.', 'ISBN 978-65-970714-0-1'],
       assuntos: ['Conhecimentos tradicionais', 'Educação indígena', 'Meio ambiente', 'Mineração - Aspectos ambientais', 'Mineração - Aspectos sociais', 'Propriedade intelectual', 'Recursos naturais', 'Territorialidade'],
       secundarias: 'I. Rocha-Silva, Germano Coelho Ramos. II. Ribeiro, Cristina Ramos da Silva. III. Silva, Oswaldo Ribeiro da. IV. Neves, Delso Silva. V. Vasconcelos, Alexandre Meira de. VI. Barros, Guilherme Maier de.',
-      indice: '1. Brasil : Povos indígenas : Direitos civis e políticos 323.4' } }
+      indice: '1. Brasil : Povos indígenas : Direitos civis e políticos 323.4' } },
+  { titulo: 'Autodeterminação Cultural', isbn: '978-65-84351-01-1', registro: '2026-06-09', agencia: 'Câmara Brasileira do Livro (CBL)', codigo: 'DECISBN-26061009182',
+    declaracao: 'https://institutocaciqueenirterena.com.br/docs/editora/declaracao-isbn-autodeterminacao-cultural.pdf',
+    /* a declaração da CBL lista seis autorias (sem Alexandre Meira de Vasconcelos) e grafa "Rocha da Silva": conferir com a Agência antes de nova edição */
+    autoriasCbl: ['Germano Coelho Ramos Rocha da Silva', 'Cristina Ramos da Silva Ribeiro', 'Maria Auxiliadora Bezerra', 'Lisio Lili', 'Oswaldo Ribeiro da Silva', 'Delso Silva Neves'] }
 ];
 function normTitulo(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
 function isbnRegistrado(titulo) { var n = normTitulo(titulo); return ISBN_REGISTRADOS.find(function (r) { return n && normTitulo(r.titulo) === n; }) || null; }
