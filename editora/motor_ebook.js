@@ -176,6 +176,8 @@ var ISBN_REGISTRADOS = [
   { titulo: 'Autodeterminação Cultural', isbn: '978-65-84351-01-1', registro: '2026-06-09', agencia: 'Câmara Brasileira do Livro (CBL)', codigo: 'DECISBN-26061009182',
     declaracao: 'https://institutocaciqueenirterena.com.br/docs/editora/declaracao-isbn-autodeterminacao-cultural.pdf',
     /* autoria registrada na CBL: seis nomes (sem Alexandre Meira de Vasconcelos); a obra adota Rocha-Silva */
+    /* a obra sai como 1ª edição com oito autores e o Capítulo 23: o número definitivo (novo ISBN ou metadados retificados na CBL) entra manualmente no campo ISBN; até lá a ficha mostra "ISBN em registro" */
+    aguardaNovoIsbn: true,
     autoriasCbl: ['Germano Coelho Ramos Rocha-Silva', 'Cristina Ramos da Silva Ribeiro', 'Maria Auxiliadora Bezerra', 'Lisio Lili', 'Oswaldo Ribeiro da Silva', 'Delso Silva Neves'] }
 ];
 function normTitulo(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
@@ -189,10 +191,10 @@ function separarEditores(r, org, edt) {
 }
 function cipOficial(o) {
   var r = o && !o._traducao && isbnRegistrado(o.titulo);
-  return r && r.cip && isbnLimpo(o.isbn) === isbnLimpo(r.isbn) && (String(o.edicao || '1').replace(/\D/g, '') || '1') === '1' ? r.cip : null;
+  return r && r.cip && !r.aguardaNovoIsbn && isbnLimpo(o.isbn) === isbnLimpo(r.isbn) && (String(o.edicao || '1').replace(/\D/g, '') || '1') === '1' ? r.cip : null;
 }
 function aplicarIsbnRegistrado() {
-  var r = isbnRegistrado(obra.titulo); if (!r) return null;
+  var r = isbnRegistrado(obra.titulo); if (!r || r.aguardaNovoIsbn) return null;
   // o ISBN registrado vale só para a edição em que foi registrado (1ª); edições seguintes exigem número próprio
   if ((String(obra.edicao || '1').replace(/\D/g, '') || '1') !== '1') return null;
   if (!isbnValido(obra.isbn)) { obra.isbn = r.isbn; obra.preparacaoSemIsbn = false; }
@@ -3125,8 +3127,9 @@ function fichaCatalografica(o, livro) {
   var titulo = o.titulo + T(' [recurso eletrônico]') + (o.subtitulo ? ' : ' + o.subtitulo : '') + (resp ? ' / ' + resp : '') + '.';
   var ed = (o.edicao || '1').replace(/\D/g, '') || '1';
   var local = o.local || (cfg.editora.cidade + ', ' + cfg.editora.uf);
-  var imprenta = edCip(ed) + ' – ' + local + ' : ' + cfg.editora.nome + ', ' + o.ano + '.';
-  var desc = T('1 recurso online (EPUB)') + (livro.ilustracoes.length ? ' : il.' : '') + (o.serie ? ' – (' + o.serie + ')' : '');
+  var sepF = o.semTravessao === false ? ' – ' : '. ';
+  var imprenta = edCip(ed).replace(/\.$/, '') + sepF + local + ' : ' + cfg.editora.nome + ', ' + o.ano + '.';
+  var desc = T('1 recurso online (EPUB)') + (livro.ilustracoes.length ? ' : il.' : '') + (o.serie ? sepF + '(' + o.serie + ')' : '');
   var assuntos = String(o.assuntos || '').split(/\n|;/).map(function (x) { return x.trim(); }).filter(Boolean);
   var secund = [];
   aut.slice(entradaTitulo ? 0 : 1).forEach(function (p) { secund.push(nomeFicha(p.nome)); });
@@ -3258,7 +3261,7 @@ async function montarEditoriais(livro, o, logos) {
   var corpo = el(doc, 'div', { 'class': 'corpo' });
   if (f.cutter) corpo.appendChild(el(doc, 'span', { 'class': 'cutter' }, [f.cutter]));
   if (f.principal) corpo.appendChild(el(doc, 'p', null, [f.principal]));
-  corpo.appendChild(el(doc, 'p', null, [f.titulo + ' – ' + f.imprenta]));
+  corpo.appendChild(el(doc, 'p', null, [f.titulo + (o.semTravessao === false ? ' – ' : ' ') + f.imprenta]));
   corpo.appendChild(el(doc, 'p', null, [f.desc]));
   if (f.isbn) corpo.appendChild(el(doc, 'p', null, [f.isbn]));
   if (f.pistas) corpo.appendChild(el(doc, 'p', null, [f.pistas]));
