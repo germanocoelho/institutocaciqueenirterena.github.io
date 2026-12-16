@@ -495,7 +495,7 @@ var $$ = function(s, c){ return Array.prototype.slice.call((c || document).query
 function ls(k, v){ try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function pad(n){ n = String(n); while(n.length < 3) n = '0' + n; return n; }
-var VER = '20261215en8'; /* muda a cada nova edição, para o navegador não mostrar páginas antigas guardadas */
+var VER = '20261215en9'; /* muda a cada nova edição, para o navegador não mostrar páginas antigas guardadas */
 function src(n, mini){ return (mini ? 't/' : 'p/') + pad(n) + '.webp?v=' + VER; }
 
 /* ───── idiomas ───── */
