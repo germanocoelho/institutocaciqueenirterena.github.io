@@ -9,7 +9,7 @@
 <meta name="description" content="Autodeterminação Cultural: Bioeconomia e Indicação Geográfica Indígena e seus Impactos na Língua, Saúde e Educação. Fundamentos históricos e jurídicos da cerâmica Terena e da ancestralidade Arawak. Livro digital da Editora Cacique Enir Terena, de leitura aberta.">
 <meta property="og:title" content="Autodeterminação Cultural · Editora Cacique Enir Terena">
 <meta property="og:description" content="Livro digital de autoria indígena sobre a cerâmica Terena, a ancestralidade Arawak, a bioeconomia e a indicação geográfica indígena. Leitura aberta e gratuita.">
-<meta property="og:image" content="capa.webp?v=20261215e">
+<meta property="og:image" content="capa.webp?v=20261215f">
 <meta name="theme-color" content="#FBF8F2">
 <link rel="icon" href="../logos/editora-cor.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -334,7 +334,7 @@ html{overflow-x:clip}.hero{overflow:hidden}
         <button class="bt sec" id="som-bt" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span data-t="som">Paisagem sonora</span></button>
       </div>
       <div class="numeros">
-        <div class="num"><b id="n-pag">405</b><span data-t="n_pag">páginas</span></div>
+        <div class="num"><b id="n-pag">407</b><span data-t="n_pag">páginas</span></div>
         <div class="num"><b>8</b><span data-t="n_aut">autoras e autores</span></div>
         <div class="num"><b id="n-cap">23</b><span data-t="n_cap">capítulos</span></div>
         <div class="num"><b>2ª</b><span data-t="n_ed">edição, 2026</span></div>
@@ -346,7 +346,7 @@ html{overflow-x:clip}.hero{overflow:hidden}
       <img class="espiral-giro r" src="../espiral.svg" alt="" aria-hidden="true">
       <div class="livro3d" id="livro3d" role="button" tabindex="0" aria-label="Abrir o leitor do livro" data-ler="1">
         <div class="lombada"></div><div class="miolo"></div>
-        <div class="capa"><img src="capa.webp?v=20261215e" alt="Capa do livro Autodeterminação Cultural, com cerâmica Terena sobre fundo de grafismos"></div>
+        <div class="capa"><img src="capa.webp?v=20261215f" alt="Capa do livro Autodeterminação Cultural, com cerâmica Terena sobre fundo de grafismos"></div>
         <div class="sombra"></div>
       </div>
       <img class="selo-ed" src="../logos/editora-cor.png" alt="">
@@ -461,7 +461,7 @@ html{overflow-x:clip}.hero{overflow:hidden}
   <div class="lt-barra">
     <button class="lt-bt" id="lt-fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     <div class="tt" id="lt-cap">Autodeterminação Cultural</div>
-    <div class="lt-pg"><label class="vis" for="lt-ir">Página</label><input id="lt-ir" type="number" min="1" inputmode="numeric"><span id="lt-tot">/ 405</span></div>
+    <div class="lt-pg"><label class="vis" for="lt-ir">Página</label><input id="lt-ir" type="number" min="1" inputmode="numeric"><span id="lt-tot">/ 407</span></div>
     <button class="lt-bt" id="lt-sumbt" aria-label="Sumário"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="rotulo" data-t="r_sum">Sumário</span></button>
     <button class="lt-bt" id="lt-busbt" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="rotulo" data-t="r_bus">Buscar</span></button>
     <button class="lt-bt" id="lt-ouvir" aria-label="Ouvir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><span class="rotulo" data-t="r_ouv">Ouvir</span></button>
@@ -488,14 +488,14 @@ html{overflow-x:clip}.hero{overflow:hidden}
 <script>
 (function(){
 'use strict';
-var LIVRO = { paginas: 405, prop: 0.7, toc: [], autores: [], ficha: '' };
+var LIVRO = { paginas: 407, prop: 0.7, toc: [], autores: [], ficha: '' };
 var TEXTO = null;
 var $ = function(s, c){ return (c || document).querySelector(s); };
 var $$ = function(s, c){ return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 function ls(k, v){ try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function pad(n){ n = String(n); while(n.length < 3) n = '0' + n; return n; }
-var VER = '20261215e'; /* muda a cada nova edição, para o navegador não mostrar páginas antigas guardadas */
+var VER = '20261215f'; /* muda a cada nova edição, para o navegador não mostrar páginas antigas guardadas */
 function src(n, mini){ return (mini ? 't/' : 'p/') + pad(n) + '.webp?v=' + VER; }
 
 /* ───── idiomas ───── */
@@ -835,6 +835,6 @@ fetch('livro.json?v=' + VER, { cache: 'no-cache' }).then(function(r){ return r.j
 observar();
 })();
 </script>
-<script src="../etnico.js?v=20261215e"></script>
+<script src="../etnico.js?v=20261215f"></script>
 </body>
 </html>
