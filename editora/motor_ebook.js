@@ -4107,7 +4107,7 @@ function coletarSegmentos(raiz, doc, out, ctx) {
   if (raiz.nodeType !== 1 || tradPular(raiz)) return;
   var kids = Array.prototype.slice.call(raiz.childNodes);
   var misto = kids.some(function (c) { return c.nodeType === 1 && TRAD_BLOCO.test(tag(c)); });
-  if (!misto) { if (temLetra(raiz.textContent)) out.push(segDeElemento(raiz, ctx)); return; }
+  if (!misto) { if (temLetra(raiz.textContent)) out.push(segDeElemento(raiz, ctx)); else numerosLocais(raiz); return; }
   var run = [];
   function fechar() {
     if (run.length && run.some(function (n) { return temLetra(n.textContent) && !(n.nodeType === 1 && tradPular(n)); })) {
@@ -4118,6 +4118,16 @@ function coletarSegmentos(raiz, doc, out, ctx) {
   }
   kids.forEach(function (c) { if (c.nodeType === 1 && TRAD_BLOCO.test(tag(c))) { fechar(); coletarSegmentos(c, doc, out, ctx); } else run.push(c); });
   fechar();
+}
+/* células e trechos só numéricos não passam pela tradução: o formato dos números é ajustado ao idioma (inglês: 1,693,535 e 63.78%) */
+function numerosLocais(raiz) {
+  if (!/^en/i.test(String(LINGUA || ''))) return;
+  var w = raiz.ownerDocument.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, null), t;
+  while ((t = w.nextNode())) t.nodeValue = t.nodeValue.replace(/\d[\d.,]*\d/g, function (m) {
+    if (m.indexOf(',') >= 0) return m.replace(/\./g, '\u0000').replace(/,/g, '.').replace(/\u0000/g, ',');
+    if (/^\d{1,3}(\.\d{3})+$/.test(m)) return m.replace(/\./g, ',');
+    return m;
+  });
 }
 function segDeElemento(e, ctx) { var mapa = []; return { el: e, mapa: mapa, src: paraMarcacao(e, mapa).replace(/\s+/g, ' ').trim(), secao: ctx.titulo, tipo: tag(e) === 'H1' || /^H[2-6]$/.test(tag(e)) ? 'titulo' : 'texto' }; }
 function segVirtual(texto, tipo, secao, aplicar) { return { src: escMarc(String(texto).replace(/\s+/g, ' ').trim()), mapa: [], tipo: tipo, secao: secao || '', aplicar: aplicar, virtual: true }; }
