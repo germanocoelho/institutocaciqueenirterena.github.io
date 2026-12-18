@@ -1,0 +1,118 @@
+import json,re,glob,copy,sys
+from docx import Document
+from docx.oxml.ns import qn
+SRC='/home/claude/livro/ed2/manuscrito-autodeterminacao-cultural-2ed-v2.0.docx'
+OUT=sys.argv[1]
+tr={}
+for f in sorted(glob.glob('/home/claude/livro/en/out/*.txt')):
+    for line in open(f,encoding='utf-8'):
+        m=re.match(r'\[([pt][0-9_]+)\] ?(.*)$',line.rstrip('\n'))
+        if m: tr[m.group(1)]=m.group(2)
+segs={s['id']:s for s in json.load(open('/home/claude/livro/en/segs.json'))}
+LIT={'*nu-':'NU','*ore-':'ORE'}
+TOK=re.compile(r'(\*\*\*.+?\*\*\*|\*\*.+?\*\*|\*[^*\s][^*]*?\*)')
+def parse(t):
+    for k,v in LIT.items(): t=t.replace(k,v)
+    out=[]; pos=0
+    for m in TOK.finditer(t):
+        if m.start()>pos: out.append((t[pos:m.start()],False,False))
+        s=m.group(0)
+        if s.startswith('***'): out.append((s[3:-3],True,True))
+        elif s.startswith('**'): out.append((s[2:-2],True,False))
+        else: out.append((s[1:-1],False,True))
+        pos=m.end()
+    if pos<len(t): out.append((t[pos:],False,False))
+    res=[]
+    for txt,b,i in out:
+        txt=txt.replace('NU','*nu-').replace('ORE','*ore-')
+        if txt: res.append((txt,b,i))
+    return res
+W=qn('w:t'); R=qn('w:r')
+def textruns(p):
+    return [r for r in p._p if r.tag==R and r.find(W) is not None]
+def rebuild(p,text):
+    runs=textruns(p)
+    if not runs: return False
+    base=runs[0]
+    anchor=base.getprevious(); parent=base.getparent(); idx=parent.index(base)
+    for r in runs: parent.remove(r)
+    for k,(txt,b,i) in enumerate(parse(text)):
+        nr=copy.deepcopy(base)
+        for c in list(nr):
+            if c.tag!=qn('w:rPr'): nr.remove(c)
+        rpr=nr.find(qn('w:rPr'))
+        if rpr is None:
+            rpr=nr.makeelement(qn('w:rPr'),{}); nr.insert(0,rpr)
+        had={}
+        for tag,val in ((qn('w:b'),b),(qn('w:i'),i)):
+            ex=rpr.find(tag); had[tag]= ex is not None and ex.get(qn('w:val')) not in ('0','false')
+            for e in rpr.findall(tag): rpr.remove(e)
+            for e in rpr.findall(tag+'Cs'): rpr.remove(e)
+        # order inside rPr: rStyle,rFonts,b,bCs,i,iCs ... insert after rFonts/rStyle
+        pos=0
+        for e in rpr:
+            if e.tag in (qn('w:rStyle'),qn('w:rFonts')): pos+=1
+        for tag,val in ((qn('w:i'),i),(qn('w:b'),b)):
+            if not val and not had[tag]: continue
+            e=rpr.makeelement(tag,{})
+            if not val: e.set(qn('w:val'),'0')
+            rpr.insert(pos,e)
+        # fix order b before i
+        tn=nr.makeelement(W,{}); tn.text=txt; tn.set('{http://www.w3.org/XML/1998/namespace}space','preserve')
+        nr.append(tn)
+        parent.insert(idx+k,nr)
+    return True
+MES={'jan.':'Jan.','fev.':'Feb.','mar.':'Mar.','abr.':'Apr.','maio':'May','jun.':'June','jul.':'July','ago.':'Aug.','set.':'Sept.','out.':'Oct.','nov.':'Nov.','dez.':'Dec.'}
+def refpara(p):
+    for r in textruns(p):
+        for t in r.findall(W):
+            s=t.text or ''
+            s=s.replace('Disponível em:','Available at:').replace('Acesso em:','Accessed on:')
+            s=re.sub(r'Accessed on: (\d{1,2}) (jan\.|fev\.|mar\.|abr\.|maio|jun\.|jul\.|ago\.|set\.|out\.|nov\.|dez\.) (\d{4})',lambda m:f'Accessed on: {MES[m.group(2)]} {m.group(1)}, {m.group(3)}',s)
+            t.text=s
+import sys as _s; _s.path.insert(0,'/home/claude/livro/ptfix'); from corr import C as _C
+REFFIX={}
+for _k,_a,_b in _C:
+    if _k in segs and segs[_k].get('ref') and not _a.startswith('@'):
+        REFFIX[_k]=REFFIX.get(_k,segs[_k]['t']).replace(_a,_b)
+d=Document(SRC)
+P=d.paragraphs
+done=0; drop=[]
+for i,p in enumerate(P):
+    k=f'p{i}'
+    if k not in segs: continue
+    if segs[k].get('ref'):
+        if k in REFFIX: rebuild(p, REFFIX[k])
+        refpara(p); continue
+    t=tr[k]
+    if t=='<<DROP>>': drop.append(i); continue
+    assert rebuild(p,t),k; done+=1
+for ti,tb in enumerate(d.tables):
+    for ri,row in enumerate(tb.rows):
+        seen=set()
+        for ci,c in enumerate(row.cells):
+            if id(c._tc) in seen: continue
+            seen.add(id(c._tc))
+            for kk,p in enumerate(c.paragraphs):
+                k=f't{ti}_{ri}_{ci}_{kk}'
+                if k in tr: assert rebuild(p,tr[k]),k; done+=1
+for i in drop:
+    p=P[i]._p; nxt=p.getnext()
+    for bm in [e for e in p if e.tag in (qn('w:bookmarkStart'),qn('w:bookmarkEnd'))]:
+        p.remove(bm); ppr=nxt.find(qn('w:pPr'))
+        nxt.insert(1 if ppr is not None else 0,bm)
+    p.getparent().remove(p)
+# language
+for e in d.element.iter(qn('w:lang')):
+    if e.get(qn('w:val'))=='pt-BR': e.set(qn('w:val'),'en-US')
+st=d.styles.element
+for e in st.iter(qn('w:lang')):
+    e.set(qn('w:val'),'en-US')
+cp=d.core_properties
+cp.title='Cultural Self-Determination'
+cp.subject='Indigenous Bioeconomy and Geographical Indication'
+cp.language='en-US'
+cp.keywords='Terena; Arawak; ceramics; geographical indication; collective trademark; collective intellectual property'
+cp.author='Germano Coelho Ramos Rocha-Silva'; cp.last_modified_by='Germano Coelho Ramos Rocha-Silva'
+d.save(OUT)
+print('rebuilt',done,'dropped',drop)

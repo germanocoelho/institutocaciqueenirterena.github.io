@@ -1,0 +1,54 @@
+import json,re
+from docx import Document
+d=Document('../ac_2507.docx'); P=d.paragraphs
+import pickle
+PW,PP,DW,ops=pickle.load(open('al.pkl','rb'))
+E=json.load(open('edits.json'))['edits']+json.load(open('manual.json'))
+from collections import defaultdict
+byp=defaultdict(list)
+for e in E: byp[e['pi']].append(e)
+tokpos={}
+for k,(pi,wi,w) in enumerate(DW): tokpos[k]=(pi,wi)
+def runs_edit(p,s,e,new):
+    pos=0;first=True
+    for r in p.runs:
+        L=len(r.text); a,b=pos,pos+L; pos=b
+        if b<=s or a>=e:
+            if a==b==s and first and s==e: pass
+            continue
+        x0=max(s,a)-a; x1=min(e,b)-a
+        if first: r.text=r.text[:x0]+new+r.text[x1:]; first=False
+        else: r.text=r.text[:x0]+r.text[x1:]
+    if first:  # inserção em fronteira de runs
+        pos=0
+        for r in p.runs:
+            L=len(r.text)
+            if pos<=s<=pos+L: r.text=r.text[:s-pos]+new+r.text[s-pos:]; return True
+            pos+=L
+        return False
+    return True
+fail=0;log=[]
+for pi,es in byp.items():
+    p=P[pi]; T=''.join(r.text for r in p.runs)
+    if T!=p.text: fail+=1; continue
+    spans=[m.span() for m in re.finditer(r'\S+',T)]
+    k0=min(k for k,(q,w) in tokpos.items() if q==pi)
+    # ordenar da direita para a esquerda
+    for e in sorted(es,key=lambda e:(e['a'],e['b']),reverse=True):
+        a=e['a']-k0;b=e['b']-k0
+        if a==b:  # inserção antes do token a
+            if a<len(spans): s=spans[a][0]; runs_edit(p,s,s,e['new']+' ')
+            else: s=spans[-1][1]; runs_edit(p,s,s,' '+e['new'])
+        else:
+            s=spans[a][0]; t=spans[b-1][1]
+            if e['new']=='':
+                # remover também o espaço seguinte
+                t2=spans[b][0] if b<len(spans) else t
+                if b>=len(spans) and a>0: s=spans[a-1][1]
+                runs_edit(p,s,t2,'')
+            else: runs_edit(p,s,t,e['new'])
+        log.append((pi,e['old'],e['new'],e.get('pag')))
+d.core_properties.author='Germano Coelho Ramos Rocha-Silva'
+d.save('ac_portado.docx')
+json.dump(log,open('log_aplicado.json','w'),ensure_ascii=False)
+print('aplicadas',len(log),'parágrafos com runs divergentes',fail)

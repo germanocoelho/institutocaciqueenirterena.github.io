@@ -1,0 +1,142 @@
+# Pedido E (2.7): diagnóstico por script, verificação em fonte primária e padronização ABNT
+# P/PE: (id, trecho antigo, trecho novo); F/FE: segmento inteiro novo
+P = [
+ # Allen 1964 não localizado: fica só a tese de 1968
+ ('p93', 'Allen (1964, 1968)', 'Allen (1968)'),
+ ('p154', 'William Lee Allen (1964, 1968)', 'William Lee Allen (1968)'),
+ ('p384', 'William Lee Allen (1964, 1968)', 'William Lee Allen (1968)'),
+ ('p392', 'Allen, 1964, 1968,', 'Allen, 1968,'),
+ ('p393', 'Allen (1964, 1968)', 'Allen (1968)'),
+ ('p395', 'Allen (1964, 1968)', 'Allen (1968)'),
+ ('p401', 'Allen (1964, 1968)', 'Allen (1968)'),
+ # Hélène Clastres, La terre sans mal (1975)
+ ('p173', 'aprofundado por Clastres (1975)', 'aprofundado por Hélène Clastres (1975)'),
+ # Estudos linguísticos confirmados
+ ('p293', 'Os linguistas Andréa Marques Rosa (UFMS), Rogério Vicente Ferreira (UFMS) e Caroline Pereira de Oliveira (UFMT) confirmaram raízes profundas com outras línguas Arawak do Chaco e um processo ativo de criação lexical que demonstra a vitalidade contemporânea da língua (Ferreira; Oliveira, 2022; Oliveira; Ferreira, 2020; Rosa, 2010).',
+  'Dissertações de mestrado sobre o Terena, como a de Andréa Marques Rosa, sobre a morfologia da língua, e a de Letícia Reis de Oliveira, sobre os empréstimos do português, documentam um processo ativo de formação de palavras e de incorporação lexical que demonstra a vitalidade contemporânea da língua (Rosa, 2010; Oliveira, 2015).'),
+ ('p1014', ' Francisco; Francisco (1997);', ''),
+ # INPI
+ ('p595', 'Manual de Indicações Geográficas do INPI (2021a)', 'Manual de Indicações Geográficas do INPI (2021)'),
+ ('p926', ', Lei n. 13.123/2015, Santilli (2009) e INPI (2021b).', ', Lei n. 13.123/2015 e Santilli (2009).'),
+ ('p562', 'Criado pela Lei n. 5.648/1970 e reestruturado pelo Decreto n. 8.854/2016,', 'Criado pela Lei n. 5.648/1970, com estrutura regimental hoje aprovada pelo Decreto n. 11.207/2022,'),
+ ('p562', 'Em 2020, o INPI publicou o Manual de Indicações Geográficas,', 'Em dezembro de 2020, o INPI instituiu o Manual de Indicações Geográficas, em vigor desde fevereiro de 2021,'),
+ # Santos-Granero 1994 (El poder del amor)
+ ('p111', '(Santos-Granero, 1991)', '(Santos-Granero, 1994)'),
+ ('p358', 'Santos-Granero (1991)', 'Santos-Granero (1994)'),
+ # Ellen MacArthur Foundation 2013
+ ('p516', 'Ellen MacArthur Foundation (2010)', 'Ellen MacArthur Foundation (2013)'),
+ ('t15_1_2_0', 'Ellen MacArthur Foundation (2010)', 'Ellen MacArthur Foundation (2013)'),
+ # DNUDPI
+ ('p433', 'por 143 votos a favor (entre eles o do Brasil)', 'por 144 votos a favor (entre eles o do Brasil), 4 contra e 11 abstenções'),
+ ('p434', 'promulgada pelo Decreto n. 5.051/2004, tornando-se direito positivo interno,', 'promulgada pelo Decreto n. 5.051/2004 (hoje consolidado no Decreto n. 10.088/2019), tornando-se direito positivo interno,'),
+ ('p434', 'O Supremo Tribunal Federal, em algumas de suas decisões sobre demarcação territorial, reconheceu a DNUDPI como “instrumento de hermenêutica” dos direitos constitucionais indígenas, sem, contudo, atribuir-lhe força normativa autônoma.',
+  'No julgamento do RE 1.017.365 (Tema 1.031), o voto do relator, Ministro Edson Fachin, mencionou a DNUDPI ao lado da Convenção 169 da OIT entre os compromissos internacionais assumidos pelo Estado brasileiro, sem, contudo, atribuir à Declaração força normativa autônoma.'),
+ ('p435', 'e o Tratado da OMPI de 2024 (que, por ter sido assinado pelo Brasil, cria obrigações que precisarão ser internalizadas).', 'e o Tratado da OMPI de 2024 (assinado pelo Brasil em 24 de maio de 2024, mas que ainda depende de aprovação pelo Congresso Nacional e de ratificação para gerar obrigações internas).'),
+ ('p435', 'Esta obra propõe, como recomendação política explícita ao Congresso Nacional e ao Poder Executivo, a ratificação formal da DNUDPI como tratado internacional de direitos humanos, nos termos do art. 5.º, § 3.º, da Constituição Federal, que exige aprovação por três quintos dos membros de cada Casa do Congresso em dois turnos de votação para que o tratado tenha equivalência de emenda constitucional.',
+  'Como declaração da Assembleia Geral, a DNUDPI não se sujeita a ratificação; o caminho para lhe dar força interna é legislativo. Esta obra propõe, como recomendação política explícita ao Congresso Nacional e ao Poder Executivo, uma lei que incorpore expressamente os direitos da Declaração ao ordenamento brasileiro, como fizeram a Bolívia, com a Lei n. 3.760, de 7 de novembro de 2007, que elevou os 46 artigos da DNUDPI a lei da República, e o Canadá, com o United Nations Declaration on the Rights of Indigenous Peoples Act, sancionado em 21 de junho de 2021.'),
+ # Cardoso de Oliveira (1996) = O índio e o mundo dos brancos, 4. ed. (ref. nova)
+ # Lei 13.123
+ ('p302', 'protegido pelos arts. 7.º e 9.º da Lei n. 13.123/2015, cujo acesso exige o cadastro prévio no SisGen', 'protegido pelos arts. 8.º e 9.º da Lei n. 13.123/2015, cujo acesso exige cadastro no SisGen (art. 12)'),
+ ('p310', 'Sob o prisma do art. 9.º da Lei n. 13.123/2015,', 'Sob o prisma do art. 10, III, da Lei n. 13.123/2015,'),
+ ('p310', 'sob pena das sanções administrativas dos arts. 26 a 30 da mesma lei.', 'sob pena das sanções administrativas previstas no art. 27 da mesma lei.'),
+ # CNS 726/2023
+ ('p1025', 'A Resolução n. 726/2023 do Conselho Nacional de Saúde (CNS) reafirmou esse arranjo ao recomendar expressamente que “o Ministério da Saúde',
+  'A Resolução n. 726/2023 do Conselho Nacional de Saúde (CNS), que publica as propostas aprovadas na 6ª Conferência Nacional de Saúde Indígena, reafirma esse arranjo ao incluir a de que “o Ministério da Saúde'),
+]
+PE = [
+ ('p93', 'Allen (1964, 1968)', 'Allen (1968)'),
+ ('p154', '(1964, 1968)', '(1968)'),
+ ('p384', 'William Lee Allen (1964, 1968)', 'William Lee Allen (1968)'),
+ ('p392', 'Allen, 1964, 1968,', 'Allen, 1968,'),
+ ('p393', 'Allen (1964, 1968)', 'Allen (1968)'),
+ ('p395', 'Allen (1964, 1968)', 'Allen (1968)'),
+ ('p401', 'Allen (1964, 1968)', 'Allen (1968)'),
+ ('p173', 'explored in depth by Clastres (1975)', 'explored in depth by Hélène Clastres (1975)'),
+ ('p293', 'The linguists Andréa Marques Rosa (UFMS), Rogério Vicente Ferreira (UFMS), and Caroline Pereira de Oliveira (UFMT) confirmed deep roots shared with other Arawak languages of the Chaco and an active process of lexical creation that demonstrates the language’s contemporary vitality (Ferreira; Oliveira, 2022; Oliveira; Ferreira, 2020; Rosa, 2010).',
+  'Master’s theses on Terena, such as Andréa Marques Rosa’s on the morphology of the language and Letícia Reis de Oliveira’s on loanwords from Portuguese, document an active process of word formation and lexical incorporation that demonstrates the language’s contemporary vitality (Rosa, 2010; Oliveira, 2015).'),
+ ('p1014', ' Francisco; Francisco (1997);', ''),
+ ('p595', 'Geographical Indications Manual (2021a)', 'Geographical Indications Manual (2021)'),
+ ('p926', ', Law No. 13,123/2015, Santilli (2009), and INPI (2021b).', ', Law No. 13,123/2015, and Santilli (2009).'),
+ ('p562', 'Created by Law No. 5,648/1970 and restructured by Decree No. 8,854/2016,', 'Created by Law No. 5,648/1970, with its current regimental structure approved by Decree No. 11,207/2022,'),
+ ('p111', '(Santos-Granero, 1991)', '(Santos-Granero, 1994)'),
+ ('p358', 'Santos-Granero (1991)', 'Santos-Granero (1994)'),
+ ('p516', 'Ellen MacArthur Foundation (2010)', 'Ellen MacArthur Foundation (2013)'),
+ ('t15_1_2_0', 'Ellen MacArthur Foundation (2010)', 'Ellen MacArthur Foundation (2013)'),
+ ('p433', 'by 143 votes in favor, Brazil’s among them,', 'by 144 votes in favor, Brazil’s among them, with 4 against and 11 abstentions,'),
+ ('p434', 'promulgated through Decree No. 5,051/2004, making it positive domestic law,', 'promulgated through Decree No. 5,051/2004 (now consolidated in Decree No. 10,088/2019), making it positive domestic law,'),
+ ('p302', 'protected by Articles 7 and 9 of Law No. 13,123/2015, access to which requires prior registration in SisGen', 'protected by Articles 8 and 9 of Law No. 13,123/2015, access to which requires registration in SisGen (Article 12)'),
+ ('p310', 'From the standpoint of Article 9 of Law No. 13,123/2015,', 'From the standpoint of Article 10, III, of Law No. 13,123/2015,'),
+ ('p310', 'subject to the administrative sanctions of Articles 26 to 30 of the same law.', 'subject to the administrative sanctions provided for in Article 27 of the same law.'),
+]
+F = {}
+FE = {}
+INS = []
+DEL = []
+TYPO = []
+
+P += [
+ ('p655', '“Cada Parte Contratante deve, na medida do possível e conforme o caso, respeitar, preservar', '“Cada Parte Contratante deve, na medida do possível e conforme o caso: [...] j) Em conformidade com sua legislação nacional, respeitar, preservar'),
+ ('p655', 'utilização sustentável da diversidade biológica.”', 'utilização sustentável da diversidade biológica [...]”.'),
+ ('p658', 'tradicionalmente ocupam.”', 'tradicionalmente ocupam [...]”.'),
+ ('p659', 'Art. 3, II: promoção dos saberes, práticas e tecnologias gerados e transmitidos pelas comunidades.', 'Anexo, art. 3.º, XV e XVII: entre os objetivos específicos da política estão reconhecer, proteger e promover os direitos dos povos e comunidades tradicionais sobre seus conhecimentos, práticas e usos tradicionais e valorizar práticas, saberes e tecnologias tradicionais.'),
+ ('p699', ', encerrado com a frase “Nunca mais um Brasil sem nós”. A leitura', '. O discurso foi encerrado com a frase “Nunca mais um Brasil sem nós”. A leitura'),
+ ('p896', ', com base na American Community Survey 2017-2021.', '. Os dados vêm da American Community Survey 2017-2021.'),
+ ('p935', 'Op. cit. O Art. 9.º define que qualquer produto que utilize, explore ou acesse conhecimento tradicional associado ao patrimônio genético está sujeito à repartição de benefícios.', 'O art. 9.º condiciona o acesso ao conhecimento tradicional associado de origem identificável ao consentimento prévio informado, e o art. 17 determina a repartição dos benefícios resultantes da exploração econômica de produto acabado ou de material reprodutivo oriundo desse acesso.'),
+]
+PE += [
+ ('p658', 'traditionally occupy.”', 'traditionally occupy [...].”'),
+ ('p659', 'Article 3, II: promotion of the knowledge, practices, and technologies generated and transmitted by the communities.', 'Annex, Article 3, XV and XVII: the policy’s specific objectives include recognizing, protecting, and promoting the rights of traditional peoples and communities over their traditional knowledge, practices, and uses, and valuing traditional practices, knowledge, and technologies.'),
+ ('p699', ', which ended with the phrase “Never again a Brazil without us.” The reading', '. The speech ended with the phrase “Never again a Brazil without us.” The reading'),
+ ('p896', ', based on the 2017-2021 American Community Survey.', '. The data come from the 2017-2021 American Community Survey.'),
+ ('p935', 'Op. cit. Article 9 provides that any product that uses, exploits, or accesses traditional knowledge associated with genetic heritage is subject to benefit-sharing.', 'Article 9 makes access to associated traditional knowledge of identifiable origin conditional on prior informed consent, and Article 17 requires the sharing of benefits arising from the economic exploitation of a finished product or reproductive material resulting from such access.'),
+ ('p1025', 'Resolution No. 726/2023 of the National Health Council (CNS) reaffirmed this arrangement by expressly recommending that “the Ministry', 'Resolution No. 726/2023 of the National Health Council (CNS), which publishes the proposals approved at the 6th National Conference on Indigenous Health, reaffirms this arrangement by including the proposal that “the Ministry'),
+ ('p562', 'In 2020, the INPI published the Geographical Indications Manual,', 'In December 2020, the INPI established the Geographical Indications Manual, in force since February 2021,'),
+ ('p434', 'The Federal Supreme Court, in some of its decisions on territorial demarcation, has recognized UNDRIP as an “instrument of hermeneutics” for Indigenous constitutional rights, without, however, giving it autonomous normative force.', 'In the judgment of RE 1,017,365 (Theme 1,031), the opinion of the rapporteur, Justice Edson Fachin, mentioned UNDRIP alongside ILO Convention No. 169 among the international commitments undertaken by the Brazilian State, without, however, giving the Declaration autonomous normative force.'),
+ ('p435', '(which, having been signed by Brazil, creates obligations that will need to be internalized).', '(signed by Brazil on May 24, 2024, but still pending approval by the National Congress and ratification before it creates domestic obligations).'),
+ ('p435', 'This work proposes, as an explicit policy recommendation to the National Congress and the Executive Branch, the formal ratification of UNDRIP as an international human rights treaty, under Article 5, § 3, of the Federal Constitution, which requires approval by three-fifths of the members of each House of Congress in two rounds of voting for a treaty to be equivalent to a constitutional amendment.', 'As a General Assembly declaration, UNDRIP is not subject to ratification; the way to give it domestic force is legislative. This work proposes, as an explicit policy recommendation to the National Congress and the Executive Branch, a law that expressly incorporates the rights of the Declaration into the Brazilian legal order, as Bolivia did with Law No. 3,760 of November 7, 2007, which raised the 46 articles of UNDRIP to the status of national law, and as Canada did with the United Nations Declaration on the Rights of Indigenous Peoples Act, which received royal assent on June 21, 2021.'),
+]
+FE['p1055'] = '**6.** CONSELHO NACIONAL DE SAÚDE (Brasil). Resolução n. 726, de 9 de novembro de 2023. Dispõe sobre as propostas e moções aprovadas na 6ª Conferência Nacional de Saúde Indígena. Diário Oficial da União: seção 1, Brasília, DF, p. 69, 17 jan. 2024. Item 10: “O Ministério da Saúde e a Secretaria Especial de Saúde Indígena devem criar, nos DSEI, uma coordenação para gestão das ações de fortalecimento da medicina tradicional.”'
+F['p1055'] = FE['p1055']
+FE['p1055'] = '**6.** NATIONAL HEALTH COUNCIL (Brazil). Resolution No. 726 of November 9, 2023. Provides for the proposals and motions approved at the 6th National Conference on Indigenous Health. Diário Oficial da União: section 1, Brasília, DF, p. 69, Jan. 17, 2024. Item 10: “The Ministry of Health and the Special Secretariat for Indigenous Health must create, within the DSEIs, a coordination unit to manage actions to strengthen traditional medicine.”'
+
+# Rodada 2: números, IG Andirá-Marau, Resolução INPI inexistente
+P += [
+ ('p258', 'dado que supera em mais de três vezes as estimativas disponíveis antes do Censo 2022.', 'mais de três vezes os 5.898 indígenas recenseados no município em 2010.'),
+ ('p296', 'A população autodeclarada Terena soma aproximadamente 44.600.', 'A população que se declarou Terena soma 44.667 pessoas no Brasil, das quais 42.492 no Mato Grosso do Sul.'),
+ ('p296', 'A cifra de 18.434 indígenas em Campo Grande supera em mais de três vezes as estimativas disponíveis antes do Censo 2022.', 'A cifra de 18.434 indígenas em Campo Grande é mais de três vezes a do Censo 2010 (5.898).'),
+ ('p588', 'o INPI concedeu à Federação das Organizações e Comunidades Indígenas Satéré-Mawé (FOCIMSAM) a Denominação de Origem', 'o INPI concedeu ao Consórcio de Produtores Sateré-Mawé (CPSM) a Denominação de Origem'),
+ ('p588', 'O processo durou mais de dez anos, iniciado em 2010, e enfrentou', 'O pedido, depositado em 20 de outubro de 2016, só foi concedido quatro anos depois, e enfrentou'),
+ ('p717', 'O problema é que os povos indígenas capturam menos de 3% do valor gerado por esse mercado. O restante vai', 'O problema é que não existe estimativa oficial da parcela desse valor que chega aos povos indígenas; o próprio Sebrae não a destaca. Boa parte vai'),
+ ('p753', 'epidemias devastadoras (varíola, sarampo, gripe) dizimaram 90% da população indígena pré-colonial em dois séculos. Indicadores: colapso demográfico, de cerca de 5 milhões de indígenas em 1500 a cerca de 300.000 em 1900 (IBGE/Funai, estimativa histórica).',
+  'epidemias devastadoras (varíola, sarampo, gripe) reduziram drasticamente a população indígena. Indicadores: colapso demográfico, de uma população estimada em milhões no início da colonização para algo entre 68.100 e 99.700 pessoas em 1957, segundo o cálculo de Darcy Ribeiro (Melatti, 2004).'),
+ ('p774', 'cerca de dezenove vezes a taxa nacional (CDC, 2007)', 'cerca de dezenove vezes a taxa nacional de 2004 (CDC, 2007)'),
+ ('p1019', 'A Organização Mundial da Saúde, em sua Estratégia sobre Medicina Tradicional 2014-2023, reconheceu que 80% da população mundial depende da medicina tradicional como primeiro recurso de cuidado, e que as plantas medicinais usadas por povos indígenas americanos são a fonte de aproximadamente 50% dos medicamentos modernos.',
+  'A Organização Mundial da Saúde estima que cerca de 80% da população mundial usa a medicina tradicional e que cerca de 40% dos produtos farmacêuticos aprovados derivam de substâncias naturais (OMS, 2022).'),
+ ('t27_3_4_0', 'Res. INPI 228/2019', 'Portaria INPI/PR n. 8/2022 (Manual de Marcas)'),
+]
+F['p1003'] = '**6.** INSTITUTO NACIONAL DA PROPRIEDADE INDUSTRIAL (Brasil). Portaria INPI/PR n. 8, de 17 de janeiro de 2022. Dispõe sobre a recepção e o processamento de pedidos e petições de marca e sobre o Manual de Marcas. Rio de Janeiro: INPI, 2022.'
+FE['p1003'] = '**6.** INSTITUTO NACIONAL DA PROPRIEDADE INDUSTRIAL (Brazil). INPI/PR Ordinance No. 8 of January 17, 2022. Provides for the receipt and processing of trademark applications and petitions and for the Trademark Manual. Rio de Janeiro: INPI, 2022.'
+PE += [
+ ('p258', 'a figure more than three times higher than the estimates available before the 2022 Census.', 'more than three times the 5,898 Indigenous people counted in the municipality in 2010.'),
+ ('p296', 'The self-identified Terena population totals approximately 44,600.', 'The population that declared itself Terena totals 44,667 people in Brazil, 42,492 of them in Mato Grosso do Sul.'),
+ ('p296', 'The figure of 18,434 Indigenous people in Campo Grande is more than three times higher than the estimates available before the 2022 Census.', 'The figure of 18,434 Indigenous people in Campo Grande is more than three times that of the 2010 Census (5,898).'),
+ ('p588', 'the INPI granted the Federation of Sateré-Mawé Indigenous Organizations and Communities (FOCIMSAM) the Designation of Origin', 'the INPI granted the Sateré-Mawé Producers’ Consortium (CPSM) the Designation of Origin'),
+ ('p588', 'The process took more than ten years, beginning in 2010, and faced', 'The application, filed on October 20, 2016, was granted only four years later, and faced'),
+ ('p717', 'The problem is that Indigenous peoples capture less than 3% of the value generated by this market. The rest goes', 'The problem is that there is no official estimate of the share of this value that reaches Indigenous peoples; Sebrae itself does not single it out. Much of it goes'),
+ ('p753', 'devastating epidemics (smallpox, measles, influenza) wiped out 90% of the pre-colonial Indigenous population in two centuries. Indicators: demographic collapse, from about 5 million Indigenous people in 1500 to about 300,000 in 1900 (IBGE/FUNAI, historical estimate).',
+  'devastating epidemics (smallpox, measles, influenza) drastically reduced the Indigenous population. Indicators: demographic collapse, from a population estimated in the millions at the beginning of colonization to between 68,100 and 99,700 people in 1957, according to Darcy Ribeiro’s calculation (Melatti, 2004).'),
+ ('p774', 'about nineteen times the national rate (CDC, 2007)', 'about nineteen times the 2004 national rate (CDC, 2007)'),
+ ('p1019', 'The World Health Organization, in its Traditional Medicine Strategy 2014-2023, recognized that 80% of the world’s population relies on traditional medicine as its first resort for care, and that the medicinal plants used by the Indigenous peoples of the Americas are the source of approximately 50% of modern medicines.',
+  'The World Health Organization estimates that about 80% of the world’s population uses traditional medicine and that about 40% of approved pharmaceutical products derive from natural substances (OMS, 2022).'),
+ ('t27_3_4_0', 'INPI Resolution No. 228/2019', 'INPI/PR Ordinance No. 8/2022 (Trademark Manual)'),
+]
+TYPO += [('Andira-Marau','Andirá-Marau'),('Andira- Marau','Andirá-Marau')]
+P += [('p1136','(Miranda, 2005)','(Miranda; Jordão, 2005)'), ('t29_15_2_0','MMA (2024)','Brasil (2024)')]
+PE += [('t29_15_2_0','MMA (2024)','Brazil (2024)')]
+SUSNIK79 = True
+
+for _i in ('p158','p161'):
+    P.append((_i,'Susnik (1979)','Susnik (1980)')); PE.append((_i,'Susnik (1979)','Susnik (1980)'))
+PE += [('p1136','(Miranda, 2005)','(Miranda; Jordão, 2005)')]
+TYPO += [('““','“')]
+P += [('p242','Meliã é o','Melià é o')]

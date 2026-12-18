@@ -1,0 +1,110 @@
+import re, copy, json
+from docx import Document
+from patch import rep
+
+d = Document('ac_estrutura.docx')
+from docx.oxml.ns import qn
+for t_el in d.element.body.iter(qn('w:t')):
+    if t_el.text and ('\xa0' in t_el.text or '\t' in t_el.text):
+        t_el.text = t_el.text.replace('\xa0', ' ')
+P = d.paragraphs
+log = []
+
+def todos_pars():
+    ps = list(d.paragraphs)
+    for t in d.tables:
+        vistos = set()
+        for r in t.rows:
+            for c in r.cells:
+                if id(c._tc) in vistos: continue
+                vistos.add(id(c._tc)); ps += c.paragraphs
+    return ps
+
+def achar(trecho):
+    for i, p in enumerate(P):
+        if trecho in p.text: return i
+    raise KeyError(trecho)
+
+def troca(trecho_busca, velho, novo, motivo):
+    i = achar(trecho_busca)
+    ok = rep(P[i], velho, novo)
+    if not ok: raise RuntimeError('não aplicado: ' + velho[:60])
+    log.append((motivo, velho, novo))
+
+def substitui_par(trecho_busca, novo, motivo):
+    i = achar(trecho_busca); p = P[i]
+    velho = p.text
+    runs = p.runs
+    runs[0].text = novo
+    for r in runs[1:]: r.text = ''
+    log.append((motivo, velho, novo))
+    return i
+
+# ------------------------------------------------ AgSUS (natureza jurídica e base legal)
+substitui_par('A criação da Agência de Saúde Indígena (AgSUS), pela Lei n. 14.701/2023',
+ 'A transformação da antiga Agência para o Desenvolvimento da Atenção Primária à Saúde (Adaps) na Agência Brasileira de Apoio à Gestão do SUS (AgSUS), pela Lei n. 14.621/2023, que alterou a Lei n. 13.958/2019, é o passo mais recente e, potencialmente, o mais transformador dessa linha do tempo.3 A AgSUS é um serviço social autônomo, pessoa jurídica de direito privado sem fins lucrativos, que atua mediante contrato de gestão com o Ministério da Saúde e tem, entre suas finalidades, a execução de ações de atenção à saúde indígena em caráter complementar (Decreto n. 11.790/2023). Sua criação reconhece, implicitamente, o que a pesquisa acadêmica vinha demonstrando há décadas: a saúde indígena exige capacidade de execução próxima dos territórios, articulada aos DSEIs e ao controle social exercido pelos CONDISIs.',
+ 'AgSUS: natureza jurídica e lei de criação')
+i = achar('2023-2026 e além. Modelo de atenção: AgSUS')
+resto = P[i].text[P[i].text.find('Indicadores a superar'):]
+substitui_par('2023-2026 e além. Modelo de atenção: AgSUS',
+ '2023-2026 e além. Modelo de atenção: SESAI e DSEIs na coordenação da política, com apoio operacional da AgSUS (Agência Brasileira de Apoio à Gestão do SUS), serviço social autônomo transformado pela Lei n. 14.621/2023. Marco institucional: Lei n. 13.958/2019, alterada pela Lei n. 14.621/2023, e Decreto n. 11.790/2023, que atribuem à AgSUS a execução complementar de ações de atenção à saúde indígena mediante contrato de gestão com o Ministério da Saúde. ' + resto,
+ 'AgSUS: natureza jurídica e lei de criação')
+troca('18.3 A AgSUS e o Novo Paradigma', 'Da Tutela à Autarquia', 'Da Tutela à Gestão Compartilhada', 'AgSUS não é autarquia')
+substitui_par('A Lei n. 14.701/2023, que criou a Agência de Saúde Indígena (AgSUS), vai além',
+ 'A transformação da Adaps em AgSUS pela Lei n. 14.621/2023 vai além de uma reorganização administrativa e representa uma mudança de paradigma, com o reconhecimento de que a saúde indígena exige capacidade de execução próxima dos territórios, a mesma proximidade que o modelo de franchising de PI propõe para a proteção dos saberes culturais. Guardadas as diferenças de natureza jurídica, a AgSUS cumpre na área da saúde uma função operacional análoga à que o Instituto Cacique Enir Terena exerce na área da propriedade intelectual: uma estrutura com personalidade jurídica própria, capacidade de execução e dever de prestar contas.3',
+ 'AgSUS: natureza jurídica e lei de criação')
+substitui_par('A AgSUS assume e reorganiza funções relacionadas à gestão da atenção à saúde indígena',
+ 'A AgSUS apoia e executa ações de atenção à saúde indígena com três características estruturais. Primeiro, como serviço social autônomo vinculado ao Ministério da Saúde por contrato de gestão, tem agilidade administrativa para contratar profissionais, adquirir insumos e executar obras, sem substituir a competência normativa e de coordenação da SESAI. Segundo, seu Conselho Deliberativo é o órgão superior de decisão, e sua atuação se articula ao controle social exercido pelos CONDISIs, de modo que os povos indígenas participam da política por essas instâncias. Terceiro, a integração de práticas de medicina tradicional ao sistema de saúde depende de ato normativo específico do Ministério da Saúde e da SESAI; à AgSUS cabe apoiar a implementação, de modo que práticas terapêuticas como o koixomuneti Terena, o curandeiro Xavante e o xamã Guarani só poderão ser articuladas institucionalmente na medida em que normas e protocolos forem formalizados pelas instâncias competentes.3',
+ 'AgSUS: competência normativa é da SESAI/MS')
+i = achar('A AgSUS, em sua arquitetura institucional, tem competência para celebrar convênios')
+cauda = P[i].text[P[i].text.find('com cadastro de membros'):]
+substitui_par('A AgSUS, em sua arquitetura institucional, tem competência para celebrar convênios',
+ 'A AgSUS, nos termos da Lei n. 13.958/2019 e do Decreto n. 11.790/2023, atua em caráter complementar e mediante contrato de gestão com o Ministério da Saúde, podendo firmar os contratos e as parcerias necessários à execução de suas finalidades; a definição de políticas, inclusive quanto ao reconhecimento de práticas tradicionais de saúde, cabe ao Ministério da Saúde e à SESAI, com participação dos CONDISIs.3 Essa divisão de papéis é o que a rede de franchising de PI precisa para sua dimensão de saúde. Uma parceria com o Instituto Cacique Enir Terena, e com cada unidade franqueada que se incorpore à rede, daria aos DSEIs e à AgSUS acesso a uma rede de governança comunitária já constituída, ' + cauda,
+ 'AgSUS: competência (contradição interna corrigida)')
+troca('Criar a função de Agente de Propriedade Intelectual e Saúde Indígena', 'Lei n. 14.701/2023 (AgSUS), art. sobre agentes comunitários; LPI art. 147 (regulamento de uso)', 'Lei n. 8.080/1990, arts. 19-A a 19-H (Subsistema de Atenção à Saúde Indígena, incluídos pela Lei n. 9.836/1999); Lei n. 9.279/1996, art. 147 (regulamento de utilização)', 'base legal inexistente')
+troca('Criar a função de Agente de Propriedade Intelectual e Saúde Indígena', '25- 35%', '25 a 35%', 'forma')
+troca('cláusula de destinação mínima de 15% dos royalties', 'Lei n. 13.123/2015, art. 17 (repartição de beneficios); Lei n. 14.701/2023, art. sobre financiamento comunitário', 'Lei n. 13.123/2015, art. 17 (repartição de benefícios)', 'base legal inexistente')
+troca('cláusula de destinação mínima de 15% dos royalties', '20-30%', '20 a 30%', 'forma')
+troca('Criar um instrumento específico, o Protocolo de Medicina Tradicional Indígena', 'que a comunidade registra junto à AgSUS (para reconhecimento como prática de saúde)', 'que a comunidade apresenta à SESAI, por meio do DSEI (para reconhecimento como prática de saúde)', 'competência da SESAI')
+troca('Criar um instrumento específico, o Protocolo de Medicina Tradicional Indígena', 'Lei n. 14.701/2023;', 'Lei n. 8.080/1990, arts. 19-A a 19-H;', 'base legal inexistente')
+troca('Incorporar, ao modelo de franchising social indígena descrito', 'Lei n. 14.701/2023;', 'Lei n. 8.080/1990, arts. 19-A a 19-H;', 'base legal inexistente')
+substitui_par('3. Brasil. Lei n. 14.701, de 20 out. 2023',
+ '3. Brasil. Lei n. 13.958, de 18 de dezembro de 2019, com a redação dada pela Lei n. 14.621, de 14 de julho de 2023, e Decreto n. 11.790, de 20 de novembro de 2023. Dispõem sobre a Agência Brasileira de Apoio à Gestão do SUS (AgSUS), serviço social autônomo que atua mediante contrato de gestão com o Ministério da Saúde, inclusive na atenção à saúde indígena.',
+ 'nota: lei errada (a Lei n. 14.701/2023 trata de terras indígenas)')
+i = substitui_par('BRASIL. Lei n. 14.701, de 20 de outubro de 2023. Institui a Agência de Saúde Indígena',
+ 'BRASIL. Lei n. 14.621, de 14 de julho de 2023. Institui a Estratégia Nacional de Formação de Especialistas para a Saúde no âmbito do Programa Mais Médicos e transforma a Agência para o Desenvolvimento da Atenção Primária à Saúde (Adaps) em Agência Brasileira de Apoio à Gestão do SUS (AgSUS). Diário Oficial da União, Brasília, DF, 14 jul. 2023. Edição extra.',
+ 'referência: lei errada')
+for txt in ['BRASIL. Decreto n. 11.790, de 20 de novembro de 2023. Dispõe sobre a Agência Brasileira de Apoio à Gestão do SUS (AgSUS). Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/decreto/d11790.htm. Acesso em: 15 dez. 2026.',
+            'BRASIL. Lei n. 13.958, de 18 de dezembro de 2019. Institui o Programa Médicos pelo Brasil e autoriza o Poder Executivo federal a instituir serviço social autônomo denominado Agência Brasileira de Apoio à Gestão do SUS (AgSUS), com a redação dada pela Lei n. 14.621/2023. Disponível em: https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13958.htm. Acesso em: 15 dez. 2026.']:
+    np_ = copy.deepcopy(P[i]._p); P[i]._p.addnext(np_)
+    from docx.text.paragraph import Paragraph
+    q = Paragraph(np_, P[i]._parent); q.runs[0].text = txt
+    for r in q.runs[1:]: r.text = ''
+    log.append(('referência acrescentada', '', txt))
+P = d.paragraphs
+
+# ------------------------------------------------ Tratado da OMPI (GRATK)
+troca('O contexto em que este livro é publicado', 'aprovado em maio de 2024 por consenso de 176 países, constitui o primeiro instrumento vinculante especificamente dedicado à interface entre propriedade intelectual e conhecimentos tradicionais de povos indígenas e comunidades locais.',
+      'adotado em maio de 2024 por consenso dos Estados-membros da OMPI e assinado pelo Brasil, é o primeiro tratado da organização dedicado à interface entre propriedade intelectual, recursos genéticos e conhecimentos tradicionais associados de povos indígenas e comunidades locais; entrará em vigor três meses após a 15ª ratificação ou adesão.', 'GRATK: número de países e vigência')
+troca('O contexto em que este livro é publicado', 'o Decreto Federal n. 12.044, de 5 de junho de 2024, em seu artigo V, que nos assegura o respeito aos direitos dos povos indígenas e de comunidades tradicionais à autodeterminação e ao uso e à gestão de seus territórios, e seu artigo VII, que protege a repartição justa dos benefícios do acesso genético e aos conhecimentos tradicionais a ele associados, e por último ao artigo VIII, que dispõe incentivo à inserção de mulheres e jovens na Bioeconomia.',
+      'o Decreto Federal n. 12.044, de 5 de junho de 2024, assegura o respeito aos direitos dos povos indígenas e de comunidades tradicionais à autodeterminação e ao uso e à gestão de seus territórios (inciso V), protege a repartição justa dos benefícios do acesso ao patrimônio genético e aos conhecimentos tradicionais a ele associados (inciso VII) e incentiva a inserção de mulheres e jovens na bioeconomia (inciso VIII).', 'sintaxe e técnica legislativa (incisos)')
+troca('Nota introdução: O Decreto Federal n. 12.044', 'aprovado em maio de 2024 por consenso de 176 países, constitui o primeiro instrumento internacional vinculante especificamente dedicado à interface entre PI e conhecimentos tradicionais.',
+      'adotado em maio de 2024 por consenso dos Estados-membros da OMPI, é o primeiro tratado da organização dedicado à interface entre PI, recursos genéticos e conhecimentos tradicionais associados.', 'GRATK')
+troca('Em 24 de maio de 2024, na sede da Organização Mundial', 'por consenso de 176 países-membros,', 'por consenso dos Estados-membros,', 'GRATK')
+troca('Em 24 de maio de 2024, na sede da Organização Mundial', 'o Tratado é o primeiro instrumento jurídico multilateral a estabelecer, de forma vinculante, a obrigação de divulgação', 'o Tratado é o primeiro instrumento multilateral a prever, para as partes que o ratificarem, a obrigação de divulgação', 'GRATK')
+troca('Em 24 de maio de 2024, na sede da Organização Mundial', 'Qualquer requerente que deposite uma patente baseada em recurso genético ou conhecimento tradicional indígena sem declarar essa origem terá o pedido invalidado. Foi a primeira vez que o sistema de patentes se viu obrigado a reconhecer que seu acervo de proteção tem uma dívida com os povos originários.',
+      'Nos países que o ratificarem, quem depositar pedido de patente cuja invenção se baseie em recurso genético ou em conhecimento tradicional associado deverá declarar sua origem ou fonte; a omissão sujeita o requerente a medidas apropriadas e proporcionais, mas, salvo fraude, não basta para revogar ou invalidar a patente (arts. 3 e 5). Foi a primeira vez que o sistema multilateral de patentes reconheceu, em texto de tratado, que seu acervo de proteção tem uma dívida com os povos originários.', 'GRATK: sanção (art. 5)')
+troca('O Tratado da OMPI sobre Propriedade Intelectual, Recursos Genéticos e Conhecimentos Tradicionais Associados, adotado em Genebra em maio de 2024 por 176',
+      'adotado em Genebra em maio de 2024 por 176 países-membros e presidido pelo Embaixador Brasileiro Guilherme de Aguiar Patriota, estabelece obrigações de divulgação de origem para invenções baseadas em conhecimentos tradicionais,',
+      'adotado em Genebra em maio de 2024, em Conferência Diplomática presidida pelo embaixador brasileiro Guilherme de Aguiar Patriota, prevê a obrigação de divulgar a origem de recursos genéticos e de conhecimentos tradicionais associados em pedidos de patente,', 'GRATK')
+troca('ORGANIZAÇÃO MUNDIAL DA PROPRIEDADE INTELECTUAL (OMPI). Tratado sobre Propriedade Intelectual', ' Adotado por consenso por 176 países-membros.', '', 'GRATK: dado sem fonte')
+for p in d.paragraphs:
+    if 'Adotado em Genebra, 13-24 de maio de 2024' in p.text:
+        rep(p, 'Adotado em Genebra, 13-24 de maio de 2024', 'Adotado em Genebra em 24 de maio de 2024'); log.append(('GRATK: data de adoção', '13-24 de maio', '24 de maio'))
+for p in todos_pars():
+    if 'aprovado por 176 países' in p.text:
+        rep(p, 'aprovado por 176 países', 'adotado por consenso dos Estados-membros'); log.append(('GRATK', '176 países', 'consenso'))
+
+json.dump(log, open('log_auditoria_fatos.json', 'w'), ensure_ascii=False, indent=1)
+d.save('ac_auditado1.docx')
+print(len(log), 'correções de conteúdo')

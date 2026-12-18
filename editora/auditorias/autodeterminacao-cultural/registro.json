@@ -1,0 +1,1165 @@
+{
+ "obra": {
+  "titulo": "Autodeterminação Cultural: Bioeconomia e Indicação Geográfica Indígena e seus Impactos na Língua, Saúde e Educação. Fundamentos Históricos e Jurídicos da Cerâmica Terena e da Ancestralidade Arawak",
+  "titulo_en": "Cultural Self-Determination",
+  "autores": [
+   "Germano Coelho Ramos Rocha-Silva",
+   "Cristina Ramos da Silva Ribeiro",
+   "Maria Auxiliadora Bezerra",
+   "Lisio Lili",
+   "Oswaldo Ribeiro da Silva",
+   "Delso Silva Neves",
+   "Alexandre Meira de Vasconcelos",
+   "Guilherme Maier de Barros"
+  ],
+  "edicao": "1ª edição, versão 1.0 (português e inglês)",
+  "editora": "Editora Cacique Enir Terena (Instituto Cacique Enir Terena)"
+ },
+ "registro": {
+  "emitido_em": "17/12/2026",
+  "periodo": "14 a 16/12/2026",
+  "responsavel_tecnico": "Germano Coelho Ramos Rocha-Silva",
+  "relatorio_oficial": "relatorio-circunstanciado-auditorias-autodeterminacao-cultural.pdf"
+ },
+ "totais": {
+  "substituicoes_pt": 679,
+  "inclusoes_pt": 226,
+  "exclusoes_pt": 207,
+  "apontamentos_auditoria_traducao": 202,
+  "referencias_verificadas_2_7": 208,
+  "atos_normativos_verificados": 22,
+  "dados_numericos_verificados": 44,
+  "segmentos_traduzidos": 2100,
+  "paragrafos_por_edicao": 1786
+ },
+ "ferramentas": [
+  {
+   "id": "assistente",
+   "nome": "Claude (Anthropic), assistente de inteligência artificial",
+   "o_que": "Executou as operações técnicas das auditorias sob direção do responsável técnico: leitura integral do manuscrito, identificação de erros de fato, de forma e de referência, redação das correções, tradução para o inglês americano, verificação em fontes, elaboração dos scripts e dos relatórios de cada rodada.",
+   "como": "Sessão de trabalho em ambiente Linux isolado, com acesso aos arquivos do livro, terminal, navegador e busca na web. Cada correção foi registrada como par trecho antigo e trecho novo, identificado pelo número do parágrafo (p) ou da célula de tabela (t). Nenhuma alteração foi publicada sem pedido expresso do responsável técnico."
+  },
+  {
+   "id": "verificadores",
+   "nome": "Verificadores independentes",
+   "o_que": "Auditoria da tradução (rodada 2.2, seis lotes), verificação das 208 referências (rodada 2.7, quatro lotes), verificação das pendências (rodada 2.8, três lotes) e auditoria independente final (rodada 2.8).",
+   "como": "Instâncias separadas do mesmo assistente, iniciadas sem acesso ao histórico do trabalho. Cada uma recebeu instruções escritas e apenas o material do seu lote e devolveu um arquivo JSONL com um apontamento por linha (trecho, problema, correção proposta, fonte). Os resultados foram conferidos antes de serem aplicados; os arquivos de entrada e de saída estão guardados neste registro."
+  },
+  {
+   "id": "busca",
+   "nome": "Busca e leitura de páginas na web",
+   "o_que": "Verificação em fonte primária de leis, decretos, registros do INPI, dados do IBGE, documentos da ONU e da OMPI, artigos e livros citados.",
+   "como": "Consultas a Planalto, Diário Oficial da União, Câmara e Senado; Revista da Propriedade Industrial e fichas técnicas do INPI; publicações do IBGE; sites da ONU, OMPI e FAO; DOI e Crossref; sites de periódicos, editoras, repositórios universitários e catálogos de bibliotecas. A fonte consultada de cada item consta nos arquivos de verificação."
+  },
+  {
+   "id": "motor",
+   "nome": "Motor editorial da Editora Cacique Enir Terena (motor_ebook.js)",
+   "o_que": "Montagem do livro (capa, elementos pré-textuais, ficha catalográfica, sumário, índice), aplicação das normas ABNT, geração do EPUB 3 e do PDF, etapa de tradução e auditoria automática de cada geração.",
+   "como": "Executado no navegador a partir do manuscrito Word corrigido e do projeto (.json). A auditoria automática do motor gera o relatório de conformidade e o relatório de pendências guardados neste registro."
+  },
+  {
+   "id": "navegador",
+   "nome": "Playwright com Google Chrome sem interface",
+   "o_que": "Execução automatizada do motor e geração dos PDFs.",
+   "como": "Scripts em Python abrem o motor num servidor local (http.server, porta 8765), enviam o manuscrito e o projeto, entregam à etapa de tradução os segmentos já traduzidos e salvam EPUB, PDF e relatórios. A geração roda duas vezes para fixar as páginas do sumário."
+  },
+  {
+   "id": "python",
+   "nome": "Python 3 e python-docx",
+   "o_que": "Aplicação das correções ao manuscrito Word e verificações automáticas.",
+   "como": "Os scripts localizam cada parágrafo pelo identificador, trocam apenas o trecho indicado e preservam estilos, itálicos, negritos e notas. O manuscrito original nunca é sobrescrito: cada rodada gera nova versão numerada."
+  },
+  {
+   "id": "pymupdf",
+   "nome": "PyMuPDF",
+   "o_que": "Leitura dos PDFs gerados, conferência das páginas do sumário e do leitor online, mapa dos links internos e limpeza de metadados.",
+   "como": "Scripts comparam o texto de cada página do PDF com o leitor online e com o sumário e corrigem os números de página quando a paginação muda."
+  },
+  {
+   "id": "poppler",
+   "nome": "Poppler (pdftotext e pdftoppm)",
+   "o_que": "Extração de texto e imagens de páginas para inspeção visual.",
+   "como": "Páginas com tabelas, capa, ficha e créditos foram convertidas em imagem e examinadas uma a uma depois de cada geração."
+  },
+  {
+   "id": "pandoc",
+   "nome": "Pandoc",
+   "o_que": "Comparação textual entre versões.",
+   "como": "Conversão dos manuscritos em texto simples e comparação linha a linha (por exemplo, versão 2.8 em inglês contra a 1ª edição em inglês)."
+  },
+  {
+   "id": "git",
+   "nome": "Git e GitHub Pages",
+   "o_que": "Versionamento e publicação no site do ICET.",
+   "como": "Cada versão do livro corresponde a um registro (commit) com data, hora e descrição, listado em cada rodada abaixo."
+  },
+  {
+   "id": "acervo",
+   "nome": "Acervo cifrado da Editora",
+   "o_que": "Guarda dos manuscritos, projetos e memória de tradução de cada versão.",
+   "como": "Arquivos cifrados com AES-GCM no próprio site; acesso pela senha do ADM."
+  }
+ ],
+ "rodadas": [
+  {
+   "id": "1",
+   "titulo": "Auditoria completa do livro (versões 1.2 e 2.0)",
+   "data": "14 e 15/12/2026",
+   "commits": [
+    "005bdd5 (15/12/2026 00:24)",
+    "d60b417 (15/12/2026 00:28)",
+    "58900ba (15/12/2026 00:42)",
+    "b11eb5b (15/12/2026 01:13)"
+   ],
+   "objetivo": "Tornar o motor editorial a fonte da versão atual do livro e auditar o manuscrito completo, inclusive o Capítulo 23 e o novo autor.",
+   "metodo": [
+    "Alinhamento do manuscrito Word com o PDF de referência, parágrafo a parágrafo, e aplicação das diferenças aprovadas.",
+    "Auditoria de fatos: cada afirmação jurídica e institucional sensível conferida na fonte (natureza jurídica da AgSUS, bases legais, Tratado da OMPI de 2024).",
+    "Conferência de estrutura (capítulos, seções, numeração progressiva, tabelas) e de forma (pontuação, aspas, travessões)."
+   ],
+   "ferramentas": [
+    "assistente",
+    "busca",
+    "python",
+    "poppler",
+    "motor",
+    "git",
+    "acervo"
+   ],
+   "resultado": [
+    "28 correções de fato registradas com motivo, texto antigo e texto novo, entre elas a natureza jurídica da AgSUS (serviço social autônomo, Lei 14.621/2023) e a correção de leis citadas de forma errada.",
+    "Processo da marca OREKA corrigido no manuscrito.",
+    "Versão 2.0 montada no motor com o Capítulo 23 e Guilherme Maier de Barros como autor."
+   ]
+  },
+  {
+   "id": "2.1",
+   "titulo": "Tradução para o inglês americano e correções do original",
+   "data": "15/12/2026",
+   "commits": [
+    "b24d6ab (15/12/2026 15:42)",
+    "f291798 (15/12/2026 15:59)"
+   ],
+   "objetivo": "Traduzir a obra para o inglês americano e corrigir no original os erros encontrados durante a tradução.",
+   "metodo": [
+    "Tradução segmento a segmento (2.100 segmentos), com glossário de termos, mapa de siglas e nomes de órgãos, citações em inglês e palavras Terena no original.",
+    "Verificação automática da tradução: números divergentes, travessões, resíduos de português, ortografia britânica, marcação, parênteses e aspas.",
+    "Registro das correções do original feitas na tradução, com justificativa."
+   ],
+   "ferramentas": [
+    "assistente",
+    "python",
+    "navegador",
+    "motor",
+    "git"
+   ],
+   "resultado": [
+    "79 correções aplicadas também à edição em português.",
+    "Edição em inglês publicada no leitor online e no acervo."
+   ]
+  },
+  {
+   "id": "2.2",
+   "titulo": "Auditoria independente da tradução",
+   "data": "15/12/2026",
+   "commits": [
+    "7b890f2 (15/12/2026 20:43)",
+    "3d698a5 (15/12/2026 21:02)"
+   ],
+   "objetivo": "Submeter a tradução a auditores que não participaram dela.",
+   "metodo": [
+    "Texto dividido em seis lotes com o original e a tradução lado a lado.",
+    "Cada lote examinado por um verificador independente, com instruções, glossário e lista de correções intencionais.",
+    "Apontamentos classificados por gravidade (alta, média, baixa) e tipo (sentido, omissão, acréscimo, número, termo, idiomático, consistência, marcação, citação)."
+   ],
+   "ferramentas": [
+    "verificadores",
+    "assistente",
+    "python",
+    "motor",
+    "git"
+   ],
+   "resultado": [
+    "202 apontamentos: 9 de gravidade alta, 65 média e 128 baixa.",
+    "37 erros de fato e de remissão do original corrigidos também em português.",
+    "Memória de tradução completa guardada no acervo."
+   ]
+  },
+  {
+   "id": "2.3",
+   "titulo": "Verificação em fonte primária",
+   "data": "15/12/2026",
+   "commits": [
+    "82f6f0d (15/12/2026 21:25)"
+   ],
+   "objetivo": "Conferir na fonte original os dados de fato apontados na 2.2 e as pendências deixadas aos autores.",
+   "metodo": [
+    "Cada item conferido em Diário Oficial e Planalto, RPI e fichas do INPI, IBGE, ONU, OMPI, legislação estrangeira oficial e nas obras citadas."
+   ],
+   "ferramentas": [
+    "busca",
+    "assistente",
+    "python",
+    "motor",
+    "pymupdf",
+    "git"
+   ],
+   "resultado": [
+    "64 correções.",
+    "Uma correção da auditoria que estava errada foi desfeita.",
+    "Português com 407 páginas e inglês com 410."
+   ]
+  },
+  {
+   "id": "2.4",
+   "titulo": "Pendências resolvidas em fonte primária",
+   "data": "15/12/2026",
+   "commits": [
+    "4c61c4e (15/12/2026 21:56)"
+   ],
+   "objetivo": "Resolver as dez pendências da 2.3: o que se confirmou ficou; o que não se confirmou saiu e foi substituído por dado equivalente com fonte conferida.",
+   "metodo": [
+    "Verificação item a item; Tabela 18.1 refeita linha por linha; datação Nazaratequi uniformizada (Eriksen, 2011)."
+   ],
+   "ferramentas": [
+    "busca",
+    "assistente",
+    "python",
+    "motor",
+    "pymupdf",
+    "git"
+   ],
+   "resultado": [
+    "84 substituições, 13 referências incluídas e 4 excluídas.",
+    "Capítulo 18 e Tabela 18.1 refeitos com fontes conferidas.",
+    "Português com 411 páginas e inglês com 416."
+   ]
+  },
+  {
+   "id": "2.5",
+   "titulo": "Segunda verificação em fonte primária",
+   "data": "15/12/2026",
+   "commits": [
+    "3ee8415 (15/12/2026 22:14)"
+   ],
+   "objetivo": "Fechar as seis referências que ficaram em aberto na 2.4.",
+   "metodo": [
+    "Mesma regra: confirmada fica; não confirmada sai e é substituída por fonte localizada e conferida."
+   ],
+   "ferramentas": [
+    "busca",
+    "assistente",
+    "python",
+    "motor",
+    "git"
+   ],
+   "resultado": [
+    "30 substituições, 5 inclusões e 4 exclusões de referências.",
+    "Português com 410 páginas e inglês com 415."
+   ]
+  },
+  {
+   "id": "2.6",
+   "titulo": "Verificação da bibliografia",
+   "data": "15/12/2026",
+   "commits": [
+    "7868a65 (15/12/2026 22:38)"
+   ],
+   "objetivo": "Verificar a existência e os dados de cada obra citada.",
+   "metodo": [
+    "Referências inexistentes substituídas; dados corrigidos nas obras que existem; afirmações sem fonte retiradas."
+   ],
+   "ferramentas": [
+    "busca",
+    "assistente",
+    "python",
+    "motor",
+    "git"
+   ],
+   "resultado": [
+    "111 substituições, 9 inclusões e 16 exclusões.",
+    "Português com 409 páginas e inglês com 415."
+   ]
+  },
+  {
+   "id": "2.7",
+   "titulo": "Referências e notas em ABNT; dados verificados",
+   "data": "15/12/2026",
+   "commits": [
+    "46d548a (15/12/2026 23:17)"
+   ],
+   "objetivo": "Verificar em fonte primária todas as referências, legislação, números e citações diretas, e padronizar a ABNT.",
+   "metodo": [
+    "Cruzamento das 461 citações autor-data com as referências, nos dois sentidos.",
+    "208 referências em quatro lotes, cada lote com um verificador independente (DOI, Crossref, periódicos, editoras, bibliotecas; Planalto, Câmara e Senado).",
+    "22 atos normativos conferidos na publicação oficial; 44 dados numéricos conferidos.",
+    "Lista de referências na NBR 6023:2018 e citações na NBR 10520:2023; 71 notas em estilo Chicago convertidas para ABNT."
+   ],
+   "ferramentas": [
+    "verificadores",
+    "busca",
+    "assistente",
+    "python",
+    "motor",
+    "git"
+   ],
+   "resultado": [
+    "122 substituições, 203 referências regeneradas e 180 excluídas (lista refeita e ordenada)."
+   ]
+  },
+  {
+   "id": "2.8",
+   "titulo": "Fontes confirmadas ou substituídas; auditoria independente final",
+   "data": "15 e 16/12/2026",
+   "commits": [
+    "7bc6248 (16/12/2026 00:17)"
+   ],
+   "objetivo": "Trocar toda referência não confirmada por fonte confirmada, do mesmo assunto e de qualidade igual ou superior, ajustando a frase ao que a nova fonte diz.",
+   "metodo": [
+    "Pendências da 2.7 divididas em três lotes, cada um com verificador independente: confirmada, corrigida ou substituída.",
+    "Auditoria independente final dos 32 parágrafos reescritos nas rodadas 2.7 e 2.8.",
+    "Destaque dos títulos nas referências (NBR 6023) e quebra opcional em URLs longas."
+   ],
+   "ferramentas": [
+    "verificadores",
+    "busca",
+    "assistente",
+    "python",
+    "motor",
+    "pymupdf",
+    "git"
+   ],
+   "resultado": [
+    "148 substituições (121 + 10 nas pendências e 17 da auditoria independente) e 4 inclusões retiradas.",
+    "Auditoria independente: 17 parágrafos corretos; nos outros 15, os 18 problemas apontados foram corrigidos.",
+    "Limite declarado: três pontos conferidos só por fonte secundária (capítulo de Pareci em Grupioni, 2006; ano e ISBN do fascículo CHIRAPAQ, 2019; página final de Altenfelder Silva, 1949), mantidos porque nenhuma fonte os contradiz."
+   ]
+  },
+  {
+   "id": "1ed",
+   "titulo": "Publicação como 1ª edição",
+   "data": "16/12/2026",
+   "commits": [
+    "6b2a198 (16/12/2026 00:27)"
+   ],
+   "objetivo": "Retirar toda menção a segunda edição, por decisão do responsável (não houve lançamento, venda nem depósito legal anterior).",
+   "metodo": [
+    "Exclusão da nota à segunda edição e das menções a ela; ficha com \"1. ed.\" e \"ISBN em registro\"; motor sem aplicação automática do ISBN anterior.",
+    "Comparação do texto em inglês da 2.8 com o da 1ª edição: só mudou a edição."
+   ],
+   "ferramentas": [
+    "assistente",
+    "python",
+    "motor",
+    "navegador",
+    "pandoc",
+    "git",
+    "acervo"
+   ],
+   "resultado": [
+    "4 substituições e 3 exclusões.",
+    "Português com 417 páginas e inglês com 423; as duas edições têm 1.786 parágrafos."
+   ]
+  }
+ ],
+ "pendencias": [
+  {
+   "item": "ISBN definitivo",
+   "situacao": "A ficha traz \"ISBN em registro\". Inserir o número quando a CBL o emitir e regerar as duas edições."
+  },
+  {
+   "item": "Ficha catalográfica",
+   "situacao": "Falta o(a) bibliotecário(a) responsável com registro no CRB (Lei 4.084/1962) e a notação de autor (Cutter-Sanborn ou PHA). Pela AACR2, com oito autores, a entrada principal é pelo título."
+  },
+  {
+   "item": "Citações apontadas pelo verificador automático do motor",
+   "situacao": "O motor apontou seis citações sem referência correspondente. Três foram examinadas em 17/12/2026 e são falsos alarmes: (UFRJ, 2019) e (Universidade de Brasília, 2022) indicam instituição e ano de uma tese e de uma dissertação citadas pelo título, e \"Reconstrução e Desenvolvimento (2018)\" é o nome do banco no estudo FAO e BERD, que está nas referências. Ainda não conferidas: (Time, 2022) e (CDB, 1992)."
+  },
+  {
+   "item": "Nota de rodapé",
+   "situacao": "Uma chamada de nota sem item correspondente, no capítulo \"Entre o Chaco e o Pantanal\" (\"...cada uma com sua pintura corporal própria.20\"). Conferir a numeração."
+  },
+  {
+   "item": "Tabelas sem fonte",
+   "situacao": "Doze tabelas sem a linha \"Fonte:\" abaixo (normas de apresentação tabular do IBGE). Quando a tabela é dos autores, informar \"Fonte: elaboração dos autores\"."
+  },
+  {
+   "item": "Índice remissivo",
+   "situacao": "77 termos foram selecionados automaticamente pelo motor e precisam de revisão humana (NBR 6034)."
+  },
+  {
+   "item": "Edição em inglês",
+   "situacao": "O relatório da tradução registra 43 segmentos com apontamento automático (em geral marcação de formatação) e 1 segmento que permaneceu em português, para conferência."
+  },
+  {
+   "item": "Auditoria técnica final da tradução",
+   "situacao": "Por decisão do responsável, a tradução não passa por revisor nativo e fecha com auditoria técnica final por auditor ou tradutor técnico qualificado."
+  }
+ ],
+ "arquivos": [
+  {
+   "rodada": "1",
+   "arquivo": "arquivos/e1-auditoria-fatos.py.txt",
+   "origem": "~/livro/port/auditoria.py",
+   "descricao": "Script da auditoria de fatos do manuscrito: localiza cada trecho, aplica a troca e registra motivo, texto antigo e texto novo.",
+   "tipo": "script",
+   "bytes": 14773,
+   "sha256": "7c392e145065347659584b4fe07e30e21833d7d8d2c5efc58f4360e6ce968ee4"
+  },
+  {
+   "rodada": "1",
+   "arquivo": "arquivos/e1-log-auditoria-fatos.json",
+   "origem": "~/livro/port/log_auditoria_fatos.json",
+   "descricao": "Registro integral das 28 correções de fato da auditoria completa (motivo, texto antigo, texto novo): natureza jurídica da AgSUS, bases legais inexistentes, Tratado da OMPI (GRATK) e outros.",
+   "tipo": "registro",
+   "bytes": 15577,
+   "sha256": "ef01b7b1116f1bf9b0c1749349c3fa0828c219d1d3ea3ad7d9fd59f85c0c9549"
+  },
+  {
+   "rodada": "1",
+   "arquivo": "arquivos/e1-estrutura.py.txt",
+   "origem": "~/livro/port/estrutura.py",
+   "descricao": "Script de conferência e correção da estrutura (capítulos, seções, numeração progressiva, tabelas).",
+   "tipo": "script",
+   "bytes": 25447,
+   "sha256": "1d9cf98a8960fe2bc3f4520cb23a67fc391e64cdcde662df30262b424f8953cf"
+  },
+  {
+   "rodada": "1",
+   "arquivo": "arquivos/e1-forma.py.txt",
+   "origem": "~/livro/port/forma.py",
+   "descricao": "Script de normalização de forma (pontuação, espaços, aspas, travessões).",
+   "tipo": "script",
+   "bytes": 4358,
+   "sha256": "89050f6e14eef65bd5b3f80db2bc0282ab2f0e18100affb152778ff7b931eb20"
+  },
+  {
+   "rodada": "1",
+   "arquivo": "arquivos/e1-alinhamento.py.txt",
+   "origem": "~/livro/port/align.py",
+   "descricao": "Script de alinhamento do manuscrito Word com o PDF de referência, parágrafo a parágrafo.",
+   "tipo": "script",
+   "bytes": 1018,
+   "sha256": "74e1fe228e85bf42f62dc3cc230c1e938deea0c4b98b59697783d7c2acb15742"
+  },
+  {
+   "rodada": "1",
+   "arquivo": "arquivos/e1-aplicar.py.txt",
+   "origem": "~/livro/port/apply.py",
+   "descricao": "Script que aplica ao manuscrito as diferenças aprovadas no alinhamento.",
+   "tipo": "script",
+   "bytes": 2142,
+   "sha256": "9821b190b179d721e15a2f2c688d89b2b0507f73c571d1de27e49073d09e7b84"
+  },
+  {
+   "rodada": "1",
+   "arquivo": "arquivos/e1-log-aplicado.json",
+   "origem": "~/livro/port/log_aplicado.json",
+   "descricao": "Registro integral das alterações aplicadas na conferência do manuscrito contra o PDF de referência.",
+   "tipo": "registro",
+   "bytes": 61865,
+   "sha256": "02f64958104ada2db72b6a60d8707748350b6d79e41981d187b732e4f33ea31b"
+  },
+  {
+   "rodada": "2.1",
+   "arquivo": "arquivos/r21-correcoes-do-original-na-traducao.md",
+   "origem": "~/livro/en/correcoes.md",
+   "descricao": "Correções do original identificadas durante a tradução para o inglês, com a justificativa de cada uma.",
+   "tipo": "registro",
+   "bytes": 4385,
+   "sha256": "61c3aa30b17fa9925f15ae7daff1b69b8fb4e16467bbc0f923c73c96fc01984c"
+  },
+  {
+   "rodada": "2.1",
+   "arquivo": "arquivos/r21-verificacao-automatica-traducao.py.txt",
+   "origem": "~/livro/en/audit.py",
+   "descricao": "Script de verificação automática da tradução: números divergentes, travessões, resíduos de português, ortografia britânica, marcação, parênteses, aspas e espaços.",
+   "tipo": "script",
+   "bytes": 4309,
+   "sha256": "d48bb6f08fe90e518fc157ed152382a6d8d6830fcbfca9cd34c66652a71f4fe6"
+  },
+  {
+   "rodada": "2.1",
+   "arquivo": "arquivos/r21-resultado-verificacao-automatica-1.txt",
+   "origem": "~/livro/en/audit1.txt",
+   "descricao": "Resultado integral da primeira verificação automática da tradução.",
+   "tipo": "registro",
+   "bytes": 5684,
+   "sha256": "06c96feffa9b904e4dd276aaadbea03d1cd4eda73b50e1e20548f397c4fbd0f8"
+  },
+  {
+   "rodada": "2.1",
+   "arquivo": "arquivos/r21-aplicar-correcoes-traducao.py.txt",
+   "origem": "~/livro/en/fix.py",
+   "descricao": "Script que aplica correções pontuais aos segmentos traduzidos.",
+   "tipo": "script",
+   "bytes": 566,
+   "sha256": "d913190e29c53bcc0f2f5e5f4cf5a0a75c5dccfa5e43d5250d4a4de0f5b19da0"
+  },
+  {
+   "rodada": "2.1",
+   "arquivo": "arquivos/r21-execucao-traducao-no-motor.py.txt",
+   "origem": "~/enbuild/run_en.py",
+   "descricao": "Script que executa o motor no navegador (Playwright) e entrega a ele os segmentos traduzidos, as siglas e os metadados.",
+   "tipo": "script",
+   "bytes": 9729,
+   "sha256": "abb09e89ba706fa59b87c2b19b8e25e9cccaaf0c5be254d5df1ba6c94441e828"
+  },
+  {
+   "rodada": "2.1",
+   "arquivo": "arquivos/r21-mapa-siglas.py.txt",
+   "origem": "~/enbuild/mapa.py",
+   "descricao": "Mapa de siglas e nomes de órgãos usado na tradução.",
+   "tipo": "script",
+   "bytes": 4702,
+   "sha256": "506054243e2987d6f3e0b3c0c2d50bb708509d0b7231cf27e301cfaaf7b5fcbe"
+  },
+  {
+   "rodada": "2.1",
+   "arquivo": "arquivos/r21-glossario.py.txt",
+   "origem": "~/enbuild/glossario.py",
+   "descricao": "Glossário aplicado pela tradução no motor.",
+   "tipo": "script",
+   "bytes": 4038,
+   "sha256": "f58e71848e015db285d54a7554dd289275831233ef1c50816cec7ee7656f147f"
+  },
+  {
+   "rodada": "2.2",
+   "arquivo": "arquivos/r22-instrucoes-auditoria-independente.md",
+   "origem": "~/auditoria/instrucoes.md",
+   "descricao": "Instruções entregues aos auditores independentes da tradução.",
+   "tipo": "registro",
+   "bytes": 3123,
+   "sha256": "2f4a53f45eba63ff76d1a020c40db093490924a58191ab1eeb9e3406202c744d"
+  },
+  {
+   "rodada": "2.2",
+   "arquivo": "arquivos/r22-glossario.md",
+   "origem": "~/auditoria/glossario.md",
+   "descricao": "Glossário de termos decididos, entregue aos auditores.",
+   "tipo": "registro",
+   "bytes": 4569,
+   "sha256": "f3179f2991d41b0c9fced8b7494ddfcb8f6857b2f2df32114e24cbeacb140f74"
+  },
+  {
+   "rodada": "2.2",
+   "arquivo": "arquivos/r22-correcoes-intencionais.md",
+   "origem": "~/auditoria/correcoes-intencionais.md",
+   "descricao": "Correções do original feitas de propósito na tradução, entregues aos auditores para não serem apontadas como erro.",
+   "tipo": "registro",
+   "bytes": 4385,
+   "sha256": "61c3aa30b17fa9925f15ae7daff1b69b8fb4e16467bbc0f923c73c96fc01984c"
+  },
+  {
+   "rodada": "2.2",
+   "arquivo": "arquivos/r22-lote-1.md",
+   "origem": "~/auditoria/lote_1.md",
+   "descricao": "Lote 1 examinado pela auditoria independente: cada trecho com o original (PT) e a tradução (EN).",
+   "tipo": "insumo",
+   "bytes": 190272,
+   "sha256": "30719d387d7e6a732ec6df0596201d1754a832e8df63750737ef6f1075a716b4"
+  },
+  {
+   "rodada": "2.2",
+   "arquivo": "arquivos/r22-lote-2.md",
+   "origem": "~/auditoria/lote_2.md",
+   "descricao": "Lote 2 examinado pela auditoria independente: cada trecho com o original (PT) e a tradução (EN).",
+   "tipo": "insumo",
+   "bytes": 190158,
+   "sha256": "3b7802f9e678fdcf5b4c6ea9e9980c0c1fb4ef119e62085631d79f9deea9e4b0"
+  },
+  {
+   "rodada": "2.2",
+   "arquivo": "arquivos/r22-lote-3.md",
+   "origem": "~/auditoria/lote_3.md",
+   "descricao": "Lote 3 examinado pela auditoria independente: cada trecho com o original (PT) e a tradução (EN).",
+   "tipo": "insumo",
+   "bytes": 189331,
+   "sha256": "b96914e5bb4e19c7009aad21bf9fdd83ff1a17c3f47d6ad09785c710adbe290c"
+  },
+  {
+   "rodada": "2.2",
+   "arquivo": "arquivos/r22-lote-4.md",
+   "origem": "~/auditoria/lote_4.md",
+   "descricao": "Lote 4 examinado pela auditoria independente: cada trecho com o original (PT) e a tradução (EN).",
+   "tipo": "insumo",
+   "bytes": 189432,
+   "sha256": "07b1e4fb14d3346a377d824fffeb150ddd15e6e0d901b677c5fc07fa1a48b952"
+  },
+  {
+   "rodada": "2.2",
+   "arquivo": "arquivos/r22-lote-5.md",
+   "origem": "~/auditoria/lote_5.md",
+   "descricao": "Lote 5 examinado pela auditoria independente: cada trecho com o original (PT) e a tradução (EN).",
+   "tipo": "insumo",
+   "bytes": 189506,
+   "sha256": "384e00874b76562f5b960ff72937b8fae4052d08e5c8d857d4bcf8dbec259118"
+  },
+  {
+   "rodada": "2.2",
+   "arquivo": "arquivos/r22-lote-6.md",
+   "origem": "~/auditoria/lote_6.md",
+   "descricao": "Lote 6 examinado pela auditoria independente: cada trecho com o original (PT) e a tradução (EN).",
+   "tipo": "insumo",
+   "bytes": 201265,
+   "sha256": "72c84655346357dd257b6d5d00a0f7bd6ed438a19028eee4f72ff7c345139fd8"
+  },
+  {
+   "rodada": "2.2",
+   "arquivo": "arquivos/r22-apontamentos-auditoria-independente.json",
+   "origem": "~/auditoria/todos.json",
+   "descricao": "Os 202 apontamentos da auditoria independente da tradução, com gravidade, tipo, problema e trecho corrigido.",
+   "tipo": "registro",
+   "bytes": 160356,
+   "sha256": "531de228bee6ac4ab626fa13bb402098e2fae5ae5a34dc842bfbf241a9f3bccd"
+  },
+  {
+   "rodada": "2.2",
+   "arquivo": "arquivos/r22-resultado-verificacao-automatica-2.txt",
+   "origem": "~/livro/en/audit2.txt",
+   "descricao": "Resultado integral da verificação automática depois de aplicados os apontamentos.",
+   "tipo": "registro",
+   "bytes": 6533,
+   "sha256": "95d935e29dca50558e0116acfd2b0a5f531e0017bd4f6b76227688843c24ae71"
+  },
+  {
+   "rodada": "2.3",
+   "arquivo": "arquivos/r23-relatorio.md",
+   "origem": "~/entrega_23/verificacao-fontes-primarias-2ed-v2.3.md",
+   "descricao": "Relatório da rodada 2.3: verificação em fonte primária.",
+   "tipo": "relatorio",
+   "bytes": 7924,
+   "sha256": "da8d3aef23c216a23800d28e2391e70e8d520604ebd2cfcda60cb710adf978eb"
+  },
+  {
+   "rodada": "2.3",
+   "arquivo": "arquivos/r23-correcoes.py.txt",
+   "origem": "~/verif/rb/corr_23.py",
+   "descricao": "Correções da rodada 2.3 (trecho antigo e novo, por parágrafo).",
+   "tipo": "script",
+   "bytes": 19178,
+   "sha256": "a430d640e61cfe22511d6e6eed67d058d4b258516c618b1dc36086a0da08e075"
+  },
+  {
+   "rodada": "2.3",
+   "arquivo": "arquivos/r23-aplicar.py.txt",
+   "origem": "~/verif/rb/aplicar_23.py",
+   "descricao": "Script de aplicação da rodada 2.3.",
+   "tipo": "script",
+   "bytes": 3633,
+   "sha256": "66b37fbdf88eb0a6a9b5a51025d5522e62f4f0bf0b28091519330cb5c5edde38"
+  },
+  {
+   "rodada": "2.3",
+   "arquivo": "arquivos/r23-mesclar.py.txt",
+   "origem": "~/verif/rb/merge_23.py",
+   "descricao": "Script que mescla as correções da 2.3 às edições PT e EN.",
+   "tipo": "script",
+   "bytes": 5049,
+   "sha256": "1ba7f0ab41b640affb002cd77f1845afdd89ca1638a7c262cbd30dc89117ad66"
+  },
+  {
+   "rodada": "2.3",
+   "arquivo": "arquivos/r23-correcoes-ingles.py.txt",
+   "origem": "~/verif/fix_en.py",
+   "descricao": "Correções correspondentes na edição em inglês.",
+   "tipo": "script",
+   "bytes": 4905,
+   "sha256": "b523742be063707e36e1f2128a700be1273beea586e5d3318a3320a8c099ba9c"
+  },
+  {
+   "rodada": "2.4",
+   "arquivo": "arquivos/r24-relatorio.md",
+   "origem": "~/entrega_24/verificacao-fontes-primarias-2ed-v2.4.md",
+   "descricao": "Relatório da rodada 2.4: pendências resolvidas em fonte primária.",
+   "tipo": "relatorio",
+   "bytes": 7810,
+   "sha256": "d552d09665b45b6eb4625f2a4cca5e526a7577b08ce9239dd94728b69240a7c1"
+  },
+  {
+   "rodada": "2.4",
+   "arquivo": "arquivos/r24-correcoes.py.txt",
+   "origem": "~/verif/rb/pedido_b.py",
+   "descricao": "Correções da rodada 2.4.",
+   "tipo": "script",
+   "bytes": 33994,
+   "sha256": "168ce5ceaf624b81656bb31fe85a8e7ca7848e101afa082a7606b38105fd67d4"
+  },
+  {
+   "rodada": "2.4",
+   "arquivo": "arquivos/r24-correcoes-consolidadas.py.txt",
+   "origem": "~/verif/rb/corr_24.py",
+   "descricao": "Correções consolidadas após a rodada 2.4.",
+   "tipo": "script",
+   "bytes": 42098,
+   "sha256": "2d424f26367c40dcb9aee3bf7536a0b8473e5546065a5dfbe3ac93cb5fdb2412"
+  },
+  {
+   "rodada": "2.5",
+   "arquivo": "arquivos/r25-relatorio.md",
+   "origem": "~/entrega_25/verificacao-fontes-primarias-2ed-v2.5.md",
+   "descricao": "Relatório da rodada 2.5: segunda verificação em fonte primária.",
+   "tipo": "relatorio",
+   "bytes": 5157,
+   "sha256": "800e3892daae9b78675c4fd8022951991b46064717be856cb412c2c0f7dbe95f"
+  },
+  {
+   "rodada": "2.5",
+   "arquivo": "arquivos/r25-correcoes.py.txt",
+   "origem": "~/verif/rb/pedido_c.py",
+   "descricao": "Correções da rodada 2.5.",
+   "tipo": "script",
+   "bytes": 14733,
+   "sha256": "a960fe14c2afac52fbcf85e92786da4fb0c30d3d96daf6aaeafb01ffe859b41e"
+  },
+  {
+   "rodada": "2.6",
+   "arquivo": "arquivos/r26-relatorio.md",
+   "origem": "~/entrega_26/verificacao-fontes-primarias-2ed-v2.6.md",
+   "descricao": "Relatório da rodada 2.6: verificação da bibliografia.",
+   "tipo": "relatorio",
+   "bytes": 6312,
+   "sha256": "bdb0129d8ec1f01393c09ee0cf384c80818b44864759a9b9c921acd4ad98a79c"
+  },
+  {
+   "rodada": "2.6",
+   "arquivo": "arquivos/r26-correcoes.py.txt",
+   "origem": "~/verif/rb/pedido_d.py",
+   "descricao": "Correções da rodada 2.6.",
+   "tipo": "script",
+   "bytes": 53345,
+   "sha256": "50d66665273d526ac8cfea4828e8fa05752123fa375df91724a49bc2467b9d1a"
+  },
+  {
+   "rodada": "2.6",
+   "arquivo": "arquivos/r26-correcoes-complementares.py.txt",
+   "origem": "~/verif/rb/pedido_d2.py",
+   "descricao": "Correções complementares da rodada 2.6.",
+   "tipo": "script",
+   "bytes": 651,
+   "sha256": "59d30e74cad1bbf331be667ef71f6641ab034035e7b6746f16e8e2796410552f"
+  },
+  {
+   "rodada": "2.7",
+   "arquivo": "arquivos/r27-verificacao-referencias-1.jsonl",
+   "origem": "~/verif/d/verif1.jsonl",
+   "descricao": "Verificação das referências, lote 1 de 4 (52 referências): situação, problema, referência corrigida e fonte consultada.",
+   "tipo": "registro",
+   "bytes": 14539,
+   "sha256": "fb3895c57811867eb7f4906745ec15b892ba7f821fb64dbbb29bcebc3a89ae8c"
+  },
+  {
+   "rodada": "2.7",
+   "arquivo": "arquivos/r27-verificacao-referencias-2.jsonl",
+   "origem": "~/verif/d/verif2.jsonl",
+   "descricao": "Verificação das referências, lote 2 de 4 (52 referências): situação, problema, referência corrigida e fonte consultada.",
+   "tipo": "registro",
+   "bytes": 15314,
+   "sha256": "0d483284e8a13ea3c761db4cc3e1786f3687adb50c32c08a3df05b7cc84276cf"
+  },
+  {
+   "rodada": "2.7",
+   "arquivo": "arquivos/r27-verificacao-referencias-3.jsonl",
+   "origem": "~/verif/d/verif3.jsonl",
+   "descricao": "Verificação das referências, lote 3 de 4 (52 referências): situação, problema, referência corrigida e fonte consultada.",
+   "tipo": "registro",
+   "bytes": 16052,
+   "sha256": "cd2562fae87d88d270f45675fad905218ec532aa27f903198a67a7857ec90f07"
+  },
+  {
+   "rodada": "2.7",
+   "arquivo": "arquivos/r27-verificacao-referencias-4.jsonl",
+   "origem": "~/verif/d/verif4.jsonl",
+   "descricao": "Verificação das referências, lote 4 de 4 (52 referências): situação, problema, referência corrigida e fonte consultada.",
+   "tipo": "registro",
+   "bytes": 13141,
+   "sha256": "862cf713c4aa9cf4858734dc51d45ff5d1fd96c0b793c441615fe5d5925bea92"
+  },
+  {
+   "rodada": "2.7",
+   "arquivo": "arquivos/r27-verificacao-legislacao.jsonl",
+   "origem": "~/verif/d/legis.jsonl",
+   "descricao": "Verificação de 22 atos normativos: data, ementa oficial, publicação no DOU e referência ABNT.",
+   "tipo": "registro",
+   "bytes": 19434,
+   "sha256": "2eddb6348beb550ca1f103de6152aa45e480b391920310cf1525182d6b8aedac"
+  },
+  {
+   "rodada": "2.7",
+   "arquivo": "arquivos/r27-verificacao-numeros.jsonl",
+   "origem": "~/verif/d/numeros.jsonl",
+   "descricao": "Verificação de 44 dados numéricos: situação, valor correto, referência e fonte.",
+   "tipo": "registro",
+   "bytes": 29623,
+   "sha256": "878fb5ac5a5258ee715a827903011526cd34314d71d3b0a936457bc872024bea"
+  },
+  {
+   "rodada": "2.7",
+   "arquivo": "arquivos/r27-cruzamento-citacoes-referencias.txt",
+   "origem": "~/verif/d/cruz.txt",
+   "descricao": "Cruzamento das citações do texto com a lista de referências.",
+   "tipo": "insumo",
+   "bytes": 16303,
+   "sha256": "bd2f2854511187959b9e21bc829a648e3d7dc073c91c0a7a590dd0355e811efc"
+  },
+  {
+   "rodada": "2.7",
+   "arquivo": "arquivos/r27-referencias-nao-citadas.txt",
+   "origem": "~/verif/d/naocit.txt",
+   "descricao": "Referências da lista que não são citadas no texto.",
+   "tipo": "insumo",
+   "bytes": 7295,
+   "sha256": "c47ab35170ddddb71818642d6f7215b98921d4f66bc48549fe4d92cc74e408fc"
+  },
+  {
+   "rodada": "2.7",
+   "arquivo": "arquivos/r27-citacoes-diretas.txt",
+   "origem": "~/verif/d/quotes.txt",
+   "descricao": "Citações diretas conferidas.",
+   "tipo": "insumo",
+   "bytes": 7597,
+   "sha256": "648725c2f8ce63a6e550e42e0dce9a68faefddc83198d0560b6aa60d6d1a23b4"
+  },
+  {
+   "rodada": "2.7",
+   "arquivo": "arquivos/r27-afirmacoes-verificadas.txt",
+   "origem": "~/verif/d/claims.txt",
+   "descricao": "Afirmações de fato submetidas à verificação.",
+   "tipo": "insumo",
+   "bytes": 10573,
+   "sha256": "d8a8be3f70252d411fe8750e226ad8df9629dc805fbf293fcbaf21ecfd14cd3a"
+  },
+  {
+   "rodada": "2.7",
+   "arquivo": "arquivos/r27-relatorio.md",
+   "origem": "~/entrega_27/verificacao-abnt-e-dados-2ed-v2.7.md",
+   "descricao": "Relatório da rodada 2.7: referências e notas em ABNT, dados verificados.",
+   "tipo": "relatorio",
+   "bytes": 6773,
+   "sha256": "d31e2593f15eb449b15af0cbc601c6fedebf5cc3de841903a3ffbb93817948dd"
+  },
+  {
+   "rodada": "2.7",
+   "arquivo": "arquivos/r27-correcoes.py.txt",
+   "origem": "~/verif/rb/pedido_e.py",
+   "descricao": "Correções da rodada 2.7.",
+   "tipo": "script",
+   "bytes": 21482,
+   "sha256": "fea7592390fe28dedc970d34e4e08aefd1807bcc0492023af6552a688f83b3af"
+  },
+  {
+   "rodada": "2.7",
+   "arquivo": "arquivos/r27-notas-abnt.py.txt",
+   "origem": "~/verif/rb/notas_e.py",
+   "descricao": "Conversão das notas para a NBR 10520.",
+   "tipo": "script",
+   "bytes": 5104,
+   "sha256": "56a04a3ccc6000a5b05c974882cd4fd0716e2c7bc41370f730d8340988920c11"
+  },
+  {
+   "rodada": "2.7",
+   "arquivo": "arquivos/r27-geracao-referencias.py.txt",
+   "origem": "~/verif/e/build_refs.py",
+   "descricao": "Script que regenera e ordena a lista de referências.",
+   "tipo": "script",
+   "bytes": 8543,
+   "sha256": "908447e16d0f03716165e813624a85e3907c885f170ba63589f526be33a9dee5"
+  },
+  {
+   "rodada": "2.7",
+   "arquivo": "arquivos/r27-referencias-finais.json",
+   "origem": "~/verif/e/final_refs.json",
+   "descricao": "Lista de referências regenerada.",
+   "tipo": "registro",
+   "bytes": 48709,
+   "sha256": "6dd1b878edaaeeba67d4fee8d3b19d8394f58735a8ef800847ad68787e07934f"
+  },
+  {
+   "rodada": "2.7",
+   "arquivo": "arquivos/r27-referencias-texto.txt",
+   "origem": "~/verif/e/refs_out.txt",
+   "descricao": "Lista de referências em texto, para conferência.",
+   "tipo": "registro",
+   "bytes": 27679,
+   "sha256": "b40bde657e78384f361daabefbe789f1d5ea829a5886bf7b3495ec0910f0fd43"
+  },
+  {
+   "rodada": "2.8",
+   "arquivo": "arquivos/r28-relatorio.md",
+   "origem": "~/entrega_28/verificacao-final-2ed-v2.8.md",
+   "descricao": "Relatório da rodada 2.8: fontes confirmadas ou substituídas por fonte igual ou superior; auditoria independente.",
+   "tipo": "relatorio",
+   "bytes": 6105,
+   "sha256": "c715c28520515c8e05ad0d395a782358555e75b52ad0f5066df7f5648211999f"
+  },
+  {
+   "rodada": "2.8",
+   "arquivo": "arquivos/r28-correcoes.py.txt",
+   "origem": "~/verif/rb/pedido_f.py",
+   "descricao": "Correções da rodada 2.8.",
+   "tipo": "script",
+   "bytes": 7550,
+   "sha256": "639ade615fb308cb7f3e12263f2ac8786d68eae3f5f880733d6059a3d38ed88b"
+  },
+  {
+   "rodada": "2.8",
+   "arquivo": "arquivos/r28-correcoes-auditoria-independente.py.txt",
+   "origem": "~/verif/rb/pedido_g.py",
+   "descricao": "Correções decorrentes da auditoria independente da 2.8.",
+   "tipo": "script",
+   "bytes": 14975,
+   "sha256": "2cd4ae8b9f0c87bb5b66690e170dd0746cf40f33ec47118003f9c431266566eb"
+  },
+  {
+   "rodada": "2.8",
+   "arquivo": "arquivos/r28-pendencias-lote-1.json",
+   "origem": "~/verif/e/pend1.json",
+   "descricao": "Pendências da 2.7 entregues à verificação, lote 1.",
+   "tipo": "insumo",
+   "bytes": 15178,
+   "sha256": "c52f565a847f90326fe8e9f097d6ae90c768435380cf925472a10d4590658500"
+  },
+  {
+   "rodada": "2.8",
+   "arquivo": "arquivos/r28-resultado-lote-1.jsonl",
+   "origem": "~/verif/e/res1.jsonl",
+   "descricao": "Resultado da verificação, lote 1: decisão (confirmada, corrigida ou substituída), referência final, reescrita e fonte.",
+   "tipo": "registro",
+   "bytes": 15827,
+   "sha256": "4a1e2cdc63545e9023d09522b72086af9b37d0f077480b88d29f1696485e06d6"
+  },
+  {
+   "rodada": "2.8",
+   "arquivo": "arquivos/r28-pendencias-lote-2.json",
+   "origem": "~/verif/e/pend2.json",
+   "descricao": "Pendências da 2.7 entregues à verificação, lote 2.",
+   "tipo": "insumo",
+   "bytes": 8838,
+   "sha256": "38e34e9567f28786f3345be39a130c978bfa9253ed3af2274823ee9076dccbe8"
+  },
+  {
+   "rodada": "2.8",
+   "arquivo": "arquivos/r28-resultado-lote-2.jsonl",
+   "origem": "~/verif/e/res2.jsonl",
+   "descricao": "Resultado da verificação, lote 2: decisão (confirmada, corrigida ou substituída), referência final, reescrita e fonte.",
+   "tipo": "registro",
+   "bytes": 12126,
+   "sha256": "6f56a9a21c5a5f9169450fb8e5d9373e8cf0ab9fbe125ee820c07e88bf87960b"
+  },
+  {
+   "rodada": "2.8",
+   "arquivo": "arquivos/r28-pendencias-lote-3.json",
+   "origem": "~/verif/e/pend3.json",
+   "descricao": "Pendências da 2.7 entregues à verificação, lote 3.",
+   "tipo": "insumo",
+   "bytes": 14015,
+   "sha256": "cff0e25922e788f0b8176e4a377c9830ab569d4cd4a5b41f4a89947d0b805ac1"
+  },
+  {
+   "rodada": "2.8",
+   "arquivo": "arquivos/r28-resultado-lote-3.jsonl",
+   "origem": "~/verif/e/res3.jsonl",
+   "descricao": "Resultado da verificação, lote 3: decisão (confirmada, corrigida ou substituída), referência final, reescrita e fonte.",
+   "tipo": "registro",
+   "bytes": 22553,
+   "sha256": "e644016a3d9dc74021e1502752f833b310bb30d34352d75b5cae88f24f55019d"
+  },
+  {
+   "rodada": "2.8",
+   "arquivo": "arquivos/r28-auditoria-independente-entrada.json",
+   "origem": "~/verif/e/auditoria_in.json",
+   "descricao": "Trechos entregues à auditoria independente final.",
+   "tipo": "insumo",
+   "bytes": 27661,
+   "sha256": "7d84b2700d86c20bd549a069bb960875e201d46af9432eb304304c2b48846104"
+  },
+  {
+   "rodada": "2.8",
+   "arquivo": "arquivos/r28-auditoria-independente-resultado.jsonl",
+   "origem": "~/verif/e/auditoria.jsonl",
+   "descricao": "Resultado integral da auditoria independente final (35 itens).",
+   "tipo": "registro",
+   "bytes": 23838,
+   "sha256": "cea73899b03edbc2d357c7d31d8378eb0d7359f542cd2dc8c0642189c8f7d0ce"
+  },
+  {
+   "rodada": "2.8",
+   "arquivo": "arquivos/r28-destaque-titulos-abnt.json",
+   "origem": "~/verif/e/destaque_out.json",
+   "descricao": "Destaque dos títulos nas referências (NBR 6023).",
+   "tipo": "registro",
+   "bytes": 82854,
+   "sha256": "86b2c42103561d6c7ef161910fbba0bddf385d3ee62197c3c159bf27d2e5d1fd"
+  },
+  {
+   "rodada": "1ed",
+   "arquivo": "arquivos/1ed-orientacao-isbn.md",
+   "origem": "~/entrega_1ed/orientacao-isbn-1a-edicao.md",
+   "descricao": "Orientação para o pedido do ISBN da 1ª edição.",
+   "tipo": "relatorio",
+   "bytes": 2098,
+   "sha256": "3c830ab88a578d00c0f8a6a61bce8233504cd4d7254aab36c0f55df1d02798d3"
+  },
+  {
+   "rodada": "consolidado",
+   "arquivo": "arquivos/consolidado-correcoes-portugues.py.txt",
+   "origem": "~/livro/ptfix/corr.py",
+   "descricao": "Arquivo único com todas as correções aplicadas à edição em português, na ordem das rodadas: 679 substituições, 226 inclusões e 207 exclusões, com o texto antigo e o novo de cada uma.",
+   "tipo": "script",
+   "bytes": 455973,
+   "sha256": "e3d7e08f4ba94b47f86d59c79b0c1390e2cc35db948e353271d7d1af77c69a82"
+  },
+  {
+   "rodada": "consolidado",
+   "arquivo": "arquivos/consolidado-aplicar-portugues.py.txt",
+   "origem": "~/livro/ptfix/aplicar.py",
+   "descricao": "Script que aplica as correções ao manuscrito Word sem alterar estilos, itálicos e notas.",
+   "tipo": "script",
+   "bytes": 3994,
+   "sha256": "18f062ea7471d579e011f171e3245f6ec0bf657dafd915b809fdfba755b1675c"
+  },
+  {
+   "rodada": "consolidado",
+   "arquivo": "arquivos/consolidado-geracao-pt.sh.txt",
+   "origem": "~/ed2build/tudo.sh",
+   "descricao": "Sequência de geração da edição em português no motor (duas passagens para fixar as páginas do sumário).",
+   "tipo": "script",
+   "bytes": 741,
+   "sha256": "eadd76f503f377baa3cacbe1a1a7236c35320d7051991f3a090a53d7a8247093"
+  },
+  {
+   "rodada": "consolidado",
+   "arquivo": "arquivos/consolidado-motor-execucao.py.txt",
+   "origem": "~/ed2build/run.py",
+   "descricao": "Script que executa o motor no navegador para gerar o livro.",
+   "tipo": "script",
+   "bytes": 4045,
+   "sha256": "bcf4f9191f0c9bdf17e55d0359cef4e512616176ecc8f2e28f050c5bb2bda226"
+  },
+  {
+   "rodada": "consolidado",
+   "arquivo": "arquivos/consolidado-pdf.py.txt",
+   "origem": "~/ed2build/pdf.py",
+   "descricao": "Script que gera o PDF a partir do livro montado pelo motor.",
+   "tipo": "script",
+   "bytes": 931,
+   "sha256": "69ad965dea824709548ecda1fd79691d9a41cab74ccf4c034a54179656d71a3f"
+  },
+  {
+   "rodada": "consolidado",
+   "arquivo": "arquivos/consolidado-conferencia-leitor.py.txt",
+   "origem": "~/verif/leitor.py",
+   "descricao": "Conferência das páginas do leitor online contra o PDF.",
+   "tipo": "script",
+   "bytes": 1013,
+   "sha256": "d0132197d6682fa5009712dc709548a5d03daa6a0135e9d59edca97c7bf5791e"
+  },
+  {
+   "rodada": "consolidado",
+   "arquivo": "arquivos/consolidado-conferencia-sumario.py.txt",
+   "origem": "~/verif/toc.py",
+   "descricao": "Conferência das páginas do sumário contra o PDF.",
+   "tipo": "script",
+   "bytes": 838,
+   "sha256": "353e75653fa56fde34bad131b559aaefababf1ee7a962e67ba886790c670bf8f"
+  },
+  {
+   "rodada": "consolidado",
+   "arquivo": "arquivos/motor-relatorio-auditoria-pt.html",
+   "origem": "~/ed2build/relatorio.html",
+   "descricao": "Relatório automático de auditoria editorial do motor, edição em português (16/12/2026, 00:21).",
+   "tipo": "relatorio",
+   "bytes": 17206,
+   "sha256": "596411e350da4624025b23e092e8dc251dab5dc672827708e11486138762600a"
+  },
+  {
+   "rodada": "consolidado",
+   "arquivo": "arquivos/motor-pendencias-pt.html",
+   "origem": "~/ed2build/pendencias.txt",
+   "descricao": "Relatório de pendências do motor, edição em português.",
+   "tipo": "relatorio",
+   "bytes": 2123,
+   "sha256": "81dcb050009956ff71cdd503452f46b9733c43f8133f5769c1adbf0fdd7b8d15"
+  },
+  {
+   "rodada": "consolidado",
+   "arquivo": "arquivos/motor-relatorio-traducao-en.html",
+   "origem": "~/enbuild/relatorio-traducao.html",
+   "descricao": "Relatório automático da tradução, com a planilha bilíngue integral (16/12/2026, 00:24).",
+   "tipo": "relatorio",
+   "bytes": 1433252,
+   "sha256": "ec7bcc30d2fef797e63552c2e420ac8e372c9932d42b7ca137bc21a814678422"
+  },
+  {
+   "rodada": "consolidado",
+   "arquivo": "arquivos/motor-pendencias-en.html",
+   "origem": "~/enbuild/pendencias.txt",
+   "descricao": "Relatório de pendências do motor, edição em inglês.",
+   "tipo": "relatorio",
+   "bytes": 2118,
+   "sha256": "c9436bdb732519cb2c3b6fadc812f5129f810d5fcfa2738ba8ce6fd374b7b66c"
+  }
+ ],
+ "finais": [
+  {
+   "arquivo": "autodeterminacao-cultural-1ed-v1.0.pdf",
+   "descricao": "Edição em português, PDF",
+   "bytes": 3584779,
+   "sha256": "1f735f623e6cf3c9f27f8955d2b7a8c4805ecb50a93101a0e909ce7fff9999b2"
+  },
+  {
+   "arquivo": "autodeterminacao-cultural-1ed-v1.0.epub",
+   "descricao": "Edição em português, EPUB",
+   "bytes": 1714304,
+   "sha256": "8413f119213fd6b466ac314637806f3bd3e5f0e6c6f71bada054070b3ec1f8fd"
+  },
+  {
+   "arquivo": "manuscrito-autodeterminacao-cultural-1ed-v1.0.docx",
+   "descricao": "Edição em português, manuscrito",
+   "bytes": 7337893,
+   "sha256": "fe47bb7a21348fa747602d9fe693d33bf187a6698250ef0e4ba47250a3465f18"
+  },
+  {
+   "arquivo": "cultural-self-determination-1ed-en-v1.0.pdf",
+   "descricao": "Edição em inglês, PDF (versão arquivada no acervo)",
+   "bytes": 3606637,
+   "sha256": "b659237cdfc7f7b99b6628da6793d621fe25bfddfa833cfe0da0e027b2ae3ec6"
+  },
+  {
+   "arquivo": "cultural-self-determination-1ed-en-v1.0.epub",
+   "descricao": "Edição em inglês, EPUB",
+   "bytes": 1646572,
+   "sha256": "0ab863fcc75dee30458e6c875085f757be943fd0e70d8030f8d368a932969c33"
+  },
+  {
+   "arquivo": "manuscript-cultural-self-determination-1ed-en-v1.0.docx",
+   "descricao": "Edição em inglês, manuscrito",
+   "bytes": 7335555,
+   "sha256": "936f727cd65db5267497aad9015cd03ad7dbd1cfd6315fc4d4d3a7a32eb0ac5b"
+  },
+  {
+   "arquivo": "projeto-autodeterminacao-cultural-1ed.json",
+   "descricao": "Projeto do motor, português",
+   "bytes": 1097484,
+   "sha256": "5ab6ad1dba89f6be7afcec60cbdbc6e7b010dfb7cb2ce40621b6af66d39d053a"
+  },
+  {
+   "arquivo": "projeto-autodeterminacao-cultural-1ed-en.json",
+   "descricao": "Projeto do motor, inglês",
+   "bytes": 566046,
+   "sha256": "a62e06f548c0e0410300e5c80121681f0fa7f3a8e3942094ef1f27b7025b601e"
+  },
+  {
+   "arquivo": "memoria-traducao-en-autodeterminacao-cultural-1ed.json",
+   "descricao": "Memória de tradução",
+   "bytes": 1475337,
+   "sha256": "287ec48d317c2ebcf38d6ac37b1339244319af6909cf4cc5837a463ec4eaaff7"
+  },
+  {
+   "arquivo": "cultural-self-determination-1ed-en-v1.0.pdf",
+   "descricao": "Edição em inglês, PDF entregue em 17/12/2026, com metadados limpos (mesmo conteúdo)",
+   "bytes": 3586379,
+   "sha256": "7708921cf8b7e04fe9ea9cbaf442209649ab423815aa04d9d39b241a780e5a70"
+  }
+ ]
+}

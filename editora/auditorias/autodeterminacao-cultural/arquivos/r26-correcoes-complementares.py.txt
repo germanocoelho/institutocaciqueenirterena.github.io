@@ -1,0 +1,4 @@
+N1='**1.** ILHA, Adriana Larruscahim Hamilton; WACHS, Priscila; BRUCH, Kelly Lissandra. Marcas coletivas como instrumento de valorização de territórios criativos. Revista Rede de Direito Digital, Intelectual & Sociedade, Curitiba, v. 4, n. 8, p. 53-72, 2024.'
+N5='**5.** SANTOS-GRANERO, Fernando. The Arawakan matrix: ethos, language, and history in native South America. In: HILL, Jonathan D.; SANTOS-GRANERO, Fernando (org.). Comparative Arawakan histories: rethinking language family and culture area in Amazonia. Urbana: University of Illinois Press, 2002. p. 25-50.'
+F={'p518':N1,'p522':N5}
+FE={'p518':N1,'p522':N5.replace('(org.)','(eds.)')}

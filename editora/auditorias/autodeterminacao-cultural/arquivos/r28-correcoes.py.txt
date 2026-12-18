@@ -1,0 +1,41 @@
+# Pedido F (2.8): pendências confirmadas ou substituídas por fonte igual ou superior; Nature 2026 fiel ao artigo
+import json
+R=[json.loads(l) for f in ['res1','res2','res3'] for l in open(f'/home/claude/verif/e/{f}.jsonl')]
+P=[]
+for d in R:
+    for r in d.get('reescrita') or []:
+        b=r['bloco'].split()[0]
+        P.append((b,r['trecho_antigo'],r['trecho_novo']))
+P += [
+ ('p393','Essa periodização genômica é compatível com a datação arqueológica','Esse quadro genômico não contradiz a datação arqueológica'),
+]
+PE = [
+ ('p667','at the international seminar organized by the National Museum of Indigenous Peoples and the Fundação Casa de Rui Barbosa, the document “Protecting Knowledge, Practices, Flavors and Sayings for the Future of Indigenous Sociobiodiversity,” which recommends that Indigenous peoples take part in the sessions of WIPO’s Intergovernmental Committee.',
+  'at the international seminar organized by the National Museum of Indigenous Peoples at the Fundação Casa de Rui Barbosa, the document “Protecting Knowledge, Practices, Flavors and Sayings for the Future of Indigenous Sociobiodiversity,” which calls for the broad and effective participation of Indigenous peoples, with observer status, in the Assembly of the treaty then being negotiated at WIPO (Funai, 2024).'),
+ ('p221','IPHAN’s National Inventory of Cultural References (INRC), opened in January 2026, advances','IPHAN’s National Inventory of Cultural References (INRC), whose official opening, in the Cachoeirinha village in Miranda, was announced in February 2026 (IPHAN, 2026), advances'),
+ ('p1014','Butler (1970); Nascimento (2012)','Ekdahl; Butler (1969); Nascimento (2012)'),
+ ('p93','from about 1800 BCE (Eriksen, 2011)','from about 1800 BCE (Eriksen, 2011, p. 23)'),
+ ('p154','dating back to about 1800 BCE (Eriksen, 2011)','dating back to about 1800 BCE (Eriksen, 2011, p. 23)'),
+ ('p97','(Rodrigues, 2002; IBGE)','(Rodrigues, 1986; IBGE)'),
+ ('p191','Rodrigues (2002), Carvalho (2016, 2017, 2018), Melià (1988, 1992)','Rodrigues (1986), Carvalho (2016, 2017, 2018), Melià (1986, 1992)'),
+ ('p1137','from archives, press reports, and the testimony of leaders,','from archival documents, newspaper reports, and scholarly works,'),
+ ('p151','Susnik (1971) documents this structure in detail, showing that the division into moieties was also a division of ritual labor, since each moiety had specific responsibilities in the calendar of agricultural rituals and in the handling of sacred ceramics.',
+  'Oberg (1949) describes these moieties as mainly ceremonial units, which also regulated marriage and stood in ritual opposition at festivals, each with its own body painting.'),
+ ('p177','From a scientific standpoint, the Izoceños represent the biological and cultural reflection of this coercive fusion, combining Arawak genetic and agricultural heritage with Guarani language and social structure (Combès, 2005).',
+  'The Izoceños are the historical and cultural reflection of this coercive fusion: until a few decades ago they still presented themselves as Chané, of Arawak origin, although today they are identified as Guarani, and Combès (2005) shows that the Arawak contribution to their social organization was significant, not simply erased by “Guaranization.”'),
+ ('p649','the specialized legal analysis of Lúcia Fernanda Jófej Kaingáng','the specialized legal analysis of Lucia Fernanda Jófej Kaingáng'),
+ ('p650','**Lúcia Fernanda Jófej Kaingáng** (Fernanda Kaingáng)','**Lucia Fernanda Jófej Kaingáng** (Fernanda Kaingáng)'),
+ ('p441','His doctoral dissertation, “Vukapánavo: o Despertar do Povo Terena para os seus Direitos: Movimento Indígena e Confronto Político” (UFRJ, 2019), which received an honorable mention in the 2020 ANPOCS Award for Theses and Dissertations, is the most cited reference on',
+  'His doctoral dissertation, “Vukápanavo: o despertar do povo Terena para os seus direitos: movimento indígena e confronto político” (UFRJ, 2019), which received an honorable mention in the 2020 ANPOCS Academic Excellence Award, is a central reference on'),
+ ('p384','confirms the southward Arawak dispersal across the continent as a large-scale population phenomenon, but did not sequence Terena or Yanesha populations',
+  'identifies at least three major dispersals that shaped the genetic diversity of South America, but does not address the Arawak expansion as such and did not sequence Terena or Yanesha populations'),
+ ('p390','The study is directly relevant to this work for an important methodological reason: it confirmed that the Arawak expansion was one of the dispersals that most shaped the genetic diversity of the peoples of South America. The analysis found that groups of Arawak speakers share genetic markers that show a southward Amazonian dispersal, documenting the continental movement of the Arawak-Maipuran language family that Santos-Granero (2002) described as the “Arawakan matrix.” This independent genomic confirmation of the southward Arawak dispersal provides the scientific context',
+  'The study matters to this work as context, not as confirmation: the article does not examine the Arawak expansion as such, and, in the populations sampled, ethnolinguistic affiliation did not explain a significant share of the genetic variation. The continental movement of the Arawak-Maipure family that Santos-Granero (2002) described as the “Arawakan matrix” therefore remains supported by linguistic, archaeological, and ethnographic evidence, not genomic evidence. This general genomic picture provides the scientific context'),
+ ('p391','The researchers emphasize that Brazil’s Indigenous populations are among the least genomically studied in the world, and that the lack of data for the Cerrado and Pantanal region of Mato Grosso do Sul is a critical gap.',
+  'The researchers note that the Indigenous populations of the Americas remain the least genomically studied among the major continental human groups.'),
+ ('p393','The second, less than 9,000 years ago and associated with the SNA2 group, was responsible for most of the expansions of Arawak speakers across Amazonia and the interior of the continent; it is in this dispersal that the southern Arawak ancestry of the Terena, on reaching the Chaco and the Pantanal, finds its most plausible context, although the study did not test this affiliation directly. The third dispersal, less than 1,300 years ago and of Mesoamerican origin, is less relevant to the Terena. This genomic periodization is compatible with',
+  'The second, around 9,000 years ago, corresponds to a distinct genetic lineage, with traces in Peru and Argentina; the article does not associate it with any language family, and whether the southern Arawak ancestry of the Terena, on reaching the Chaco and the Pantanal, belongs to any of these dispersals is a question the study did not test. The third dispersal, which took place at least 1,300 years ago and probably from groups related to Mesoamericans, is less relevant to the Terena. This genomic picture does not contradict'),
+]
+GLOBAL = [('Carroll, Hudson, Kukutai et al., 2020','Carroll et al., 2020'),('Carroll, Hudson, Kukutai et al. (2020','Carroll et al. (2020'),
+          ('First Nations Information Governance Centre, 2018','First Nations Information Governance Centre, 2014'),('First Nations Information Governance Centre (2018','First Nations Information Governance Centre (2014'),
+          ('sul- mato-grossense','sul-mato-grossense')]

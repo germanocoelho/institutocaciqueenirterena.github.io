@@ -1,0 +1,111 @@
+import re, json, collections
+from docx import Document
+from docx.oxml.ns import qn
+
+d = Document('ac_auditado1.docx')
+cont = collections.Counter()
+
+def pars():
+    ps = list(d.paragraphs)
+    for t in d.tables:
+        vistos = set()
+        for r in t.rows:
+            for c in r.cells:
+                if id(c._tc) in vistos: continue
+                vistos.add(id(c._tc)); ps += c.paragraphs
+    return ps
+
+# 1. tabulações internas viram espaço (exceto em títulos)
+for p in pars():
+    for tab in p._p.iter(qn('w:tab')):
+        par = tab.getparent()
+        if par.tag == qn('w:r'):
+            i = list(par).index(tab)
+            t = par.makeelement(qn('w:t'), {}); t.text = ' '
+            t.set('{http://www.w3.org/XML/1998/namespace}space', 'preserve')
+            par.replace(tab, t); cont['tabulação removida'] += 1
+
+SIGLAS = set('DNUDPI MAPA FAO ONU UFRJ INPI CDB OMPI SEBRAE UNCTAD ENANI IBGE FNESC ISA IFEA IPHAN SESAI SIASI SVS MS FUNAI CHIRAPAQ OIT UNESCO CTI PNPI ABPI CNE CEB LDB UFMS IFMS CONDISI DSEI WRI WCC INE ATSIC CDH OMS OPAS IDH ICET CMDDI FOCAMS COOPIMS PNUMA SNPI EMF STF STJ TRF MPF UFGD UEMS UCDB PROFNIT CAPES CNPq IPEA IEPÉ SNIS PNI FNEC'.split())
+PREP = {'DE', 'DA', 'DO', 'DOS', 'DAS', 'E', 'VAN', 'VON', 'DEL', 'LA'}
+def titulo(w):
+    partes = re.split(r'(-)', w)
+    out = []
+    for k, x in enumerate(partes):
+        if x == '-': out.append(x); continue
+        if x in PREP and k > 0: out.append(x.lower()); continue
+        out.append(x[:1] + x[1:].lower())
+    return ''.join(out)
+
+def caixa_citacoes(s):
+    def grupo(m):
+        g = m.group(0)
+        if not re.search(r'\d{4}', g): return g
+        def palavra(w):
+            x = w.group(0)
+            if x in SIGLAS or len(x) < 3: return x
+            if x in PREP: return x.lower()
+            return titulo(x)
+        return re.sub(r'(?<![\wÀ-ú])[A-ZÀ-ÚÑÖ][A-ZÀ-ÚÑÖ\-]{2,}(?![\wÀ-ú])', palavra, g)
+    return re.sub(r'\([^()]{0,300}?\d{4}[a-z]?[^()]{0,120}\)', grupo, s)
+
+def texto_corrigido(s, em_referencias):
+    o = s
+    s = s.replace('Yanesha”', 'Yanesha’').replace("Yanesha'", 'Yanesha’')
+    s = re.sub(r'n\.º', 'n.', s)
+    s = re.sub(r' {2,}', ' ', s)
+    s = re.sub(r' ([,;:)])', r'\1', s)
+    s = re.sub(r'\( ', '(', s)
+    # aspas simples desemparelhadas: 'texto” e 'texto'
+    s = re.sub(r"(significa |-pâho )'([^'’”]{1,40})[”']", r'\1‘\2’', s)
+    s = re.sub(r"'([^'’”\n]{1,200}?)”", r'“\1”', s)
+    s = re.sub(r"(?<![\wÀ-ú])'([^'\n]{1,200}?)'(?![\wÀ-ú])", r'“\1”', s)
+    # aspas retas duplas
+    if '"' in s:
+        k = [0]
+        def aspa(m):
+            k[0] += 1
+            return '“' if k[0] % 2 else '”'
+        s = re.sub('"', aspa, s)
+    # apóstrofo reto em palavra (Cabichu'i)
+    s = re.sub(r"([A-Za-zÀ-ú])'([a-zà-ú])", r'\1’\2', s)
+    # art. minúsculo no meio da frase
+    s = re.sub(r'(?<=[a-zà-ú,;(] )Art\.(?= ?\d)', 'art.', s)
+    s = re.sub(r'(?<=[a-zà-ú,;(] )Arts\.(?= ?\d)', 'arts.', s)
+    if not em_referencias:
+        s = caixa_citacoes(s)
+    return s
+
+# trabalha no nível do parágrafo inteiro, redistribuindo o texto pelos runs para preservar itálicos
+def aplicar(p, em_ref):
+    runs = [r for r in p.runs]
+    if not runs: return
+    old = [r.text for r in runs]
+    full = ''.join(old)
+    new = texto_corrigido(full, em_ref)
+    if new == full: return
+    # alinhamento caractere a caractere para repartir o novo texto entre os runs
+    import difflib
+    sm = difflib.SequenceMatcher(None, full, new, autojunk=False)
+    bounds = []; pos = 0
+    for t in old: bounds.append((pos, pos + len(t))); pos += len(t)
+    mapa = [0] * (len(full) + 1)
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        for k in range(i1, i2 + 1):
+            if tag == 'equal': mapa[k] = j1 + (k - i1)
+            else: mapa[k] = j1 if k == i1 else j2
+    mapa[len(full)] = len(new)
+    for (a, b), r in zip(bounds, runs):
+        r.text = new[mapa[a]:mapa[b]]
+    cont['parágrafos normalizados'] += 1
+
+em_ref = False
+for p in d.paragraphs:
+    st = p.style.name
+    if st.startswith('Heading 1'):
+        em_ref = p.text.strip().upper().startswith('REFERÊNCIAS')
+    aplicar(p, em_ref)
+for t in d.tables:
+    for p in [pp for r in t.rows for c in r.cells for pp in c.paragraphs]:
+        aplicar(p, False)
+d.save('ac_forma.docx')
+print(dict(cont))

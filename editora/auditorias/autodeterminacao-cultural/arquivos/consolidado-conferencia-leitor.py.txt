@@ -1,0 +1,23 @@
+import json,sys,fitz,re,warnings
+warnings.filterwarnings('ignore')
+pdf,dirr=sys.argv[1],sys.argv[2]
+d=fitz.open(pdf); novo=[pg.get_text() for pg in d]
+velho=json.load(open(dirr+'/texto.json'))
+if velho and velho[0]=='' : novo[0]=''
+L=json.load(open(dirr+'/livro.json'))
+def norm(s): return re.sub(r'\W+','',s.lower())
+mud=0
+for e in L['toc']:
+    if 'p' not in e or not e.get('t'): continue
+    p=e['p']; alvo=norm(velho[p-1][:120]) if p-1<len(velho) else ''
+    if not alvo: continue
+    if norm(novo[p-1][:120])==alvo: continue
+    for dp in (1,-1,2,-2,3,-3):
+        q=p+dp
+        if 0<q<=len(novo) and norm(novo[q-1][:120])==alvo:
+            print('toc',e['t'][:50],p,'->',q); e['p']=q; mud+=1; break
+    else: print('NÃO ACHOU',e['t'][:60],p)
+L['paginas']=len(novo)
+json.dump(novo,open(dirr+'/texto.json','w'),ensure_ascii=False)
+json.dump(L,open(dirr+'/livro.json','w'),ensure_ascii=False,indent=1 if '\n' in open(dirr+'/livro.json').read()[:50] else None)
+print('paginas',len(novo),'toc alterados',mud)

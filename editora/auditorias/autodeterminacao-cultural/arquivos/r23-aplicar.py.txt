@@ -1,0 +1,85 @@
+import json,re,glob,copy,sys
+from docx import Document
+from docx.oxml.ns import qn
+SRC='/home/claude/livro/ed2/manuscrito-autodeterminacao-cultural-2ed-v2.0.docx'
+segs={s['id']:s for s in json.load(open('/home/claude/livro/en/segs.json'))}
+LIT={'*nu-':'NU','*ore-':'ORE'}
+TOK=re.compile(r'(\*\*\*.+?\*\*\*|\*\*.+?\*\*|\*[^*\s][^*]*?\*)')
+def parse(t):
+    for k,v in LIT.items(): t=t.replace(k,v)
+    out=[]; pos=0
+    for m in TOK.finditer(t):
+        if m.start()>pos: out.append((t[pos:m.start()],False,False))
+        s=m.group(0)
+        if s.startswith('***'): out.append((s[3:-3],True,True))
+        elif s.startswith('**'): out.append((s[2:-2],True,False))
+        else: out.append((s[1:-1],False,True))
+        pos=m.end()
+    if pos<len(t): out.append((t[pos:],False,False))
+    res=[]
+    for txt,b,i in out:
+        txt=txt.replace('NU','*nu-').replace('ORE','*ore-')
+        if txt: res.append((txt,b,i))
+    return res
+W=qn('w:t'); R=qn('w:r')
+def textruns(p):
+    return [r for r in p._p if r.tag==R and r.find(W) is not None]
+def rebuild(p,text):
+    runs=textruns(p)
+    if not runs: return False
+    base=runs[0]
+    anchor=base.getprevious(); parent=base.getparent(); idx=parent.index(base)
+    for r in runs: parent.remove(r)
+    for k,(txt,b,i) in enumerate(parse(text)):
+        nr=copy.deepcopy(base)
+        for c in list(nr):
+            if c.tag!=qn('w:rPr'): nr.remove(c)
+        rpr=nr.find(qn('w:rPr'))
+        if rpr is None:
+            rpr=nr.makeelement(qn('w:rPr'),{}); nr.insert(0,rpr)
+        had={}
+        for tag,val in ((qn('w:b'),b),(qn('w:i'),i)):
+            ex=rpr.find(tag); had[tag]= ex is not None and ex.get(qn('w:val')) not in ('0','false')
+            for e in rpr.findall(tag): rpr.remove(e)
+            for e in rpr.findall(tag+'Cs'): rpr.remove(e)
+        # order inside rPr: rStyle,rFonts,b,bCs,i,iCs ... insert after rFonts/rStyle
+        pos=0
+        for e in rpr:
+            if e.tag in (qn('w:rStyle'),qn('w:rFonts')): pos+=1
+        for tag,val in ((qn('w:i'),i),(qn('w:b'),b)):
+            if not val and not had[tag]: continue
+            e=rpr.makeelement(tag,{})
+            if not val: e.set(qn('w:val'),'0')
+            rpr.insert(pos,e)
+        # fix order b before i
+        tn=nr.makeelement(W,{}); tn.text=txt; tn.set('{http://www.w3.org/XML/1998/namespace}space','preserve')
+        nr.append(tn)
+        parent.insert(idx+k,nr)
+    return True
+
+import sys; sys.path.insert(0,'/home/claude/livro/ptfix'); from corr import C
+novo={}
+for k,a,b in C:
+    t=novo.get(k,segs[k]['t'])
+    if a=='@CAP5': t=re.sub(r'([Cc]apítulo) 5\b',r'\1 6',t)
+    else: t=t.replace(a,b)
+    novo[k]=t
+d=Document(SRC); P=d.paragraphs; n=0
+for k,t in novo.items():
+    if k.startswith('p'): assert rebuild(P[int(k[1:])],t),k; n+=1
+for ti,tb in enumerate(d.tables):
+    for ri,row in enumerate(tb.rows):
+        seen=set()
+        for ci,c in enumerate(row.cells):
+            if id(c._tc) in seen: continue
+            seen.add(id(c._tc))
+            for kk,p in enumerate(c.paragraphs):
+                k=f't{ti}_{ri}_{ci}_{kk}'
+                if k in novo: assert rebuild(p,novo[k]),k; n+=1
+p=P[936]._p; assert P[936].text.strip().upper().startswith('FIM DO CAP'); nxt=p.getnext()
+for bm in [e for e in p if e.tag in (qn('w:bookmarkStart'),qn('w:bookmarkEnd'))]:
+    p.remove(bm); ppr=nxt.find(qn('w:pPr')); nxt.insert(1 if ppr is not None else 0,bm)
+p.getparent().remove(p)
+cp=d.core_properties; cp.last_modified_by='Germano Coelho Ramos Rocha-Silva'
+d.save('/home/claude/livro/ed2/manuscrito-autodeterminacao-cultural-2ed-v2.2.docx')
+print('corrigidos',n,len(novo))

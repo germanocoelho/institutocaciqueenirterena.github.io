@@ -1,0 +1,1835 @@
+[
+{
+"id": "p34",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "Glossário: 'National Foundation of Indigenous Peoples'; a tradução usa 'for'.",
+"en_corrigido": "**FUNAI** Fundação Nacional dos Povos Indígenas (National Foundation of Indigenous Peoples)",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p39",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "Glossário fixa 'National Institute of Industrial Property (INPI)', sem 'Brazilian'.",
+"en_corrigido": "**INPI** Instituto Nacional da Propriedade Industrial (National Institute of Industrial Property)",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p42",
+"gravidade": "media",
+"tipo": "consistencia",
+"problema": "Glossário fixa 'National Historic and Artistic Heritage Institute'; a glosa usa outra forma, o que gera duas versões do nome do órgão no livro.",
+"en_corrigido": "**IPHAN** Instituto do Patrimônio Histórico e Artístico Nacional (National Historic and Artistic Heritage Institute)",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p30",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "Dois parênteses seguidos ('(2007) (UNDRIP)') ficam pesados; juntar sigla e ano.",
+"en_corrigido": "**DNUDPI** United Nations Declaration on the Rights of Indigenous Peoples (UNDRIP, 2007)",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p60",
+"gravidade": "media",
+"tipo": "idiomatico",
+"problema": "'Presentation' é decalque de 'Apresentação'; em livro acadêmico em inglês o texto de abertura dos autores é 'Introductory Note' (ou 'Foreword').",
+"en_corrigido": "**INTRODUCTORY NOTE**",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p61",
+"gravidade": "baixa",
+"tipo": "marcacao",
+"problema": "'Xumonó' é palavra Terena (metade cerimonial, no glossário) e deve vir em itálico.",
+"en_corrigido": "This book was born from the convergence of memory, territory, and struggle. It was also born from a family root to which three of the authors belong as Terena individuals: born as urban Indigenous people, they carry with them the deep roots of the community of Aldeia Passarinho, in the municipality of Miranda, and of Limão Verde, in Aquidauana, both in Mato Grosso do Sul. It was from these villages that Carmo, the father of Cristina and Germano, migrated. Son of Dionízia, an Indigenous woman, and grandson of Izaura, he became a leader in the city he adopted, Campo Grande. Today, the family still lives in Passarinho, with the elder Uncle Osório, keeper of stories and affections. And from another family, that of the unforgettable Terena leader Cacique Enir da Silva Bezerra, mother of Maria Auxiliadora. It was Enir da Silva Bezerra who taught Maria to be a Terena woman: not through lessons or formal precepts, but through the living example of everyday practice. Maria Auxiliadora learned by being a daughter: watching, imitating, making mistakes, and starting over beside someone who carried, in every movement, two millennia of Terena women’s memory. Enir passed on the way of existing in the world as a Terena woman. It is from these lineages that this work springs, as the knowledge of the land, of speech, and of resistance springs forth. At the same time, it springs from gentleness and from attachment to the collective, from existing together, bound by the spirit of being Terena. Lisio Lili was born in Aldeia Bananal, in Aquidauana. A *Xumonó*, he drank from the source that generates all original culture, ways, and conduct. From there, he rose through every position in the institutions of the “non-Indigenous,” using his rare intelligence and the “Terena way of being,” opening paths for everyone. A leader and administrator, he is the pride of our community in Mato Grosso do Sul, the bulwark of the intellectual struggle waged by original peoples against structural erasure by the State and by the part of society that rejects Indigenous peoples.",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p66",
+"gravidade": "media",
+"tipo": "sentido",
+"problema": "'laços de cultura e genéticos' virou 'ties of culture and kinship': o original fala de laços genéticos, não de parentesco.",
+"en_corrigido": "More than an academic product, this book is a tool for struggle. May it serve the Terena communities, public administrators, researchers, legislators, and all who believe that Brazil’s future depends on the recognition, protection, and appreciation of original peoples and their knowledge. And may it serve the Indigenous peoples of the Americas, united by bonds of countless millennia, who little by little are restoring cultural and genetic ties, bringing together what should never have been separated in order to be conquered.",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p76",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'the space of the different' não é idiomático e soa truncado.",
+"en_corrigido": "The *Kaxena Yunakalu* was not a building; it was understood as the space and organizational structure of the Terena people. It taught, defined roles, and gave meaning to Terena being and living. There one learned to speak, to listen, to set limits, and to point the way. It was a space for all its different members, where children, youth, women, and elders were present, and each had a defined role. It was the place of all conversation, where reciprocity prevailed.",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p80",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "Vírgula entre o sujeito (com aposto) e o verbo ('...and orality, were'); usar parênteses. 'before seeking redress' altera o 'para buscar reparação' (finalidade).",
+"en_corrigido": "Without success, the civilizing world responded by ignoring and stigmatizing Terena being and living. Innate capacities (initiative, spontaneity, autonomy, creativity, instinct, intuition, resistance, and orality) were gradually replaced. At a cost still incalculable, we must ask: how many traumas, and which ones, will Terena generations still have to endure in order to seek redress? If we already know the expedients, the results of these torments insist on showing themselves in the loss of language, the loss of taste, the adoption of other foods, illness, urbanization, dependence, and, finally, in the absence of specific and differentiated public policies, which keep presenting themselves like generic pills.",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p85",
+"gravidade": "baixa",
+"tipo": "termo",
+"problema": "Pela regra do livro, órgão brasileiro leva nome em português + sigla + glosa em inglês; aqui só aparece a glosa.",
+"en_corrigido": "Terena leader, CMDDI (Conselho Municipal dos Direitos dos Povos Indígenas de Campo Grande, Mato Grosso do Sul; Municipal Council for the Rights of Indigenous Peoples)",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p89",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "Glossário: 'ILO Convention No. 169'. Também 'it' fica ambíguo (Brasil ou Declaração).",
+"en_corrigido": "To these three milestones, this edition adds a fourth: the demonstration, developed in Chapter 6, that the Terena people and the Yanesha of Peru belong to the same Arawak linguistic and cultural family, with converging linguistic, ceramic, cosmogonic, and ritual evidence that constitutes the most solid historical foundation ever assembled for an Indigenous Geographical Indication application in the Western Hemisphere. This finding has consequences that go beyond academia, since it can turn the GI for Terena ceramics from an economic instrument into the implementation of Article 31 of the United Nations Declaration on the Rights of Indigenous Peoples (UNDRIP) within Brazil’s domestic legal order. Although Brazil supported the United Nations Declaration on the Rights of Indigenous Peoples in 2007, the Declaration has not yet been incorporated into the national legal order. This means that, unlike ILO Convention No. 169, UNDRIP is not binding. Even so, its importance is recognized in court decisions and public policies, where it serves as an interpretive standard and as an instrument of political pressure in favor of human rights as applied to Indigenous peoples.",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p106",
+"gravidade": "media",
+"tipo": "sentido",
+"problema": "Carvalho é Fernando O. de Carvalho (nota 8), homem: 'she proposed' está errado.",
+"en_corrigido": "One of the most significant findings of this research is the systematic documentation of the convergences between the Terena people and the Yanesha, an Arawak people of the Peruvian Andean piedmont concentrated in the province of Oxapampa, department of Pasco. Both peoples belong to the Arawak-Maipurean language family and were separated by more than two millennia of geographic isolation. Carvalho (2016) showed that Terena, Chané, Guaná, and Kinikinau are varieties of a single language; in 2017, he proposed that Terena and Bolivian Moxeno form the Achane branch of the family, placing Terena linguistically closer to western South America.",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p109",
+"gravidade": "media",
+"tipo": "marcacao",
+"problema": "'**nu-*' abre negrito por engano (asterisco de reconstrução colado ao de itálico). Manter como no original, com o asterisco de reconstrução sem itálico, ou escapar o asterisco.",
+"en_corrigido": "The strongest evidence supporting this proximity is morphological, not lexical. The first-person personal prefix reconstructed for proto-Arawak, traditionally \\*nu- (Aikhenvald, 1999, p. 83), is directly and verifiably documented in a primary source for contemporary Yanesha’, since the reference dictionary of the language, by Martha Duff-Tripp (1998), records this prefix as alive and productive in both verb forms and possessed nouns. For Terena, the foundational phonological literature by Bendor-Samuel (1960, 1961) and the analysis of verbal inflection by Ekdahl and Grimes (1964) document a morphophonological behavior of nasality fully compatible with the hypothesis that the same prefix was internalized through phonological fusion with the verb root rather than lost: Terena did not abandon the proto-Arawak personal prefix; it internalized it into the very sound structure of the language. This is a hypothesis formulated by this work, consistent with the available phonological data, which a field study devoted to the Terena verbal paradigm may confirm with greater precision.",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p120",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'causing an estimated death toll of more than' é construção pesada.",
+"en_corrigido": "The Paraguayan War (1864-1870) was the largest armed conflict in South America in the nineteenth century, with an estimated death toll of more than three hundred thousand and radically transforming the geopolitics of the Southern Cone. Paraguayan troops invaded and occupied Corumbá, Coxim, Nioaque, and Miranda, towns located in the heart of Terena territory, causing destruction, forced displacement, and death.",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p134",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'goes down to the ground of the Chaco' é decalque de 'desce ao chão do Chaco'.",
+"en_corrigido": "*Chapter 1 revealed the linguistic and cultural roots of the Terena people, an ancient memory engraved in the structure of the language. But memory without territory becomes longing. Chapter 2 descends to the soil of the Chaco to show how this memory survived the greatest war of extermination in pre-colonial South America, the relentless advance of the Tupi-Guarani over the Arawak blocs.*",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p139",
+"gravidade": "media",
+"tipo": "termo",
+"problema": "'marco temporal' é tese jurídica específica (STF, Tema 1031); 'arbitrary time frame' apaga a referência. 'preexisting to' não é idiomático.",
+"en_corrigido": "The interpretation of Article 231 of the 1988 Federal Constitution cannot be reduced to a mere cartographic grant or to an arbitrary temporal cutoff (the so-called *marco temporal*). At its deepest root, the Brazilian legal order adopts the classic doctrine of *Indigenato*, formulated by João Mendes Júnior, which establishes that the right of original peoples to their traditional lands is congenital, primary, and predates the very formation of the Brazilian State. What is recognized, therefore, is an inherent right of historical possession, not a grant of ownership.",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p140",
+"gravidade": "media",
+"tipo": "idiomatico",
+"problema": "'date back millennia of territorial settlement' é agramatical.",
+"en_corrigido": "In the specific case of the Terena people, the consolidation of this right takes on an unprecedented expert-evidence dimension when cross-referenced with glottochronology and linguistic archaeology. As shown in the mapping of morphophonological isoglosses and in the retention of the pronominal system of Macro-Arawak origin (see item 1.3.1), the spatial occupation and ecosystem management carried out by this people reflect millennia of territorial settlement and adaptation.",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p141",
+"gravidade": "media",
+"tipo": "consistencia",
+"problema": "'Topic 1,031' com vírgula diverge de 'Topic 1031' (p180); número de tema não leva separador de milhar. Glossário: 'Federal Supreme Court' e 'Extraordinary Appeal (RE)'.",
+"en_corrigido": "From the perspective of international law, especially in light of ILO Convention No. 169 and the United Nations Declaration on the Rights of Indigenous Peoples (UNDRIP, 2007), structural linguistic identity acts as an indelible marker of original sovereignty. In the context of the contemporary debate over Topic 1031 of general repercussion before the Federal Supreme Court (STF) (Extraordinary Appeal (RE) 1,017,365), the scientific demonstration that the Terena language preserves the cognitive and legal backbone of the Arawak stock undermines any attempt to apply a positivist time cutoff. Language thus moves from intangible heritage to autonomous expert evidence, validating immemorial possession and shielding traditional territories against attempts to undo possession.",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p158",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'conflictive' é pouco usual em inglês.",
+"en_corrigido": "The southward and westward expansion of the Guarani is one of the great migratory movements of South American Indigenous history. Susnik (1979) reconstructed this process from archaeological, linguistic, and oral-tradition sources, dating the arrival of the Guarani in the eastern Chaco to between the eighth and tenth centuries CE. The encounter was inevitably fraught with conflict, because the Guarani were, for the most part, less sedentary, more warlike, and demographically expansive peoples. The Guaná, more numerous in the Chaco, had what the Guarani needed (arable land, established fields, vessels, food), but lacked the military capacity to defend them without allies.3",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p168",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "O texto remete ao Quadro 2.1 (Chart); 'table' contraria a convenção Quadro = Chart.",
+"en_corrigido": "The territorial transition and the consolidation of Terena identity in the south of Mato Grosso do Sul are marked by three major historical vectors: the trans-Chaco migration, the establishment of interethnic alliances, and the geopolitical impact of the War of the Triple Alliance. The chart below summarizes the fundamental chronological milestones of this process.",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p179",
+"gravidade": "media",
+"tipo": "termo",
+"problema": "Em inglês, 'the Great War' remete à Primeira Guerra Mundial; 'Guerra Grande' é o nome paraguaio da Guerra do Paraguai.",
+"en_corrigido": "Later colonial pressure in the Paraguay River basin, combined with the breakdown of the Guaná-Guaikuru system caused by the Paraguayan War (1864-1870), known in Paraguay as the *Guerra Grande*, definitively broke the regional balance, culminating in the migration of the Guaná subgroups (Terena, Kinikinau, Layana, and Echoaladi) to the lands of Miranda and Aquidauana, in present-day Mato Grosso do Sul, where they would later be confined by the Brazilian State (Bittencourt; Ladeira, 2000; Sebastião, 2016; Eremites de Oliveira; Pereira, 2007).",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p189",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "No resto do capítulo as datas vêm em BCE (1700 BCE, 1300 BCE); 'thirteen hundred years before Christ' destoa.",
+"en_corrigido": "The name given to the Chaco in the Terena language is *Exiwá*. Beyond being a place name, it is a cosmological category. The Terena origin narrative does not begin in Miranda or Aquidauana, but in *Exiwá*, in the deep Chaco where the ancestors lived before crossing the river. Each time a Terena artisan shapes the clay of Miranda with the spirals her grandmothers taught her, she reaffirms the link with the Chaco. Ceramics are living territorial memory, and this memory is technically identical, as Allen (1968) documented, to the one practiced by proto-Yanesha artisans of the Peruvian Upper Pachitea around 1300 BCE.14",
+"lote": "1",
+"flags": [
+"DIGITOS"
+]
+},
+{
+"id": "p212",
+"gravidade": "media",
+"tipo": "numero",
+"problema": "O original diz que 63% dos indígenas vivem em áreas urbanas, mas o próprio livro (p88, p257) traz o dado do Censo 2022: 53,97%. A tradução reproduz o erro; recomenda-se corrigir aqui e na edição em português.",
+"en_corrigido": "This paradox belongs, however, to the record of colonial history and not to the present. The Terena and the Brazilian Guarani of the twenty-first century are full citizens of the Republic, with documented ties of friendship, neighborliness, and kinship. Bittencourt and Ladeira (2000) record interethnic marriages and cultural exchange in Mato Grosso do Sul. The IBGE 2022 Census confirms that 53.97% of Brazil’s Indigenous people live in urban areas, where interculturality is the norm, and the Marçal de Souza Urban Village, in Campo Grande, is the most vivid example of this democratic coexistence among peoples.",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p234",
+"gravidade": "media",
+"tipo": "numero",
+"problema": "Aikhenvald, Language Contact in Amazonia, é de 2002 (o próprio livro cita 'Aikhenvald, 2002' na p97), não 2023. Erro do original; corrigir nas duas edições.",
+"en_corrigido": "**1.** G. Kingsley Noble, Proto-Arawakan and Its Descendants (Bloomington: Indiana University, 1965); Alexandra Y. Aikhenvald, Language Contact in Amazonia (Oxford: Oxford University Press, 2002); Aryon Dall’Igna Rodrigues, Línguas Brasileiras: para o conhecimento das línguas indígenas, 4th ed. (São Paulo: Loyola, 2002). Proto-Arawak and Proto-Tupi-Guarani diverged from distinct centers of dispersal in Amazonia, constituting stocks with no demonstrable genetic relationship. The southward expansion of the Guarani pressed upon and displaced Arawak populations throughout the Chaco-Pantanal corridor for approximately a thousand years before the Paraguayan War.",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p237",
+"gravidade": "baixa",
+"tipo": "citacao",
+"problema": "O título do artigo de Nordenskiöld (Geographical Review, 1917) é 'An Historic Indian Migration'.",
+"en_corrigido": "**4.** Erland Nordenskiöld, The Guarani Invasion of the Inca Empire in the Sixteenth Century: An Historic Indian Migration, The Geographical Review, v. 4, n. 2, p. 103-121, 1917; Alfred Métraux, Tribes of the Eastern Slopes of the Bolivian Andes, in Julian Steward (ed.), Handbook of South American Indians, v. 3 (Washington: Smithsonian Institution, 1948), p. 465-506. Nordenskiöld was the first to document scientifically the Chiriguano migration toward the Andes and its impact on the Chané-Guaná; Métraux systematized the process of linguistic subordination that he called the “Guaranization of the Chané.”",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p243",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'mandatory reference' é decalque de 'referência obrigatória'; em inglês acadêmico, 'essential reference'.",
+"en_corrigido": "**10.** Circe Maria Fernandes Bittencourt; Maria Elisa Ladeira, A história do povo Terena (Brasília: MEC; São Paulo: USP/CTI, 2000), p. 17-42. The authors produce the most complete historical reconstruction of the Terena migration to Brazil, based on colonial primary sources and oral history; their work is an essential reference for understanding the migratory process.",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p266",
+"gravidade": "media",
+"tipo": "idiomatico",
+"problema": "Em 'which dreams of being bilingual', o 'which' parece retomar a aldeia, mas no original quem sonha ser bilíngue é a escola. 'legal association' não traduz 'associação jurídica' (associação formalmente constituída). 'urban village' em minúscula destoa de 'Marçal de Souza Urban Village'.",
+"en_corrigido": "Paradoxically, the city favors aspects of Terena cultural expression that the villages of the interior cannot sustain. The urban scale and the diversity of the public make it viable to maintain a Memorial of Indigenous Culture; a school serving the Marçal de Souza Urban Village that dreams of becoming bilingual and of having a library with works in Terena; craft workshops open to the outside public; and a legally constituted association capable of seeking public and private funding. The city is at once a threat and a resource, and the Terena, with the skill for pragmatic adaptation that characterizes their history, have learned to use it as a resource without letting it devour them.",
+"lote": "1",
+"flags": []
+},
+{
+"id": "p268",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "\"received their political formation\" é decalque de \"se formaram politicamente\"; em inglês soa pesado.",
+"en_corrigido": "The Indigenous presence in the cities was not passive. In Campo Grande, this organizing process found formal expression with the founding of the Kaguatéca Indigenous Association, created by Marta Guarani, niece of the Guarani-Nhandeva martyr Marçal de Souza, murdered in 1983. Kaguatéca was born to bring together the original peoples scattered across the outskirts of Campo Grande in defense of the right to land and to a dignified life. It was within it that many urban Indigenous leaders came of age politically, learning to navigate the legal and administrative structures of non-Indigenous society without giving up their identity.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p269",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "\"Aldeia Marçal de Souza\" ficou em português, enquanto o resto do texto usa \"Marçal de Souza Urban Village\" (glossário: Aldeia Urbana = Urban Village).",
+"en_corrigido": "Among these leaders, Enir da Silva Bezerra, known as Enir Terena, stands out. She joined Kaguatéca in 1985 and, in 1995, led the founding of the Marçal de Souza Urban Village. In 2008, she would become the first woman elected cacique in Mato Grosso do Sul. After Enir’s death on June 21, 2016, her daughter Maria Auxiliadora Bezerra founded, in February 2025, the Institute that bears her mother’s name and that continues, with new legal tools, the project Enir began in 1985. The experience of Kaguatéca and of the Marçal de Souza Urban Village shows that Indigenous urbanization can generate vulnerability, but also agency and leadership.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p273",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "\"Indigenous people of different peoples\" é repetitivo e pesado.",
+"en_corrigido": "The village was named after Marçal de Souza Tupa-Y in honor of one of the most important Indigenous leaders in Brazil’s recent history. A Guarani-Nhandeva born in Mato Grosso do Sul, Marçal became, in the late 1970s and early 1980s, one of the most active and courageous defenders of Indigenous rights during Brazil’s return to democracy. On November 25, 1983, he was murdered in the municipality of Antônio João (MS), in circumstances that were never fully clarified. By naming the village after him, Enir Terena and the founding community affirmed a principle of interethnic solidarity, bringing together Indigenous people from different ethnic groups in the same urban space to honor the memory of a man who had given his life for the common cause.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p276",
+"gravidade": "baixa",
+"tipo": "termo",
+"problema": "\"lona\" de acampamento, no contexto, é lona plástica (tarp); \"canvas\" sugere tecido de algodão.",
+"en_corrigido": "The occupation was planned over months of discreet meetings. Enir mapped out who had family available, who could bring tools, who had enough tarps to set up shelter. The choice of the early morning hours was strategic. On that first day there were 20 families, and by the third there were already 75. They stretched black tarps over wooden stakes and began to plant, build, and run wires and pipes. They ate communally, setting up a central area for meals beside an ingá tree.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p278",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "\"of various peoples\" solto no fim da oração fica deslocado e ambíguo.",
+"en_corrigido": "The mayor at the time, André Puccinelli, agreed to build housing for the Indigenous families on the site, provided that the property was formally returned to the municipality. The city government purchased the building materials, and each family would pay a monthly installment equivalent to 10% of the minimum wage to pay off its home. Of the 135 homes built, 84 were deeded in the names of the Indigenous families. Over time, the village grew organically as relatives arrived from Miranda, Aquidauana, and Sidrolândia. The community, born with twenty families, was home, twenty years later, to more than 1,000 Indigenous people of various ethnic groups, united by the common project of living with dignity and identity in the city.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p287",
+"gravidade": "media",
+"tipo": "idiomatico",
+"problema": "\"housing construction with community counterpart\" é decalque de \"contrapartida comunitária\" e não tem sentido claro em inglês.",
+"en_corrigido": "The Marçal de Souza Urban Village is recognized as a national benchmark for Indigenous organization in an urban context, and its model (negotiated territorial retaking, housing construction with a community contribution, a school that dreams of being bilingual, a cultural memorial, and self-governance) has inspired other initiatives in Brazilian state capitals. The village’s relative success does not erase its permanent challenges. Full land regularization has not yet been completed. Real estate pressure from the surrounding area grows as the Tiradentes neighborhood gains value. Access to differentiated health services for the urban Indigenous population remains insufficient, a structural problem that the 2022 Census data confirm for all of Brazil.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p288",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "A oração relativa separada do antecedente (\"the women artisans emerge whose...\") fica truncada; \"black canvas\" deve acompanhar a escolha de \"tarps\" no p276.",
+"en_corrigido": "Even so, the village celebrated thirty years of existence in June 2025 with festivities that show the vitality of a community which, born of an early morning under black tarps beneath an ingá tree, became a living heritage of Campo Grande and of the Brazilian Indigenous movement. It is from this community that the women artisans whose millennia-old knowledge this book proposes to protect and value emerge; it is from the democratic governance cultivated under the ingá that the model of Indigenous social franchising developed in Chapters 9 and 10 draws its legitimacy; and it is from the historical depth of two thousand years of Arawak heritage, documented in Chapter 6, that the Geographical Indication application for Terena ceramics draws its most powerful foundation.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p299",
+"gravidade": "alta",
+"tipo": "numero",
+"problema": "O Decreto n. 8.772/2016 regulamenta a Lei 13.123/2015; o Protocolo de Nagoya foi promulgado no Brasil pelo Decreto n. 11.865/2023 (ratificação em 2021). Erro do original repetido na tradução; recomendo corrigir também a edição em português.",
+"en_corrigido": "Bringing the bioeconomy debate into the reality of the Terena people requires abandoning Eurocentric formulas for the commodification of nature. The original bioeconomy is not to be confused with mere utilitarian bioprospecting; it is anchored in the concept of Associated Traditional Knowledge (ATK), broadly protected by the regulatory framework of Law No. 13,123/2015 (the Biodiversity Law) and its implementing Decree No. 8,772/2016, and by the Nagoya Protocol (promulgated in Brazil by Decree No. 11,865/2023). Ownership of this knowledge is collective, inalienable, and prior to the State legal order, which makes access to it without the community’s free, prior and informed consent (FPIC) a direct violation of Article 8(j) of the Convention on Biological Diversity and of Article 9 of Law No. 13,123/2015 itself.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p304",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "\"in the Indication of Source modality\" é decalque; em inglês basta dizer que pode ser registrada como Indication of Source.",
+"en_corrigido": "The cassava production chain is the backbone of the Terena bioeconomy. The tuber is processed by hand into flour, starch, *beiju*, porridge, and *kavane*, a fermented cassava drink with deep ritual and social significance among the Terena, documented as a central element of the *Kaxena Yunakalu* ceremonies. Terena cassava flour, produced in community flour houses with techniques passed down orally for generations, is a product with the potential to be registered as a Geographical Indication of the Indication of Source type, under Article 177 of Law No. 9,279/1996.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p314",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "\"knowledges\" (plural de knowledge) é forma marcada e pouco usual em prosa acadêmica americana.",
+"en_corrigido": "Ceramics are the most widely recognized form of Terena productive knowledge. In 2009, the State of Mato Grosso do Sul recognized them as intangible cultural heritage through Decree No. 12,847, the first intangible asset registered under the new state heritage legislation. In January 2026, IPHAN opened the National Inventory of Cultural References (INRC) of the Ways of Making Terena Ceramics, a project selected in 2023 under a call of the National Intangible Heritage Program (PNPI) and carried out by the Centro de Trabalho Indigenista (CTI). This is, therefore, a heritage in an active and accelerated process of institutionalization, with consolidated state recognition and federal recognition under way.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p316",
+"gravidade": "media",
+"tipo": "consistencia",
+"problema": "O texto remete a \"Table 5.1\", mas o elemento é o Quadro 5.1, vertido como \"Chart 5.1\" (p317). O original também traz \"Tabela\" por engano; a remissão deve bater com o rótulo.",
+"en_corrigido": "The comparison with the Yanesha ceramic tradition of the Peruvian piedmont, developed in detail in Chapter 6, reveals that this technique is not a recent invention, for it belongs to a proto-Arawak tradition with archaeological roots documented over more than 1,700 years in the northern branch. Chart 5.1 presents the systematic comparison of the two traditions, which provides the historical foundation for the Geographical Indication application.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p318",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "\"in the terms of Chapter 6\" é decalque de \"nos termos do Capítulo 6\".",
+"en_corrigido": "Note: The technical and cosmological convergence documented here is consistent with the shared inheritance of a proto-Arawak tradition, with archaeological roots documented in the northern branch (Yanesha’, Peru); the precise dating of the corresponding depth in the southern branch (Terena, Brazil) remains a working hypothesis, as set out in Chapter 6, which develops the legal implications of this continuity.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p323",
+"gravidade": "media",
+"tipo": "consistencia",
+"problema": "Nome do tratado abreviado e diferente do glossário (WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge); além disso, \"it remains a central activity, especially corn...\" deixa a enumeração sem regência.",
+"en_corrigido": "Traditional Terena agriculture, historically sophisticated, was severely affected by confinement in reserves and by urbanization. In the villages of the interior, however, it remains a central activity, with corn, cassava, beans, squash, and medicinal plants standing out. Traditional Terena medicine combines the use of medicinal plants with ritual and spiritual practices, constituting a heritage of knowledge of high cultural value that, without adequate legal protection, may become the target of biopiracy by third parties, a risk that the 2024 WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge seeks to address globally.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p344",
+"gravidade": "media",
+"tipo": "omissao",
+"problema": "O original diz que a autodenominação é paralela ao \"txane e chechia Terena\"; a tradução omitiu \"chechia\" (não consta das correções intencionais). Conferir com os autores se \"chechia\" é termo Terena ou erro do original. Conferir também o nome \"Osmita\", que parece grafia corrompida (o mapeamento de sítios Yanesha por SIG costuma ser atribuído a Richard Chase Smith).",
+"en_corrigido": "The Yanesha live in the Peruvian high jungle, concentrated in the province of Oxapampa, department of Pasco. Their self-designation, *Yanesha’*, means “we, the people,” a construction semantically parallel to the Terena *txane* and *chechia*. Allen’s (1968) archaeological evidence from the Upper Pachitea documents proto-Yanesha occupation for at least 2,500 continuous years through the Nazaratequi ceramic sequence, which extends from approximately 1300 BCE to 400 CE. Osmita documented, by mapping nearly five thousand ancestral sites with a geographic information system, that the historical and cultural space of the Yanesha extends from the Amazonian plains to the Pacific coast. Since 2010, CHIRAPAQ has documented the community’s process of cultural revitalization, including the systematic recording of iconographic designs at the Gatherings of Wise Women and Men in 2015 and 2017.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p347",
+"gravidade": "baixa",
+"tipo": "termo",
+"problema": "\"devolutas\" é termo técnico (terras devolutas: terras públicas sem destinação); \"vacant\" sozinho perde o sentido jurídico de terra pública.",
+"en_corrigido": "The Arawakan matrix identified by Santos-Granero (2002), the value system centered on reciprocity, non-accumulation, and governance by the spoken word, is the common root. But the root is not the fruit. The Yanesha held their gatherings in the forests of the Andean piedmont of Oxapampa, in a territory they never entirely lost. The Terena held the *Kaxena Yunakalu* after crossing the Paraguay River under pressure, after fighting alongside the Brazilian Empire and being rewarded with confinement, after seeing their territories declared “vacant public lands” (*terras devolutas*) by the Land Law of 1850. Each of these experiences left its mark on the event, shaping its agenda, deepening its orality, and sharpening the need to gather. The *Kaxena Yunakalu* is therefore irreducibly Terena, because no other people lived exactly this history.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p348",
+"gravidade": "media",
+"tipo": "sentido",
+"problema": "\"o espaço dos diferentes\" significa o espaço que reunia pessoas diferentes (crianças, jovens, mulheres, anciãos); \"the space of differences\" desloca o sentido para diferenças abstratas.",
+"en_corrigido": "Lisio Lili (see the Preface to this work) describes it as the space that forged the Terena character, which was neither a building nor a fixed ceremony but a living structure where children, young people, women, and elders gathered every year to practice orality, assign responsibilities, set the course of daily life, and project the collective future. It functioned as a school without a blackboard, a court without robes, and a parliament without microphones. Everything was spoken, said in the *tenoe* language and committed to memory, because memory, for the Terena people, is active governance, not a passive archive. Rather than recording what was decided, the *Kaxena Yunakalu* practiced what was remembered. There one learned to speak, to listen, to set limits, and to point the way. It was a space for everyone in their differences, where children, youth, the *Sêno* (the Terena woman), and the elders were present, and each had a defined role. There reciprocity reigned as an embodied practice, not as an abstract value.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p355",
+"gravidade": "media",
+"tipo": "sentido",
+"problema": "\"de forma direta e viva\" quer dizer que o prefixo está em uso vivo na língua; \"vividly\" significa \"de modo vívido\" e muda o sentido. Além disso, o asterisco isolado da forma reconstruída (*nu-) pode ser lido como abertura de itálico na marcação; convém escapá-lo.",
+"en_corrigido": "The comparative analysis of Yanesha’ and Terena rests, in this book, on the element of greatest evidentiary force available in historical linguistics, the preservation of inflectional morphology with its irregularities intact (and not isolated lexical similarity, always vulnerable to coincidence), a category of evidence that is hardly ever acquired by borrowing between unrelated languages. The first-person personal prefix reconstructed for Proto-Arawak, traditionally \\*nu- (Aikhenvald, 1999, p. 83), is directly documented, as a living form, in contemporary Yanesha’, since the reference dictionary of the language, by Martha Duff-Tripp (1998), records this productive prefix in both verbal forms and possessed nouns, which is primary-source evidence and not indirect reconstruction. For Terena, the foundational phonological analysis of Bendor-Samuel (1960, 1961) and the study of verbal inflection by Ekdahl and Grimes (1964) document a morphophonological behavior of nasality fully compatible with the hypothesis that the same ancestral prefix was internalized by phonological fusion with the verb root, rather than lost. In other words, instead of abandoning the Proto-Arawak personal prefix, Terena internalized it in the very sound structure of the language, in a way that requires careful morphophonological analysis to be recognized but is entirely consistent with the phonetic trajectory documented for the family.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p360",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "\"goes back more than three millennia of ... continuity\" mistura duas construções.",
+"en_corrigido": "The ceramic traditions of the two branches are both exclusively female, use local clay without a potter’s wheel, fire in the open air, and apply decoration in chromatic contrast after firing. On the Terena side, Castilho, Santos, and Gomes (2014) document this technique with ethnographic precision, including the ritual prohibitions that regulate its production; on the Yanesha side, CHIRAPAQ (2019) documents the same technological pattern among the women potters of the Palcazú basin. This technical and cosmological convergence shows that the Terena ceramic technique is not a recent invention, but part of a shared technological tradition of Arawak roots, whose northern end, in the Peruvian Upper Pachitea, has more than three millennia of archaeologically documented continuity.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p363",
+"gravidade": "media",
+"tipo": "sentido",
+"problema": "\"prova isolada\" aqui significa \"prova por si sós\"; \"isolated proof\" é decalque e sugere outra coisa (prova pontual).",
+"en_corrigido": "Taken together, these four domains do not, on their own, constitute proof of a genetic relationship between the Yanesha and the Terena, and this book does not present them as such, since the value matrix described by Santos-Granero is broad and distributed throughout the Arawak family. What they firmly establish is that the hypothesis of close kinship between the two peoples is consistent with all the available cultural evidence and is contradicted by it in none of the domains examined. Added to the morphological evidence of the Linguistic Domain, this cumulative consistency is the pattern of reasoning that scientific methodology recognizes as inference to the best explanation.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p369",
+"gravidade": "media",
+"tipo": "numero",
+"problema": "As três teorias da justiça (Rawls, Honneth, Fraser) estão no Capítulo 9 (p454), não no 8, que é \"A Armadilha Jurídica\". O original erra a remissão, como nos demais casos já ajustados na tradução; aqui o ajuste não foi feito.",
+"en_corrigido": "The philosophical foundation of the concept connects with the three theories of justice developed in Chapter 9. From Honneth’s perspective, demonstrating ancestral kinship is an act of recognition, because the colonial legal system, by fragmenting this origin through national borders and assimilationist Indigenous policies, carried out a systematic deprivation of rights that contemporary law is obliged to repair. From the Rawlsian perspective, no rational agent behind the veil of ignorance would choose a legal system that ignores the two-millennia historical depth of an Indigenous ceramic tradition when examining a GI application. From the Fraserian perspective, the legal recognition of ancestral kinship is simultaneously a demand for redistribution, recognition, and representation.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p372",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "\"covers this whole\" é pouco natural.",
+"en_corrigido": "In Kitok v. Sweden (HRC, Communication No. 197/1985, UN Doc. CCPR/C/33/D/197/1985, para. 9.2, July 27, 1988), the UN Human Rights Committee held that traditional economic activities forming part of a minority’s culture are protected by Article 27 of the ICCPR and that any restriction must have a reasonable and objective justification and be necessary for the continued viability and welfare of the minority as a whole. Terena ceramics are at once an economic activity and a cultural expression; the protection of Article 27, as held in Kitok, covers both dimensions.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p373",
+"gravidade": "media",
+"tipo": "citacao",
+"problema": "A tese dos efeitos cumulativos de medidas sucessivas costuma ser atribuída ao segundo caso Länsman (Jouni E. Länsman et al. v. Finland, Communication No. 671/1995, CCPR/C/58/D/671/1995, para. 10.7, October 30, 1996), e não ao parágrafo 9.8 da Comunicação 511/1992, que trata da escala da mineração autorizada. Conferir a fonte; se confirmado, corrigir também o original.",
+"en_corrigido": "In Jouni E. Länsman et al. v. Finland (HRC, Communication No. 671/1995, UN Doc. CCPR/C/58/D/671/1995, para. 10.7, October 30, 1996), building on Länsman v. Finland (Communication No. 511/1992, October 26, 1994), the Committee established that the cumulative effects of measures taken by a State party over time may amount to a denial of the right to enjoy minority culture, even if no single measure does so. Applied to the Terena case, the denial of the GI, combined with the lack of protection for the urban ceramic communities of Campo Grande, where the 2022 Census identified 18,434 Indigenous people, could constitute a cumulative violation of Article 27 of the ICCPR.",
+"lote": "2",
+"flags": [
+"DIGITOS"
+]
+},
+{
+"id": "p375",
+"gravidade": "media",
+"tipo": "idiomatico",
+"problema": "\"reaches what this chapter has shown\" é decalque de \"alcança\"; o sentido é \"abrange\".",
+"en_corrigido": "This book argues that the GI for Terena ceramics should be pursued in the Designation of Origin modality, not as a mere Indication of Source. The Designation of Origin, by requiring that the qualities of the product be essentially attributable to the geographical environment, including human factors, captures what this chapter has shown, namely, that the Terena ceramic technique is the southern expression of a 2,500-year-old proto-Arawak tradition. This qualification has three relevant practical implications. First, it gives the Designation of Origin an argument of authenticity that no industrial imitation can claim. Second, it connects the intellectual property instrument to the protection of cultural rights under Article 31 of UNDRIP. Third, it creates the strongest global precedent for integrating Indigenous ancestral research with a GI application, establishing a model that other Indigenous peoples, in Brazil and in the Western Hemisphere, will be able to invoke.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p385",
+"gravidade": "media",
+"tipo": "termo",
+"problema": "Arrays de SNP fazem genotipagem em escala genômica (genome-wide), não de genoma completo (whole-genome, que implica sequenciamento). O original já tem a imprecisão; em inglês técnico ela fica evidente.",
+"en_corrigido": "A Designation of Origin based on documentable historical depth would benefit, as future confirmation, from molecular genetic evidence. Barbieri et al. (2014) documented the genetic profile of the Arawak-speaking Yanesha, establishing the reference methodology on which a dedicated comparative study could be built. The genetic study protocol proposed later in this section provides for sample collection with free, prior and informed consent in accordance with Article 32 of UNDRIP; genome-wide genotyping using SNP arrays; and comparison with the reference panel of South American Indigenous populations.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p394",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "Nome abreviado do tratado diverge do glossário.",
+"en_corrigido": "**The proposed protocol.** The Cacique Enir Terena Institute formally proposes a participatory genomic study that would include Terena potters from the villages of Miranda, Aquidauana, and Campo Grande, and Yanesha speakers from the communities of the Palcazú basin (Peru), following the principles of participatory genomics adopted by the 2026 Nature study itself and by international protocols on Indigenous data sovereignty: free, prior and informed consent approved in a sovereign assembly; non-invasive collection by saliva sample; return of results in the Terena language and in the Yanesha language; participation of the knowledge holders in defining the research protocol; collective ownership, control, access, and possession of the data by the community of origin, in accordance with the CARE Principles for Indigenous Data Governance (Carroll, Hudson, Kukutai et al., 2020) and the OCAP principles (First Nations Information Governance Centre, 2018); and benefit-sharing under the Nagoya Protocol (2010) and the WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge (2024). If the hypothesis is confirmed, the Indication of Source application for Terena ceramics will have an even more solid body of independent evidence, reinforcing the most consistent Indigenous GI application ever formulated in Brazil. If it is not confirmed, the result will document precisely the temporal depth of Terena cultural differentiation, which equally reinforces the non-reproducibility of the ceramics of Miranda as a product of origin. Beyond being a scientific tool for confirmation, the genomic study is in itself an act of cultural self-determination. The Terena must lead the process that may confirm what their potters and linguists already sense.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p407",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "\"The State’s recognition through this award by the Ministries\" é pesado; o parêntese também fica ambíguo quanto ao que é inédito.",
+"en_corrigido": "The recognition the State conferred through this award, granted by two Ministries (one of them the Ministry of Indigenous Peoples, the first such ministry in the country’s history), operates in Nancy Fraser’s three dimensions: redistribution, with financial resources directed to the community; recognition, with government validation of the cultural legitimacy of Terena craft knowledge; and representation, with the community itself responsible for decisions on the use of the resources. Fraser’s architecture of justice can thus be seen operating concretely.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p409",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "Glossário: regulamento de utilização = rules of use.",
+"en_corrigido": "Registering a collective trademark with the INPI follows a specific formal procedure. The applicant must be a legal entity representing a collectivity, which the Cacique Enir Terena Institute has been since its formal incorporation. The application must be accompanied by the rules of use of the trademark, a document that establishes who may use the mark, what may be marked, how compliance is verified, and how misuse is penalized.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p412",
+"gravidade": "media",
+"tipo": "sentido",
+"problema": "\"instituto\" aqui é o instituto jurídico (a marca coletiva), não uma instituição; \"institution\" confunde com o Instituto Cacique Enir Terena citado na mesma frase.",
+"en_corrigido": "The experience of registering the Collective Trademark produced concrete and significant results: the creation of the Cacique Enir Terena Institute as a collective legal entity, the participatory drafting of the bylaws and the rules of use, and the application filed with the INPI. These are real achievements. But a careful examination of this instrument reveals three structural limitations that arise from the very nature of the legal instrument itself.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p417",
+"gravidade": "media",
+"tipo": "idiomatico",
+"problema": "\"an archetype ... that Indigenous peoples simply do not inhabit\" é decalque; em inglês o natural é \"do not fit\". \"registration counters\" também é literal.",
+"en_corrigido": "There is a fundamental contradiction running through the entire recent history of the relationship between Indigenous peoples and the international intellectual property system: the more sophisticated the system became, the more effectively it excluded the world’s oldest creators. This happened by design, not through declared ill will. The Agreement on Trade-Related Aspects of Intellectual Property Rights (TRIPS), signed in 1994, consolidated an archetype of the creator that Indigenous peoples simply do not fit: individual, identifiable, holder of a dated and geographically circumscribed invention, able to access registration offices, hire lawyers, and pay fees.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p418",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "\"go back two millennia of Arawak heritage\" mistura construções.",
+"en_corrigido": "Drahos (2014), in a work devoted specifically to intellectual property and Indigenous peoples, shows that this design, neither neutral nor inevitable, results from a political and cultural choice that elects a specific type of subject, the modern Western owner, as the only legally recognizable creator. Terena ceramics belong to a people, not to an inventor, and carry a history and a territory where the system expects a date of creation and a business address. As Chapter 6 showed, that history and that territory reflect two millennia of Arawak heritage.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p419",
+"gravidade": "baixa",
+"tipo": "termo",
+"problema": "A expressão consagrada de Boyle (2008) é \"second enclosure movement\".",
+"en_corrigido": "Boyle (2008) described this phenomenon as the second enclosure movement. If the first enclosure, in seventeenth- and eighteenth-century England, stripped communities of access to collective land, the IP system carries out an equivalent enclosure of collective knowledge, turning ancestral knowledge into raw material freely appropriable by whoever has the capital and technical capacity to register it first.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p425",
+"gravidade": "media",
+"tipo": "idiomatico",
+"problema": "\"was not in the public domain for not being registered\" é decalque e soa errado em inglês.",
+"en_corrigido": "*Exiwá* carries an important legal implication. The Western IP system starts from an assumption that *Exiwá* undoes: that knowledge not protected by registration is knowledge available in the public domain. This presumption, which Madhavi Sunder (2012) identified as the foundation of the systemic cultural exclusion carried out by IP law, ignores the fact that Indigenous peoples developed their own protection mechanisms millennia ago, based on selective transmission, controlled orality, and community memory, not on registration. Terena ceramic knowledge was not in the public domain merely because it had not been registered with the INPI; it was kept in *Exiwá*. And the law that now recognizes the ceramics, rather than creating a new protection, is finally catching up with what the people always knew how to keep.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p428",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "\"planes of insufficiency\" é decalque de \"planos\"; em inglês, \"dimensions\" ou \"levels\".",
+"en_corrigido": "**8.3 The Three Dimensions of the IP System’s Inadequacy**",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p429",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "Mesmo decalque do título 8.3 (\"planes\").",
+"en_corrigido": "Chart 8.1. The three dimensions of the IP system’s inadequacy for Indigenous peoples: material, procedural, and cultural",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p430",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "Acompanha a troca de \"planes\" por \"dimensions\" no título e no Quadro 8.1.",
+"en_corrigido": "Note: The Designation of Origin proposal grounded in the ancestral Arawak depth documented in Chapter 6 responds to all three dimensions at once.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p434",
+"gravidade": "media",
+"tipo": "termo",
+"problema": "Declarações da ONU não são assinadas; são adotadas por votação. \"Brazil signed UNDRIP\" é impreciso juridicamente (o original tem o mesmo erro). Glossário: ILO Convention No. 169.",
+"en_corrigido": "The critical issue this work must name with the clarity the subject demands is that Brazil voted for UNDRIP but has not incorporated it into its domestic legal order as a binding norm. Unlike ILO Convention No. 169, which Brazil ratified through Legislative Decree No. 143/2002 and promulgated through Decree No. 5,051/2004, making it positive domestic law, UNDRIP remains, at the domestic legal level, a political declaration without direct coercive force. Brazilian courts have invoked UNDRIP as an interpretive parameter, but not as a mandatory norm. The Federal Supreme Court, in some of its decisions on territorial demarcation, has recognized UNDRIP as an “instrument of hermeneutics” for Indigenous constitutional rights, without, however, giving it autonomous normative force.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p435",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "\"the most beautiful letter of a right\" é decalque de \"a letra mais bonita\"; e glossário pede ILO Convention No. 169.",
+"en_corrigido": "This gap in formal incorporation has very serious practical consequences for the Indigenous peoples of Mato Grosso do Sul. Article 31 of UNDRIP, if incorporated, would give the Terena people a legal argument directly enforceable before Brazilian courts to protect their ceramics, their language, their medicinal knowledge, and their food system against any unauthorized appropriation. In the absence of that incorporation, the people must build this argument by indirect routes: ILO Convention No. 169 (which has been incorporated), Article 231 of the Federal Constitution, Law No. 13,123/2015, and the 2024 WIPO Treaty (which, having been signed by Brazil, creates obligations that will need to be internalized). This work proposes, as an explicit policy recommendation to the National Congress and the Executive Branch, the formal ratification of UNDRIP as an international human rights treaty, under Article 5, § 3, of the Federal Constitution, which requires approval by three-fifths of the members of each House of Congress in two rounds of voting for a treaty to be equivalent to a constitutional amendment. Until that happens, UNDRIP remains the finest wording of a right that has not yet reached the villages.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p439",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "\"Doctorate in ... and in ...\" em nota biográfica soa truncado; o usual é \"PhD\" (e são dois doutorados).",
+"en_corrigido": "*PhDs in Social Anthropology (Museu Nacional/UFRJ) and in Legal and Social Sciences (UFF). Postdoctoral fellow at EHESS (Paris). Minister of Indigenous Peoples since March 2026.*",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p443",
+"gravidade": "baixa",
+"tipo": "termo",
+"problema": "\"Letras\" não é \"Letters\" em inglês americano; o curso equivale a Languages and Literature.",
+"en_corrigido": "*Degrees in Languages and Literature and in Nursing. Specialist in Special Education (UEMA). Brazil’s first Minister of Indigenous Peoples (2023-2026). Federal Deputy. One of the 100 most influential people in the world (Time, 2022).*",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p448",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "Nome do tratado abreviado e sem \"Associated\", divergente do glossário.",
+"en_corrigido": "Daiara Hamid Figueiredo Tube, known as Daiara Tukano, is a visual artist, communicator, and Indigenous activist of the Tukano people of the Upper Rio Negro (AM). A member of the National Culture Council, she was an active member of the Brazilian delegation to the WIPO Diplomatic Conference in May 2024, where, as a culture councilor, she followed the negotiations that resulted in the WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge. Her contribution to the theory of Indigenous IP is produced mainly through art: her visual works, which mobilize Tukano iconography in dialogue with colonial critique, have been shown in international museums and galleries and are, in themselves, practical demonstrations that Indigenous knowledge is art, that art is knowledge, and that knowledge has an owner, an argument that the 2024 WIPO Treaty finally recognized in legal language.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p450",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "Mesmo ponto do p439: \"Doctorate in\" em nota biográfica; o usual é \"PhD in\".",
+"en_corrigido": "*PhD in Education (USP). Writer. Munduruku people (PA). Author of more than 50 works on Indigenous culture, identity, and rights. A central reference in the theory of Brazilian Indigenous intellectual agency.*",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p453",
+"gravidade": "media",
+"tipo": "sentido",
+"problema": "Anacronismo: Okediji (2018) não pode \"observar\" o tratado de 2024; o texto deve dizer que a crítica se dirigia ao processo/minutas e continua válida. Também \"moves ... on the plane of\" é decalque.",
+"en_corrigido": "The World Intellectual Property Organization acknowledged this structural gap when it created, in 2000, the Intergovernmental Committee on Intellectual Property and Genetic Resources, Traditional Knowledge and Folklore. After twenty-four years of negotiation, this forum produced, in May 2024, the WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge, WIPO’s first binding instrument to recognize specifically the rights of Indigenous peoples and local communities. However, as Okediji (2018) observed of the negotiating texts, the treaty still operates predominantly in the realm of defensive protection, preventing third parties from appropriating traditional knowledge through patents, without granting Indigenous peoples themselves positive and affirmative rights over that knowledge. It is this gap between defensive and affirmative protection that the model of Indigenous social franchising proposed in Chapter 10 seeks to fill.",
+"lote": "2",
+"flags": []
+},
+{
+"id": "p591",
+"gravidade": "alta",
+"tipo": "numero",
+"problema": "Dois erros factuais herdados do original: a IP Panelas de Barro da Raposa (ago. 2024) é da Comunidade Indígena Raposa I, povo Macuxi, município de Normandia (RR), e não de comunidade quilombola em Boa Vista; e a IP Cerâmica da Alegria foi concedida em abril de 2025 (publicação de 24/04/2025), como o próprio p491 diz, e não em maio. Corrigir também no original.",
+"en_corrigido": "In August 2024, the INPI granted the Indication of Source to the Panelas de Barro da Raposa, made by the Macuxi people of the Raposa I Indigenous community, in the municipality of Normandia, Roraima. It was the first GI for Indigenous craft ceramics granted in Brazil. The case showed that the GI system is receptive to craft ceramic products made by traditional communities and that the manual technique, without a potter’s wheel, can be recognized as a distinguishing human factor. In April 2025, the INPI granted the Indication of Source to the Cerâmica da Alegria, made by the Comunidade da Alegria in the municipality of Ipu, Ceará. The process was supported by SEBRAE and showed that craft communities of smaller productive scale can access the GI system with appropriate institutional support.",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p499",
+"gravidade": "media",
+"tipo": "numero",
+"problema": "Remissão errada: a frase sobre o modelo da Ellen MacArthur Foundation está na seção 11.4 (p496), não na 10.4 (Ancoragem Empírica).",
+"en_corrigido": "Santos-Granero (2002) identified in the redistributive system of the Guaná/Terena of the Chaco the central mark of the Arawakan matrix, that is, structural generosity as the foundation of political alliance. Agricultural surplus is not accumulated, but circulates through networks of generalized reciprocity among families and among villages. The *kavane* is the material instrument of this circulation, and it is, at the same time, what Lisio Lili calls the food *Exiwá*, that is, a repository of agronomic knowledge, of seeds adapted to the Cerrado and the Pantanal, of techniques of collective cultivation that have withstood centuries of pressure and that the conventional bioeconomy of the twenty-first century is only now learning to name. As shown in section 11.4 of this work, the Ellen MacArthur Foundation model formalizes in market language what the Terena already practice in the field, in ceramics, and in fishing: use without depleting, transform without discarding, share without accumulating.",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p530",
+"gravidade": "media",
+"tipo": "numero",
+"problema": "Remissão à pesquisa sobre a tradição cerâmica ancestral ficou 'Chapter 5'; nas demais passagens do lote foi ajustada para o Capítulo 6, conforme a decisão sobre remissões. Além disso, o glossário fixa a grafia Kohixiti-Kipaé.",
+"en_corrigido": "Social cartography is a participatory methodology that invites communities to map their territories and realities from their own perspective. For the Terena case, it was used in two complementary dimensions. Affective cartography mapped the community’s spaces of memory and identity: the original ingá tree of the 1995 occupation, which still stands in the village and is an emotional landmark for the oldest residents; the streams where the grandmothers collected clay, recalling the ceramic tradition documented in Chapter 6; the paths traveled by families in the migrations from Miranda and Aquidauana; the ritual spaces where the *Kohixiti-Kipaé* and other cultural expressions take place.",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p668",
+"gravidade": "media",
+"tipo": "termo",
+"problema": "O Tratado da OMPI não fixa sanções: o art. 5 obriga as Partes Contratantes a adotar medidas apropriadas, eficazes e proporcionais. 'the sanctions the Treaty provides for' é juridicamente impreciso. Também 'files a patent' deve ser 'files a patent application'. (Observação ao autor: o Tratado exige divulgação da origem, não consentimento prévio; a frase sobre FPIC atribui ao Tratado uma exigência que ele não traz.)",
+"en_corrigido": "This Treaty has direct and immediate consequences for the Terena case documented in this work. Coiled ceramics, red clay pigments, the medicinal plants used by the *koixomuneti*, and the culinary knowledge associated with the Terena food system are, in the Treaty’s own terms, “traditional knowledge associated with genetic resources.” Any company that, once the instrument enters into force, files a patent application based on this knowledge without declaring that it comes from the Terena people and without obtaining the free, prior and informed consent of the Cacique Enir Terena Institute will be exposed to the measures that the Treaty requires its Contracting Parties to adopt and, where there is fraudulent intent, to the invalidation of the patent. The OREKA collective trademark and the future Designation of Origin for Terena ceramics, by documenting and publicizing this knowledge, create the record of ownership that the Treaty presupposes for its enforcement mechanism to be triggered. Collective IP and the WIPO Treaty are therefore complementary instruments, since the one creates the proof of the right and the other the mechanism for its defense.",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p511",
+"gravidade": "media",
+"tipo": "consistencia",
+"problema": "Nome do tratado fora do título oficial e do glossário ('WIPO Treaty on IP and Traditional Knowledge' não existe).",
+"en_corrigido": "The Geographical Indication for Terena ceramics and the OREKA collective trademark of the Cacique Enir Terena Institute are legal instruments that fit directly into the logic of the circular economy and the Indigenous bioeconomy. They value sustainable productive chains, formalize the reuse of local resources, and turn traditional knowledge into economic assets without breaking the cultural and environmental cycle. The GI operates as a designation of origin that links product and territory, which strengthens protection against misappropriation and ensures that the value added by the market returns to the community cycle. Federal Decree No. 12,044/2024, which establishes the National Bioeconomy Strategy, and the 2024 WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge explicitly recognize the Indigenous bioeconomy as a strategic axis of sustainable development, creating the normative environment the Terena GI needs to thrive.",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p672",
+"gravidade": "media",
+"tipo": "idiomatico",
+"problema": "Falso cognato: 'casual' em inglês significa informal/despreocupado; o sentido de 'casual' no original é fortuito, acidental.",
+"en_corrigido": "The choice of the name OREKA, which is neither accidental nor merely symbolic, is an act of epistemic sovereignty. By naming the mark after the mythical hero who called the Terena people into existence from the hole in the earth, *Oreka’yuvakae*, the community affirmed that the most modern legal instrument available in the Brazilian IP system is grounded in the oldest narrative the people possess. Law and myth are not opposed, since myth is the source of legitimacy that the law is finally learning to recognize. And the *Sêno* who signs the Institute’s bylaws, who certifies the member artisans, and who decides in assembly the criteria for using the mark is the same *Sêno* whom the *Kaxena Yunakalu* summoned to deliberate on the people’s future. Despite the two millennia of historical distance, the governance architecture is the same.",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p671",
+"gravidade": "media",
+"tipo": "termo",
+"problema": "'marca mista' corresponde, no uso norte-americano, a 'composite (word-and-design) mark'; 'mixed' não é termo técnico. A classe NCL é usualmente referida como 'Nice class 35'.",
+"en_corrigido": "Lisio Lili opens the preface to this work by stating, and Chapter 16 can now verify it empirically, that the *Sêno*, the Terena woman, is the caretaker and nurturer of the cultural activity that turned the *Ipuneti* (ceramics) into the great Geomark of the Terena Peoples. OREKA is the documentary proof of that statement. Filed with the INPI on October 12, 2025, under No. 941549186, as a composite (word-and-design) collective trademark in Nice class 35, by the Cacique Enir Terena Institute, founded and chaired by Maria Auxiliadora Bezerra, daughter of Cacique Enir da Silva Bezerra, the first woman elected cacique in Mato Grosso do Sul, the first Brazilian Indigenous collective trademark is, in its very existence, a statement about the *Inamati Xêne*, the new road that Lisio Lili describes as leading to other *Pahapeti* (doors).",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p584",
+"gravidade": "media",
+"tipo": "idiomatico",
+"problema": "Construção truncada e não idiomática ('The risk ..., identified in Chapter 8, is where it shows itself'); o sentido é 'é aqui que o risco se manifesta'.",
+"en_corrigido": "The technical specifications are the document that defines, with technical and cultural precision, what authentic Terena ceramics are for purposes of legal protection. Drafting them is at once a legal, a cultural, and a political process. It is legal because it determines the criteria for access to protection; cultural because it fixes in written form what is intrinsically oral and practical; political because it decides who is inside and who is outside the protection. It is here that the risk of ossifying craft knowledge in a static legal form, identified in Chapter 8, manifests itself, which requires the specifications to be built together with the artisans and to be periodically revisable by community deliberation.",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p524",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "A transição anuncia que o Capítulo 12 trata do direito internacional, mas o Capítulo 12 é 'Governança Comunitária e Cartografia Social'; o arcabouço internacional está no Capítulo 15. Erro do original; sugere-se ajustar a remissão, como foi feito nas demais (conferir com o autor).",
+"en_corrigido": "*The bioeconomy of Chapter 11 establishes the economic model. The chapters that follow enter the arenas where this model must be defended, among them international law (Chapter 15), because the protection of Indigenous biodiversity is a global dispute.*",
+"lote": "3",
+"flags": [
+"DIGITOS"
+]
+},
+{
+"id": "p484",
+"gravidade": "baixa",
+"tipo": "omissao",
+"problema": "'IG/IP' virou só 'GI'; a passagem trata do registro da Indicação de Procedência. 'teaching and research institutions' soa como calque; o usual é 'educational and research institutions'.",
+"en_corrigido": "The model faces concrete challenges that deserve to be named without euphemism. The first is institutional capacity, since registering a GI (Indication of Source) with the INPI requires detailed technical documentation and specialized legal support throughout the proceedings. For Indigenous communities, partnership with educational and research institutions is a necessary, though not sufficient, condition for implementation. The second challenge is the sustainability of the collective fund, because the model assumes that the franchisee communities contribute to maintaining the system, which requires a minimum level of income generation that some communities in situations of extreme vulnerability may not initially have. The third challenge is protection against capture, since the model needs safeguards that prevent outside entities from taking control of ICET or of the franchise system, subverting its collective and Indigenous nature.",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p497",
+"gravidade": "baixa",
+"tipo": "marcacao",
+"problema": "Palavras Terena no título perderam o itálico (no corpo do texto, *kavane* e *Exiwá* estão em itálico).",
+"en_corrigido": "**11.4.0-A The *Kavane*: The Food *Exiwá* and the Arawak Root of the Circular Bioeconomy**",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p535",
+"gravidade": "baixa",
+"tipo": "marcacao",
+"problema": "Termo Terena no título sem itálico (no corpo, *Kaxena Yunakalu* está em itálico).",
+"en_corrigido": "**12.3.1 The *Kaxena Yunakalu* as the Foundation of Contemporary Governance**",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p678",
+"gravidade": "baixa",
+"tipo": "acrescimo",
+"problema": "'his analysis' atribui gênero a Carvalho (2016), que o original não indica; além disso, o asterisco de forma reconstruída (*ore-) pode ser lido como abertura de itálico e deve ser escapado.",
+"en_corrigido": "The name *Oreka’yuvakae* is composed in the Terena language of two elements: the root *oreka*, which speakers translate roughly as “the one who is great/complete/whole,” and the suffix *yuvakae*, which indicates a mythical or ancestral personage, that is, someone who existed and continues to exist as an active cosmological force. Carvalho’s (2016) analysis of the Terena lexicon finds that the root \\*ore- has cognates in other languages of the Achane branch of the Arawak family, with the consistent meaning of “completeness,” “fullness,” “fulfilled well-being.” The choice of this name for the collective trademark of the Cacique Enir Terena Institute is therefore a philosophical statement as well as a commercial choice. It is more than a beautiful name: it is the affirmation that Terena crafts are the expression of the fullness of a people who emerged from the earth and who return to it each time they shape the clay.",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p682",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "Em inglês americano o particípio é 'gotten'; 'got there first' é a forma idiomática para 'chegar antes'.",
+"en_corrigido": "Why had no other people gotten there first? The answer brings together legal, institutional, and cultural obstacles. On the legal plane, the Industrial Property Law (Law No. 9,279/1996) requires the owner of a collective trademark to be a legal entity representing a collectivity that carries out its activity effectively and lawfully.10 For Indigenous communities, setting up a legal entity is a culturally hostile requirement: it calls for bylaws, a corporate taxpayer number (CNPJ), a bank account, and a legal representative with an individual taxpayer number (CPF), categories of liberal civil law that presuppose an individual subject who answers on behalf of the collective. Most Brazilian Indigenous communities lack the material, legal, and technical conditions to follow this path without specialized outside support.10",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p680",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "Forma idiomática: 'got there first' (coerente com o p682).",
+"en_corrigido": "**16.3.1 Why It Is the First, and Why No Other People Got There First**",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p604",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "Mistura de português e inglês no par de corantes (urucum ao lado de genipap); harmonizar.",
+"en_corrigido": "Law No. 13,123/2015, which regulates access to genetic heritage and associated traditional knowledge in Brazil, offers a third layer of protection, complementary to the previous ones. It provides that any legal entity that accesses traditional knowledge associated with biodiversity for research or technological development must register the access in the National System for the Management of Genetic Heritage and Associated Traditional Knowledge (SisGen) and, where a product or process results, share the benefits with the people who hold the knowledge. In the Terena case, this law protects the use of medicinal plants in traditional medicine; the techniques of natural dyeing with annatto (*urucum*) and genipap (*jenipapo*); and, possibly, the very knowledge of the properties of Terena clay in combination with *catipe*.",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p561",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'ordinary legislator' é calque de 'legislador ordinário'; em inglês, 'the legislature'. 'guarantees protection to' soa estranho; usual 'for'.",
+"en_corrigido": "The constitutional norm underpinning the protection of intellectual property in Brazil is Article 5, XXIX, of the 1988 Federal Constitution, which guarantees protection for industrial creations, to the ownership of trademarks, to company names, and to other distinctive signs, with a view to the country’s social and economic development and the interests of creators. This open wording, which includes the residual category of other distinctive signs, has been interpreted by the legislature and by the INPI broadly enough to accommodate collective trademarks and geographical indications as autonomous legal instruments, distinct from individual trademarks and patents.",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p548",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "Ordem não idiomática ('Ratify and implement domestically the WIPO Treaty').",
+"en_corrigido": "Expand funding calls supporting Indigenous bioeconomy initiatives with a permanent budget allocation, linked to the National Bioeconomy Strategy (Decree No. 12,044/2024). Support the creation of fair trade platforms specific to Indigenous products with a registered collective trademark or Indication of Source. Ratify the WIPO Treaty (2024) and implement it domestically, ensuring that the disclosure-of-origin mechanisms effectively protect traditional knowledge.",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p640",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "Falta o artigo: 'into the public domain'.",
+"en_corrigido": "The dominant academic tradition in intellectual property law was built by European and North American jurists to protect individual creations in capitalist economies. It starts from a premise that Indigenous peoples reject: that knowledge has an identifiable creator, a date of birth, and a defined territory of application. For the Terena, for the Yanomami, for the Māori, and for dozens of other peoples who have developed their own thinking on IP, this premise is a colonial fiction that serves to turn what has always been held collectively into the public domain, open to exploitation by anyone.7",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p645",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "Os autores citados entre vírgulas, sem marcador, tornam a frase ambígua; usar parênteses.",
+"en_corrigido": "The connection between Indigenous thinkers and conventional academic IP scholarship (Dutfield, 2004; Okediji, 2018; Drahos and Braithwaite, 2002) produces a logic of its own that this work proposes as an emerging category: collective intellectual property based on cosmological sovereignty. In this category, the subject of the right is neither the individual inventor nor the collective legal entity, but the people as a historical unit of knowledge transmission; the object of the right is not the dated creation, but undated ancestral knowledge; and the foundation of the right is not novelty, but historical depth. The OREKA trademark and the future Designation of Origin for Terena ceramics are the first legal implementations of this category in the Brazilian legal order.",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p477",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'deliberates sovereignly' é pouco idiomático.",
+"en_corrigido": "The third layer gives the model its most significant political dimension. Indigenous social franchising requires the multiplication of legal entities in the participating villages, since each community that joins the system must establish its own Indigenous institute, with legal personality, bylaws approved in a community assembly, and capacity for autonomous representation. Governance operates on three articulated levels: at the local level, each institute maintains its own general assembly of women producers, which has sovereign authority over internal rules; at the intermediate level, ICET serves as a chamber of certification and arbitration; at the systemic level, a Council of Representatives, made up of one delegate from each member institute or association, deliberates on the network’s expansion policies, the collective legal defense of the Indication of Source, and the allocation of the maintenance fund’s resources.",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p572",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'adequacy ... to the requirements' é calque; o usual é 'compliance ... with'.",
+"en_corrigido": "A collective trademark application follows the same procedural flow as individual trademark applications, governed by INPI Resolution No. 233/2019 and Normative Instruction No. 25/2013. The process begins with electronic filing in the e-Marcas system, which assigns an application number. After filing, a 60-day confidentiality period begins, at the end of which the application is published in the Revista da Propriedade Industrial (RPI), the official industrial property gazette. Publication opens a 60-day period for third-party oppositions. Once this period has elapsed, the INPI proceeds to the substantive examination, assessing: (i) the distinctiveness of the sign; (ii) the absence of conflict with previously registered marks; (iii) the compliance of the rules of use with the requirements of the LPI. If approved, the registration is granted and published in the RPI, valid for 10 years and renewable for equal successive periods.",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p573",
+"gravidade": "baixa",
+"tipo": "termo",
+"problema": "'exigências' do INPI correspondem a 'office actions'; 'fees for official requirements' não é usual.",
+"en_corrigido": "The cost of the registration process, in 2025, comprises: the filing fee per class of goods or services (Nice Classification), the grant fee, and any fees for responding to office actions. For nonprofit associative entities such as ICET, there is a 60% reduction in the fees owed to the INPI under INPI Resolution No. 249/2019. The average time to grant, assuming normal proceedings without oppositions, is approximately 18 to 24 months from filing.",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p611",
+"gravidade": "baixa",
+"tipo": "termo",
+"problema": "'Internalização' de tratados se diz, em inglês jurídico, incorporação ao direito interno; 'Internalization Process' é calque.",
+"en_corrigido": "*International and National Legislation, the Process of Incorporation into Domestic Law, and the Contribution to the Future Geographical Indication*",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p643",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'recognizes to Indigenous peoples' não é regência inglesa; usar 'recognizes in'.",
+"en_corrigido": "The perspective of cultural and food sovereignty advanced by Sônia Guajajara, the current Minister of Indigenous Peoples, converges with the argument of this work in a specific way. The rules of use of the OREKA trademark (the document that defines who may use the mark, what may be marked, and how conformity is verified) are, in the terms proposed by Guajajara, an exercise of cultural sovereignty.12 The Terena people, by drafting these rules collectively in democratic assemblies, are exercising the normative capacity that the 1988 Federal Constitution recognizes in Indigenous peoples in Article 231: that of regulating their own practices in accordance with their social organization and customs.",
+"lote": "3",
+"flags": []
+},
+{
+"id": "p851",
+"gravidade": "alta",
+"tipo": "sentido",
+"problema": "O Indian Self-Determination and Education Assistance Act de 1975 é lei federal dos EUA (Public Law 93-638), não canadense. O modelo das First Nations Schools no Canadá nasce da política Indian Control of Indian Education (1972, aceita pelo governo federal em 1973). Erro do original reproduzido; confirmar com o autor. Também falta 'that of' na comparação.",
+"en_corrigido": "In Canada, the First Nations Schools model grew out of the policy of Indian Control of Indian Education, put forward by the National Indian Brotherhood in 1972 and accepted by the federal government in 1973.6 FNESC documents that Indigenous-run schools show a high school completion rate 45% higher than that of provincial schools, and that the difference grows when the curriculum includes modules on collective IP that make traditional knowledge economically relevant.6",
+"lote": "4",
+"flags": [
+"DIGITOS"
+]
+},
+{
+"id": "p728",
+"gravidade": "media",
+"tipo": "sentido",
+"problema": "Não existe 'Māori Trade Marks Act': o Comitê Consultivo Māori de Marcas foi criado pelo Trade Marks Act 2002 da Nova Zelândia (lei geral de marcas), e ele assessora o Comissário de Marcas. Erro do original reproduzido. Além disso, o Tratado da OMPI de 2024 trata de divulgação de origem em patentes, não de comitês de exame de marcas: convém suavizar 'mecanismos similares'.",
+"en_corrigido": "At the international level, the most relevant precedent for the Terena is the Māori model for protecting collective intellectual property. New Zealand’s Trade Marks Act 2002 established a Māori Trade Marks Advisory Committee to advise the Commissioner of Trade Marks on whether trademark applications that include Māori cultural elements are offensive to or inconsistent with Māori culture, and whose advice can lead to the refusal of the application.14 Although Brazil does not yet have an equivalent instrument, the 2024 WIPO Treaty creates international pressure for signatory countries to adopt mechanisms that protect Indigenous knowledge. The OREKA trademark and the Terena DO, as the first solid instruments of Indigenous IP in Brazil, place the Terena people at the forefront of a global movement for cultural sovereignty.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p701",
+"gravidade": "media",
+"tipo": "citacao",
+"problema": "O texto adotado em 24/05/2024 é o Tratado (nome oficial: WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge), não os 'Draft Articles'; e a obrigação de divulgação cobre recursos genéticos e conhecimento tradicional ASSOCIADO a recursos genéticos, não conhecimentos tradicionais em geral (cf. glossário e correções do p668).",
+"en_corrigido": "**14.** World Intellectual Property Organization (WIPO). WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge. Geneva: WIPO, 2024. Adopted May 24, 2024. The Treaty requires patent applicants to disclose the origin of genetic resources and of associated traditional knowledge on which the claimed invention is based.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p730",
+"gravidade": "media",
+"tipo": "citacao",
+"problema": "Mesma nota do p701 (duplicada): título oficial do Tratado adotado e alcance da divulgação (recursos genéticos e conhecimento tradicional associado).",
+"en_corrigido": "**14.** World Intellectual Property Organization (WIPO). WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge. Geneva: WIPO, 2024. Adopted May 24, 2024. The Treaty requires patent applicants to disclose the origin of genetic resources and of associated traditional knowledge on which the claimed invention is based.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p915",
+"gravidade": "media",
+"tipo": "numero",
+"problema": "Pelo Censo 2022 o MS tem a TERCEIRA maior população indígena (Amazonas e Bahia à frente), não a segunda. Erro do original reproduzido; confirmar com o autor. Conferir também os Nambikwara 'no extremo norte do estado' (povo de Mato Grosso e Rondônia) e a afirmação sobre a maior proporção urbana.",
+"en_corrigido": "Mato Grosso do Sul is the Brazilian state with the third-largest absolute Indigenous population and the highest proportion of Indigenous people living in urban areas. The IBGE 2022 Census recorded in the state at least eight peoples with significant populations: the Terena (largest population, c. 37,000 people), the Guarani-Kaiowá (second largest, c. 30,000), the Kadiweu (c. 2,000, in the southern Pantanal), the Kinikinau (c. 1,200, in Miranda), the Ofaié (c. 500, in Brasilândia), the Nato (remnant groups in Miranda and Aquidauana), the Guató (northern Pantanal, c. 600), and the Nambikwara (far north of the state). Each of these peoples has its own food system, with specific plants, particular preparation techniques, and relationships with the territory that food concretely expresses.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p688",
+"gravidade": "media",
+"tipo": "consistencia",
+"problema": "correcoes-intencionais.md registra que 'Mauro Sério Bezerra' seria mantido como no original até confirmação; a tradução já grafou 'Sérgio'. Alinhar com a decisão registrada (ou confirmar o nome com o autor e corrigir as duas edições).",
+"en_corrigido": "The figurative elements of the mark were classified under the Vienna Classification in three categories: Category 11, Division 3, Section 7 (bowls and dishes, a direct reference to ceramics), Category 11, Division 27, Sections 3 and 5 (compote dishes, salad bowls, fruit bowls), and letters with special graphic treatment (Category 29). The choice to include visual representations of ceramic vessels in the figurative element of the mark is an affirmation of identity. With it, the Institute is telling the INPI and the world that Terena ceramics are the heart of the mark, the product that defines it and justifies its existence. Note the Terena iconography that makes up the graphic configuration of the mark, created by Cacique Enir Terena’s son, Mauro Sério Bezerra. As an artist, he calls himself an “outsider,” but Terena blood runs in his veins.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p775",
+"gravidade": "media",
+"tipo": "sentido",
+"problema": "'Linguagem' (terminologia) virou 'language', que no contexto (manutenção da língua Terena) faz o leitor entender 'língua'. Ambiguidade real.",
+"en_corrigido": "The difference is not random; it is the empirical expression of the principle this work has demonstrated throughout its previous chapters: a people that keeps its language, its symbolic territory (expressed in ceramics and in the myth of *Oreka’yuvakae*), and its capacity for political organization (expressed in the founding of the Cacique Enir Terena Institute) has psychosocial resources that protect its mental health in ways no biomedical service alone can replicate. The OREKA collective trademark, by creating an economic incentive to maintain the language and the ancestral technique, is, without its creators needing to frame it in these terms, a community mental health intervention.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p884",
+"gravidade": "media",
+"tipo": "idiomatico",
+"problema": "Paralelismo quebrado: 'trains the teacher who teaches the language and ... why' (o 'why' fica sem verbo).",
+"en_corrigido": "Create, in partnership with UFMS, the Mother Tongue and IP Program, a training program for Indigenous teachers that combines, over two years, certification in intercultural bilingual education with basic training in collective IP (trademarks, GIs, community protocols). The program trains teachers who teach the language and, at the same time, teach why the language has economic value worth protecting.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p881",
+"gravidade": "media",
+"tipo": "idiomatico",
+"problema": "'School Funding Fund' é redundante e pesado em inglês.",
+"en_corrigido": "***Proposal B: The IP-Funded School Fund***",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p882",
+"gravidade": "media",
+"tipo": "idiomatico",
+"problema": "'Sovereign Indigenous School Funding Fund' é redundante.",
+"en_corrigido": "Include, in the rules of use of the OREKA trademark and the future Terena DO, a clause allocating at least 10% of royalties and certification fees to the Sovereign Indigenous School Fund, managed by the Institute’s sovereign assembly. The fund finances scholarships for training bilingual Indigenous teachers, teaching materials in the Terena language, and school infrastructure. Normative basis: Law No. 13,123/2015, Article 17.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p727",
+"gravidade": "media",
+"tipo": "idiomatico",
+"problema": "'moves R$ 50 billion' é calque de 'movimenta'; em inglês, 'is worth' ou 'generates'.",
+"en_corrigido": "At the national level, Brazilian Indigenous crafts have a market potential far greater than what they currently achieve. SEBRAE estimates that the Brazilian craft market as a whole is worth R$ 50 billion a year, but the Indigenous share of this market is disproportionately small, less than 5% of the total, even though Indigenous peoples produce some of the artifacts most prized by high-income consumers.15 The greatest obstacle to expanding this share is the lack of IP protection, since without a collective trademark, without a DO, and without certification of authenticity, Indigenous products compete in the market as commodities, at the lowest price, without differentiation, and with no possibility of capturing the value of the cultural identity that gives rise to them.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p731",
+"gravidade": "media",
+"tipo": "idiomatico",
+"problema": "'moves an estimated R$ 50 billion' é calque de 'movimenta'.",
+"en_corrigido": "**15.** Conselho de Artesanato de Minas Gerais (CAMPO); Serviço Brasileiro de Apoio às Micro e Pequenas Empresas (SEBRAE). Artesanato Brasileiro: Panorama, Tendências e Oportunidades. Brasília: SEBRAE, 2022. The Brazilian ethnic craft market is worth an estimated R$ 50 billion a year (SEBRAE, 2022), of which the Indigenous share remains underrepresented and underprotected.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p880",
+"gravidade": "media",
+"tipo": "termo",
+"problema": "'Statute' em inglês americano designa lei; o documento de governança de uma escola é 'charter' (ou 'bylaws').",
+"en_corrigido": "Drawing on the National Curriculum Guidelines for Indigenous School Education (CNE/CEB Resolution No. 5/2012), draft a model charter for the Sovereign Terena Indigenous School that includes: a mandatory female majority on the school council; a curriculum with Terena as the priority language of instruction; ceramics and IP as compulsory subjects; cosmology and traditional medicine as curricular components with a defined number of hours; and a formal link with the Cacique Enir Terena Institute for the certification of ceramics teachers.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p879",
+"gravidade": "baixa",
+"tipo": "termo",
+"problema": "Mesma questão do p880: 'Statute' sugere lei; usar 'Charter'.",
+"en_corrigido": "***Proposal A: The Charter of the Sovereign Indigenous School***",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p725",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "Glossário fixa 'Yanesha’' (com apóstrofo). Além disso, o original chama de 'parentes' tanto os Chané quanto os Yanesha; a tradução só aplica 'kin' aos Chané.",
+"en_corrigido": "The Cacique Enir Terena Institute has developed a strategic planning model that combines three horizons. In the immediate horizon (1-3 years): consolidate the registration of the OREKA trademark, certify the member artisans, launch the product line on the digital market, and establish partnerships with cultural tourism in Campo Grande and Miranda. In the medium horizon (3-7 years): advance the Designation of Origin application, create the community protocol for access to knowledge, and establish agreements with universities and with the S System (Brazil’s network of employer-funded training and support services) for training in management and marketing. In the structural horizon (7-20 years): consolidate the Terena DO as a national benchmark for Indigenous IP, create the community benefit-sharing fund provided for in Law No. 13,123/2015, and build the transnational network for the protection of Arawak knowledge with Chané kin in Argentina and Yanesha’ kin in Peru.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p868",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "Glossário: 'ILO Convention No. 169'.",
+"en_corrigido": "The proposal for a sovereign Indigenous school brings together four inseparable dimensions: community management of the curriculum, teaching in the mother tongue from early childhood education, an explicit link with collective IP, and structural female leadership. It is legally grounded in Article 210, § 2, of the 1988 Federal Constitution, Articles 78-79 of the LDB, Decree No. 6,861/2009, CNE/CEB Resolution No. 5/2012, Article 28 of ILO Convention No. 169, and Article 14 of UNDRIP, all provisions the Brazilian State has not yet fully implemented.1,2,3,4",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p722",
+"gravidade": "baixa",
+"tipo": "acrescimo",
+"problema": "'Ambos os gêneros' virou 'all genders', que muda o original.",
+"en_corrigido": "The inclusion of young people, both the young women artisans who learn the technique from their mothers and the young men and women who attend university and return to the village with technical knowledge in law, administration, and communication, is the condition for the project’s longevity. Guajajara and Xakriabá (2023) document that Indigenous cultural enterprises combining the wisdom of the elder women with the technical skills of younger generations have three times the economic productivity and a much higher sustainability rate than enterprises run exclusively by a single generation.17",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p709",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'das mais jovens artesãs' é comparativo genérico, não superlativo; 'youngest' restringe o sentido.",
+"en_corrigido": "This distinction, beyond being philosophical, is operational. When SEBRAE, in its Sebrae Indigenous Entrepreneurship Program, applies to Indigenous communities the same diagnostic and planning tools it uses for urban microenterprises, it commits a methodological error with practical consequences, since the performance indicators the program uses to measure success (revenue growth, expansion of the customer base, product diversification) do not capture what the community regards as success (preservation of the ancestral technique, inclusion of younger women artisans, strengthening of collective identity, income generation without destroying the culture). The SOCIESC Institute (2021) documents that fewer than 2% of Brazilian Indigenous enterprises have any form of IP protection, not because Indigenous peoples are less sophisticated, but because the available instruments were built on a logic that is not theirs.18",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p717",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'without the counterpart of authenticity' é calque pouco claro.",
+"en_corrigido": "The problem is that Indigenous peoples capture less than 3% of the value generated by this market. The rest goes to intermediaries, distributors, and craft retailers who sell pieces made by Indigenous communities without the people knowing, without the people consenting, and without the people receiving any share of the value added by the cultural identity of their products. In many cases, crafts sold as “Indigenous” at fairs and tourist shops were not made by Indigenous people at all; they are industrial imitations that use ethnic identity as a marketing element without any authenticity to back it up.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p743",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'collective sense of life' é calque de 'sentido coletivo de vida'; o sentido é propósito/significado coletivo.",
+"en_corrigido": "These numbers are at once consequences and causes. They are the consequences of five centuries of territorial expropriation, cultural destruction, and institutional invisibility. They are the causes of new cycles of vulnerability: a people that cannot protect its territory loses the sources of water and food that sustained its health; a people that loses its language loses the vocabulary to name its symptoms and to understand the medical diagnosis; a people that loses its culture loses the rituals of community cohesion that regulate eating behavior, intergenerational relations, and the collective sense of meaning in life that is, in contemporary epidemiology, the most powerful protection against depression and suicide.10",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p756",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'a difference of about 2.5 times' não é idiomático para razão entre taxas.",
+"en_corrigido": "**1988-1999.** Model of care: the Federal Constitution creates the right to differentiated health care (Article 231); FUNASA takes over health actions with a model that is still centralized. Institutional framework: 1988 Federal Constitution, Article 231; Arouca Law (Law No. 9,836/1999), which creates the Indigenous Health Care Subsystem (SASI-SUS), with 34 DSEIs established. Indicators: Indigenous infant mortality of 74.6 per thousand live births in 2000, compared with 29.7 per thousand in the general population (Alves et al., 2021), about 2.5 times higher. Connection with cultural autonomy: the Arouca Law recognizes traditional health practices as complementary, the first legal recognition of Indigenous medicine.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p805",
+"gravidade": "baixa",
+"tipo": "termo",
+"problema": "'Reintegrações de posse' que destroem aldeias são ordens de despejo; 'repossession' em inglês americano evoca retomada de bens financiados.",
+"en_corrigido": "The timeline of Indigenous health in Brazil is, in short, the timeline of the relationship between the State and the self-determination of the original peoples. Each moment in which the State recognized some form of Indigenous autonomy (the 1988 Constitution, the 1999 Arouca Law, SESAI in 2010, AgSUS in 2023) corresponded to a measurable improvement in health indicators. And each moment in which the State denied that autonomy (the SPI, FUNASA at its worst, the eviction orders that destroy villages) corresponded to a decline. Collective IP, with OREKA as the first Brazilian example, is the logical extension of this trajectory into the field of knowledge, that is, the recognition that Indigenous peoples have the right to protect, govern, and benefit from their own intellectual and cultural heritage.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p766",
+"gravidade": "baixa",
+"tipo": "termo",
+"problema": "'executar obras' = construction work; 'carry out works' soa britânico/vago.",
+"en_corrigido": "AgSUS supports and carries out Indigenous health care actions with three structural features. First, as an autonomous social service linked to the Ministry of Health by a management contract, it has the administrative agility to hire professionals, purchase supplies, and carry out construction work, without replacing SESAI’s normative and coordinating competence. Second, its Deliberative Council is its highest decision-making body, and its work is linked to the social oversight exercised by the CONDISIs, so that Indigenous peoples take part in the policy through these bodies. Third, the integration of traditional medicine practices into the health system depends on a specific normative act of the Ministry of Health and SESAI; AgSUS’s role is to support implementation, so that therapeutic practices such as the Terena *koixomuneti*, the Xavante healer, and the Guarani shaman can be institutionally articulated only to the extent that norms and protocols are formalized by the competent bodies.3",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p683",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "Pronome masculino genérico ('he would apply') para o examinador é datado em texto acadêmico americano; o original é neutro.",
+"en_corrigido": "On the institutional plane, the INPI has no specialized procedure for Indigenous applications. The examiner who evaluates the OREKA application applies the same criteria of distinctiveness and effective use that would be applied to a trademark of a farmers’ cooperative in Rio Grande do Sul, with no specific sensitivity to what it means, in the context of an Indigenous people, to show that the mark represents a “collectivity” that has existed for two millennia but only recently acquired formal legal personality. Only the combination of specialized legal knowledge in IP with deep knowledge of Terena culture, which the Cacique Enir Terena Institute brought together at its founding, made it possible to prepare an application capable of meeting the INPI’s formal requirements without betraying the community logic that gives it meaning.9",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p686",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "Aposto sem verbo deixa '30 anos' solto e sem o perfeito ('has been').",
+"en_corrigido": "The OREKA trademark application was filed by the Cacique Enir Terena Institute (CNPJ 62.359.850/0001-38), in Campo Grande/MS, represented by its attorney Germano Coelho Ramos Rocha-Silva, a member of the Terena people who has been an industrial property agent before the National Institute of Industrial Property for 30 years. The mark is a mixed mark: the word element OREKA and the figurative element form a visual unit, and its nature is collective, meaning that any member of the Institute who meets the rules of use may use the mark. The application was filed in NCL(12) Class 35, which covers retail and wholesale services in general, among others.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p827",
+"gravidade": "baixa",
+"tipo": "acrescimo",
+"problema": "'merely' não está no original ('não é um meio de comunicação'); suaviza a epígrafe atribuída a Melià.",
+"en_corrigido": "*A people’s language is not a means of communication. It is the repository of its science, its medicine, its cosmology, its IP. When the school kills the language, it also kills the archive.*",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p858",
+"gravidade": "baixa",
+"tipo": "termo",
+"problema": "GIDS é a escala (Graded Intergenerational Disruption Scale) da teoria de Fishman, não a sigla da teoria (RLS).",
+"en_corrigido": "This conception of language as constitutive of identity, and not merely expressive of it, finds support in the literature on Indigenous language revitalization. Fishman (1991), in his theory of reversing language shift (RLS) and its Graded Intergenerational Disruption Scale (GIDS), showed that the school alone does not revitalize a language, since revitalization occurs when the language is the vehicle for the intergenerational transmission of living cultural practices. The *Kaxena Yunakalu* was this kind of practice, since each segment of the community reported, in the Terena language, on what had been agreed the previous year. The language was the medium of governance, not merely of communication. A sovereign Indigenous school that reproduces this logic, in which Terena is the language of decisions, of ceramic knowledge, of origin narratives, and of projects for the future, has a philosophical foundation that no state curriculum can offer: that of the people who created it.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p864",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'to work outside' é ambíguo (ao ar livre); o sentido é trabalhar fora da aldeia.",
+"en_corrigido": "Lisio Lili, an Indigenous researcher and coauthor of this work, documents that women have historically been responsible for cultural continuity at the moments of greatest rupture.13 It is the woman who carries the clay when the family migrates; it is the woman who teaches the Terena names of things while the father learns Portuguese to work outside the village; it is the woman who keeps the ritual calendar even when there is no longer room for the full ritual. A school that places women at the center of the pedagogical project is not making a political concession; it is recognizing the most consistent historical fact about Indigenous cultural survival.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p865",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'goes back two millennia of Arawak heritage' é construção truncada.",
+"en_corrigido": "The leadership of Maria Auxiliadora Bezerra at the Cacique Enir Terena Institute is therefore, beyond a personal or political choice, the institutional expression of a cultural structure rooted in two millennia of Arawak heritage. When the Institute establishes that most of its councils must be made up of women potters, it is reproducing in IP governance the same principle that governs the transmission of knowledge, according to which women are the guardians; this recognizes an irreducible cultural reality.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p875",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'the economy generated by IP' é calque; o sentido é a renda gerada.",
+"en_corrigido": "The link between the sovereign Indigenous school and the IP franchising network creates the complete cycle of cultural self-determination: the school transmits knowledge in the mother tongue; IP protects the knowledge economically; the income generated by IP funds the school; and the school trains the next generation of guardians of IP.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p877",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'places the people ... as the subject' não é idiomático.",
+"en_corrigido": "Atalay (2012) and Linda Tuhiwai Smith (2021) argue that the only sustainable development model for original peoples is one that makes the people at once the subject of research, the controller of the process, and the beneficiary of the results.15 The sovereign Indigenous school linked to collective IP is the Brazilian implementation of this principle, since in it the people control the curriculum, legally protect the knowledge they transmit, and benefit economically from that protection.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p916",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'season of capture' para peixe é calque; 'fishing season'.",
+"en_corrigido": "Among the Terena, the food system is inseparable from ceramics, because clay vessels are the instruments of cooking, fermentation, and storage that give material form to culinary knowledge. The clay pot, beyond being a container, is an instrument of slow cooking that preserves the pharmacological properties of the medicinal plants used in therapeutic broths, a function that food science is beginning to study under the concept of the “beneficial mineral matrix” of Miranda clay ceramics. Among the Guarani-Kaiowá, the food system is structured by the cosmological cycle of the plantings; the *tekoha* (village territory) does not exist without the *yvyra marane’ỹ* (sacred tree) that marks the center of the cultivated space. Among the Kadiweu, Pantanal smoked-fish cuisine is meticulous ecological knowledge, since the choice of wood for smoking, the fishing season, and the preparation technique reflect two millennia of knowledge of Pantanal biodiversity.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p922",
+"gravidade": "baixa",
+"tipo": "termo",
+"problema": "O nome protegido é 'Parmigiano Reggiano'; 'Italian Parmigiano' é incompleto.",
+"en_corrigido": "The legal protection of Indigenous food systems has three complementary layers. The first is the food product GI, which links the quality and reputation of the product to the territory and the people who produced it, just as Italian Parmigiano Reggiano, French Champagne, or cachaça from Salinas are linked to their territories of origin. The second is the community bioprospecting protocol, provided for in Article 12 of the Nagoya Protocol, which sets the conditions under which researchers and companies may access the peoples’ knowledge about food plants. The third is the collective trademark, which identifies in the market the products prepared with the people’s authentic techniques and ingredients.7",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p847",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "Glossário: Aldeia Urbana = Urban Village; no mesmo lote (p835, p845) a aldeia aparece como 'Marçal de Souza Urban Village', aqui como 'Aldeia Marçal de Souza'. Harmonizar.",
+"en_corrigido": "Interculturality enriches identity rather than threatening it. A Terena child who learns, at the school in the Marçal de Souza Urban Village, enough about Guarani cosmology to understand why the Guarani language survived when the Paraguayan State promoted it learns, at the same time, why the Terena language needs active protection and why collective IP is the most effective instrument to guarantee it. For this reason, the ethnic diversity of the urban village should be seen as the most powerful lesson in Indigenous citizenship available.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p870",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "Mesma harmonização do p847 (Urban Village).",
+"en_corrigido": "The sovereign Indigenous school must respond to two distinct realities that coexist in Mato Grosso do Sul. The first is the territorial school, in the rural villages of Miranda, Aquidauana, Nioaque, and Anastácio, where ethnic homogeneity allows a curriculum entirely in the Terena language. The second is the urban village school (such as the one in the Marçal de Souza Urban Village, Campo Grande), where ethnic heterogeneity calls for the model of ethnic identity cells within a common intercultural space.",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p806",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "Mesma harmonização do p847 (Urban Village).",
+"en_corrigido": "*“The ceramics the Terena artisans shape in the Marçal de Souza Urban Village are not just a product with a market. They are a declaration of collective health: they say that this people exists, that its language lives, that its hands keep what its grandmothers’ hands kept, and that no epidemic, no war, and no confinement decree has managed to erase what is written in the clay. When the State protects this mark, it also protects health. And when the community governs this mark, it also governs its future.”*",
+"lote": "4",
+"flags": []
+},
+{
+"id": "p1020",
+"gravidade": "alta",
+"tipo": "numero",
+"problema": "A PNASPI é de 2002 e Garnelo e Pontes é de 2012: são dez anos, não vinte. O erro vem do original; corrigir também na edição em português.",
+"en_corrigido": "This paradigm is complementary to biomedicine, not incompatible with it. The problem is not the absence of normative recognition, since Ministry of Health Ordinance No. 254/2002, which approved the National Policy for the Health Care of Indigenous Peoples (PNASPI), already recognized traditional medicine practices as complementary to primary care in the Special Indigenous Health Districts. Ten years later, Garnelo and Pontes (2012) documented that integration is still sporadic, dependent on the individual initiative of health professionals and the willingness of each DSEI manager, with no systematic protocol, no specific funding, and no legal protection for the holders of therapeutic knowledge.",
+"lote": "5",
+"flags": []
+},
+{
+"id": "p1069",
+"gravidade": "alta",
+"tipo": "numero",
+"problema": "O Decreto 8.772/2016 regulamenta a Lei 13.123/2015; não promulgou o Protocolo de Nagoya. O Brasil aprovou o Protocolo pelo Decreto Legislativo 136/2020, ratificou em 2021 e o promulgou pelo Decreto 11.865, de 27/12/2023. Erro do original; corrigir também em português.",
+"en_corrigido": "The concept of the community protocol has its roots in the international movement for the rights of Indigenous peoples and local communities. The Nagoya Protocol (2010), ratified by Brazil in 2021 and promulgated by Decree No. 11,865/2023, explicitly recognizes the right of communities to define their own rules for access to traditional knowledge and benefit-sharing. The CP thus goes beyond a formal document and constitutes the legal and political expression of ancestral governance, translated into the language of the State and the market without losing its community essence.",
+"lote": "5",
+"flags": []
+},
+{
+"id": "p1090",
+"gravidade": "alta",
+"tipo": "numero",
+"problema": "Mesmo erro do p1069: o Decreto 8.772/2016 não promulga o Protocolo de Nagoya; o decreto de promulgação é o 11.865/2023.",
+"en_corrigido": "The following is the draft Community Protocol of the Terena people for managing the Geographical Indication and the Collective Bioeconomy, prepared in accordance with: the Nagoya Protocol (Decree No. 11,865/2023); Law No. 9,279/1996; ILO Convention No. 169 concerning Indigenous and Tribal Peoples of 1989, promulgated in Brazil by Decree No. 5,051 of April 19, 2004; the United Nations Declaration on the Rights of Indigenous Peoples (UNDRIP, 2007); the National Bioeconomy Strategy (Decree No. 12,044/2024); and the thesis established by the Federal Supreme Court in RE 1,017,365 (Topic 1031, 2023), which recognizes the original rights of Indigenous peoples as preexisting the State.",
+"lote": "5",
+"flags": []
+},
+{
+"id": "p1095",
+"gravidade": "alta",
+"tipo": "numero",
+"problema": "Mesmo erro do p1069: o Protocolo de Nagoya foi promulgado no Brasil pelo Decreto 11.865/2023, e não pelo Decreto 8.772/2016.",
+"en_corrigido": "We recognize that our knowledge, techniques, and ways of life constitute an inalienable collective heritage, not subject to individual or commercial appropriation without the free, prior and informed consent (FPIC) of our community, in the exact terms of the Nagoya Protocol (2010), promulgated in Brazil by Decree No. 11,865/2023, and of the WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge (Geneva, 2024).",
+"lote": "5",
+"flags": []
+},
+{
+"id": "p1098",
+"gravidade": "alta",
+"tipo": "numero",
+"problema": "Item (V): o Protocolo de Nagoya foi promulgado pelo Decreto 11.865/2023; o Decreto 8.772/2016 (corretamente citado no item VI) regulamenta a Lei 13.123/2015.",
+"en_corrigido": "Article 2, Legal Foundations. This Protocol is grounded in the following normative instruments: (I) the 1988 Federal Constitution, Articles 215, 216, 231, and 232; (II) Law No. 9,279/1996, Articles 147 to 150 (collective trademarks) and Articles 177 to 182 (Geographical Indications); (III) ILO Convention No. 169 concerning Indigenous and Tribal Peoples of 1989, promulgated in Brazil by Decree No. 5,051 of April 19, 2004; (IV) the United Nations Declaration on the Rights of Indigenous Peoples (UNDRIP, 2007); (V) the Nagoya Protocol on Access and Benefit-Sharing (Decree No. 11,865/2023); (VI) Law No. 13,123/2015 (Biodiversity Law) and Decree No. 8,772/2016; (VII) the National Bioeconomy Strategy (Decree No. 12,044/2024); (VIII) the WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge (Geneva, 2024).",
+"lote": "5",
+"flags": []
+},
+{
+"id": "p1114",
+"gravidade": "media",
+"tipo": "numero",
+"problema": "A tradução trocou 'arts. 26 a 30' e 'multa de até R$ 20.000.000,00' por 'Article 27' e 'R$ 10,000,000.00 per infraction committed by a legal entity'. A correção parece certa (art. 27, § 2º, II, da Lei 13.123/2015 fixa a multa de pessoa jurídica entre R$ 10 mil e R$ 10 milhões), mas não consta de correcoes-intencionais.md: registrar a correção e levá-la à edição em português. Texto mantido.",
+"en_corrigido": "Article 13, Protection against Biopiracy and Misappropriation. Any act of access to Terena traditional knowledge without observing the FPIC provided for in this Protocol constitutes a violation of Law No. 13,123/2015, the Nagoya Protocol, and the 2024 WIPO Treaty, making the infringer liable: (a) to the administrative sanctions of the CGen, under Article 27 of Law No. 13,123/2015, including a fine of up to R$ 10,000,000.00 (ten million reais) per infraction committed by a legal entity; (b) to full civil compensation for collective material and moral damages, under Article 944 of the Civil Code; (c) to the sanctions provided for in Law No. 9,605/1998 (Environmental Crimes Law), Article 62, where applicable; and (d) to specific performance or damages, under Articles 497 to 501 of the 2015 Code of Civil Procedure.",
+"lote": "5",
+"flags": []
+},
+{
+"id": "p968",
+"gravidade": "media",
+"tipo": "consistencia",
+"problema": "A mesma epígrafe abre o Capítulo 21 (p1016) com 'SasiSUS'; aqui diz 'AgSUS'. Além da divergência, o Capítulo 21 sustenta que a AgSUS não tem papel normativo, o que torna incoerente atribuir a ela a 'leitura' desse arquivo. Confirmar com o autor; sugere-se uniformizar com SasiSUS.",
+"en_corrigido": "*The koixomuneti is not a folk healer but a physician who practices a medicine with two millennia of clinical trials, except that the results were recorded in oral memory, not in indexed journals. SasiSUS will only be effective when it learns to read that archive.*",
+"lote": "5",
+"flags": []
+},
+{
+"id": "p1062",
+"gravidade": "media",
+"tipo": "numero",
+"problema": "A Lei boliviana n. 459, de 19/12/2013, chama-se 'Ley de Medicina Tradicional Ancestral Boliviana'; o título do original não é o oficial. Conferir e corrigir também em português.",
+"en_corrigido": "**13.** BOLIVIA. Ley No. 459, de Medicina Tradicional Ancestral Boliviana, of December 19, 2013. La Paz: Gaceta Oficial del Estado Plurinacional de Bolivia, 2013.",
+"lote": "5",
+"flags": []
+},
+{
+"id": "p979",
+"gravidade": "media",
+"tipo": "consistencia",
+"problema": "Glossário: 'ILO Convention No. 169'. Além disso, entre a mudança de nome (c. 1980) e a Convenção 169 (1989) há cerca de uma década, não 'décadas' (erro do original; confirmar com o autor).",
+"en_corrigido": "The word “yanesha” means, in the people’s own language, “we, the people,” and it is the self-designation by which the people recognize themselves. Until around 1980, this people was known externally as Amuesha, a name that has no meaning in the Yanesha language and that the researcher Richard Ch. Smith identifies as a foreign term, perhaps taken by mestizos from the “Campas.” Around 1980, the name Amuesha fell out of use when the organization that brought together all Yanesha settlements, founded in 1969 as the Congress of Amuesha Native Communities, was renamed the Federation of Yanesha Native Communities (FECONAYA). Beyond being symbolic, this change of name was a political act of self-determination that preceded by nearly a decade its international regulation in ILO Convention No. 169.",
+"lote": "5",
+"flags": []
+},
+{
+"id": "p942",
+"gravidade": "media",
+"tipo": "termo",
+"problema": "'Erva-cidreira nativa do Cerrado' não é lemon balm (Melissa officinalis, planta europeia, não nativa). No Brasil, erva-cidreira nativa é em geral Lippia alba. Manter o nome em português, em itálico, com glosa.",
+"en_corrigido": "**Ingredients:** fresh river fish (pacu, curimbatá, or pintado), preferably caught the same day; cassava, peeled and cut into large pieces; coarse salt; leaves of *erva-cidreira* (a lemon-scented herb) native to the Cerrado; *pimenta-de-cheiro* (aromatic chili); powdered urucum (annatto) for color; filtered water. The Miranda clay pot is the only utensil accepted for the traditional recipe.",
+"lote": "5",
+"flags": []
+},
+{
+"id": "p956",
+"gravidade": "media",
+"tipo": "termo",
+"problema": "Mesmo problema do p942: 'native lemon balm' é contraditório (a lemon balm não é nativa). Usar *erva-cidreira* com glosa.",
+"en_corrigido": "**Ingredients:** fresh fish from the Miranda or Aquidauana river (pacu, pintado, curimbatá, or piraputanga, depending on the season); white cassava of the variety grown in the Terena fields; powdered urucum (*Bixa orellana*, grown locally); fresh *pimenta-de-cheiro*; coarse salt; leaves of native *erva-cidreira* (a lemon-scented herb); water from a stream or a well. The Miranda clay pot is mandatory, because the iron-bearing mineral in the clay is incorporated into the broth during slow cooking, chemically altering the flavor and increasing the bioavailability of iron in the dish.",
+"lote": "5",
+"flags": []
+},
+{
+"id": "p985",
+"gravidade": "media",
+"tipo": "termo",
+"problema": "'Procedural substitute' é decalque de 'substituto processual', opaco para o leitor americano. Melhor explicitar a função e manter o termo em itálico.",
+"en_corrigido": "These are the ceramics that State Decree No. 12,847/2009 registered as intangible heritage of the State of Mato Grosso do Sul, and the ones that the Indication of Source application with the INPI proposes to protect. The appropriate legal instrument is the Designation of Origin or the Indication of Source, as defined by Law No. 9,279/1996 and by the INPI Geographical Indications Manual. The proposed manager of the process is the Cacique Enir Terena Institute, acting on behalf of the producers (*substituto processual*) under INPI Resolution No. 075/2000. Only potters residing in the delimited geographical area who use local clay and the traditional firing technique are entitled to use the Geographical Indication seal. This geographical and technical restriction is what gives the instrument its market value, since rarity and non-reproducibility are the economic foundations of the GI.",
+"lote": "5",
+"flags": []
+},
+{
+"id": "p963",
+"gravidade": "media",
+"tipo": "idiomatico",
+"problema": "'The smallest people in population ... preserves' é construção pesada; 'pirão' é termo português e deve ir em itálico, como *bocaiúva*.",
+"en_corrigido": "**Kinikinau:** the least populous people of Mato Grosso do Sul preserves a cuisine that combines the Guaná heritage (close to the Terena) with adaptations to the Pantanal of Miranda. *Bocaiúva* *pirão* with dried fish is the most characteristic dish, and its preparation technique, which includes the controlled fermentation of *bocaiúva* pulp for forty-eight hours before it is combined with the fish, produces a unique flavor profile that Brazilian academic gastronomy has not yet cataloged. This knowledge, passed down orally among Kinikinau women, is intangible heritage threatened by the small number of living holders.",
+"lote": "5",
+"flags": []
+},
+{
+"id": "p991",
+"gravidade": "media",
+"tipo": "idiomatico",
+"problema": "'Indigenous people of other peoples' é redundante e confuso; o sentido é artesãos indígenas de outras etnias.",
+"en_corrigido": "For crafts made by Indigenous artisans from other peoples who use Terena iconography (a frequent situation in the urban villages of Campo Grande, where Guarani, Kadiweu, Kinikinau, and other peoples live alongside the Terena), the appropriate legal protection is the Certification Mark, provided for in Article 123, II, of Law No. 9,279/1996, which the INPI may grant to an independent certifying entity responsible for attesting that products meet certain standards of quality, ethnic origin, and production process. This instrument allows the multiethnic Indigenous crafts of the urban villages to be valued in the market without misappropriating the specific symbols of any particular people.",
+"lote": "5",
+"flags": []
+},
+{
+"id": "p965",
+"gravidade": "baixa",
+"tipo": "marcacao",
+"problema": "'buriti' sem itálico, ao contrário de *bocaiúva* e *baru* na mesma enumeração.",
+"en_corrigido": "The Terena agricultural system is the material foundation of the recipes documented in this section. It is structured in two complementary cycles determined by the rainfall regime of the Cerrado: the rainy cycle (October to March), devoted to planting and growing corn, cassava, beans, peanuts, and squash; and the dry cycle (April to September), devoted to gathering native fruits (*bocaiúva*, *baru*, Cerrado cashew, *buriti*) and to intensive fishing in the Miranda and Aquidauana rivers, whose waters recede, exposing the sandbanks where the fish gather.",
+"lote": "5",
+"flags": []
+},
+{
+"id": "p950",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "Glossário fixa 'Kohixiti-Kipaé' (sem acento no segundo i).",
+"en_corrigido": "Peanuts were cultivated by the Terena long before contact with Europeans, and their native variety, smaller and more flavorful than the commercial variety, is preserved in the collective fields of the villages of Miranda to this day. Peanut cake is prepared by the women at the *Kohixiti-Kipaé* festivities and at community assemblies, and its preparation is itself a collective act, since the women gather the night before to shell and toast the peanuts, and the process is accompanied by song and by narratives about the origin of the people.",
+"lote": "5",
+"flags": []
+},
+{
+"id": "p958",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "Glossário fixa 'Kohixiti-Kipaé' (sem acento no segundo i).",
+"en_corrigido": "*Cultural and IP note: riri is served at the assemblies of the Cacique Enir Terena Institute, at meetings of caciques, and at the Kohixiti-Kipaé festivals. Its preparation mobilizes the entire Terena production chain: the potter who made the pot, the farmer who grew the cassava, the fisherman who brought the fish, the gatherer who collected the urucum. Riri is in itself a circular bioeconomy system, since it generates no waste, strengthens all of the people’s productive chains, and embodies the value of Arawak reciprocity that this work documents. The recipe is collective intangible heritage, protectable under Decree No. 3,551/2000 and Article 215 of the Federal Constitution, and its inseparable link with the Miranda clay pot reinforces the central argument of the Geographical Indication application, according to which Terena ceramics and cuisine are a single cultural system that IP must protect as a whole.*",
+"lote": "5",
+"flags": []
+},
+{
+"id": "p1128",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "Glossário: 'Recurso Extraordinário = Extraordinary Appeal (RE)'. O trecho traduz 'Topic' e 'Rapporteur' mas deixa 'Recurso Extraordinário n.' em português.",
+"en_corrigido": "STF. Extraordinary Appeal (RE) No. 1,017,365/SC (Topic 1031). Rapporteur: Justice Edson Fachin. Full Court, Sept. 27, 2023. Thesis: the original rights of Indigenous peoples over the lands they traditionally occupy preexist the Brazilian State and are not conditioned on temporal cutoff dates.",
+"lote": "5",
+"flags": [
+"DIGITOS"
+]
+},
+{
+"id": "p957",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'serves himself or herself' é pesado; o inglês acadêmico americano usa 'themselves'.",
+"en_corrigido": "**Preparation:** the fish is cleaned and cut into large steaks. The clay pot is first warmed with hot water to season it. The urucum is dissolved in warm water and poured into the pot with the fish, the salt, and the pepper. The fire is of native wood, slow and steady. The cassava is added after the first boil and cooked until tender but not falling apart. The herbs go in during the last five minutes, preserving their essential oils. *Riri* is served directly from the pot at the center of the table or the circle. Everyone serves themselves with a gourd bowl or a clay bowl. Sharing *riri* is a ritual act, and no one eats before everyone is seated. Leftovers are reheated the next day and have a more intense flavor, since the minerals of the clay continue to react with the broth, and this is what the Terena call matured *riri*.",
+"lote": "5",
+"flags": []
+},
+{
+"id": "p973",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "Paralelismo quebrado ('to recover native cotton ... and fabrics dyed'), e 'From 2011' soa truncado.",
+"en_corrigido": "In 2009, CHIRAPAQ formalized an agreement with the Federation of Yanesha Native Communities (FECONAYA) to support work on Indigenous rights, with an emphasis on the situation of women. The following year, an initiative began to recover native cotton in the community of Loma Linda and naturally dyed fabrics in Tsachopen. Beginning in 2011, a new agreement launched a pilot initiative to make crafts with women from the communities of Loma Linda, Santa Rosa de Chuchurras, and Tsachopen, an initiative that gradually expanded to other communities in the area, consisting of the recovery of native cotton fabrics and the improvement of dyeing with natural colorants.",
+"lote": "5",
+"flags": []
+},
+{
+"id": "p984",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'Comparative archaeological research with the Peruvian Upper Pachitea' não é idiomático: a pesquisa é sobre o Alto Pachitea.",
+"en_corrigido": "Original Terena ceramics are made by Indigenous women in the villages of Miranda, Aquidauana, Dois Irmãos do Buriti, Sidrolândia, Anastácio, and other communities of the historical Terena territory in Mato Grosso do Sul. They are defined by three inseparable constituent elements: the clays collected in local streams, of a composition specific to the Cerrado and the Pantanal (the dark clay that forms the piece; the red, iron-rich clay that gives it color and sheen; and the white clay of the decoration); the hand-coiling technique without a potter’s wheel, passed down by practical demonstration from mother to daughter for at least two millennia, as documented by comparative archaeological research on the Upper Pachitea in Peru (Allen, 1968); and open-air firing with native firewood, which produces the characteristic fire marks of the pieces and imprints the identity of the territory on the final product.",
+"lote": "5",
+"flags": []
+},
+{
+"id": "p1013",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "Adjetivo composto: 'two-millennia relationship' deve ser 'two-thousand-year relationship'.",
+"en_corrigido": "This is why Terena ceramics cannot be replicated outside their territory, since, beyond being a technique that traveled with the people, as the cognate *harara* (red) traveled in the language, they are the expression of a two-thousand-year relationship between a people, a specific clay, and a particular climate. The Indication of Source that this work proposes protects, beyond the product, this relationship between people, territory, and climate that no factory, no designer, and no artificial intelligence can reproduce. To protect the GI for Terena ceramics is to protect the result of two millennia of adaptation of an Arawak branch to Brazil’s most threatened biome. This is the dimension that turns the legal instrument into an act of historical justice.",
+"lote": "5",
+"flags": []
+},
+{
+"id": "p1037",
+"gravidade": "baixa",
+"tipo": "termo",
+"problema": "'Proteção intelectual' no contexto é proteção de propriedade intelectual; 'intellectual protection mechanisms' é vago.",
+"en_corrigido": "The central proposal of this work for Indigenous traditional medicine, rather than uniform regulation, is an institutional architecture that respects the diversity of more than 300 peoples, distributes authority as the law provides, and creates intellectual property protection mechanisms for the holders of the knowledge. This architecture has four interdependent layers.",
+"lote": "5",
+"flags": []
+},
+{
+"id": "p1109",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'Heritage' é incontável; 'an inalienable heritage' soa estranho.",
+"en_corrigido": "Article 10, The OREKA Collective Trademark. The OREKA collective trademark is the inalienable heritage of the Terena people, managed by ICET and overseen by the CGIG-OREKA. Its use is exclusive to women and men artisans qualified by the CGIG-OREKA, is free of charge for members of the community, and is prohibited to any unauthorized natural or legal person, subject to the civil and administrative sanctions provided for in Law No. 9,279/1996 and Law No. 13,123/2015.",
+"lote": "5",
+"flags": []
+},
+{
+"id": "p1002",
+"gravidade": "baixa",
+"tipo": "numero",
+"problema": "O texto cita Castilho, Santos e Gomes (2014) (p987, p1014), mas a nota dá o ano 2010. Divergência do original: conferir o ano correto e uniformizar. Texto mantido até a conferência.",
+"en_corrigido": "**5.** CASTILHO, M. A.; SANTOS, M. C. L. F.; GOMES, R. M. Cerâmica Terena: patrimônio imaterial. Tellus, Campo Grande, year 10, n. 19, p. 231-238, 2010. Foundational documentation of the iconographic designs of contemporary Terena ceramics, a reference base for identifying the ethnic authenticity of urban production.",
+"lote": "5",
+"flags": []
+},
+{
+"id": "t24_1_2_0",
+"gravidade": "alta",
+"tipo": "sentido",
+"problema": "Erro factual do original replicado: o Indian Self-Determination and Education Assistance Act (1975) é lei dos EUA, não do Canadá; e não existe 'First Nations Education Act (2014)' em vigor (o Bill C-33, First Nations Control of First Nations Education Act, de 2014, nunca foi aprovado). A FNESC, citada na linha, atua sob a lei de 2006 da Colúmbia Britânica. Corrigir também no PT, com validação do autor.",
+"en_corrigido": "First Nations Jurisdiction over Education in British Columbia Act (2006); First Nations Control of First Nations Education Act (Bill C-33, 2014, never enacted)",
+"lote": "6",
+"flags": [
+"DIGITOS",
+"TAM1.64"
+]
+},
+{
+"id": "t18_1_2_0",
+"gravidade": "media",
+"tipo": "sentido",
+"problema": "O art. 3 do Tratado da OMPI distingue: para recursos genéticos, o país de origem; para conhecimento tradicional associado, o povo indígena ou a comunidade local que o forneceu (e, se desconhecidos, a fonte). O texto (já no original) omite justamente a divulgação do povo indígena, que é o ponto mais relevante para os Terena. Recomendo a mesma correção no PT.",
+"en_corrigido": "Mandatory: a patent application whose claimed invention is based on genetic resources must disclose their country of origin, and one based on associated traditional knowledge must disclose the Indigenous Peoples or local community who provided it; if this information is not known, the source must be disclosed (Article 3)",
+"lote": "6",
+"flags": [
+"TAM1.61"
+]
+},
+{
+"id": "t29_10_1_0",
+"gravidade": "media",
+"tipo": "sentido",
+"problema": "A DNUDPI é declaração, não tratado: não 'vincula' juridicamente os Estados. Em obra jurídica, 'bound by' é impreciso (o erro já está no PT, 'vinculados'). Usar 'committed to'.",
+"en_corrigido": "UNDRIP adopted by the UN; Brazil and Peru vote in favor: both committed to Articles 11, 13, and 31",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t9_2_3_0",
+"gravidade": "media",
+"tipo": "numero",
+"problema": "Conta errada no original, replicada: de 36,2% para 53,97% a variação é de +17,8 p.p., não +26 p.p. Corrigir também no PT.",
+"en_corrigido": "+17.8 p.p.",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t24_2_2_0",
+"gravidade": "media",
+"tipo": "sentido",
+"problema": "Não existe 'Māori Trade Marks Act (2002)': a lei é o Trade Marks Act 2002 da Nova Zelândia, que criou o Comitê Consultivo Māori para recusar marcas ofensivas. Erro do original; corrigir também no PT.",
+"en_corrigido": "Māori Language Act (1987); Māori Education Strategy 2025; Trade Marks Act 2002 (Māori Advisory Committee)",
+"lote": "6",
+"flags": []
+},
+{
+"id": "p1428",
+"gravidade": "media",
+"tipo": "omissao",
+"problema": "O PT diz 'paralela ao txane e echiwa Terena'; a tradução omitiu 'echiwa'.",
+"en_corrigido": "**Yanesha’:** The self-designation of the Arawak people of the Peruvian Andean piedmont, concentrated in the province of Oxapampa, Pasco. It means “we, the people,” a construction semantically parallel to the Terena *txane* and *echiwa*. They share with the Terena six domains of convergence documented in Chapter 6 of this work.",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t12_0_0_0",
+"gravidade": "media",
+"tipo": "termo",
+"problema": "'Plano' aqui é nível/dimensão de análise (Material, Processual, Cultural); 'Plane' é calque sem sentido nesse contexto.",
+"en_corrigido": "**Level**",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t25_3_3_0",
+"gravidade": "media",
+"tipo": "omissao",
+"problema": "O PT diz 'AgSUS reconhece'; a tradução trocou por 'the health system', perdendo o agente institucional citado (a AgSUS aparece nominalmente em outros quadros, como t22_4_2_0 e t22_5_2_0).",
+"en_corrigido": "The knowledge taught at school is documented in the Traditional Medicine Protocol (PMTI) proposed in Chapter 21: the school documents, the PMTI protects, AgSUS recognizes",
+"lote": "6",
+"flags": []
+},
+{
+"id": "p1444",
+"gravidade": "media",
+"tipo": "sentido",
+"problema": "A frase final dá a entender que o prêmio Roquette-Pinto é uma das 'obras' dirigidas; o prêmio foi dado ao documentário. Título da obra deve ir em itálico. 'brought the community into the best of communication' é calque.",
+"en_corrigido": "With a doctorate in Education and postdoctoral work in Communication, Oswaldo is the theorist of knowledge transmission, and his work on intercultural education and community communication underpins the proposal that IP protection must respect and strengthen people’s own ways of teaching and learning. In the book, he develops pedagogical and communication strategies so that the geographical indication and the collective trademark are not merely legal seals but instruments that reinforce identity, continuity, and epistemic autonomy. He produced innovative videos on the Terena people that won a national award and connected the community with the best in communication. He is part of a Terena family, the father of a journalist and a film student, and with this vision he has directed award-winning works, such as the radio documentary *Índio Urbano*, winner of the Roquette-Pinto National Award for Radio Production of the Brazilian Association of Public Radio Stations (ARPUB).",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t7_4_2_0",
+"gravidade": "media",
+"tipo": "termo",
+"problema": "'Guardianship' em inglês jurídico é tutela/curatela, o que gera ambiguidade justamente num livro que critica a tutela indígena. Reformular.",
+"en_corrigido": "The artisans kept up production and transmission while the men fought: women as the sole guardians of the tradition",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t0_6_2_0",
+"gravidade": "baixa",
+"tipo": "marcacao",
+"problema": "Termo Terena sem itálico (regra editorial).",
+"en_corrigido": "Ceramics, language, and the *oheokoti* ritual as anchors of identity amid growing urbanization",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t1_5_3_0",
+"gravidade": "baixa",
+"tipo": "marcacao",
+"problema": "Termo Terena sem itálico (regra editorial).",
+"en_corrigido": "*Koixomuneti* criminalized; ceramics kept alive by women as silent resistance",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t25_3_1_0",
+"gravidade": "baixa",
+"tipo": "marcacao",
+"problema": "Termo Terena sem itálico (regra editorial).",
+"en_corrigido": "*Koixomuneti* and the elder women teach cosmology, medicine, and myths as subjects with mandatory hours",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t10_6_1_0",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "Grafia e marcação divergem do glossário (Kohixiti-Kipaé, sem acento no segundo i) e do uso em p1187 e p1412; falta itálico.",
+"en_corrigido": "Creation of the Memorial of Indigenous Culture. Original architecture inspired by the rhea, the bird that symbolizes the ritual dance *Kohixiti-Kipaé*.",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t4_5_2_0",
+"gravidade": "baixa",
+"tipo": "marcacao",
+"problema": "Termos Terena sem itálico (regra editorial).",
+"en_corrigido": "*Txane*/*Tenoe* (we/our language); *Exiwá* (the Chaco, place of origin): identity as territory, clay, and memory of the land",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t4_5_1_0",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "Termos guarani sem itálico, ao passo que t5_5_1_0 traz *ñande reko* em itálico.",
+"en_corrigido": "*Ñande reko* (our way of being); *ñande ñe’ẽ* (our language); *ñande retã* (our homeland): identity as discourse and belonging to the State",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t0_1_1_0",
+"gravidade": "baixa",
+"tipo": "marcacao",
+"problema": "'Encomiendas' é termo espanhol não incorporado ao inglês: minúscula e itálico.",
+"en_corrigido": "Contact with Spanish colonizers in the Chaco. *Encomiendas* and Jesuit reductions",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t4_3_1_0",
+"gravidade": "baixa",
+"tipo": "marcacao",
+"problema": "Títulos de jornais devem ir em itálico.",
+"en_corrigido": "Co-official language of Paraguay alongside Spanish; López created war newspapers in Guarani (*Cabichu’i* and *El Centinela*, 1867-69) for mobilization",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t5_2_1_0",
+"gravidade": "baixa",
+"tipo": "marcacao",
+"problema": "Título de jornal deve ir em itálico.",
+"en_corrigido": "Guarani was the language of command, of military orders, and of war newspapers such as *Cabichu’i* (1867-1869), which sustained the troops’ morale; the language served as a political weapon.",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t20_1_1_0",
+"gravidade": "baixa",
+"tipo": "marcacao",
+"problema": "Título de livro deve ir em itálico.",
+"en_corrigido": "*The Falling Sky*: shamanic knowledge as sovereignty and the right to tell one’s own story",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t20_2_1_0",
+"gravidade": "baixa",
+"tipo": "marcacao",
+"problema": "Título de livro deve ir em itálico.",
+"en_corrigido": "*Ideas to Postpone the End of the World*: nature as a subject of rights; the land as the body of the people",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t10_1_1_0",
+"gravidade": "baixa",
+"tipo": "marcacao",
+"problema": "'Casa do Índio' ficou em português sem itálico nem glosa para o leitor americano.",
+"en_corrigido": "Donation of the plot in the Tiradentes neighborhood by the City of Campo Grande to FUNAI to build a *Casa do Índio* (a support house for Indigenous people in the city). The project was never carried out.",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t16_4_1_0",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "Glossário: 'ILO Convention No. 169'.",
+"en_corrigido": "ILO Convention No. 169 ratified by Brazil (Decree No. 5,051): right to prior consultation on the GI",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t29_14_1_0",
+"gravidade": "baixa",
+"tipo": "consistencia",
+"problema": "Nome oficial do tratado (glossário) deve vir por extenso, sem a sigla 'IP' no título.",
+"en_corrigido": "WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge adopted by consensus of the WIPO member states",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t22_1_3_0",
+"gravidade": "baixa",
+"tipo": "omissao",
+"problema": "O PT diz 'IG/IP agrícola'; a tradução omitiu a Indicação de Procedência (sigla IS, como em p1410).",
+"en_corrigido": "A 15 to 25% reduction in food insecurity in communities with an agricultural GI/IS, based on the Kalunga experience (MAPA, 2023)",
+"lote": "6",
+"flags": []
+},
+{
+"id": "p1151",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "Números de ações (ADI) não levam separador de milhar em inglês; 'ADIs 7,582' soa como quantidade.",
+"en_corrigido": "The Federal Supreme Court examined these provisions in the joint judgment of ADC 87 and ADIs 7582, 7583, and 7586, concluded in December 2025, with the judgment published in March 2026. The Court gave Articles 26 and 27 an interpretation in conformity with the Constitution: economic activities are permitted provided they respect the people’s self-determination and their results benefit the entire Indigenous community. Cooperation agreements were accepted on condition that direct possession remains with the Indigenous people.",
+"lote": "6",
+"flags": []
+},
+{
+"id": "p1154",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'refers to law' é calque de 'remete à lei'; em inglês jurídico, 'leaves to statute'.",
+"en_corrigido": "Mining and the use of water resources on Indigenous lands follow their own, stricter rules. Article 231, § 3, of the Constitution requires authorization from the National Congress, a hearing of the affected communities, and their participation in the results of mining. Article 176, § 1, leaves to statute the specific conditions for prospecting and mining on these lands, and that statute does not yet exist. Small-scale wildcat mining (*garimpo*), in turn, is excluded from Indigenous lands by Law No. 7,805/1989 (Article 23). Bill No. 191/2020, which sought to regulate mining on Indigenous lands, was withdrawn by the Executive Branch in 2023.",
+"lote": "6",
+"flags": []
+},
+{
+"id": "p1155",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'bill proposal' é redundante; o usual é 'draft bill'.",
+"en_corrigido": "The debate, however, remains open, and Terena leaders take part in it. On December 8, 2026, the Terena leader Aguinaldo Areco handed a senator from Mato Grosso do Sul a draft bill to regulate mining on Indigenous lands. Whatever the legislative outcome, this work upholds three principles. The first is that the community’s refusal is a legitimate answer and must be recorded with the same weight as an authorization. The second is that participation in the results must go to collective funds with transparent governance rules, never to individuals. The third is that no subsoil project may compromise the clay sources, springs, and ritual areas that sustain Terena culture, because these places cannot be replaced.",
+"lote": "6",
+"flags": []
+},
+{
+"id": "p1172",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'tells that the hero...' não é idiomático; 'tells how'.",
+"en_corrigido": "The Terena origin narrative, revisited in Chapter 16, tells how the hero *Oreka’yuvakae* called the people into existence from a hole in the earth. The people did not come from the sky or from the sea; they came out of the earth itself. This image has an ethical consequence. If the land is the place the people came from, exploiting it to exhaustion would be to wound their own origin. The concept of *Exiwá*, the Chaco as a place of memory, accompanies the people who crossed the Paraguay River and settled between Miranda, Aquidauana, and Nioaque; the land changed, but the relationship with it remained.",
+"lote": "6",
+"flags": []
+},
+{
+"id": "p1416",
+"gravidade": "baixa",
+"tipo": "sentido",
+"problema": "'Os que mandam' é mais forte que 'those who lead' e faz par com 'Those who obey' (p1426).",
+"en_corrigido": "**Naati:** Those who command. The stratum of nobles or captains in traditional Guaná/Terena social stratification.",
+"lote": "6",
+"flags": []
+},
+{
+"id": "p1418",
+"gravidade": "baixa",
+"tipo": "sentido",
+"problema": "'Homem muito grande' não especifica altura; 'very tall' restringe o sentido.",
+"en_corrigido": "**Oreka’yuvakae:** The mythical figure of the Terena creation myth, the very large man who discovered the hole from which the people emerged, linking Terena identity to the earth and to clay.",
+"lote": "6",
+"flags": []
+},
+{
+"id": "p1420",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "Repetição 'sharing... share'.",
+"en_corrigido": "**Ponaseñets:** A Yanesha philosophical concept of generous transformation: the act of transforming oneself by giving generously to another. Central to the cosmology of sharing that the Terena and the Yanesha hold in common as a proto-Arawak heritage.",
+"lote": "6",
+"flags": []
+},
+{
+"id": "p1434",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "Ordem 'connects with technical precision the legal instruments ... with' é pesada em inglês.",
+"en_corrigido": "A doctoral candidate in Natural Resources (UFMS), with a master’s degree in Intellectual Property and Technology Transfer (PROFNIT/IFMS) and a Terena Indigenous researcher, Germano is the voice that crosses disciplinary and temporal boundaries. His personal trajectory, from a seat at WIPO’s international negotiations to intellectual leadership of the project for the collective protection of Terena knowledge, gives the book a rare authority, since it brings an applied theory that returns to its point of origin to serve the very people who inspired it. As a consultant in IP and innovation, social technology development, Indigenous governance, and biotechnology applied to original peoples, Germano links the legal instruments (GI, collective trademarks, DO) to community practices with technical precision, translating normative complexity into strategies of cultural self-determination.",
+"lote": "6",
+"flags": []
+},
+{
+"id": "p1438",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'She is a potter of excellence, the practice that brings...' fica sem referente claro.",
+"en_corrigido": "President of the Cacique Enir Terena Institute, Maria Auxiliadora embodies the bridge between community action and strategic institutionalization. As founder and manager, she turned local initiatives into projects with national visibility, winning awards, consolidating the collective trademark of Terena crafts at the INPI, and structuring the Institute as the axis of the model proposed in her own book. Her leadership shows that legal protection and economic development can be guided by cultural priorities, and that Indigenous governance is capable of managing complex IP instruments without losing internal legitimacy. She is the master potter, the hands-on practice that brings concreteness and millennia-old knowledge to the work. The living subject of all the applied research in Aldeia Marçal de Souza, she is a leading figure and an author of this work, and as leader of the women artisans of the Terena community, she continues to inspire new female leaders in Indigenous ethnic crafts among all the original peoples of Mato Grosso do Sul.",
+"lote": "6",
+"flags": []
+},
+{
+"id": "p1450",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "Final da frase ambíguo ('reference ... about their Indigenous origins, for Brazil'); reordenar.",
+"en_corrigido": "Each author here brings an indispensable skill: Germano brings normative experience and historical legitimacy; Cristina preserves voice and form; Maria Auxiliadora shows institutional leadership and plays a leading role in the history of Terena ceramics as it unfolds; Lisio connects policy and execution, organizes so that Indigenous people can develop their culture, and is the living memory of his people; Delso systematizes the law with a human touch; Oswaldo ensures cultural transmission and its records; Alexandre turns the strength of the Terena people into productive management; Guilherme ensures technical care for the territory and its natural resources. Together, they describe a model for protecting Indigenous intellectual property and, beyond that, build it, test it, and place it in the hands of the communities that need it. The result is a work that is at once academic, political, strategic, and deeply rooted in Terena experience, ready to serve as a reference on their Indigenous origins for the coming generations of Mato Grosso do Sul, for Brazil, and for the world.",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t22_3_3_0",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'the second cause of death' não é idiomático; 'second leading cause'.",
+"en_corrigido": "Better sanitation reduces diarrhea, the second leading cause of Indigenous infant death: an estimated 20 to 30% reduction in mortality from acute diarrheal disease with basic sanitation",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t27_3_1_0",
+"gravidade": "baixa",
+"tipo": "idiomatico",
+"problema": "'Indigenous people of other peoples' é repetitivo; 'etnias' = ethnic groups.",
+"en_corrigido": "Indigenous people of other ethnic groups in the urban villages of Campo Grande who incorporate the iconography of the peoples of MS",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t21_2_2_0",
+"gravidade": "baixa",
+"tipo": "termo",
+"problema": "'Referência' na coluna da população geral significa linha de base; 'Reference' é ambíguo.",
+"en_corrigido": "Baseline",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t1_6_3_0",
+"gravidade": "baixa",
+"tipo": "sentido",
+"problema": "'Primeiro registro' é registro/documentação, não 'aparição'.",
+"en_corrigido": "First recorded presence of the ceramics in tourist circuits; beginning of formal sales",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t28_1_0_0",
+"gravidade": "baixa",
+"tipo": "marcacao",
+"problema": "Negrito fechado com espaço antes do ** ('. **Texto'): em Markdown o negrito não fecha. Mover o espaço para depois do **.",
+"en_corrigido": "**1. Proposal.** Any family, association, or partner submits the idea in writing, with location, area, duration, risks, and expected benefits",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t28_2_0_0",
+"gravidade": "baixa",
+"tipo": "marcacao",
+"problema": "Negrito fechado com espaço antes do ** ('. **Texto'): em Markdown o negrito não fecha. Mover o espaço para depois do **.",
+"en_corrigido": "**2. Information.** Open meetings, in the Terena language when necessary, with independent technical explanation of the impacts on soil, water, clay sources, and ritual areas",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t28_3_0_0",
+"gravidade": "baixa",
+"tipo": "marcacao",
+"problema": "Negrito fechado com espaço antes do ** ('. **Texto'): em Markdown o negrito não fecha. Mover o espaço para depois do **. Além disso, 'each village’s own forms' é calque de 'formas próprias'; usar 'own decision-making processes'.",
+"en_corrigido": "**3. Deliberation.** Decision through each village’s own decision-making processes, with enough time and the participation of women, youth, and elders",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t28_4_0_0",
+"gravidade": "baixa",
+"tipo": "marcacao",
+"problema": "Negrito fechado com espaço antes do ** ('. **Texto'): em Markdown o negrito não fecha. Mover o espaço para depois do **.",
+"en_corrigido": "**4. Conditions.** Setting the maximum area, term, mandatory conservation practices, sharing of results, and grounds for termination",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t28_5_0_0",
+"gravidade": "baixa",
+"tipo": "marcacao",
+"problema": "Negrito fechado com espaço antes do ** ('. **Texto'): em Markdown o negrito não fecha. Mover o espaço para depois do **.",
+"en_corrigido": "**5. Licensing.** Application to the competent body, with the protocol and the minutes as proof of Indigenous legitimacy",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t28_6_0_0",
+"gravidade": "baixa",
+"tipo": "marcacao",
+"problema": "Negrito fechado com espaço antes do ** ('. **Texto'): em Markdown o negrito não fecha. Mover o espaço para depois do **.",
+"en_corrigido": "**6. Results.** Allocation of resources to a collective fund with rules of use and accountability",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t28_7_0_0",
+"gravidade": "baixa",
+"tipo": "marcacao",
+"problema": "Negrito fechado com espaço antes do ** ('. **Texto'): em Markdown o negrito não fecha. Mover o espaço para depois do **.",
+"en_corrigido": "**7. Monitoring.** Monitoring of water, soil, vegetation cover, and production, with data under the community’s control",
+"lote": "6",
+"flags": []
+},
+{
+"id": "t28_8_0_0",
+"gravidade": "baixa",
+"tipo": "marcacao",
+"problema": "Negrito fechado com espaço antes do ** ('. **Texto'): em Markdown o negrito não fecha. Mover o espaço para depois do **.",
+"en_corrigido": "**8. Review.** Suspension or termination if the conditions are not met, with redress for damages",
+"lote": "6",
+"flags": []
+}
+]

@@ -1,0 +1,57 @@
+import asyncio, base64, json, sys, time
+from playwright.async_api import async_playwright
+
+URL = 'http://127.0.0.1:8765/index.html'
+DOCX = 'manuscrito-autodeterminacao-cultural-2ed-v2.0.docx'
+
+async def main():
+    proj = json.load(open('projeto.json'))
+    b64 = base64.b64encode(open(DOCX, 'rb').read()).decode()
+    async with async_playwright() as p:
+        br = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        ctx = await br.new_context(viewport={'width': 1300, 'height': 900})
+        pg = await ctx.new_page()
+        logs = []
+        pg.on('console', lambda m: logs.append(m.type + ': ' + m.text))
+        pg.on('pageerror', lambda e: logs.append('PAGEERROR: ' + str(e)))
+        await pg.goto(URL, wait_until='load')
+        await pg.wait_for_function('window.EBOOK_ICET && window.EBOOK_ICET._interno')
+        await pg.evaluate("document.body.classList.add('adm-on')")
+        await pg.wait_for_timeout(3000)
+        await pg.evaluate("""(o) => { const I = window.EBOOK_ICET._interno; I.setObra(o); }""", proj['obra'])
+        await pg.evaluate("""async ([b64, nome]) => {
+            const I = window.EBOOK_ICET._interno;
+            const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+            const f = new File([u], nome, { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+            window.__p = I.receberArquivo(f);
+        }""", [b64, DOCX])
+        t0 = time.time()
+        while True:
+            await pg.wait_for_timeout(3000)
+            st = await pg.evaluate("""() => { const e = window.EBOOK_ICET._interno.estado; return { rod: !!e.rodando, livro: !!e.livro, res: e.res ? e.res.status + ' ' + e.res.pontos : null, epub: !!e.epub }; }""")
+            if st['res'] or time.time() - t0 > 900: break
+        print('estado', st, round(time.time() - t0))
+        o = await pg.evaluate("() => { const o = window.EBOOK_ICET._interno.obra(); return { isbn: o.isbn, edicao: o.edicao, sem: o.preparacaoSemIsbn, autores: o.autores }; }")
+        print(o)
+        pend = await pg.evaluate("() => { const I = window.EBOOK_ICET._interno, e = I.estado; try { return I.relatorioPendencias ? I.relatorioPendencias(e.livro, I.obra(), e.res) : null } catch (x) { return 'ERR ' + x.message } }")
+        open('pendencias.txt', 'w').write(json.dumps(pend, ensure_ascii=False, indent=1) if not isinstance(pend, str) else pend)
+        rel = await pg.evaluate("() => window.EBOOK_ICET._interno.estado.relatorio || ''")
+        open('relatorio.html', 'w').write(rel if isinstance(rel, str) else json.dumps(rel))
+        # EPUB
+        epub = await pg.evaluate("""async () => { const b = window.EBOOK_ICET._interno.estado.epub; const a = new Uint8Array(await b.arrayBuffer()); let s=''; for (let i=0;i<a.length;i+=32768) s += String.fromCharCode.apply(null, a.subarray(i,i+32768)); return btoa(s); }""")
+        open('livro.epub', 'wb').write(base64.b64decode(epub))
+        # HTML de impressão: passe 1 (reserva)
+        import os
+        pj = json.load(open('paginas.json')) if os.path.exists('paginas.json') else None
+        passes = [('p2', '{paginas:' + json.dumps(pj) + '}')] if pj else [('p1', '{reservar:true}')]
+        for nome, arg in passes:
+            h = await pg.evaluate("() => { const I = window.EBOOK_ICET._interno, e = I.estado; return I.htmlImpressao(e.livro, e.logos, I.obra(), " + arg + "); }")
+            open(nome + '.html', 'w').write(h)
+        # âncoras do sumário/listas, em ordem
+        anc = await pg.evaluate("""() => { const I = window.EBOOK_ICET._interno, e = I.estado; const h = I.htmlImpressao(e.livro, e.logos, I.obra(), {reservar:true});
+            const d = new DOMParser().parseFromString(h, 'text/html'); return [...d.querySelectorAll('a.com-pag')].map(a => a.getAttribute('href').slice(1)); }""")
+        json.dump(anc, open('ancoras.json', 'w'))
+        open('console.txt', 'w').write('\n'.join(logs))
+        await br.close()
+
+asyncio.run(main())

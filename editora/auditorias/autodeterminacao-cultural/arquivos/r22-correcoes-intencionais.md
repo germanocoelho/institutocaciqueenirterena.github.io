@@ -1,0 +1,31 @@
+- p73, p139, p333: fragmentos duplicados no fim do parágrafo foram removidos.
+- p344: "província de Oxazepam, departamento de Asco" corrigido para Oxapampa, Pasco; autodenominação "chanesca" vertida como Yanesha’.
+- p347–p349: frase duplicada na quebra de parágrafo removida.
+- p412, p422: parágrafos que terminavam em vírgula foram fechados; p425 começava truncado ("uma implicação jurídica importante") e ganhou o sujeito (Exiwá).
+- p455: abertura truncada do Capítulo 9 ("Uma arqueologia filosófica do sistema de tecnicamente inadequado...") reconstruída como "Uma arqueologia filosófica do sistema de PI mostra que, além de tecnicamente inadequado..., é moralmente injusto".
+- p435: "art. 5.º, S 3.º" lido como § 3.º.
+- p599: desenho industrial "prorrogável por três períodos iguais" corrigido para três períodos de cinco anos (é o que soma 25 anos, art. 108 da LPI).
+- p590–p591: "Rapósa" grafado Raposa.
+- p668: o original dizia que a patente sem divulgação de origem "terá o pedido invalidado", o que contradiz o próprio p666 e o art. 5 do Tratado da OMPI (sem fraude, a omissão não basta para invalidar). Na tradução: "exposta às sanções do Tratado e, havendo intenção fraudulenta, à invalidação".
+- p672: parágrafo terminava truncado ("a arquitetura de governança"); completado com "é a mesma".
+- p688: "Mauro Sério Bezerra" mantido como está no original; conferir se não é Sérgio.
+- p840: parágrafo começava em minúscula, sem a frase de abertura; vertido como frase completa.
+- p861: frase repetida no meio do parágrafo foi unificada ("A cerâmica Terena, o saber mais valioso..." aparecia duas vezes).
+- p847, p865: parágrafos sem ponto final fechados.
+- p936: linha solta "FIM DO CAPITULO 20" no meio do capítulo (antes da seção 20.5) foi retirada da edição em inglês.
+- p908: epígrafe começava em minúscula, sem o sujeito; vertida como frase completa.
+- p912, p915: grafias normalizadas: Ofaié (o original traz "Ofa-Ika (Ofa-Xavante)"), Lévi-Strauss; p916: tekoha e yvyra marane’ỹ.
+- p980: parágrafo começava truncado ("para os Terena é direta"); vertido como "A lição para os Terena é direta".
+- p991: a marca de certificação está no art. 123, II, da LPI, e não no "art. 220 e seguintes" (a LPI não tem art. 220 sobre o tema); corrigido na tradução.
+- p1007: "SNAZ2" uniformizado como SNA2 (grafia usada no Capítulo 6).
+- p1009: nomes das línguas Arawak do Peru grafados conforme o uso corrente (Asháninka, Ashéninka, Chamicuro, Caquinte).
+- p1028 e p1053 (Capítulo 21): o original chamava a AgSUS de "entidade pública de direito privado... com natureza de agência executiva", criada pela Lei 14.621 "de 22 de setembro de 2023" e regulamentada pelo "Decreto 11.798/2023". Isso contradiz o Capítulo 18 (p751, p812) e a natureza real da AgSUS. Na tradução, uniformizado com o Capítulo 18: serviço social autônomo, pessoa jurídica de direito privado sem fins lucrativos, contrato de gestão; Lei 13.958/2019 alterada pela Lei 14.621, de 14 de julho de 2023; Decreto 11.790/2023. Recomendo a mesma correção na edição em português.
+- p1035: mesma correção do p668 sobre o Tratado da OMPI (a falta de divulgação não invalida a patente, salvo fraude).
+- p1118: "Ministério dos Povos Indígenas (MPT)" corrigido para MPI.
+- p1115: "FUNAI, na qualidade de órgão tutelar federal" vertido como "the federal Indigenous affairs agency" (a tutela foi superada pela CF/88).
+- Remissões internas: o original remete ao "Capítulo 5" quando fala da pesquisa Arawak (que está no Capítulo 6), ao "Capítulo 7" para as insuficiências da PI (Capítulo 8) e ao "Capítulo 9" para o franchising (Capítulo 10). Na tradução, as remissões foram ajustadas aos capítulos certos.
+- p1413: aspa trocada em cornesha’.
+- p433: o original diz que o Brasil se absteve na votação da DNUDPI em 2007 e reverteu a posição em 2009; o Brasil votou a favor em 13/09/2007 (o próprio Quadro A.1 diz isso). Corrigido.
+- p660: data da sentença Alcântara uniformizada com o Quadro 15.2 (21/11/2024; o original trazia 25/11 numa passagem e 21/11 na outra). Conferir.
+- Quadro 20.2 (t27): base legal da marca de certificação corrigida para art. 123, II, da LPI.
+- Quadro 15.3 (t20): "Mercier, Stevens e Tia" grafado Toia; Quadro A.1: "Res. A/G 61/295" corrigido para A/RES/61/295.

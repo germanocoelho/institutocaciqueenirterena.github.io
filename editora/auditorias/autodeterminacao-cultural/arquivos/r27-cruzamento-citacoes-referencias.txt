@@ -1,0 +1,222 @@
+CITACOES 501 SEM REF 173
+X p30 | Indígenas (2007) | cand ['p1261', 'p1304', 'p1366']
+X p93 | Allen (1964, 1968) | cand ['p1203']
+X p111 | Santos-Granero, 1991 | cand ['p1375', 'p1376', 'p1377']
+X p133 | Paraguay (1992) | cand []
+X p141 | DNUDPI, 2007 | cand []
+X p166 | Cabichu’i e El Centinela, 1867-1868 | cand []
+X p173 | Clastres (1975) | cand ['p1263']
+X p176 | Saignes, 1991 | cand []
+X p179 | Ladeira, 2000 | cand []
+X p179 | Pereira, 2007 | cand []
+X p180 | Tema 1031, 2023 | cand []
+X p181 | Telarolli Junior, 2011 | cand []
+X p214 | Aliança (2016) | cand []
+X p231 | Terena (2000) | cand []
+X p234 | Bloomington: Indiana University, 1965 | cand []
+X p234 | Oxford: Oxford University Press, 2002 | cand []
+X p234 | São Paulo: Loyola, 2002 | cand ['p1269']
+X p235 | Washington: Smithsonian Institution, 1946 | cand []
+X p236 | Asunção: Museo Etnográfico Andrés Barbero, 1971 | cand []
+X p236 | Asunção: Museo Etnográfico Andrés Barbero, 1979-1980 | cand []
+X p237 | Washington: Smithsonian Institution, 1948 | cand []
+X p239 | Rio de Janeiro: Francisco Alves, 1976 | cand []
+X p239 | São Paulo: Pioneira, 1976 | cand ['p1269']
+X p242 | Asunção: Ceaduc, 1988 | cand []
+X p242 | Madrid: Mapfre, 1992 | cand []
+X p243 | São Paulo: Usp/CTI, 2000 | cand ['p1269']
+X p247 | Lima: CHIRAPAQ, 2019 | cand ['p1330+']
+X p248 | Urbana: University of Illinois Press, 2002 | cand []
+X p248 | Quito: Abya Yala, 1994 | cand []
+X p249 | Rio de Janeiro: IBGE, 2025 | cand []
+X p293 | Oliveira, 2022 | cand ['p1252', 'p1253', 'p1292']
+X p293 | Ferreira, 2020 | cand []
+X p293 | Rosa, 2010 | cand []
+X p326 | Reconstrução e Desenvolvimento (2018) | cand []
+X p344 | Ekdahl, 1979 | cand ['p1286']
+X p360 | Terena, Castilho, Santos e Gomes (2010) | cand []
+X p394 | Tradicionais (2024) | cand []
+X p395 | Kukutai et al. (2020) | cand []
+X p395 | Treaty (2024) | cand []
+X p440 | Nacional da UFRJ (2019) | cand []
+X p440 | UFF (2022) | cand []
+X p441 | UFRJ, 2019 | cand []
+X p443 | Time, 2022 | cand []
+X p457 | Justice (1971) | cand []
+X p460 | Recognition (1995) | cand []
+X p463 | Interruptus (1997) | cand []
+X p463 | Justice (2008) | cand []
+X p516 | Foundation (2010) | cand []
+X p548 | Tratado da OMPI (2024) | cand []
+X p556 | Aspas (2009) | cand []
+X p558 | INPI (2025) | cand ['p1316']
+X p595 | Geográficas do INPI (2021a) | cand ['p1316']
+X p616 | CDB, 1992 | cand []
+X p620 | Culturais (2005) | cand []
+X p621 | Imaterial (2003) | cand []
+X p636 | OMPI, 2024 | cand []
+X p641 | Queda do Céu (2015) | cand []
+X p642 | Fim do Mundo (2019) | cand []
+X p645 | PI, Dutfield (2004) | cand []
+X p652 | Universidade de Brasília, 2022 | cand []
+X p722 | Melo, 2016 | cand []
+X p733 | Brasília: Projeto GATI/Funai, 2016 | cand []
+X p737 | Garnelo (2004) | cand ['p1306', 'p1306+']
+X p754 | Coimbra Jr., 2005 | cand []
+X p755 | Coimbra Jr., 1987 | cand []
+X p758 | NCPI (2024) | cand []
+X p760 | Coimbra Jr. et al. (2002, 2005) | cand []
+X p760 | Arouca (1999) | cand []
+X p760 | SESAI (2010) | cand []
+X p760 | AgSUS (2023) | cand []
+X p763 | CDC (2007) | cand []
+X p771 | Sibley, 2015 | cand []
+X p773 | Canadá, Chandler e Lalonde (1998) | cand []
+X p795 | BERD, 2018 | cand []
+X p802 | FAO e BERD (2018) | cand []
+X p813 | Ann Arbor: University of Michigan Press, 2002 | cand []
+X p813 | Abrasco, 2005 | cand []
+X p816 | Rio de Janeiro: IBGE, 2023 | cand []
+X p817 | Rio de Janeiro: Epsjv/Fiocruz, 2012 | cand []
+X p818 | ABA, 2004 | cand []
+X p819 | ISA, 2014 | cand []
+X p821 | Roma: FAO, 2018 | cand []
+X p822 | Albany: State University of New York Press, 1995 | cand []
+X p823 | Macmillan Brown Lectures, 2009 | cand []
+X p828 | Indígena e Alfabetização (1979) | cand []
+X p834 | Cardoso de Oliveira (1996) | cand ['p1252', 'p1253', 'p1292']
+X p841 | Phillipson (1994) | cand []
+X p854 | FNESC (2018) | cand []
+X p893 | São Paulo: Loyola, 1979 | cand ['p1269']
+X p894 | West Vancouver: FNESC, 2018 | cand []
+X p898 | Helsinki: Kansallinen koulutuksen arviointikeskus, 2023 | cand []
+X p900 | Rio de Janeiro: Fgv, 2010 | cand []
+X p903 | Berkeley: University of California Press, 2012 | cand []
+X p903 | London: Zed Books, 2021 | cand []
+X p905 | Berlin: Mouton de Gruyter, 1994 | cand []
+X p909 | FAO (2019) | cand []
+X p912 | Cozido (2004) | cand []
+X p926 | FAO (2010) | cand []
+X p926 | INPI (2021b) | cand ['p1316']
+X p929 | São Paulo: Cosac Naify, 2004 | cand ['p1269']
+X p930 | Brasília: Embrapa Informação Tecnológica, 2008 | cand []
+X p932 | Rome: FAO, 2010 | cand []
+X p934 | São Paulo: Peirópolis, 2009 | cand ['p1269']
+X p969 | OPAS (2017) | cand []
+X p988 | Pacheco de Oliveira (1999) | cand ['p1252', 'p1253', 'p1292']
+X p1014 | Francisco; Francisco (1997) | cand []
+X p1095 | Genebra, 2024 | cand []
+X p1141 | Bayi, 2020 | cand []
+X p1145 | Suriname (2007) | cand []
+X p1145 | Equador (2012) | cand []
+X p1161 | Toledo, 2011 | cand []
+X t0_7_1_0 | Marçal de Souza (1995) | cand ['p1251', 'p1354']
+X t0_7_1_0 | Terena (2025) | cand []
+X t11_7_1_0 | UNESCO (2010) | cand ['p1395', 'p1396']
+X t19_1_0_0 | Biológica (1992) | cand ['p1367']
+X t19_4_0_0 | Mundial (1972) | cand ['p1359', 'p1360']
+X t20_1_3_0 | Kopenawa; Albert (2013) | cand ['p1324']
+X t22_5_4_0 | Lalonde, 1998 | cand []
+X t24_1_2_0 | Act (2006) | cand []
+X t24_1_2_0 | Bill C-33, 2014, não aprovado | cand []
+X t24_2_2_0 | Act (1987) | cand []
+X t24_3_2_0 | Act (1975) | cand []
+X t24_3_2_0 | Act (1988) | cand []
+X t24_3_2_0 | Act (2015) | cand []
+X t24_4_2_0 | Plan (2010) | cand []
+X t24_4_2_0 | Gap (2020) | cand []
+X t24_5_2_0 | Política do Estado (2009) | cand []
+X t26_4_4_0 | Intelectual (2018) | cand ['p1359']
+X t26_6_4_0 | Europeia (2021) | cand []
+X t29_15_2_0 | MMA (2024) | cand []
+X t29_17_2_0 | ICET (2025) | cand []
+
+REFS NAO CITADAS AUTOR-DATA 88
+O p1199 ADELAAR, Willem F. H. The Quechua Impact in Amuesha, an Arawak Language of the Peruvian Amazon. In: AIKHENVALD
+O p1202 AIKHENVALD, Alexandra Y. The Value of Language and the Language of Value: A View from Amazonia. HAU: Journal o
+O p1204 ALMEIDA, Maria Regina Celestino de. Os índios na história do Brasil. Rio de Janeiro: FGV, 2010.
+O p1206 ALTIERI, Miguel A.; TOLEDO, Victor Manuel. The agroecological revolution in Latin America: rescuing nature, en
+O p1207 AMSDEN, A. H. Asia’s Next Giant: South Korea and Late Industrialization. New York: Oxford University Press, 19
+O p1208 ANTONIO, Leosmar; SANT’ANA, Graziella Reis de; MELO, Aislan Vieira de (org.). O curso Agricultor Agroflorestal
+O p1211 BARAGWANATH, Kathryn; BAYI, Ella. Collective property rights reduce deforestation in the Brazilian Amazon. Pro
+O p1215 BELAS, C. A. Indicações geográficas e a salvaguarda do patrimônio cultural: artesanato de capim dourado Jalapã
+O p1221 BRASIL. Constituição da República Federativa do Brasil de 1988. Brasília: Senado Federal, 1988. Arts. 215, 216
+O p1222 BRASIL. Decreto n. 10.088, de 5 de novembro de 2019. Consolida atos normativos que dispõem sobre a promulgação
+O p1223 BRASIL. Decreto n. 12.044, de 5 de junho de 2024. Institui a Estratégia Nacional de Bioeconomia. Diário Oficia
+O p1224 BRASIL. Decreto n. 5.051, de 19 de abril de 2004. Promulga a Convenção n. 169 da Organização Internacional do 
+O p1227 BRASIL. Decreto n. 7.336, de 19 de outubro de 2010. Cria a Secretaria Especial de Saúde Indígena (SESAI) no âm
+O p1228 BRASIL. Decreto n. 7.747, de 5 de junho de 2012. Institui a Política Nacional de Gestão Territorial e Ambienta
+O p1229 BRASIL. Lei Complementar n. 140, de 8 de dezembro de 2011. Fixa normas para a cooperação entre a União, os Est
+O p1230 BRASIL. Lei n. 10.973, de 2 de dezembro de 2004. Dispõe sobre incentivos à inovação e à pesquisa científica e 
+O p1231 BRASIL. Lei n. 11.645, de 10 de março de 2008. Inclui no currículo oficial das redes de ensino a obrigatorieda
+O p1232 BRASIL. Lei n. 13.966, de 26 de dezembro de 2019. Dispõe sobre o sistema de franquia empresarial. Diário Ofici
+O p1233 BRASIL. Lei n. 14.119, de 13 de janeiro de 2021. Institui a Política Nacional de Pagamento por Serviços Ambien
+O p1238 BRASIL. Lei n. 6.001, de 19 de dezembro de 1973. Dispõe sobre o Estatuto do Índio. Diário Oficial da União, Br
+O p1239 BRASIL. Lei n. 7.805, de 18 de julho de 1989. Cria o regime de permissão de lavra garimpeira. Diário Oficial d
+O p1240 BRASIL. Lei n. 9.279, de 14 de maio de 1996. Regula direitos e obrigações relativos à propriedade industrial. 
+O p1241 BRASIL. Lei n. 9.394, de 20 de dezembro de 1996. Estabelece as Diretrizes e Bases da Educação Nacional. Diário
+O p1242 BRASIL. Lei n. 9.836, de 23 de setembro de 1999 (Lei Arouca). Acrescenta dispositivos à Lei n. 8.080/1990. Diá
+O p1243 BRASIL. Lei n. 9.985, de 18 de julho de 2000. Institui o Sistema Nacional de Unidades de Conservação da Nature
+O p1245 BRASIL. Ministério do Meio Ambiente; Ministério da Justiça; Ministério da Cultura; Ministério da Saúde. Portar
+O p1247 BRASIL. Resolução CNE/CEB n. 5, de 22 de junho de 2012. Define as Diretrizes Curriculares Nacionais para a Edu
+O p1250+ BUTLER, Nancy Evelyn; EKDAHL, Elizabeth Muriel. Aprenda Terena. v. 1. [S. l.]: Summer Institute of Linguistics
+O p1251 CAMINHA DE SOUZA RIBEIRO, Claudio Luis. Ponaseñets: los Yanesha en transformación. Espaço Ameríndio, Porto Ale
+O p1260+ CENTERS FOR DISEASE CONTROL AND PREVENTION (CDC). Suicide trends and characteristics among persons in the Guar
+O p1263 CLASTRES, Pierre. A sociedade contra o Estado: pesquisas de antropologia política. São Paulo: Cosac Naify, 201
+O p1264+ COIMBRA JR., Carlos E. A. O sarampo entre sociedades indígenas brasileiras e algumas considerações sobre a prá
+O p1265 COIMBRA JR., Carlos E. A. et al. The Xavante in Transition: Health, Ecology, and Bioanthropology in Central Br
+O p1266 COIMBRA JR., Carlos E. A.; SANTOS, Ricardo Ventura; ESCOBAR, Ana Lúcia (org.). Epidemiologia e saúde dos povos
+O p1268 COMBÈS, Isabelle; SAIGNES, Thierry. Alter ego: naissance de l’identité chiriguano. Paris: EHESS, 1991.
+O p1271 CONSELHO NACIONAL DO MEIO AMBIENTE (CONAMA). Resolução n. 237, de 19 de dezembro de 1997. Dispõe sobre o licen
+O p1272 CORTE INTERAMERICANA DE DIREITOS HUMANOS. Caso Comunidades Quilombolas de Alcântara vs. Brasil. Sentença de 21
+O p1273 CORTE INTERAMERICANA DE DIREITOS HUMANOS. Caso do Povo Saramaka vs. Suriname. Sentença de 28 de novembro de 20
+O p1274 CORTE INTERAMERICANA DE DIREITOS HUMANOS. Caso Povo Indígena Kichwa de Sarayaku vs. Equador. Sentença de 27 de
+O p1275 DAGNINO, Renato (org.). Tecnologia social: ferramenta para construir outra sociedade. 2. ed. rev. e ampl. Camp
+O p1281 DUFF-TRIPP, Martha. Gramática del Idioma Yanesha’ (Amuesha). Serie Lingüística Peruana, n. 43. Lima: Instituto
+O p1284 DUTFIELD, Graham. Intellectual Property, Biogenetic Resources and Traditional Knowledge. London: Earthscan, 20
+O p1285 eHRAF WORLD CULTURES. Terena: culture summary, por Fernando Carvalho e Rodolpho Telarolli Junior. New Haven: H
+O p1287 ELOY AMADO, Luiz Henrique. O campo social do Direito e a teoria do Direito Indigenista. Tese (Doutorado em Soc
+O p1288 ELOY AMADO, Luiz Henrique. Poké’exa Ûti: o território indígena como direito fundamental para o etnodesenvolvim
+O p1289 ELOY AMADO, Luiz Henrique. Vukápanavo: o despertar do povo Terena para os seus direitos, Movimento Indígena e 
+O p1296 FARABEE, William C. The Central Arawaks. Cambridge: Cambridge University Press, 2009. [Orig.: Philadelphia: Un
+O p1299+ FOOD AND AGRICULTURE ORGANIZATION (FAO). The second report on the state of the world’s plant genetic resources
+O p1300 FOOD AND AGRICULTURE ORGANIZATION (FAO). The State of the World’s Biodiversity for Food and Agriculture. Rome:
+O p1300+ FOOD AND AGRICULTURE ORGANIZATION (FAO); EUROPEAN BANK FOR RECONSTRUCTION AND DEVELOPMENT (EBRD). Strengthenin
+O p1301 FRASER, Nancy. Justice Interruptus: Critical Reflections on the “Postsocialist” Condition. New York: Routledge
+O p1302 FRASER, Nancy. Scales of Justice: Reimagining political Space in a Globalizing World. Cambridge: Polity, 2008.
+O p1303 FRASER, Nancy; HONNETH, Axel. Redistribution or Recognition? A political-Philosophical Exchange. London: Verso
+O p1304 FUNDAÇÃO NACIONAL DOS POVOS INDÍGENAS (FUNAI); INSTITUTO BRASILEIRO DO MEIO AMBIENTE E DOS RECURSOS NATURAIS R
+O p1313 HONNETH, Axel. The Struggle for Recognition: The Moral Grammar of Social Conflicts. Cambridge: Polity, 1995.
+O p1318 INSTITUTO SOCIOAMBIENTAL (ISA). Terena. Povos Indígenas no Brasil. São Paulo: ISA, 2024. Disponível em: https:
+O p1321 KAINGÁNG, Lucia Fernanda Jófej (Lucia Fernanda Inácio Belfort Sales). Direitos negados, patrimônios roubados: 
+O p1325 KOSKINEN, J. S. S.; KIMPPA, K. K.; KAINU, V. M. A. Problem Limiting the Public Domain: Rawls’s Veil of Ignoran
+O p1330+ LIMA, Décio. Artesanato: uma economia tecida a mãos. Agência Sebrae de Notícias, Brasília, 8 abr. 2024.
+O p1333 MELIÀ, Bartomeu. Educação indígena e alfabetização. São Paulo: Loyola, 1979.
+O p1338 MINISTÉRIO DO MEIO AMBIENTE E MUDANÇA DO CLIMA. Estratégia Nacional de Bioeconomia (Decreto n. 12.044/2024). B
+O p1340 MUNDURUKU, Daniel. Coisas de índio: versão adulta. São Paulo: Callis, 2010.
+O p1341 MUNDURUKU, Daniel. O caráter educativo do movimento indígena brasileiro: 1970-1990. São Paulo: Paulinas, 2012.
+O p1344 NAKATSUKA, Nathan et al. A paleogenomic reconstruction of the deep population history of the Andes. Cell, v. 1
+O p1350 NORDER, Luiz Antonio et al. Agroecologia em terras indígenas no Brasil: uma revisão bibliográfica. Espaço Amer
+O p1350+ NÚCLEO CIÊNCIA PELA INFÂNCIA (NCPI). Desigualdades em saúde de crianças indígenas. Estudo n. 12. São Paulo: NC
+O p1358 ORGANIZAÇÃO INTERNACIONAL DO TRABALHO (OIT). Convenção n. 169 sobre Povos Indígenas e Tribais. Genebra: OIT, 1
+O p1359 ORGANIZAÇÃO MUNDIAL DA PROPRIEDADE INTELECTUAL (OMPI). Tratado sobre Propriedade Intelectual, Recursos Genétic
+O p1360 ORGANIZAÇÃO MUNDIAL DA SAÚDE (OMS). Traditional Medicine Strategy 2014-2023. Geneva: WHO, 2013.
+O p1361 ORGANIZAÇÃO PAN-AMERICANA DA SAÚDE (OPAS/OMS). Política sobre etnia e saúde. Documento CSP29/7, Rev. 1, aprova
+O p1363 PARECI, Francisca Novantino (Francisca Novantino P. de Ângelo). A educação escolar indígena e a diversidade cu
+O p1364 PARÁ. Lei Ordinária n. 10.510, de 7 de maio de 2024. Institui o Programa de Incentivo à Indicação Geográfica e
+O p1366 SEMINÁRIO INTERNACIONAL POVOS INDÍGENAS E DIVERSIDADE CULTURAL: SABERES, FAZERES E BIODIVERSIDADE. COMO PROTEG
+O p1368 RAWLS, John. A Theory of Justice. Cambridge: Harvard University Press, 1971.
+O p1369 REICH, David et al. Reconstructing Native American Population History. Nature, v. 488, p. 370-374, 2012.
+O p1370 ROCHA, Everardo. Against capital: the resistance to economic thought among the Terena of Central Brazil. In: A
+O p1370+ ROCHA-SILVA, Germano Coelho Ramos et al. Collective trademark as social technology: protecting Terena handicra
+O p1373 SANDOVAL, Jorge R. et al. Genetic Portrait of the Amazonian Communities of Peru and Bolivia: The Legacy of the
+O p1373+ SANO, Sueli Matiko; ALMEIDA, Semíramis Pedrosa de; RIBEIRO, José Felipe (ed.). Cerrado: ecologia e flora. Bras
+O p1375 SANTOS-GRANERO, Fernando. El Poder del Amor: Poder, Conocimiento y Moralidad entre los Amuesha de la Selva Cen
+O p1376 SANTOS-GRANERO, Fernando. Hybrid Bodyscapes: A Visual History of Yanesha Patterns of Cultural Change. Current 
+O p1379+ SEBRAE. Guia prático de desenvolvimento, registro e uso de marcas coletivas. Brasília: Sebrae, [2023]. Elabora
+O p1383 SKOGLUND, Pontus et al. Genetic Evidence for Two Founding Populations of the Américas. Nature, v. 525, p. 104-
+O p1384 SKUTNABB-KANGAS, Tove; PHILLIPSON, Robert (ed.). Linguistic Human Rights: Overcoming Linguistic Discrimination
+O p1386 SMITH, Richard Chase. Un sustrato Arawak en los Andes centrales? La historia oral y el espacio histórico cultu
+O p1393 TUPINAMBÁ, Juliana Amanayara (Juliana dos Santos Santana). Da borduna à caneta: o levante do povo Tupinambá e 
+O p1396 UNESCO. Convenção sobre a Proteção e Promoção da Diversidade das Expressões Culturais. Paris, 20 out. 2005. Pr
+O p1399 WADE, R. Governing the Market: Economic Theory and the Role of Government in East Asian Industrialization. Pri
