@@ -2388,7 +2388,7 @@ var RX_LEG_T = /^(Tabela)\s*(\d+)?\s*[–—:.\-]\s*([\s\S]+)$/i;
 var TIPOS_ROT = 'Figura|Fotografia|Foto|Imagem|Mapa|Gr[aá]fico|Quadro|Desenho|Ilustra[cç][aã]o|Esquema|Fluxograma|Organograma|Infogr[aá]fico|Prancha|Retrato|Tabela';
 var RX_ROT = new RegExp('^(' + TIPOS_ROT + ')\\s*((?:[A-Z]\\.)?\\d+(?:\\.\\d+)*)?\\s*((?:\\.\\s*)?[–—:.,;\\-])?\\s+([\\s\\S]+)$', 'i');
 var RX_ROT_INI = new RegExp('^\\s*(' + TIPOS_ROT + ')\\s*((?:[A-Z]\\.)?\\d+(?:\\.\\d+)*)?\\s*((?:\\.\\s*)?[–—:.,;\\-])?\\s+', 'i');
-var RX_FONTE = /^(Fontes?\s*:|Elabora[cç][aã]o\s+pr[oó]pria\b)/i;
+var RX_FONTE = /^(Fontes?\s*:|Sources?\s*:|Elabora[cç][aã]o\s+pr[oó]pria\b)/i, RX_NOTA_TAB = /^(Notas?|Notes?)\s*:/i;
 function tipoCap(s) { s = semAcento(s).toLowerCase(); return s.charAt(0).toUpperCase() + s.slice(1); }
 var NOME_TIPO = { Figura: 'Figura', Fotografia: 'Fotografia', Foto: 'Fotografia', Imagem: 'Imagem', Mapa: 'Mapa', Grafico: 'Gráfico', Quadro: 'Quadro', Desenho: 'Desenho', Ilustracao: 'Ilustração', Esquema: 'Esquema', Fluxograma: 'Fluxograma', Organograma: 'Organograma', Infografico: 'Infográfico', Prancha: 'Prancha', Retrato: 'Retrato', Tabela: 'Tabela' };
 
@@ -2534,7 +2534,9 @@ async function processarIlustracoes(livro) {
         var tEd = (livro.corr && livro.corr.tabelas[fpT]) || '', tProp = tEd ? '' : propostaTituloTabela(tb);
         if (tEd || tProp) { leg = { tipo: 'Tabela', num: '', titulo: tEd || tProp }; origemTit = tEd ? 'editor' : 'auto'; }
       }
-      var fonte = ehFonte(aposFonte) ? aposFonte : null;
+      var fonte = ehFonte(aposFonte) ? aposFonte : null, notaAntes = null;
+      // "Nota:" logo abaixo da tabela e "Fonte:" em seguida: a fonte é reconhecida e passa para antes da nota (IBGE: fonte, depois notas)
+      if (!fonte && aposFonte && aposFonte.tagName === 'P' && RX_NOTA_TAB.test(txt(aposFonte)) && ehFonte(aposFonte.nextElementSibling)) { notaAntes = aposFonte; fonte = aposFonte.nextElementSibling; A.corr('Fonte da tabela posta antes da nota (IBGE)'); }
       var tipo = (leg && leg.tipo) || 'Tabela', titulo = leg ? leg.titulo : '', notaTab = null;
       var wrap = el(doc, 'div', { 'class': 'tabela', id: 'tb-' + pad(livro.tabelas.length + livro.ilustracoes.length + 1, 3) });
       tb.parentNode.insertBefore(wrap, tb);
@@ -2556,7 +2558,7 @@ async function processarIlustracoes(livro) {
         String(fEd[kEd]).split(/\n+/).forEach(function (l, il, arr) { l = l.trim(); if (!l) return; var pf = el(doc, 'p', { 'class': 'fonte' }, [l]); if (il < arr.length - 1) wrap.appendChild(pf); else fonte = pf; });
         A.corr('Fontes de tabela definidas pelo editor (IBGE)');
       }
-      if (fonte) { fonte.className = 'fonte'; wrap.appendChild(fonte); } else A.add('aviso', 'Ilustrações', 'Tabela sem indicação de fonte' + (titulo ? ': “' + titulo.slice(0, 70) + '”' : '') + '.', { onde: s.titulo, norma: 'IBGE — Normas de apresentação tabular', sug: 'Abaixo da tabela, informe “Fonte: …”, mesmo que seja elaboração própria.' });
+      if (fonte) { fonte.className = 'fonte'; wrap.appendChild(fonte); if (notaAntes) { notaAntes.className = 'fonte'; wrap.appendChild(notaAntes); } } else A.add('aviso', 'Ilustrações', 'Tabela sem indicação de fonte' + (titulo ? ': “' + titulo.slice(0, 70) + '”' : '') + '.', { onde: s.titulo, norma: 'IBGE — Normas de apresentação tabular', sug: 'Abaixo da tabela, informe “Fonte: …”, mesmo que seja elaboração própria.' });
       if (!tb.querySelector('th')) {
         var r1 = tb.querySelector('tr');
         var cab = r1 && tb.querySelectorAll('tr').length > 1 && (Array.prototype.every.call(r1.children, function (td) { return td.querySelector('strong') && txt(td.querySelector('strong')) === txt(td); }) || Array.prototype.every.call(r1.children, function (td) { var t = txt(td); return t && t.length < 60 && !/^\d/.test(t); }));

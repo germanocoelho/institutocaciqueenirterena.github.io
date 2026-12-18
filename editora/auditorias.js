@@ -1,9 +1,31 @@
-/* Registro de auditorias da Editora Cacique Enir Terena (painel ADM) */
+/* Registro de auditorias da Editora Cacique Enir Terena (painel ADM).
+   Os registros ficam cifrados (AES-GCM 256) com a chave do acervo; a chave só é aberta com a senha do ADM. */
 (function(){
 'use strict';
 var BASE='editora/auditorias/';
 var OBRAS=[{id:'autodeterminacao-cultural',nome:'Autodeterminação Cultural'}];
-var V='20261217a';
+var V='20261217b';
+var K=null;
+function I(){return window.EBOOK_ICET&&window.EBOOK_ICET._interno;}
+function deB64(t){var x=atob(t),u=new Uint8Array(x.length);for(var i=0;i<x.length;i++)u[i]=x.charCodeAt(i);return u;}
+async function chave(){
+  if(K)return K;
+  var pw=I()&&I().senhaAdm?I().senhaAdm():'';
+  if(!pw)throw new Error('entre no ADM com a senha para abrir os registros');
+  var env=await fetch('editora/acervo/catalogo.cifrado.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('acervo '+r.status);return r.json();});
+  var raw=await I().decifrarSegredo(env.chave,pw);
+  if(!raw)throw new Error('a senha do ADM não abre o acervo');
+  K=await crypto.subtle.importKey('raw',deB64(raw),'AES-GCM',false,['decrypt']);return K;
+}
+async function lerCifrado(url){
+  var k=await chave();
+  var r=await fetch(url+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('arquivo '+r.status);
+  var u=new Uint8Array(await r.arrayBuffer());
+  return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12)},k,u.subarray(12)));
+}
+var urls={};
+function tipoMime(n){return /\.pdf$/i.test(n)?'application/pdf':/\.html$/i.test(n)?'text/html;charset=utf-8':/\.json$/i.test(n)?'application/json':'text/plain;charset=utf-8';}
+async function blobUrl(a){if(urls[a.id])return urls[a.id];var b=await lerCifrado(BASE+estado.obra+'/arquivos/'+a.id+'.bin');return urls[a.id]=URL.createObjectURL(new Blob([b],{type:tipoMime(a.nome)}));}
 function el(t,a,h){var e=document.createElement(t);if(a)for(var k in a){if(k==='style')e.style.cssText=a[k];else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),a[k]);else e.setAttribute(k,a[k]);}if(h!=null){if(typeof h==='string')e.textContent=h;else h.forEach(function(x){if(x)e.appendChild(typeof x==='string'?document.createTextNode(x):x);});}return e;}
 function kb(n){return n>1048576?(n/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(n/1024))+' KB';}
 var css=''+
@@ -48,7 +70,7 @@ function montar(){
   box.appendChild(nav);box.appendChild(el('div',{id:'aud-corpo'}));m.appendChild(box);
   m.addEventListener('click',function(e){if(e.target===m)fechar();});
   document.body.appendChild(m);
-  var v=el('div',{id:'aud-ver'},[el('header',null,[el('span',{id:'aud-ver-t'}),el('div',null,[el('a',{id:'aud-ver-a',target:'_blank',rel:'noopener'},'Abrir em nova aba'),el('button',{onclick:function(){v.classList.remove('on');}},'Fechar ✕')])]),el('div',{id:'aud-ver-c',style:'flex:1;display:flex;flex-direction:column;overflow:hidden'})]);
+  var v=el('div',{id:'aud-ver'},[el('header',null,[el('span',{id:'aud-ver-t'}),el('div',null,[el('a',{id:'aud-ver-a',target:'_blank',rel:'noopener'},'Baixar'),el('button',{onclick:function(){v.classList.remove('on');}},'Fechar ✕')])]),el('div',{id:'aud-ver-c',style:'flex:1;display:flex;flex-direction:column;overflow:hidden'})]);
   document.body.appendChild(v);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(v.classList.contains('on'))v.classList.remove('on');else fechar();}});
 }
@@ -56,21 +78,23 @@ function abrir(){montar();document.getElementById('aud-modal').classList.add('on
 function fechar(){var m=document.getElementById('aud-modal');if(m)m.classList.remove('on');}
 function carregar(id){
   estado.obra=id;var c=document.getElementById('aud-corpo');c.textContent='Carregando...';
-  fetch(BASE+id+'/registro.json?v='+V).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(j){estado.reg=j;desenhar();}).catch(function(e){c.textContent='Não foi possível carregar o registro ('+e.message+').';});
+  lerCifrado(BASE+id+'/registro.bin').then(function(u){estado.reg=JSON.parse(new TextDecoder().decode(u));desenhar();}).catch(function(e){c.textContent='Não foi possível abrir o registro: '+e.message+'.';});
 }
-function ver(arq,nome){
-  var url=BASE+estado.obra+'/'+arq;var v=document.getElementById('aud-ver');
-  document.getElementById('aud-ver-t').textContent=nome||arq;document.getElementById('aud-ver-a').href=url;
+function ver(a,nome){
+  var v=document.getElementById('aud-ver');
+  document.getElementById('aud-ver-t').textContent=nome||a.nome;var lk=document.getElementById('aud-ver-a');lk.removeAttribute('href');lk.setAttribute('download',a.nome);
   var c=document.getElementById('aud-ver-c');c.innerHTML='';v.classList.add('on');
-  if(/\.(html|pdf)$/i.test(arq)){c.appendChild(el('iframe',{src:url,title:nome||arq}));return;}
-  var pre=el('pre',null,'Carregando...');c.appendChild(pre);
-  fetch(url).then(function(r){return r.text();}).then(function(t){
-    if(/\.json$/i.test(arq)){try{t=JSON.stringify(JSON.parse(t),null,1);}catch(e){}}
-    if(/\.jsonl$/i.test(arq)){t=t.split('\n').filter(Boolean).map(function(l){try{return JSON.stringify(JSON.parse(l),null,1);}catch(e){return l;}}).join('\n\n');}
-    pre.textContent=t;
-  }).catch(function(){pre.textContent='Não foi possível abrir o arquivo.';});
+  var pre=el('pre',null,'Decifrando...');c.appendChild(pre);
+  blobUrl(a).then(function(url){
+    lk.href=url;
+    if(/\.(html|pdf)$/i.test(a.nome)){c.innerHTML='';c.appendChild(el('iframe',{src:url,title:nome||a.nome}));return;}
+    return fetch(url).then(function(r){return r.text();}).then(function(t){
+      if(/\.json$/i.test(a.nome)){try{t=JSON.stringify(JSON.parse(t),null,1);}catch(e){}}
+      if(/\.jsonl$/i.test(a.nome)){t=t.split('\n').filter(Boolean).map(function(l){try{return JSON.stringify(JSON.parse(l),null,1);}catch(e){return l;}}).join('\n\n');}
+      pre.textContent=t;});
+  }).catch(function(e){pre.textContent='Não foi possível abrir o arquivo: '+e.message+'.';});
 }
-function lnk(arq,txt){return el('button',{'class':'aud-ln',onclick:function(){ver(arq,txt);}},txt);}
+function lnk(a,txt){return el('button',{'class':'aud-ln',onclick:function(){ver(a,txt);}},txt);}
 function tabela(cab,linhas){var t=el('table');t.appendChild(el('tr',null,cab.map(function(h){return el('th',null,h);})));linhas.forEach(function(l){t.appendChild(el('tr',null,l.map(function(x){return el('td',null,typeof x==='string'||typeof x==='number'?String(x):[x]);})));});return t;}
 function desenhar(){
   var j=estado.reg,c=document.getElementById('aud-corpo');if(!j)return;c.innerHTML='';
@@ -79,6 +103,7 @@ function desenhar(){
   if(estado.aba==='resumo'){
     c.appendChild(el('p',null,[el('b',null,j.obra.titulo)]));
     c.appendChild(el('p',{'class':'aud-meta'},j.obra.autores.join(', ')+'. '+j.obra.edicao+'. '+j.obra.editora+'.'));
+    if(j.nota_edicao)c.appendChild(el('p',null,[el('b',null,'Sobre a edição. '),j.nota_edicao]));
     c.appendChild(el('p',null,'Período das auditorias: '+j.registro.periodo+'. Registro emitido em '+j.registro.emitido_em+'. Responsável técnico: '+j.registro.responsavel_tecnico+'.'));
     var t=j.totais;
     c.appendChild(el('h4',null,'Números'));
@@ -89,13 +114,13 @@ function desenhar(){
     j.rodadas.forEach(function(r){
       var arqs=j.arquivos.filter(function(a){return a.rodada===r.id;});
       var card=el('div',{'class':'aud-card'},[
-        el('h5',null,(r.id==='1'?'Etapa 1':r.id==='1ed'?'1ª edição':'Rodada '+r.id)+': '+r.titulo),
+        el('h5',null,(r.id==='1'?'Etapa 1':r.id==='1ed'?'1ª edição, versão 1.0':r.id==='1.1'?'1ª edição, versão 1.1':'Rodada '+r.id)+': '+r.titulo),
         el('div',{'class':'aud-meta'},r.data+' · registros: '+r.commits.join('; ')),
         el('p',null,[el('b',null,'Objetivo. '),r.objetivo]),
         el('p',{style:'margin-bottom:.2rem'},[el('b',null,'Método.')]),el('ul',null,r.metodo.map(function(x){return el('li',null,x);})),
         el('p',{style:'margin-bottom:.2rem'},[el('b',null,'Resultado.')]),el('ul',null,r.resultado.map(function(x){return el('li',null,x);})),
         el('div',null,[el('b',null,'Ferramentas: ')].concat(r.ferramentas.map(function(f){return el('span',{'class':'aud-tag'},fer[f]?fer[f].nome.split(' (')[0].split(',')[0]:f);}))),
-        arqs.length?el('div',{style:'margin-top:.5rem'},[el('b',null,'Arquivos: ')].concat(arqs.map(function(a,i){return el('span',null,[i?' · ':'',lnk(a.arquivo,a.arquivo.replace('arquivos/',''))]);}))):null]);
+        arqs.length?el('div',{style:'margin-top:.5rem'},[el('b',null,'Arquivos: ')].concat(arqs.map(function(a,i){return el('span',null,[i?' · ':'',lnk(a,a.nome)]);}))):null]);
       c.appendChild(card);
     });
   }
@@ -108,18 +133,19 @@ function desenhar(){
     c.appendChild(tabela(['Item','Situação e providência'],j.pendencias.map(function(p){return [el('b',null,p.item),p.situacao];})));
   }
   if(estado.aba==='arquivos'){
-    c.appendChild(el('p',null,'Cópia integral de cada registro, script, relatório e resultado de verificação, com o hash SHA-256 para conferência de integridade.'));
-    c.appendChild(tabela(['Rodada','Arquivo','Descrição','Tamanho'],j.arquivos.map(function(a){return [a.rodada,lnk(a.arquivo,a.arquivo.replace('arquivos/','')),a.descricao,kb(a.bytes)];})));
+    c.appendChild(el('p',null,'Cópia integral de cada registro, script, relatório e resultado de verificação, com o hash SHA-256 para conferência de integridade. Os arquivos ficam cifrados no site e são decifrados aqui, com a senha do ADM.'));
+    c.appendChild(tabela(['Rodada','Arquivo','Descrição','Tamanho'],j.arquivos.map(function(a){return [a.rodada,lnk(a,a.nome),a.descricao,kb(a.bytes)];})));
   }
   if(estado.aba==='integridade'){
     c.appendChild(el('p',null,'Hash SHA-256 dos arquivos finais da 1ª edição. Qualquer alteração no arquivo muda o hash.'));
     c.appendChild(tabela(['Arquivo','Descrição','Tamanho','SHA-256'],j.finais.map(function(a){return [a.arquivo,a.descricao,kb(a.bytes),el('code',{style:'font-size:.75rem;word-break:break-all'},a.sha256)];})));
     c.appendChild(el('h4',null,'Arquivos do registro'));
-    c.appendChild(tabela(['Arquivo','SHA-256'],j.arquivos.map(function(a){return [a.arquivo.replace('arquivos/',''),el('code',{style:'font-size:.75rem;word-break:break-all'},a.sha256)];})));
+    c.appendChild(tabela(['Arquivo','SHA-256'],j.arquivos.map(function(a){return [a.nome,el('code',{style:'font-size:.75rem;word-break:break-all'},a.sha256)];})));
   }
   if(estado.aba==='relatorio'){
     c.appendChild(el('p',null,'Relatório circunstanciado, datado e assinado pelo responsável técnico, com o histórico completo das auditorias.'));
-    c.appendChild(el('iframe',{src:BASE+estado.obra+'/'+j.registro.relatorio_oficial+'?v='+V,style:'width:100%;height:72vh;border:1px solid rgba(31,23,18,.2);border-radius:8px',title:'Relatório circunstanciado'}));
+    var fr=el('iframe',{style:'width:100%;height:72vh;border:1px solid rgba(31,23,18,.2);border-radius:8px',title:'Relatório circunstanciado'});c.appendChild(fr);
+    blobUrl(j.registro.relatorio_oficial).then(function(u){fr.src=u;}).catch(function(e){c.appendChild(el('p',null,'Não foi possível abrir: '+e.message));});
   }
 }
 function botao(){
