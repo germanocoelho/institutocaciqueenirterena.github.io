@@ -3072,7 +3072,8 @@ async function gerarCapa(o, logos) {
   var nomes = pessoas(o.autores).map(function (p) { return p.nome; });
   var orgs = pessoas(o.organizadores).map(function (p) { return p.nome; });
   var linhaAut = nomes.length ? nomes : orgs.length ? orgs : [];
-  if (linhaAut.length > 6) linhaAut = linhaAut.slice(0, 5).concat(['e outros']);
+  // todos os autores, sem "e outros": acima de seis nomes, dois por linha
+  if (linhaAut.length > 6) { var par = []; for (var ia = 0; ia < linhaAut.length; ia += 2) par.push(linhaAut.slice(ia, ia + 2).join('  ◆  ')); linhaAut = par; }
   var yA = 1820 - Math.max(0, linhaAut.length - 3) * 68;
   // subtítulo inteiro, nunca cortado: o corpo diminui até caber entre o título e os autores
   if (o.subtitulo) {

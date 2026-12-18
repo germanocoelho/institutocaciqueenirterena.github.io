@@ -244,7 +244,7 @@ function vTitulos() {
   return '<div class="acoes"><button class="bt pri" data-ac="nova-obra">＋ Novo título</button>' + (I() && I().estado && I().estado.epub ? '<button class="bt" data-ac="registrar-motor">📥 Registrar o livro gerado no motor</button>' : '') + '</div>' +
     (o.length ? '<div class="cards">' + o.map(function (x) {
       var ed = edVigente(x), v = ed && verVigente(ed), p = pendencias(x);
-      return '<div class="card" data-ac="ver" data-id="' + x.id + '"><small>' + esc(x.id) + '</small><h4>' + esc(x.titulo) + '</h4><small>' + esc((x.autores || []).slice(0, 3).join('; ') + ((x.autores || []).length > 3 ? ' et al.' : '')) + '</small>' +
+      return '<div class="card" data-ac="ver" data-id="' + x.id + '"><small>' + esc(x.id) + '</small><h4>' + esc(x.titulo) + '</h4><small>' + esc((x.autores || []).join('; ')) + '</small>' +
         '<div><span class="selo">' + esc(x.situacao) + '</span>' + (ed ? '<span class="selo">' + ord(ed.n) + ' ed.' + (v ? ' · v' + esc(v.v) : '') + '</span>' : '') + (ed && ed.exemplares.length ? '<span class="selo">' + ed.exemplares.length + ' exemplar(es)</span>' : '') + '</div>' +
         (p.length ? '<small class="alerta">Pendente: ' + esc(p.join('; ')) + '</small>' : '<small class="okk">Em ordem</small>') + '</div>';
     }).join('') + '</div>' : '<p class="mut">Nenhum título no acervo. Use “Novo título”, “Registrar o livro gerado no motor” ou importe um pacote na aba “Importar e exportar”.</p>');
