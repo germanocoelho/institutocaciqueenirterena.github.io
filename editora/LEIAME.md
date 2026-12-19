@@ -190,3 +190,17 @@ Controle dos livros publicados, como numa editora de e-books: títulos, ediçõe
 ## Registro de auditorias
 
 O botão **🗂 Registro de auditorias**, no topo do painel da Editora (ADM), abre o registro integral das auditorias de cada obra: resumo em números, rodadas (data, registro de versão, objetivo, método, resultado e ferramentas), ferramentas e modo de uso, pendências, arquivos integrais (relatórios, scripts, resultados das verificações e relatórios automáticos do motor, cada um com hash SHA-256), integridade dos arquivos finais e o relatório circunstanciado em PDF, datado e assinado pelo responsável técnico. Os arquivos ficam cifrados (AES-GCM 256, com a chave do acervo) em `editora/auditorias/<obra>/` e só são decifrados no painel, com a senha do ADM. O relatório circunstanciado também fica arquivado em Documentos, no Acervo.
+
+## Metadados e registros da obra
+
+O botão "🏷 Metadados e registros", na barra de ações do projeto, abre o módulo `metadados.js`. Ele lê os dados da obra (título, autores com o povo, ISBN de cada formato, CDD, palavras-chave, sinopse) e gera, sem depender de chave de API:
+
+- **Como citar**, nas normas ABNT NBR 6023:2018 (livro impresso e livro digital), APA 7 e Chicago 17 autor-data, sempre com todos os autores, conforme a política da Editora;
+- **RIS, BibTeX e CSL-JSON**, para Zotero, Mendeley, EndNote e LaTeX;
+- **ONIX 3.0**, o padrão usado por livrarias, distribuidoras e plataformas de e-book: um produto por ISBN (EPUB, PDF, impresso), ligados entre si como formatos da mesma obra, com CDD, códigos Thema, palavras-chave, sinopse, capa e situação comercial;
+- **Depósito de DOI na Crossref (schema 5.3.1)**: o livro e cada capítulo com o seu DOI (sufixo `.c01`, `.c02`…), ORCID dos autores e resumo. Requer o prefixo DOI do membro Crossref e o e-mail do depositante;
+- **Marcações de indexação** (Google Acadêmico/Highwire e schema.org Book em JSON-LD), para o cabeçalho do leitor online.
+
+Antes de gerar, o módulo confere a prontidão para o registro: ISBN com dígito verificador válido, ISBN distinto por formato e por idioma, formato do DOI, e-mail do depositante, número de páginas, CDD, Thema e a presença de autor indígena. Enquanto houver pendência grave, os arquivos ONIX e Crossref saem marcados como rascunho. Os dados de registro (prefixo DOI, e-mail, páginas, Thema, ORCID) ficam guardados no navegador.
+
+Os leitores da obra *Autodeterminação Cultural* (português e inglês) já trazem as marcações de indexação, com a ligação entre a edição original e a tradução. Quando o ISBN e o DOI forem atribuídos, basta gerar as marcações de novo no módulo e substituir o bloco "Indexação acadêmica" no cabeçalho de cada leitor.
