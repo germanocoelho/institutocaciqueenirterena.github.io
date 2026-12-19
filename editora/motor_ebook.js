@@ -2285,6 +2285,8 @@ async function processar(entrada, opcoes, progresso) {
     livro.secoes.filter(function (s) { return !/^(referencias|sumario|indice|lista|creditos|colofao|licencas|rosto|capa)/.test(s.tipo); }).forEach(function (s) {
       s.cont.querySelectorAll('p,li,td,dd,blockquote,aside').forEach(function (b) {
         if (b.querySelector('p,li') || b.closest('.ficha,.ficha-cbl')) return;
+        // legendas ("Tabela 1 – Título", padrão da ABNT) e listas com marcadores (convertidas em listas reais) não são texto corrido
+        if (legendaDe(b) || /^\s*[•◦▪▫●○■□►▸‣⁃✓✔\-–\*]\s+/.test(txt(b))) return;
         var t = txt(b), m, rx = /[^.;:!?]{0,50}(\s[—–]\s|—|[→←⇒⇐↔◆◇•✓✔★]|\s\|\s)[^.;:!?]{0,50}/g;
         while ((m = rx.exec(t)) && achEst.length < 60) achEst.push({ onde: s.titulo, trecho: m[0].trim() });
       });

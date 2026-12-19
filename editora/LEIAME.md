@@ -245,3 +245,22 @@ Os leitores da obra (português e inglês) carregam `leitor-extras.js`, comum a 
 No módulo "Metadados e registros", a seção "Preservação e DOI gratuito" gera os metadados para o Zenodo, repositório do CERN que guarda o arquivo a longo prazo e atribui DOI sem custo. O DOI recebido é informado no campo "DOI já atribuído" e passa a valer nas citações, no ONIX e nas marcações de indexação. Para acesso aberto no Zenodo a obra precisa de uma licença Creative Commons; com "todos os direitos reservados", o depósito fica restrito. Há também um atalho para arquivar a página do leitor no Internet Archive.
 
 Na tradução assistida, sem chave de API, o alinhamento do índice remissivo agora é feito no próprio navegador: o motor procura, nos trechos traduzidos onde o termo original aparece, a forma mais parecida com o termo proposto e usa a forma do texto.
+
+## Conferência automática do motor (GitHub Actions)
+
+A cada alteração no motor, o fluxo `.github/workflows/motor-editorial.yml` produz o livro de teste (`editora/testes/manuscrito-teste.docx`, conteúdo fictício que exercita cada regra) e confere:
+
+1. **Regressão**: o resultado (situação, ocorrências da auditoria, correções automáticas, seções, línguas marcadas e marcas no EPUB) é comparado com `editora/testes/esperado.json`. Se algo mudou sem querer, o fluxo falha e mostra a diferença. Quando a mudança é intencional, rode `python3 editora/testes/testar_motor.py --atualizar` e inclua o novo esperado no commit.
+2. **EPUBCheck 5.3** (W3C), o validador oficial do EPUB.
+3. **Ace** (DAISY), que testa a acessibilidade do EPUB (contraste, estrutura, links, metadados).
+4. **PDF/A-2b**: o PDF do livro é convertido por `editora/ferramentas/pdfa.py` (Ghostscript) e validado no **veraPDF**.
+
+Os arquivos gerados ficam disponíveis por 14 dias na página da execução, em "Artifacts". Os livros reais do Acervo continuam criptografados e não passam por esse fluxo.
+
+### PDF/A de um livro real
+
+Em qualquer computador com Ghostscript e Python (`pip install pikepdf`):
+
+    python3 editora/ferramentas/pdfa.py livro.pdf livro-pdfa.pdf --titulo "Título: subtítulo" --autores "Nome 1; Nome 2" --assunto "sinopse" --chaves "a; b; c"
+
+O script grava título, todos os autores, editora, sinopse e palavras-chave nos metadados, sem nome de programa, e confere a identificação PDF/A, o perfil de cor e as fontes incorporadas. O PDF/A-2b não guarda as etiquetas de acessibilidade do PDF original; para leitura acessível, o EPUB continua sendo o formato indicado.

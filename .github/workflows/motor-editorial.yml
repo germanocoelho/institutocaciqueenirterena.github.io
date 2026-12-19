@@ -1,0 +1,85 @@
+name: Conferência do motor editorial
+
+# A cada alteração do motor, produz o livro de teste (conteúdo fictício) e confere:
+# 1. se o resultado é igual ao esperado (editora/testes/esperado.json);
+# 2. o EPUB no EPUBCheck (W3C) e no Ace (DAISY, acessibilidade);
+# 3. a conversão para PDF/A-2b e a validação no veraPDF.
+# Os livros reais do Acervo ficam criptografados e não passam por aqui.
+
+on:
+  push:
+    paths:
+      - 'editora/**'
+      - 'index.html'
+      - '.github/workflows/motor-editorial.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: motor-editorial-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  conferir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      CHROME: /usr/bin/google-chrome
+      PUPPETEER_SKIP_DOWNLOAD: '1'
+      PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Ferramentas
+        run: |
+          pip install -q playwright pikepdf
+          sudo apt-get update -q && sudo apt-get install -y -q ghostscript
+          curl -sSL -o /tmp/epubcheck.zip https://github.com/w3c/epubcheck/releases/download/v5.3.0/epubcheck-5.3.0.zip
+          unzip -q /tmp/epubcheck.zip -d /tmp
+          mkdir -p /tmp/ace && cd /tmp/ace && npm i -s @daisy/ace >/dev/null
+
+      - name: Produzir o livro de teste e comparar com o esperado
+        run: python3 editora/testes/testar_motor.py
+
+      - name: EPUBCheck
+        run: java -jar /tmp/epubcheck-5.3.0/epubcheck.jar editora/testes/saida/livro-teste.epub
+
+      - name: Ace (acessibilidade do EPUB)
+        run: |
+          cd /tmp/ace && npx ace-puppeteer -s -o "$GITHUB_WORKSPACE/editora/testes/saida/ace" "$GITHUB_WORKSPACE/editora/testes/saida/livro-teste.epub"
+          python3 - <<'EOF'
+          import json, sys, collections
+          j = json.load(open('editora/testes/saida/ace/report.json'))
+          falhas = collections.Counter(b['earl:test']['dct:title'] for a in j['assertions'] for b in a['assertions'])
+          print('Ace:', j['earl:result']['earl:outcome'], dict(falhas))
+          sys.exit(1 if j['earl:result']['earl:outcome'] != 'pass' else 0)
+          EOF
+
+      - name: PDF/A-2b
+        run: |
+          python3 editora/ferramentas/pdfa.py editora/testes/saida/livro-teste.pdf editora/testes/saida/livro-teste-pdfa.pdf \
+            --titulo "Manuscrito de teste" --autores "Autora de Teste; Autor Convidado"
+
+      - name: veraPDF
+        run: |
+          if docker pull -q verapdf/cli:latest >/dev/null 2>&1; then
+            docker run --rm -v "$GITHUB_WORKSPACE/editora/testes/saida:/data" verapdf/cli:latest --flavour 2b /data/livro-teste-pdfa.pdf > editora/testes/saida/verapdf.xml || true
+            grep -o 'isCompliant="[a-z]*"' editora/testes/saida/verapdf.xml | head -1
+            grep -q 'isCompliant="true"' editora/testes/saida/verapdf.xml
+          else
+            echo "::warning::Imagem do veraPDF indisponível; a conversão foi feita, mas a validação oficial ficou para a próxima execução."
+          fi
+
+      - name: Guardar os arquivos gerados
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: livro-de-teste
+          path: editora/testes/saida/
+          retention-days: 14

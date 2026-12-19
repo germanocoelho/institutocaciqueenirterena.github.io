@@ -1,0 +1,17 @@
+{
+  "titulo": "Manuscrito de teste",
+  "subtitulo": "Obra fictícia para conferir o motor editorial",
+  "autores": "Autora de Teste; Terena\nAutor Convidado",
+  "ano": "2026",
+  "edicao": "1",
+  "local": "Campo Grande, Mato Grosso do Sul",
+  "sinopse": "Obra fictícia, sem conteúdo real, usada apenas para conferir automaticamente o motor editorial da Editora Cacique Enir Terena a cada alteração: estrutura, normas da ABNT, acessibilidade, línguas indígenas, metadados e arquivos gerados.",
+  "palavrasChave": "teste; motor editorial; acessibilidade",
+  "assuntos": "Editoração; Publicações eletrônicas",
+  "cdd": "070.5",
+  "termosLinguas": "palavra-teste; ter",
+  "preparacaoSemIsbn": true,
+  "emitirComPendencias": true,
+  "registro": { "avaliacao": { "modalidade": "conselho", "decisao": "aprovada", "dataAprovacao": "2026-12-01" }, "versoes": [ { "versao": "1.0", "data": "2026-12-01", "descricao": "Versão de teste" } ] },
+  "_arquivo": "manuscrito-teste.docx"
+}

@@ -1,0 +1,69 @@
+{
+ "a11y": {
+  "altArq": 0,
+  "altLongo": 0,
+  "itensLista": 2,
+  "linkGen": 0,
+  "listas": 1,
+  "saltos": 0,
+  "tabLayout": 0
+ },
+ "correcoes": {
+  "Autoria nas citações entre parênteses padronizada em maiúsculas e minúsculas (NBR 10520:2023, 4.1.1)": 2,
+  "Data de acesso com o mês abreviado (NBR 6023:2018, anexo A)": 1,
+  "Destaque em negrito aplicado ao título de referências (NBR 6023); confira os casos atípicos": 1,
+  "Editora não identificada grafada [s. n.] (NBR 6023:2018, 8.5.1.3)": 1,
+  "Edição grafada “2. ed.” (NBR 6023:2018, 8.3)": 1,
+  "Indicação de responsabilidade em minúscula: (org.), (coord.), (ed.) (NBR 6023:2018, 8.1.1.4)": 1,
+  "Intervalos numéricos padronizados com hífen (NBR 6023)": 1,
+  "Linha de cabeçalho de tabela marcada para leitores de tela": 2,
+  "Local não identificado grafado [S. l.] (NBR 6023:2018, 8.4.1.6)": 1,
+  "Níveis de título corrigidos (salto de hierarquia)": 1,
+  "Parágrafos com marcadores convertidos em listas reais, lidas como lista pelos leitores de tela (WCAG 1.3.1)": 1,
+  "Páginas indicadas com “p.” e não “pp.” (NBR 6023:2018, 8.9)": 1,
+  "Sinais < > retirados dos endereços eletrônicos (NBR 6023:2018)": 1,
+  "Tabelas bilíngues com cada coluna marcada na sua língua": 1,
+  "Trechos em outras línguas marcados para leitores de tela, hifenização e tradução (WCAG 2.1, 3.1.2): Terena 3": 3,
+  "“In”, “et al.”, [S. l.] e [s. n.] em itálico (NBR 6023:2018)": 3
+ },
+ "epub": {
+  "arquivos": 43,
+  "avaliacao nos creditos": true,
+  "dc:language ter": true,
+  "historico de versoes": true,
+  "lang ter": 6,
+  "lista real": true,
+  "tabela rolavel acessivel": 2,
+  "travessao no texto": 0
+ },
+ "errosDaPagina": [],
+ "linguas": [
+  "ter"
+ ],
+ "mensagens": [
+  "aviso | Ficha | Notação de autor (Cutter-Sanborn ou PHA) não informada.",
+  "aviso | Referências | 1 referência(s) de jurisprudência sem a data de julgamento (“julgado em”): “BRASIL. Supremo Tribunal Federal. Recurso Extraordinário 000.000/MS. R…”",
+  "aviso | Referências | Destaque misturado nas referências: 1 em negrito e 2 em itálico.",
+  "info | Conselho | Conselho Editorial indicado pelo ato de constituição (aprovado por portaria interna da Diretoria do Instituto Cacique Enir Terena), sem a relação nominal dos me",
+  "info | Ficha | Responsável pela ficha catalográfica declarado como “em desenvolvimento” (emissão com pendências declaradas).",
+  "info | ISBN | Versão de preparação, sem ISBN: a ficha catalográfica indica “ISBN em registro”. Esta versão instrui o pedido do ISBN e não deve circular como edição publicada.",
+  "info | Referências | 1 referência(s) com “et al.”. A NBR 6023:2018 (8.1.1.2) recomenda indicar todos os autores, e a política da Editora é sempre listar todos.",
+  "info | Referências | 1 referência(s) não citada(s) no texto (aceitável em bibliografia de livro, mas confira).",
+  "info | Índice | Índice remissivo não gerado: nenhum termo informado."
+ ],
+ "ocorrencias": {
+  "aviso | Ficha": 1,
+  "aviso | Referências": 2,
+  "info | Conselho": 1,
+  "info | Ficha": 1,
+  "info | ISBN": 1,
+  "info | Referências": 2,
+  "info | Índice": 1
+ },
+ "secoes": [
+  "capitulo",
+  "capitulo",
+  "referencias"
+ ],
+ "situacao": "VERSÃO DE PREPARAÇÃO, SEM ISBN"
+}
