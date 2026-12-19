@@ -318,3 +318,7 @@ A espessura do papel varia por fabricante: confirme a lombada com a gráfica ant
 ## Estatísticas de leitura sem rastrear pessoas
 
 `editora/contagem.js` conta as aberturas das obras e o uso dos recursos (modo texto, ouvir, citar, sem internet, baixar RIS e BibTeX) por um pixel do GoatCounter, sem cookies, sem identificador do leitor e sem dados pessoais. Navegadores com "Não rastrear" ou Global Privacy Control não enviam nada. **Está desligado**: para ativar, crie a conta gratuita em goatcounter.com (uso sem fins lucrativos) e escreva em `ENDERECO`, no início do arquivo, o endereço de contagem (por exemplo, `https://icet.goatcounter.com/count`). Os números aparecem no painel do GoatCounter e servem aos relatórios ao IFMS e à CAPES.
+
+## Módulos do motor
+
+As regras de revisão (normalização das referências pela NBR 6023, marcação de línguas, conferência de consistência e auditoria de acessibilidade complementar) ficam em `editora/motor-regras.js`, carregado antes de `motor_ebook.js`. O motor entrega a elas só as funções auxiliares de que precisam. A conferência automática do GitHub prova, a cada alteração, que a separação não muda o resultado do livro de teste.
