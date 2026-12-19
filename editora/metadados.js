@@ -34,7 +34,7 @@ function dados(c) {
   var slugObra = it.slug(o.titulo || 'obra');
   var base = String(c.urlBase || (cf.site || '').replace(/\/$/, '') + '/editora/' + slugObra + '/');
   return { o: o, ed: cf, autores: autores, org: org, caps: caps, cidade: cidade, uf: cf.uf || '', slug: slugObra, url: base, ano: String(o.ano || new Date().getFullYear()),
-    titulo: String(o.titulo || '').trim(), sub: String(o.subtitulo || '').trim(), edicao: String(o.edicao || '1'), paginas: c.paginas || '', doi: c.prefixoDoi && c.sufixoDoi ? c.prefixoDoi.replace(/\/$/, '') + '/' + c.sufixoDoi : '',
+    titulo: String(o.titulo || '').trim(), sub: String(o.subtitulo || '').trim(), edicao: String(o.edicao || '1'), paginas: c.paginas || '', doi: c.doiCompleto ? String(c.doiCompleto).replace(/^https?:\/\/(dx\.)?doi\.org\//, '').trim() : c.prefixoDoi && c.sufixoDoi ? c.prefixoDoi.replace(/\/$/, '') + '/' + c.sufixoDoi : '',
     isbns: [{ tipo: 'EPUB', isbn: o.isbn, forma: 'ED', det: 'E101' }, { tipo: 'PDF', isbn: o.isbnHtml, forma: 'ED', det: 'E107' }, { tipo: 'Impresso', isbn: o.isbnImpresso, forma: 'BC', det: '' }].filter(function (z) { return z.isbn; }),
     chaves: String(o.palavrasChave || '').split(/;|\n/).map(function (k) { return k.trim(); }).filter(Boolean), sinopse: String(o.sinopse || '').trim(), cdd: o.cdd || '', cdu: o.cdu || '', serie: o.serie || '', traducoes: o.traducoes || {} };
 }
@@ -168,8 +168,9 @@ function conferir(d, c) {
   d.isbns.forEach(function (z) { if (!isbn13(z.isbn)) r.push(['alta', 'ISBN do ' + z.tipo + ' inválido (dígito verificador): ' + z.isbn]); });
   var vistos = {}; d.isbns.forEach(function (z) { var k = String(z.isbn).replace(/\D/g, ''); if (vistos[k]) r.push(['alta', 'O mesmo ISBN aparece em dois formatos (' + vistos[k] + ' e ' + z.tipo + ').']); vistos[k] = z.tipo; });
   Object.keys(d.traducoes).forEach(function (b) { var t = d.traducoes[b]; if (t && t.isbn && d.isbns.some(function (z) { return String(z.isbn).replace(/\D/g, '') === String(t.isbn).replace(/\D/g, ''); })) r.push(['alta', 'A edição em ' + b + ' usa um ISBN da edição em português.']); });
-  if (!d.doi) r.push(['media', 'Sem DOI: informe o prefixo da Crossref (10.xxxxx) e o sufixo da obra. Os capítulos recebem .c01, .c02…']);
+  if (!d.doi) r.push(['media', 'Sem DOI. Caminho gratuito: depositar o PDF no Zenodo (seção "Preservação e DOI gratuito") e informar aqui o DOI recebido. Caminho pago: prefixo próprio da Crossref.']);
   if (d.doi && !/^10\.\d{4,9}\/\S+$/.test(d.doi)) r.push(['alta', 'DOI fora do formato 10.prefixo/sufixo: ' + d.doi]);
+  if (/^10\.5281\//.test(d.doi)) r.push(['baixa', 'DOI do Zenodo (DataCite): já está registrado; o arquivo de depósito da Crossref não se aplica a ele.']);
   if (!c.email) r.push(['media', 'Sem e-mail do depositante (exigido pela Crossref e recomendado no ONIX).']);
   if (!d.paginas) r.push(['baixa', 'Número de páginas não informado (ONIX, ABNT e schema.org).']);
   if (!d.cdd) r.push(['baixa', 'Sem CDD (ficha catalográfica e ONIX).']);
@@ -218,6 +219,29 @@ function fichaDeposito(d, c, r) {
     '<p><small>Conferir no site da Biblioteca Nacional se o formulário ou o canal de envio mudaram (o Art. 8º permite à FBN adotar uma plataforma on-line).</small></p></body></html>';
 }
 
+
+/* ───────── Zenodo (CERN): preservação de longo prazo e DOI gratuito (DataCite) ───────── */
+var LIC_ZENODO = { 'cc-by': 'cc-by-4.0', 'cc-by-sa': 'cc-by-sa-4.0', 'cc-by-nc': 'cc-by-nc-4.0', 'cc-by-nc-sa': 'cc-by-nc-sa-4.0', 'cc-by-nc-nd': 'cc-by-nc-nd-4.0' };
+function zenodo(d, c, r) {
+  var orc = {}; (c.orcids || '').split('\n').forEach(function (l) { var m = /^\s*(.+?)\s*[=:]\s*(?:https?:\/\/orcid\.org\/)?([\d-]{15,19}X?)\s*$/.exec(l); if (m) orc[m[1].toLowerCase()] = m[2]; });
+  var lic = LIC_ZENODO[d.o.licenca], vers = (r.versoes || []).filter(function (v) { return v.versao; });
+  var m = {
+    upload_type: 'publication', publication_type: 'book',
+    title: d.titulo + (d.sub ? ': ' + d.sub : ''),
+    creators: (d.autores.length ? d.autores : d.org).map(function (p) { var q = partes(p.nome), o = { name: q.sob + (q.pre ? ', ' + q.pre : '') }; if (orc[p.nome.toLowerCase()]) o.orcid = orc[p.nome.toLowerCase()]; return o; }),
+    description: '<p>' + x(d.sinopse) + '</p>',
+    access_right: lic ? 'open' : 'restricted',
+    keywords: d.chaves, language: 'por',
+    imprint_publisher: d.ed.nome, imprint_place: d.cidade + ', Brasil',
+    publication_date: r.dataPublicacao || (d.ano + '-01-01')
+  };
+  if (lic) m.license = lic;
+  if (d.isbns[0]) m.imprint_isbn = d.isbns[0].isbn;
+  if (vers.length) m.version = vers[vers.length - 1].versao;
+  if (c.doiCompleto && !/^10\.5281\//.test(c.doiCompleto)) m.doi = String(c.doiCompleto).replace(/^https?:\/\/(dx\.)?doi\.org\//, '');
+  return JSON.stringify({ metadata: m }, null, 2);
+}
+
 /* ───────── interface ───────── */
 var CSS = '#md-modal{position:fixed;inset:0;z-index:99990;background:rgba(5,10,18,.82);display:none;align-items:stretch;justify-content:center;padding:2vh 2vw}#md-modal.on{display:flex}#md-caixa{background:#FAF5EC;color:#1F1712;width:100%;max-width:1150px;border-radius:14px;display:flex;flex-direction:column;overflow:hidden;font:15px/1.55 Lora,Georgia,serif}#md-caixa header{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:1rem 1.4rem;background:#0E1A2B;color:#F4EEE3}#md-caixa header h3{margin:0;font:600 1.1rem Cinzel,serif;color:#E2A93B}#md-caixa button{cursor:pointer}#md-caixa header button{background:none;border:1px solid rgba(244,238,227,.3);color:#F4EEE3;border-radius:8px;padding:.35rem .7rem;font:inherit}#md-corpo{overflow:auto;padding:1.1rem 1.4rem 2rem;flex:1}#md-corpo h4{font:600 1rem Cinzel,serif;color:#7A2E1C;margin:1.3rem 0 .45rem}#md-corpo .cit{background:#fff;border:1px solid rgba(31,23,18,.12);border-radius:8px;padding:.6rem .8rem;margin:.3rem 0}#md-corpo .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.5rem .9rem}#md-corpo label{font:500 .8rem Inter,sans-serif;display:grid;gap:.2rem}#md-corpo input,#md-corpo textarea,#md-corpo select{font:400 .85rem Inter,sans-serif;padding:.35rem .45rem;border:1px solid rgba(31,23,18,.25);border-radius:6px;background:#fff}#md-corpo .b{font:500 .8rem Inter,sans-serif;background:#0E1A2B;color:#F4EEE3;border:0;border-radius:7px;padding:.42rem .75rem;margin:.2rem .3rem .2rem 0}#md-corpo .alta{color:#9b1c1c}#md-corpo .media{color:#8a4b08}#md-corpo .baixa{color:#4b5563}#md-corpo small{color:#5b4a3e}';
 function estilo() { if (document.getElementById('md-css')) return; var s = document.createElement('style'); s.id = 'md-css'; s.textContent = CSS; document.head.appendChild(s); }
@@ -234,6 +258,7 @@ function render() {
   var d = dados(c), corpo = document.getElementById('md-corpo'), conf = conferir(d, c), r = registro(), depo = conferirDeposito(d, c, r);
   corpo.innerHTML = '<p><small>Gerados a partir dos dados da obra no motor. Corrija título, autores, ISBN, CDD e sinopse na aba da obra; aqui ficam só os dados de registro.</small></p>' +
     '<div class="grade">' +
+    '<label>DOI já atribuído (Zenodo ou outro)<input data-c="doiCompleto" placeholder="10.5281/zenodo.1234567" value="' + esc(c.doiCompleto || '') + '"></label>' +
     '<label>Prefixo DOI da Crossref<input data-c="prefixoDoi" placeholder="10.12345" value="' + esc(c.prefixoDoi || '') + '"></label>' +
     '<label>Sufixo DOI da obra<input data-c="sufixoDoi" placeholder="ecet.2026.0002" value="' + esc(c.sufixoDoi || '') + '"></label>' +
     '<label>E-mail do depositante<input data-c="email" value="' + esc(c.email || '') + '"></label>' +
@@ -261,6 +286,8 @@ function render() {
     '<label>Número do recibo da FBN<input data-r="depositoRecibo" value="' + esc(r.depositoRecibo || '') + '"></label></div>' +
     (r.depositoData ? '<p>Depósito enviado em ' + esc(new Date(r.depositoData + 'T12:00:00').toLocaleDateString('pt-BR')) + (r.depositoRecibo ? ', recibo ' + esc(r.depositoRecibo) : ', aguardando o recibo') + '.</p>' : (depo.length ? '<ul>' + depo.map(function (z) { return '<li class="' + z[0] + '">' + esc(z[1]) + '</li>'; }).join('') + '</ul>' : '<p>Metadados prontos para o depósito.</p>')) +
     '<button class="b" data-d="fbn">Ficha para o depósito legal (FBN)</button>' +
+    '<h4>Preservação e DOI gratuito</h4><p><small>O Zenodo, repositório do CERN, guarda o arquivo a longo prazo e atribui um DOI sem custo. Gere os metadados abaixo, crie uma conta em zenodo.org, faça um novo depósito com o PDF do livro, preencha os campos com os dados do arquivo e publique. Depois, informe aqui o DOI recebido: ele passa a valer nas citações, no ONIX e nas marcações de indexação.' + (LIC_ZENODO[d.o.licenca] ? '' : ' <b>Atenção:</b> a obra está com "todos os direitos reservados"; o Zenodo só publica em acesso aberto com uma licença. Sem licença, o depósito fica com acesso restrito (o DOI é atribuído do mesmo jeito, mas o arquivo só é liberado a pedido).') + '</small></p>' +
+    '<button class="b" data-d="zen">Metadados para o Zenodo (JSON)</button><a class="b" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://web.archive.org/save/' + esc(d.url) + '">Arquivar o leitor no Internet Archive</a>' +
     '<h4>Conferência para o registro</h4>' + (conf.length ? '<ul>' + conf.map(function (z) { return '<li class="' + z[0] + '">' + esc(z[1]) + '</li>'; }).join('') + '</ul>' : '<p>Tudo pronto para ISBN, ONIX e DOI.</p>') +
     '<h4>Como citar</h4><p><small>Sempre com todos os autores, como manda a política da Editora (ABNT NBR 6023:2018 admite listar todos).</small></p>' +
     '<div class="cit"><b>ABNT, livro impresso</b><br><span data-t="abnt">' + abnt(d, false) + '</span></div>' +
@@ -279,6 +306,7 @@ function render() {
   corpo.querySelectorAll('[data-v]').forEach(function (e) { e.addEventListener('change', function () { var p = e.getAttribute('data-v').split('.'); r.versoes[+p[0]][p[1]] = e.value.trim(); gravarRegistro(r); }); });
   corpo.querySelectorAll('[data-vx]').forEach(function (e) { e.addEventListener('click', function () { r.versoes.splice(+e.getAttribute('data-vx'), 1); gravarRegistro(r); render(); }); });
   corpo.querySelector('[data-d="vmais"]').addEventListener('click', function () { (r.versoes = r.versoes || []).push({ versao: '', data: new Date().toISOString().slice(0, 10), descricao: '' }); gravarRegistro(r); render(); });
+  corpo.querySelector('[data-d="zen"]').addEventListener('click', function () { baixar(zenodo(d, c, r), nome + '-zenodo.json', 'application/json'); });
   corpo.querySelector('[data-d="fbn"]').addEventListener('click', function () { baixar(fichaDeposito(d, c, r), nome + '-deposito-legal-fbn.html', 'text/html'); });
   corpo.querySelector('[data-d="cit"]').addEventListener('click', function () { var t = ['abnt', 'abnt2', 'apa', 'chi'].map(function (k) { return plano(corpo.querySelector('[data-t="' + k + '"]').innerHTML); }).join('\n\n'); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).catch(function () { baixar(t, nome + '-citacoes.txt'); }); });
   corpo.querySelector('[data-d="ris"]').addEventListener('click', function () { baixar(ris(d), nome + '.ris', 'application/x-research-info-systems'); });

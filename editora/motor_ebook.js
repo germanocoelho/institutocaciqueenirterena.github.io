@@ -4792,11 +4792,40 @@ async function alinharIndice(livro, termosPt, termosT, segs, lng, glossario, pro
   });
   if (!faltam.length) return;
   prog('Índice: alinhando ' + faltam.length + ' termo(s) à forma usada no texto');
+  if (TRAD_ASSIST || !chaveServico()) {
+    var okL = alinharIndiceLocal(faltam, termosT, texto);
+    relato.push('Índice remissivo: ' + okL + ' de ' + faltam.length + ' termo(s) alinhados à forma usada no texto traduzido, por semelhança, sem chave de API.' + (okL < faltam.length ? ' Os demais ficaram com a forma proposta na tradução; confira no relatório.' : ''));
+    return;
+  }
   try {
     var r = await svcTrad({ sistema: 'Você ajusta os termos do índice remissivo de uma tradução para ' + NOME_LINGUA[lng] + '. Para cada termo, devolva a expressão exatamente como aparece nas traduções dos trechos fornecidos (mesmas palavras, sem flexão diferente), que corresponda ao termo em português. Se o termo não aparece em nenhum trecho traduzido, devolva o termo proposto sem mudança.\n\nGLOSSÁRIO\n' + glossario, conteudo: JSON.stringify({ termos: faltam.map(function (f) { return { id: String(f.i), termo_pt: f.pt, proposto: f.proposto, trechos: f.trechos }; }) }), schema: { type: 'object', additionalProperties: false, required: ['termos'], properties: { termos: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['id', 'termo'], properties: { id: { type: 'string' }, termo: { type: 'string' } } } } } }, effort: 'medium', maxTokens: 16000 });
     var ok = 0; (r.termos || []).forEach(function (x) { var i = +x.id; if (x.termo && termoNoTexto(x.termo, texto)) { termosT[i] = x.termo; ok++; } });
     relato.push('Índice remissivo: ' + ok + ' de ' + faltam.length + ' termo(s) alinhados à forma usada no texto traduzido.');
-  } catch (e) { if (e.fatal) throw e; relato.push('Alinhamento do índice não concluído: ' + e.message); }
+  } catch (e) {
+    if (e.fatal) throw e;
+    var okE = alinharIndiceLocal(faltam, termosT, texto);
+    relato.push('Alinhamento do índice pelo serviço não concluído (' + e.message + '); ' + okE + ' de ' + faltam.length + ' termo(s) alinhados por semelhança, sem o serviço.');
+  }
+}
+/* Alinhamento do índice sem serviço: nos trechos traduzidos onde o termo original aparece, procura a sequência de
+   palavras mais parecida com o termo proposto (trigramas de caracteres, sem acentos) e usa a forma do texto. */
+function alinharIndiceLocal(faltam, termosT, texto) {
+  function nrm(x) { return String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  function tri(x) { x = ' ' + nrm(x) + ' '; var o = {}; for (var i = 0; i < x.length - 2; i++) o[x.substr(i, 3)] = 1; return o; }
+  function sim(a, b) { var A = tri(a), B = tri(b), ic = 0, un = 0, k; for (k in A) { un++; if (B[k]) ic++; } for (k in B) if (!A[k]) un++; return un ? ic / un : 0; }
+  var ok = 0;
+  faltam.forEach(function (f) {
+    var n = f.proposto.trim().split(/\s+/).length, melhor = '', nota = 0;
+    f.trechos.forEach(function (tr) {
+      var w = String(tr.traducao).split(/\s+/).map(function (x) { return x.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''); }).filter(Boolean);
+      for (var len = Math.max(1, n - 1); len <= n + 1; len++) for (var i = 0; i + len <= w.length; i++) { var c = w.slice(i, i + len).join(' '), sc = sim(c, f.proposto); if (sc > nota) { nota = sc; melhor = c; } }
+    });
+    if (melhor && nota >= 0.55 && termoNoTexto(melhor, texto)) {
+      if (/^[A-ZÀ-Ý]/.test(f.proposto) && /^[a-zà-ÿ]/.test(melhor)) melhor = melhor.charAt(0).toUpperCase() + melhor.slice(1);
+      termosT[f.i] = melhor; ok++;
+    }
+  });
+  return ok;
 }
 function notaDaTraducao(livro, o, termosSug, b) {
   var doc = livro.doc, s = { tipo: 'nota-traducao', def: { et: '', role: '', parte: 'front' }, id: 'nota-traducao', titulo: T('Nota da tradução'), cont: el(doc, 'div', { 'class': 'nota-traducao' }), subtitulos: [], gerada: true };

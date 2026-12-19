@@ -594,6 +594,7 @@ function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c
 function pad(n){ n = String(n); while(n.length < 3) n = '0' + n; return n; }
 var VER='20261217a'; /* muda a cada nova edição, para o navegador não mostrar páginas antigas guardadas */
 function src(n, mini){ return (mini ? 't/' : 'p/') + pad(n) + '.webp?v=' + VER; }
+window.LEITOR_ICET = { ver: VER, src: src, get paginas(){ return LIVRO.paginas; } };
 
 /* ───── idiomas ───── */
 var T = {
@@ -932,6 +933,7 @@ fetch('livro.json?v=' + VER, { cache: 'no-cache' }).then(function(r){ return r.j
 observar();
 })();
 </script>
+<script src="../leitor-extras.js?v=20261219b" defer></script>
 <script src="../etnico.js?v=20261215f"></script>
 </body>
 </html>

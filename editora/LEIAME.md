@@ -232,3 +232,16 @@ Palavras e trechos em Terena, Kaiowá, Kadiwéu, Ofayé, Guarani ou em línguas 
 - **Tabela bilíngue**: uma tabela cuja primeira linha traz os nomes das línguas (por exemplo, "Terena" e "Português") vira texto paralelo, com cada coluna marcada na sua língua.
 
 As línguas usadas entram também nos metadados do EPUB (`dc:language`).
+
+## Leitor online: citar e ler sem internet
+
+Os leitores da obra (português e inglês) carregam `leitor-extras.js`, comum a todos os livros:
+
+- **Citar**: mostra a referência da obra em ABNT NBR 6023:2018, APA 7 e Chicago autor-data, com todos os autores, e baixa os arquivos RIS e BibTeX. Os dados vêm das marcações de indexação do cabeçalho da página, então mudam sozinhos quando o ISBN ou o DOI forem acrescentados.
+- **Sem internet**: guarda o livro inteiro no aparelho (páginas, miniaturas e texto para busca) e registra o `sw.js` da pasta `editora/`. Depois disso, a página abre e a busca funciona sem conexão. O leitor só usa o que foi guardado de propósito e oferece o botão para retirar o livro do aparelho. A edição em português ocupa cerca de 80 MB.
+
+## Preservação e DOI gratuito
+
+No módulo "Metadados e registros", a seção "Preservação e DOI gratuito" gera os metadados para o Zenodo, repositório do CERN que guarda o arquivo a longo prazo e atribui DOI sem custo. O DOI recebido é informado no campo "DOI já atribuído" e passa a valer nas citações, no ONIX e nas marcações de indexação. Para acesso aberto no Zenodo a obra precisa de uma licença Creative Commons; com "todos os direitos reservados", o depósito fica restrito. Há também um atalho para arquivar a página do leitor no Internet Archive.
+
+Na tradução assistida, sem chave de API, o alinhamento do índice remissivo agora é feito no próprio navegador: o motor procura, nos trechos traduzidos onde o termo original aparece, a forma mais parecida com o termo proposto e usa a forma do texto.
