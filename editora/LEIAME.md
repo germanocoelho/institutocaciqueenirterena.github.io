@@ -297,3 +297,7 @@ A comparação do livro inteiro leva cerca de um segundo. A página exata de cad
 ## Ouvir no modo texto
 
 O modo texto tem o botão "Ouvir" (`leitura-ouvir.js`, comum a todas as obras): lê em voz alta com a voz do aparelho, frase a frase, destacando a frase lida e rolando o texto. Começa no parágrafo que está na tela; durante a leitura, tocar num parágrafo recomeça dali; há pausa, parada (também com Esc) e velocidade de 0,8× a 1,5×. Trechos marcados com outra língua usam a voz dessa língua, quando o aparelho tem uma. As línguas indígenas não têm voz sintética, e esses trechos são lidos com a voz do texto principal; a leitura fiel em Terena depende de gravações feitas por falantes.
+
+## Catálogo OPDS
+
+`editora/opds.xml` (OPDS 1.2) e `editora/opds.json` (OPDS 2.0) são gerados de `catalogo.json` por `editora/ferramentas/opds.py`. Em aplicativos de leitura como KOReader, Moon+ Reader, Thorium e Aldiko, basta adicionar o endereço `https://institutocaciqueenirterena.com.br/editora/opds.xml` como catálogo para ver as obras da Editora, com capa, autores, sinopse e ISBN. O download direto aparece quando a obra tem arquivo público (campos `pdf` ou `epub` no catálogo); as demais abrem na leitura online. Rode o gerador de novo sempre que o catálogo mudar.
