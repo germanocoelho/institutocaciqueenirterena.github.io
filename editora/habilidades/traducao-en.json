@@ -1,0 +1,374 @@
+{
+ "id": "traducao-en",
+ "tipo": "traducao",
+ "estende": "traducao-base",
+ "idioma": "en",
+ "variantes": [
+  "en-US"
+ ],
+ "varianteRecomendada": "en-US",
+ "nome": "Tradução para o inglês americano",
+ "versao": "1.0.0",
+ "data": "2026-12-18",
+ "descricao": "Habilidade consolidada na tradução de \"Autodeterminação Cultural\" para o inglês americano (Cultural Self-Determination, 1ª edição, versão 1.1): 2.100 segmentos, oito rodadas de auditoria e verificação em fonte primária.",
+ "regras": [
+  {
+   "texto": "Inglês americano: ortografia do Merriam-Webster e estilo do Chicago Manual of Style; nada de grafia britânica.",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "\"Indigenous\" sempre com maiúscula quando se refere a povos, pessoas, terras, saberes ou comunidades.",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "Números no padrão americano (1,693,535 e 63.78%); datas por extenso no padrão americano (December 18, 2026).",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "Leis brasileiras na forma \"Law No. 9,279/1996\"; artigos e incisos na forma usual do inglês jurídico (Article 5, item III).",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "Títulos de capítulos e seções em maiúsculas de título no estilo Chicago.",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "Citações diretas só em inglês; tratados e declarações internacionais na redação oficial em inglês.",
+   "origem": "decisão do responsável técnico, dez/2026"
+  }
+ ],
+ "instrucoes": {
+  "traducao": "INGLÊS AMERICANO (regras da habilidade)\n- Ortografia americana (Merriam-Webster): color, labor, behavior, organization, recognize, analyze, program, center, defense, license, traveled, modeling, catalog, toward.\n- \"Indigenous\" com maiúscula sempre que se refere a povos, pessoas, terras, saberes ou comunidades.\n- Números: 1,693,535; 63.78%; datas: December 18, 2026.\n- Leis brasileiras: Law No. 9,279/1996; Decree No. 11,790/2023; Article 5, item III.\n- Títulos em maiúsculas de título (Chicago).\n- Citações diretas só em inglês, na redação oficial quando houver.",
+  "revisao": "Confira a ortografia americana, \"Indigenous\" com maiúscula, números e datas no padrão americano e a forma \"Law No.\" das leis brasileiras."
+ },
+ "verificacoes": [
+  {
+   "id": "ortografia-britanica",
+   "descricao": "grafia britânica (use a americana)",
+   "gravidade": "media",
+   "regex": "\\b(colour|colours|coloured|labour|labours|behaviour|behaviours|favour|favours|favourable|honour|honours|neighbour|neighbours|neighbouring|harbour|rumour|vigour|organisation|organisations|organise|organised|organising|recognise|recognised|recognises|recognising|realise|realised|emphasise|emphasised|criticise|criticised|characterise|characterised|standardise|standardised|authorise|authorised|civilisation|colonisation|colonised|analyse|analysed|analysing|programme|programmes|centre|centres|defence|offence|licence|licences|practise|practised|travelled|travelling|modelling|modelled|labelled|cancelled|catalogue|catalogues|judgement|ageing|grey|towards|amongst|whilst|fulfil|enrol|enrolment|skilful)\\b"
+  },
+  {
+   "id": "indigenous-minusc",
+   "descricao": "\"indigenous\" com minúscula (use Indigenous)",
+   "gravidade": "media",
+   "regex": "\\bindigenous\\b"
+  },
+  {
+   "id": "lei-numero",
+   "descricao": "número de lei no padrão brasileiro (use Law No. 9,279/1996)",
+   "gravidade": "baixa",
+   "regex": "\\b(Law|Decree|Ordinance)\\s+(No\\.\\s*)?\\d{1,3}\\.\\d{3}/\\d{4}"
+  }
+ ],
+ "glossarioBase": [
+  {
+   "pt": "Indicação Geográfica",
+   "alvo": "Geographical Indication",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "Indicação de Procedência",
+   "alvo": "Indication of Source",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "Denominação de Origem",
+   "alvo": "Designation of Origin",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "marca coletiva",
+   "alvo": "collective trademark",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "marca de certificação",
+   "alvo": "certification mark",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "regulamento de utilização",
+   "alvo": "rules of use",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "caderno de especificações técnicas",
+   "alvo": "technical specifications",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "Lei de Propriedade Industrial",
+   "alvo": "Industrial Property Law",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "Terra Indígena",
+   "alvo": "Indigenous Land",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "Aldeia Urbana",
+   "alvo": "Urban Village",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "conhecimento tradicional associado",
+   "alvo": "associated traditional knowledge",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "repartição de benefícios",
+   "alvo": "benefit-sharing",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "consentimento livre, prévio e informado",
+   "alvo": "free, prior and informed consent",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "Declaração das Nações Unidas sobre os Direitos dos Povos Indígenas",
+   "alvo": "United Nations Declaration on the Rights of Indigenous Peoples",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "Convenção n. 169 da OIT",
+   "alvo": "ILO Convention No. 169",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "Pacto Internacional sobre Direitos Civis e Políticos",
+   "alvo": "International Covenant on Civil and Political Rights",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "Convenção sobre Diversidade Biológica",
+   "alvo": "Convention on Biological Diversity",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "Protocolo de Nagoya",
+   "alvo": "Nagoya Protocol",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "Tratado da OMPI sobre Propriedade Intelectual, Recursos Genéticos e Conhecimentos Tradicionais Associados",
+   "alvo": "WIPO Treaty on Intellectual Property, Genetic Resources and Associated Traditional Knowledge",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "Estratégia Nacional de Bioeconomia",
+   "alvo": "National Bioeconomy Strategy",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "Inventário Nacional de Referências Culturais",
+   "alvo": "National Inventory of Cultural References",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "patrimônio cultural imaterial",
+   "alvo": "intangible cultural heritage",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "protocolo comunitário",
+   "alvo": "community protocol",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "franchising social indígena",
+   "alvo": "Indigenous social franchising",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "parentalidade ancestral",
+   "alvo": "ancestral kinship",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "Plano de Gestão Territorial e Ambiental",
+   "alvo": "Territorial and Environmental Management Plan",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "licenciamento ambiental",
+   "alvo": "environmental licensing",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "usufruto exclusivo",
+   "alvo": "exclusive usufruct",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "direitos originários",
+   "alvo": "original rights",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "Recurso Extraordinário",
+   "alvo": "Extraordinary Appeal (RE)",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "Lei da Biodiversidade",
+   "alvo": "Biodiversity Law",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "Estatuto do Índio",
+   "alvo": "Indian Statute",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "glossário consolidado na tradução de \"Autodeterminação Cultural\" (rodadas 2.1 a 2.8)"
+  },
+  {
+   "pt": "Instituto Nacional da Propriedade Industrial",
+   "alvo": "National Institute of Industrial Property (INPI)",
+   "categoria": "instituicao",
+   "decisao": "traduzir",
+   "fonte": "denominação usada pelo órgão em inglês ou tradução descritiva consolidada"
+  },
+  {
+   "pt": "Fundação Nacional dos Povos Indígenas",
+   "alvo": "National Foundation of Indigenous Peoples (FUNAI)",
+   "categoria": "instituicao",
+   "decisao": "traduzir",
+   "fonte": "denominação usada pelo órgão em inglês ou tradução descritiva consolidada"
+  },
+  {
+   "pt": "Secretaria Especial de Saúde Indígena",
+   "alvo": "Special Secretariat for Indigenous Health (SESAI)",
+   "categoria": "instituicao",
+   "decisao": "traduzir",
+   "fonte": "denominação usada pelo órgão em inglês ou tradução descritiva consolidada"
+  },
+  {
+   "pt": "Distrito Sanitário Especial Indígena",
+   "alvo": "Special Indigenous Health District (DSEI)",
+   "categoria": "instituicao",
+   "decisao": "traduzir",
+   "fonte": "denominação usada pelo órgão em inglês ou tradução descritiva consolidada"
+  },
+  {
+   "pt": "Agência Brasileira de Apoio à Gestão do SUS",
+   "alvo": "Brazilian Agency for Support to SUS Management (AgSUS)",
+   "categoria": "instituicao",
+   "decisao": "traduzir",
+   "fonte": "denominação usada pelo órgão em inglês ou tradução descritiva consolidada"
+  },
+  {
+   "pt": "Instituto do Patrimônio Histórico e Artístico Nacional",
+   "alvo": "National Historic and Artistic Heritage Institute (IPHAN)",
+   "categoria": "instituicao",
+   "decisao": "traduzir",
+   "fonte": "denominação usada pelo órgão em inglês ou tradução descritiva consolidada"
+  },
+  {
+   "pt": "Ministério dos Povos Indígenas",
+   "alvo": "Ministry of Indigenous Peoples",
+   "categoria": "instituicao",
+   "decisao": "traduzir",
+   "fonte": "denominação usada pelo órgão em inglês ou tradução descritiva consolidada"
+  },
+  {
+   "pt": "Supremo Tribunal Federal",
+   "alvo": "Federal Supreme Court",
+   "categoria": "instituicao",
+   "decisao": "traduzir",
+   "fonte": "denominação usada pelo órgão em inglês ou tradução descritiva consolidada"
+  },
+  {
+   "pt": "Serviço de Proteção aos Índios",
+   "alvo": "Indian Protection Service (SPI)",
+   "categoria": "instituicao",
+   "decisao": "traduzir",
+   "fonte": "denominação usada pelo órgão em inglês ou tradução descritiva consolidada"
+  },
+  {
+   "pt": "Conselho de Gestão do Patrimônio Genético",
+   "alvo": "Genetic Heritage Management Council (CGen)",
+   "categoria": "instituicao",
+   "decisao": "traduzir",
+   "fonte": "denominação usada pelo órgão em inglês ou tradução descritiva consolidada"
+  },
+  {
+   "pt": "Instituto Cacique Enir Terena",
+   "alvo": "Cacique Enir Terena Institute (ICET)",
+   "categoria": "instituicao",
+   "decisao": "traduzir",
+   "fonte": "denominação usada pelo órgão em inglês ou tradução descritiva consolidada"
+  }
+ ],
+ "historico": [
+  {
+   "versao": "1.0.0",
+   "data": "2026-12-18",
+   "mudancas": "Habilidade criada a partir da tradução de \"Autodeterminação Cultural\" para o inglês americano."
+  }
+ ]
+}

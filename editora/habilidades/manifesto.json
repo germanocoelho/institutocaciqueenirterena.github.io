@@ -1,0 +1,34 @@
+{
+ "formato": 1,
+ "atualizado": "2026-12-18",
+ "habilidades": [
+  {
+   "id": "traducao-base",
+   "arquivo": "habilidades/traducao-base.json",
+   "versao": "1.0.0",
+   "data": "2026-12-18",
+   "nome": "Tradução editorial: processo comum"
+  },
+  {
+   "id": "traducao-en",
+   "arquivo": "habilidades/traducao-en.json",
+   "versao": "1.0.0",
+   "data": "2026-12-18",
+   "nome": "Tradução para o inglês americano"
+  },
+  {
+   "id": "traducao-es",
+   "arquivo": "habilidades/traducao-es.json",
+   "versao": "1.0.0",
+   "data": "2026-12-18",
+   "nome": "Tradução para o espanhol"
+  },
+  {
+   "id": "traducao-fr",
+   "arquivo": "habilidades/traducao-fr.json",
+   "versao": "1.0.0",
+   "data": "2026-12-18",
+   "nome": "Tradução para o francês"
+  }
+ ]
+}

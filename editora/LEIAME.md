@@ -1,4 +1,4 @@
-# Motor editorial digital — Editora Cacique Enir Terena
+# Motor editorial digital da Editora Cacique Enir Terena
 
 Painel no ADM do site do ICET (seção “Editora Cacique Enir Terena”, visível após a senha do ADM).
 
@@ -154,6 +154,14 @@ A aba **Tradução** gera, a partir do livro já produzido em português, ediç�
 
 - A tradução não tem fé pública. A tradução juramentada só pode ser feita e assinada por tradutor e intérprete público matriculado em Junta Comercial (Lei nº 14.195/2021).
 - A ficha catalográfica (CIP) continua em português, com o título da edição traduzida. A ficha de cada edição deve ser elaborada pelo bibliotecário.
+
+## Habilidades de tradução (inglês, espanhol e francês)
+
+Todo o processo de tradução da Editora ficou registrado como habilidade do motor, em `editora/habilidades/`. O processo comum (`traducao-base.json`) foi consolidado na tradução de *Autodeterminação Cultural* para o inglês americano e reúne as etapas, as regras decididas pelo responsável técnico, as instruções dadas ao tradutor, ao revisor e ao auditor, as verificações automáticas, as ferramentas e o histórico de versões. Cada idioma tem a sua habilidade, que herda o processo comum e acrescenta as normas da língua, as verificações próprias e um glossário base com fonte em cada termo: `traducao-en.json` (inglês americano), `traducao-es.json` (espanhol, variante recomendada es-419) e `traducao-fr.json` (francês). O arquivo `manifesto.json` diz qual versão de cada uma está em vigor.
+
+Ao traduzir, o motor aplica a habilidade do idioma em todas as etapas: o glossário base prevalece sobre a pesquisa automática (as decisões da Editora no cartão do idioma prevalecem sobre tudo); as regras e instruções entram nos pedidos de tradução, revisão e glossário; as verificações do idioma recusam o trecho com defeito (grafia britânica, "indigenous" com minúscula, falta de ¿ ou ¡, resíduo de português, "indigènes" fora do título da Convenção nº 169, desvio do glossário); depois da revisão bilíngue vem uma auditoria independente, feita por um auditor que não participou da tradução; e, se marcado no painel, uma verificação em fonte primária na web dos trechos com leis, datas e números, que só informa e não altera o texto. O relatório da tradução mostra a versão da habilidade aplicada e a situação de cada etapa, inclusive as que ficam a cargo do responsável técnico (bibliografia, correções do original, auditoria técnica final e registro no acervo).
+
+A habilidade evolui pelo próprio motor, na aba Tradução, em "Habilidades de tradução do motor": **Ver processo** mostra e imprime tudo; **Registrar regra** cria uma nova versão com a regra; **Levar o glossário da Editora** incorpora ao glossário base os termos definidos no cartão do idioma; **Importar habilidade** aceita uma versão nova em .json; **Publicar para todos os ADM** grava no site a nova versão e o manifesto; **Verificar atualizações** recarrega do site. O motor consulta o manifesto a cada abertura e usa sempre a versão mais nova. Os parâmetros da habilidade permitem trocar, sem mexer no código, o modelo de linguagem (`modelo`), a ferramenta de pesquisa na web (`ferramentaWeb`), o número de rodadas de revisão (`rodadasRevisao`) e o tamanho dos lotes da auditoria (`loteAuditoria`).
 
 ## Acervo da Editora (aba 📚 Acervo)
 

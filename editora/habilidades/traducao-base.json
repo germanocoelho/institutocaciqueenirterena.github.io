@@ -1,0 +1,523 @@
+{
+ "id": "traducao-base",
+ "tipo": "traducao",
+ "nome": "Tradução editorial: processo comum",
+ "versao": "1.0.0",
+ "data": "2026-12-18",
+ "responsavel": "Germano Coelho Ramos Rocha-Silva (direção técnica da Editora Cacique Enir Terena)",
+ "descricao": "Processo completo de tradução da Editora Cacique Enir Terena, consolidado a partir da tradução de \"Autodeterminação Cultural\" para o inglês americano (rodadas 2.1 a 2.8, 1ª edição e versão 1.1). As habilidades de cada idioma herdam este processo.",
+ "etapas": [
+  {
+   "id": "preparo",
+   "nome": "Preparo do original",
+   "automatica": true,
+   "objetivo": "Traduzir sempre a versão vigente do livro, guardada no motor (manuscrito editável e projeto), nunca um PDF solto.",
+   "como": "O motor gera a edição em português a partir do manuscrito .docx e do projeto .json da obra; a tradução parte dessa geração, com capítulos, notas, tabelas, ilustrações, índice e páginas editoriais já estruturados.",
+   "conclusao": "Edição em português gerada no motor, sem bloqueantes, e versão registrada no acervo.",
+   "ferramentas": [
+    "motor",
+    "acervo"
+   ]
+  },
+  {
+   "id": "glossario",
+   "nome": "Glossário terminológico pesquisado",
+   "automatica": true,
+   "objetivo": "Fixar antes da tradução a forma de cada termo jurídico, institucional, geográfico e indígena, para que o livro inteiro use a mesma solução.",
+   "como": "O motor parte do glossário base desta habilidade e das decisões da Editora, extrai os candidatos do livro (siglas, índice, legislação, nomes institucionais, itálicos, palavras em línguas indígenas) e pesquisa na web as denominações oficiais, com a fonte de cada termo.",
+   "conclusao": "Glossário com fonte em cada termo; decisões da Editora prevalecem sobre a pesquisa; termos indígenas marcados como \"manter\".",
+   "ferramentas": [
+    "motor",
+    "busca",
+    "servico"
+   ]
+  },
+  {
+   "id": "traducao",
+   "nome": "Tradução por segmentos com memória",
+   "automatica": true,
+   "objetivo": "Traduzir tudo, com fidelidade integral, preservando formatação, notas, chamadas e números.",
+   "como": "Segmentos em lotes por seção, com marcas de formatação numeradas; a memória de tradução reaproveita trechos já aprovados e guarda as correções humanas.",
+   "conclusao": "Todos os segmentos traduzidos; nenhum segmento ficou em português.",
+   "ferramentas": [
+    "motor",
+    "servico",
+    "memoria"
+   ]
+  },
+  {
+   "id": "verificacao",
+   "nome": "Verificação automática de cada segmento",
+   "automatica": true,
+   "objetivo": "Recusar automaticamente a tradução com defeito objetivo e pedir nova versão do trecho.",
+   "como": "Conferência de marcas de formatação, números, chamadas autor-data, resíduo de português, extensão, travessões, termos indígenas idênticos, aderência ao glossário e as verificações próprias do idioma desta habilidade.",
+   "conclusao": "Segmentos recusados refeitos; o que restar vai para o relatório.",
+   "ferramentas": [
+    "motor"
+   ]
+  },
+  {
+   "id": "revisao",
+   "nome": "Revisão bilíngue",
+   "automatica": true,
+   "objetivo": "Comparar original e tradução frase a frase e corrigir só erros reais.",
+   "como": "Revisor com instruções próprias recebe os pares e devolve apenas as correções, com tipo, gravidade e motivo.",
+   "conclusao": "Correções aplicadas e registradas no relatório.",
+   "ferramentas": [
+    "motor",
+    "servico"
+   ]
+  },
+  {
+   "id": "auditoria",
+   "nome": "Auditoria independente da tradução",
+   "automatica": true,
+   "objetivo": "Submeter a tradução a um auditor que não participou dela.",
+   "como": "Nova rodada em lotes, com instruções de auditor, o glossário e a lista das correções intencionais do original, sem acesso ao histórico da tradução; apontamentos por gravidade (alta, média, baixa) e tipo.",
+   "conclusao": "Apontamentos de gravidade alta e média resolvidos; os de gravidade baixa decididos e registrados.",
+   "ferramentas": [
+    "motor",
+    "servico",
+    "verificadores"
+   ]
+  },
+  {
+   "id": "fatos",
+   "nome": "Verificação em fonte primária",
+   "automatica": true,
+   "objetivo": "Conferir na fonte original leis, decretos, datas, números, registros e afirmações de fato que a tradução expõe a outro público.",
+   "como": "O motor separa os trechos com atos normativos, datas, percentuais e citações diretas e, quando ativado, consulta fontes oficiais na web. Regra: o que se confirma fica; o que não se confirma sai e é substituído por dado equivalente, no mesmo contexto, com fonte de qualidade igual ou superior.",
+   "conclusao": "Cada item conferido, corrigido ou substituído, com a fonte registrada; limites declarados quando só houver fonte secundária.",
+   "ferramentas": [
+    "motor",
+    "busca",
+    "servico"
+   ]
+  },
+  {
+   "id": "bibliografia",
+   "nome": "Verificação da bibliografia",
+   "automatica": false,
+   "objetivo": "Garantir que toda obra citada existe e está correta, nos dois idiomas.",
+   "como": "Cruzamento das citações autor-data com as referências nos dois sentidos; conferência de cada referência (DOI, Crossref, editoras, bibliotecas, Planalto); referências na ABNT NBR 6023:2018 e citações na NBR 10520:2023, reproduzidas como no original.",
+   "conclusao": "Nenhuma citação sem referência e nenhuma referência sem citação; inexistentes substituídas por fonte confirmada.",
+   "ferramentas": [
+    "motor",
+    "busca",
+    "verificadores"
+   ]
+  },
+  {
+   "id": "correcoesOriginal",
+   "nome": "Correções do original",
+   "automatica": false,
+   "objetivo": "Erros de fato ou de remissão do original encontrados durante a tradução são corrigidos nas duas edições.",
+   "como": "Cada correção registrada como par trecho antigo e trecho novo, com o número do parágrafo e a justificativa; aplicada também ao manuscrito em português, que gera nova versão.",
+   "conclusao": "Lista de correções do original anexada ao relatório e aplicada ao português.",
+   "ferramentas": [
+    "assistente",
+    "motor"
+   ]
+  },
+  {
+   "id": "composicao",
+   "nome": "Composição da edição no idioma",
+   "automatica": true,
+   "objetivo": "Entregar a edição traduzida com o mesmo padrão gráfico e editorial da obra.",
+   "como": "Capa no idioma com todos os autores (nunca \"e outros\" nem \"et al.\"), edição correta, ficha catalográfica e créditos no idioma, nota da tradução com termos-chave, índice remissivo alinhado à forma usada no texto, ISBN próprio de cada idioma e formato, e duas gerações para fixar as páginas do sumário.",
+   "conclusao": "EPUB e PDF gerados; mesmo número de parágrafos, notas, tabelas e ilustrações do original.",
+   "ferramentas": [
+    "motor"
+   ]
+  },
+  {
+   "id": "registro",
+   "nome": "Auditoria técnica final e registro",
+   "automatica": false,
+   "objetivo": "Fechar a tradução com auditoria técnica qualificada e guardar tudo para reabrir a qualquer tempo.",
+   "como": "Relatório da tradução, memória de tradução, manuscrito editável e projeto guardados no acervo como obra própria; registro das rodadas cifrado e acessível só no ADM; relatório circunstanciado datado; leitor online ao lado da edição em português.",
+   "conclusao": "Versão registrada no acervo e no registro de auditorias; publicação só por pedido expresso do responsável.",
+   "ferramentas": [
+    "acervo",
+    "motor",
+    "git"
+   ]
+  }
+ ],
+ "regras": [
+  {
+   "texto": "Fidelidade integral: traduzir tudo, sem omitir, resumir, acrescentar nem alterar o argumento; preservar a voz dos autores, inclusive a primeira pessoa e as marcas de oralidade.",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "Não há revisor nativo: a tradução é a tradução digital do motor, fechada por auditoria técnica final feita por auditor ou tradutor técnico qualificado.",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "Citações diretas de fontes em português são dadas só no idioma de chegada; quando o texto citado tem versão oficial ou original nesse idioma, usar essa redação.",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "Palavras, expressões, frases, cantos e citações em terena ou em qualquer língua indígena ficam idênticos ao original, letra por letra; só a explicação em português que os acompanha é traduzida.",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "Etnônimos (Terena, Guarani, Kaiowá…) ficam na forma do original, com maiúscula e sem flexão; nomes de pessoas, aldeias, terras indígenas, rios e lugares não se traduzem; siglas ficam no original.",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "Órgãos e leis brasileiros seguem o glossário; na lista de siglas, o nome oficial em português fica com a tradução entre colchetes.",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "Nenhum travessão (nem o longo nem o meio-risca) como pontuação, em nenhum texto da edição.",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "Prosa humana e contínua, sem marcas de texto gerado por IA, e sem vestígios de IA nos metadados dos arquivos entregues (autor, criador, produtor).",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "Erros de fato ou de remissão do original encontrados na tradução são corrigidos nas duas edições e registrados com justificativa.",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "Dado ou fonte que não se confirma sai e é substituído por algo equivalente, no mesmo contexto, com fonte confirmada de qualidade igual ou superior.",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "Capas e dados da obra com todos os autores, nunca \"e outros\" nem \"et al.\"; número da edição igual ao do original.",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "Cada idioma e cada formato têm ISBN próprio; a edição traduzida nunca usa o ISBN do original.",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "A tradução não tem fé pública; a juramentada só pode ser feita por tradutor e intérprete público matriculado em Junta Comercial (Lei nº 14.195/2021).",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "Relatórios de auditoria ficam dentro do ADM do motor, cifrados, nunca abertos no site.",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "Nada é publicado sem pedido expresso do responsável técnico.",
+   "origem": "decisão do responsável técnico, dez/2026"
+  }
+ ],
+ "ferramentas": [
+  {
+   "id": "motor",
+   "nome": "Motor editorial (motor_ebook.js)",
+   "tipo": "motor",
+   "descricao": "Montagem, tradução, verificação, composição e auditoria automática."
+  },
+  {
+   "id": "servico",
+   "nome": "Serviço de linguagem (chave do ADM)",
+   "tipo": "servico",
+   "descricao": "Tradução, revisão, auditoria e glossário, chamados pelo motor com a chave configurada na aba Tradução."
+  },
+  {
+   "id": "busca",
+   "nome": "Pesquisa na web em fontes oficiais",
+   "tipo": "servico",
+   "descricao": "Denominações oficiais (ONU, OIT, OEA, OMPI, UNESCO, CDB), legislação (Planalto, DOU), INPI, IBGE, DOI e Crossref."
+  },
+  {
+   "id": "memoria",
+   "nome": "Memória de tradução (IndexedDB)",
+   "tipo": "motor",
+   "descricao": "Reaproveita segmentos aprovados e guarda correções humanas; exportável para o acervo."
+  },
+  {
+   "id": "verificadores",
+   "nome": "Verificadores independentes",
+   "tipo": "servico",
+   "descricao": "Auditores sem acesso ao histórico do trabalho, em lotes, com apontamentos por gravidade."
+  },
+  {
+   "id": "acervo",
+   "nome": "Acervo e registro de auditorias (ADM)",
+   "tipo": "motor",
+   "descricao": "Guarda manuscrito, projeto, memória, relatórios e o registro cifrado das rodadas."
+  },
+  {
+   "id": "assistente",
+   "nome": "Assistente sob direção técnica",
+   "tipo": "externa",
+   "descricao": "Executa as rodadas que exigem leitura integral e decisões registradas, sob direção do responsável técnico."
+  },
+  {
+   "id": "git",
+   "nome": "Versionamento do site",
+   "tipo": "externa",
+   "descricao": "Histórico de cada publicação."
+  }
+ ],
+ "instrucoes": {
+  "traducao": "REGRAS DA HABILIDADE (decisões da Editora, obrigatórias)\n- Fidelidade integral: traduzir tudo, sem omitir, resumir, acrescentar nem alterar o argumento; preservar a voz dos autores, inclusive a primeira pessoa e as marcas de oralidade.\n- Não há revisor nativo: a tradução é a tradução digital do motor, fechada por auditoria técnica final feita por auditor ou tradutor técnico qualificado.\n- Citações diretas de fontes em português são dadas só no idioma de chegada; quando o texto citado tem versão oficial ou original nesse idioma, usar essa redação.\n- Palavras, expressões, frases, cantos e citações em terena ou em qualquer língua indígena ficam idênticos ao original, letra por letra; só a explicação em português que os acompanha é traduzida.\n- Etnônimos (Terena, Guarani, Kaiowá…) ficam na forma do original, com maiúscula e sem flexão; nomes de pessoas, aldeias, terras indígenas, rios e lugares não se traduzem; siglas ficam no original.\n- Órgãos e leis brasileiros seguem o glossário; na lista de siglas, o nome oficial em português fica com a tradução entre colchetes.\n- Nenhum travessão (nem o longo nem o meio-risca) como pontuação, em nenhum texto da edição.\n- Prosa humana e contínua, sem marcas de texto gerado por IA, e sem vestígios de IA nos metadados dos arquivos entregues (autor, criador, produtor).\n- Erros de fato ou de remissão do original encontrados na tradução são corrigidos nas duas edições e registrados com justificativa.",
+  "revisao": "Confira também, em cada par, as regras da habilidade: citações só no idioma de chegada; termos indígenas idênticos; etnônimos sem flexão; nenhum travessão; nenhuma omissão nem acréscimo.",
+  "auditoria": "Você é auditor independente da tradução e não participou dela. Compare cada par frase a frase. Aponte e corrija só erros reais: sentido, omissão, acréscimo, número, termo, idiomático, consistência com o glossário, marcação, citação, nome próprio ou expressão indígena alterada. Correções intencionais do original não são erro. Não reescreva por preferência de estilo.",
+  "glossario": "Use o glossário base da habilidade como ponto de partida: mantenha as denominações já confirmadas e só as altere se encontrar a versão oficial vigente, com a fonte.",
+  "fatos": "Você confere afirmações de fato de um livro acadêmico em fontes primárias (Planalto, Diário Oficial, INPI, IBGE, ONU, OMPI, OIT, OEA). Para cada trecho, diga se o dado (lei, decreto, data, número, nome oficial) está confirmado, divergente ou não localizado, com a fonte consultada. Não altere o texto: apenas informe."
+ },
+ "parametros": {
+  "rodadasRevisao": 2,
+  "verificarFatos": false,
+  "loteAuditoria": 40,
+  "paridadeEstrutural": true
+ },
+ "verificacoes": [
+  {
+   "id": "travessao",
+   "descricao": "Travessão usado como pontuação",
+   "gravidade": "media",
+   "regex": "[\\u2014\\u2013]",
+   "seOriginalSem": true
+  },
+  {
+   "id": "etal-autores",
+   "descricao": "\"e outros\" ou \"et al.\" no lugar dos nomes dos autores da obra",
+   "gravidade": "baixa",
+   "tipos": [
+    "meta"
+   ],
+   "regex": "\\b(et al\\.|e outros|and others|y otros|et autres)\\b"
+  }
+ ],
+ "glossarioBase": [
+  {
+   "pt": "Exiwá",
+   "alvo": "Exiwá",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "Kaxena Yunakalu",
+   "alvo": "Kaxena Yunakalu",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "Kohixiti-Kipaé",
+   "alvo": "Kohixiti-Kipaé",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "koixomuneti",
+   "alvo": "koixomuneti",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "Oreka’yuvakae",
+   "alvo": "Oreka’yuvakae",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "OREKA",
+   "alvo": "OREKA",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "Sêno",
+   "alvo": "Sêno",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "Inamati Xêne",
+   "alvo": "Inamati Xêne",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "Pahapeti",
+   "alvo": "Pahapeti",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "Ipuneti",
+   "alvo": "Ipuneti",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "kavane",
+   "alvo": "kavane",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "catipe",
+   "alvo": "catipe",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "itaaka",
+   "alvo": "itaaka",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "Oheokoti",
+   "alvo": "Oheokoti",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "Xumonó",
+   "alvo": "Xumonó",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "Sukirikionó",
+   "alvo": "Sukirikionó",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "Tumune Kalivono",
+   "alvo": "Tumune Kalivono",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "Etênhiretê Hânapati",
+   "alvo": "Etênhiretê Hânapati",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "Aynapu yakoe",
+   "alvo": "Aynapu yakoe",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "riri",
+   "alvo": "riri",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "purutuyé",
+   "alvo": "purutuyé",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "Yurikoyuvakái",
+   "alvo": "Yurikoyuvakái",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "Yanakalú",
+   "alvo": "Yanakalú",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "naati",
+   "alvo": "naati",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "Wahêrê-xané",
+   "alvo": "Wahêrê-xané",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "Warere-apeti",
+   "alvo": "Warere-apeti",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "Yanesha’",
+   "alvo": "Yanesha’",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "cohuen",
+   "alvo": "cohuen",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "Ponaseñets",
+   "alvo": "Ponaseñets",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "ñande reko",
+   "alvo": "ñande reko",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "tenoe",
+   "alvo": "tenoe",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  },
+  {
+   "pt": "txane",
+   "alvo": "txane",
+   "categoria": "indigena",
+   "decisao": "manter",
+   "fonte": "grafia dos autores"
+  }
+ ],
+ "historico": [
+  {
+   "versao": "1.0.0",
+   "data": "2026-12-18",
+   "mudancas": "Processo registrado como habilidade do motor a partir da tradução para o inglês americano."
+  }
+ ]
+}

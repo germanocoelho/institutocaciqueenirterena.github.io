@@ -1,0 +1,382 @@
+{
+ "id": "traducao-fr",
+ "tipo": "traducao",
+ "estende": "traducao-base",
+ "idioma": "fr",
+ "variantes": [
+  "fr-FR",
+  "fr-CA"
+ ],
+ "varianteRecomendada": "fr-FR",
+ "nome": "Tradução para o francês",
+ "versao": "1.0.0",
+ "data": "2026-12-18",
+ "descricao": "Mesmo processo da tradução para o inglês, com a tipografia francesa (Lexique des règles typographiques en usage à l'Imprimerie nationale) e a terminologia oficial em francês da ONU, OIT, OMPI e CDB.",
+ "regras": [
+  {
+   "texto": "Ortografia e tipografia do francês de referência (Académie française; Lexique de l'Imprimerie nationale); em fr-CA, as recomendações do Office québécois de la langue française.",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "\"Peuples autochtones\" no texto corrido, como a ONU e a OMPI em francês; \"peuples indigènes\" só no título oficial da Convenção nº 169 da OIT.",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "Aspas « » com espaço inseparável interno; espaço fino inseparável antes de ; ! ? e espaço inseparável antes de :.",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "Números com vírgula decimal e espaço fino para os milhares (1 693 535; 63,78 %); números de leis e processos brasileiros ficam como no original (loi n° 9.279/1996).",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "Maiúscula só na primeira palavra dos títulos e nos nomes próprios; etnônimos invariáveis (les Terena).",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "Citações diretas só em francês; tratados e declarações internacionais na redação oficial em francês.",
+   "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "Cuidado com falsos cognatos do português (assister, attendre, prétendre, éventuel, actuellement, achever).",
+   "origem": "decisão do responsável técnico, dez/2026"
+  }
+ ],
+ "instrucoes": {
+  "traducao": "FRANCÊS (regras da habilidade)\n- Ortografia e tipografia de referência; em fr-CA, recomendações do OQLF.\n- \"peuples autochtones\" no texto corrido; \"peuples indigènes\" só no título oficial da Convenção nº 169 da OIT.\n- Aspas « » com espaço inseparável; espaço fino antes de ; ! ? e espaço inseparável antes de :.\n- Números: 1 693 535 e 63,78 %; leis brasileiras: loi n° 9.279/1996, décret n° 11.790/2023, article 5, alinéa III.\n- Maiúscula só na primeira palavra dos títulos; etnônimos invariáveis (les Terena).\n- Evite falsos cognatos e calques do português.\n- Citações diretas só em francês, na redação oficial quando houver.",
+  "revisao": "Confira aspas e espaços da tipografia francesa, \"peuples autochtones\", números com vírgula decimal, falsos cognatos e qualquer resíduo de português."
+ },
+ "verificacoes": [
+  {
+   "id": "residuo-pt-fr",
+   "descricao": "palavra portuguesa no texto em francês",
+   "gravidade": "media",
+   "regex": "\\b(não|também|então|você|pelo|pela|pelos|pelas|uma|umas|seu|sua|seus|suas|aos|às|isso|está|estão|têm|através|após|porém|ainda|já|onde|muito|nós|eles|elas|foram|pode|podem|para|das|povos|é)\\b",
+   "flags": "i",
+   "minimo": 2
+  },
+  {
+   "id": "indigenes",
+   "descricao": "\"indigène(s)\" fora do título oficial da Convenção nº 169 (use autochtone)",
+   "gravidade": "baixa",
+   "regex": "\\bindigènes?\\b(?!\\s+et\\s+tribaux)",
+   "flags": "i"
+  },
+  {
+   "id": "aspas-retas",
+   "descricao": "aspas retas (use « »)",
+   "gravidade": "baixa",
+   "regex": "\""
+  }
+ ],
+ "glossarioBase": [
+  {
+   "pt": "Indicação Geográfica",
+   "alvo": "indication géographique",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "denominação oficial (wipo.int)"
+  },
+  {
+   "pt": "Indicação de Procedência",
+   "alvo": "indication de provenance",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "denominação oficial (wipo.int)"
+  },
+  {
+   "pt": "Denominação de Origem",
+   "alvo": "appellation d'origine",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "Arrangement de Lisbonne (wipo.int)"
+  },
+  {
+   "pt": "marca coletiva",
+   "alvo": "marque collective",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "denominação oficial (wipo.int)"
+  },
+  {
+   "pt": "marca de certificação",
+   "alvo": "marque de certification",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "denominação oficial (wipo.int)"
+  },
+  {
+   "pt": "regulamento de utilização",
+   "alvo": "règlement d'usage",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "denominação oficial (wipo.int)"
+  },
+  {
+   "pt": "caderno de especificações técnicas",
+   "alvo": "cahier des charges",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "denominação oficial (wipo.int)"
+  },
+  {
+   "pt": "Lei de Propriedade Industrial",
+   "alvo": "loi sur la propriété industrielle",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  },
+  {
+   "pt": "Terra Indígena",
+   "alvo": "Terre indigène",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "catégorie juridique brésilienne (TI), forme usuelle en français"
+  },
+  {
+   "pt": "Aldeia Urbana",
+   "alvo": "Village urbain",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  },
+  {
+   "pt": "conhecimento tradicional associado",
+   "alvo": "savoirs traditionnels associés",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "https://www.wipo.int/treaties/fr/ip/gratk/"
+  },
+  {
+   "pt": "repartição de benefícios",
+   "alvo": "partage des avantages",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "Protocole de Nagoya (cbd.int)"
+  },
+  {
+   "pt": "consentimento livre, prévio e informado",
+   "alvo": "consentement préalable, donné librement et en connaissance de cause",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "Déclaration des Nations Unies, art. 19 (un.org)"
+  },
+  {
+   "pt": "Declaração das Nações Unidas sobre os Direitos dos Povos Indígenas",
+   "alvo": "Déclaration des Nations Unies sur les droits des peuples autochtones",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "denominação oficial (un.org/ohchr.org)"
+  },
+  {
+   "pt": "Convenção n. 169 da OIT",
+   "alvo": "Convention (n° 169) relative aux peuples indigènes et tribaux, 1989",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "denominação oficial (ilo.org)"
+  },
+  {
+   "pt": "Pacto Internacional sobre Direitos Civis e Políticos",
+   "alvo": "Pacte international relatif aux droits civils et politiques",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "denominação oficial (un.org/ohchr.org)"
+  },
+  {
+   "pt": "Convenção sobre Diversidade Biológica",
+   "alvo": "Convention sur la diversité biologique",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "denominação oficial (cbd.int)"
+  },
+  {
+   "pt": "Protocolo de Nagoya",
+   "alvo": "Protocole de Nagoya",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "denominação oficial (cbd.int)"
+  },
+  {
+   "pt": "Tratado da OMPI sobre Propriedade Intelectual, Recursos Genéticos e Conhecimentos Tradicionais Associados",
+   "alvo": "Traité de l'OMPI sur la propriété intellectuelle, les ressources génétiques et les savoirs traditionnels associés",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "https://www.wipo.int/treaties/fr/ip/gratk/"
+  },
+  {
+   "pt": "Estratégia Nacional de Bioeconomia",
+   "alvo": "Stratégie nationale de bioéconomie",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  },
+  {
+   "pt": "Inventário Nacional de Referências Culturais",
+   "alvo": "Inventaire national des références culturelles",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  },
+  {
+   "pt": "patrimônio cultural imaterial",
+   "alvo": "patrimoine culturel immatériel",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "denominação oficial (unesco.org)"
+  },
+  {
+   "pt": "protocolo comunitário",
+   "alvo": "protocole communautaire",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "Protocole de Nagoya (cbd.int)"
+  },
+  {
+   "pt": "franchising social indígena",
+   "alvo": "franchise sociale autochtone",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  },
+  {
+   "pt": "parentalidade ancestral",
+   "alvo": "parenté ancestrale",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  },
+  {
+   "pt": "Plano de Gestão Territorial e Ambiental",
+   "alvo": "Plan de gestion territoriale et environnementale",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  },
+  {
+   "pt": "licenciamento ambiental",
+   "alvo": "autorisation environnementale",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  },
+  {
+   "pt": "usufruto exclusivo",
+   "alvo": "usufruit exclusif",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  },
+  {
+   "pt": "direitos originários",
+   "alvo": "droits originaires",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  },
+  {
+   "pt": "Recurso Extraordinário",
+   "alvo": "recours extraordinaire (RE)",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  },
+  {
+   "pt": "Lei da Biodiversidade",
+   "alvo": "loi sur la biodiversité",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  },
+  {
+   "pt": "Estatuto do Índio",
+   "alvo": "Statut de l'Indien",
+   "categoria": "juridico",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  },
+  {
+   "pt": "Instituto Nacional da Propriedade Industrial",
+   "alvo": "Institut national de la propriété industrielle (INPI)",
+   "categoria": "instituicao",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  },
+  {
+   "pt": "Fundação Nacional dos Povos Indígenas",
+   "alvo": "Fondation nationale des peuples autochtones (FUNAI)",
+   "categoria": "instituicao",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  },
+  {
+   "pt": "Secretaria Especial de Saúde Indígena",
+   "alvo": "Secrétariat spécial à la santé autochtone (SESAI)",
+   "categoria": "instituicao",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  },
+  {
+   "pt": "Distrito Sanitário Especial Indígena",
+   "alvo": "District sanitaire spécial autochtone (DSEI)",
+   "categoria": "instituicao",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  },
+  {
+   "pt": "Agência Brasileira de Apoio à Gestão do SUS",
+   "alvo": "Agence brésilienne d'appui à la gestion du SUS (AgSUS)",
+   "categoria": "instituicao",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  },
+  {
+   "pt": "Instituto do Patrimônio Histórico e Artístico Nacional",
+   "alvo": "Institut du patrimoine historique et artistique national (IPHAN)",
+   "categoria": "instituicao",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  },
+  {
+   "pt": "Ministério dos Povos Indígenas",
+   "alvo": "ministère des Peuples autochtones",
+   "categoria": "instituicao",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  },
+  {
+   "pt": "Supremo Tribunal Federal",
+   "alvo": "Tribunal fédéral suprême (STF)",
+   "categoria": "instituicao",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  },
+  {
+   "pt": "Serviço de Proteção aos Índios",
+   "alvo": "Service de protection des Indiens (SPI)",
+   "categoria": "instituicao",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  },
+  {
+   "pt": "Conselho de Gestão do Patrimônio Genético",
+   "alvo": "Conseil de gestion du patrimoine génétique (CGen)",
+   "categoria": "instituicao",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  },
+  {
+   "pt": "Instituto Cacique Enir Terena",
+   "alvo": "Institut Cacique Enir Terena (ICET)",
+   "categoria": "instituicao",
+   "decisao": "traduzir",
+   "fonte": "tradução descritiva da Editora; confirmar na pesquisa do glossário"
+  }
+ ],
+ "historico": [
+  {
+   "versao": "1.0.0",
+   "data": "2026-12-18",
+   "mudancas": "Habilidade criada com o processo da tradução para o inglês e as normas do francês."
+  }
+ ]
+}

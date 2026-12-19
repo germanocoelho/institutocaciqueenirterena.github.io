@@ -4004,6 +4004,11 @@ async function htmlLeitura(livro, logos, o, opc) {
 var TRAD_PADRAO = { variante: '', tradutor: '', revisor: '', assuntos: '', isbn: '', isbnHtml: '', titulo: '', subtitulo: '', glossario: '', capa: '', glossarioSug: null };
 var NOME_LINGUA = { 'en-US': 'inglês (Estados Unidos)', 'en-GB': 'inglês (Reino Unido)', 'fr-FR': 'francês (França)', 'fr-CA': 'francês (Canadá)', 'es-419': 'espanhol (América Latina)', 'es-ES': 'espanhol (Espanha)', 'de-DE': 'alemão (Alemanha)' };
 var TRAD_USO = { entrada: 0, cache: 0, saida: 0, chamadas: 0, web: 0 };
+/* habilidades de tradução (editora/habilidades.js): processo registrado da Editora aplicado a cada idioma */
+function HAB() { return window.HAB_TRAD || null; }
+function habTexto(chave) { var h = HAB(); return h ? h.texto(lingBase(), chave) : ''; }
+function habParam(k, padrao) { var h = HAB(); return h ? h.parametro(lingBase(), k, padrao) : padrao; }
+var TRAD_FATOS = [], TRAD_AUDIT = 0;
 function tradCfg(b) { var t = (obra.traducoes || {})[b] || {}; var c = mesclar(clone(TRAD_PADRAO), t); if (!c.variante) c.variante = IDIOMAS[b].variantes[0][0]; if (t.sel === undefined) c.sel = b === 'en'; if (!Array.isArray(c.sugeridos)) c.sugeridos = []; return c; }
 function tradGuardar(b, campos) { obra.traducoes = obra.traducoes || {}; obra.traducoes[b] = mesclar(tradCfg(b), campos || {}); obraGuardar(); }
 function esperar(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
@@ -4013,13 +4018,13 @@ function esperar(ms) { return new Promise(function (r) { setTimeout(r, ms); }); 
 async function svcTrad(p) {
   var chave = chaveServico(); if (!chave) throw new Error('sem chave de acesso configurada');
   var corpo = {
-    model: atob('Y2xhdWRlLW9wdXMtNS01'), max_tokens: p.maxTokens || 32000, fallbacks: 'default',
+    model: habParam('modelo', atob('Y2xhdWRlLW9wdXMtNS01')), max_tokens: p.maxTokens || 32000, fallbacks: 'default',
     output_config: { effort: p.effort || 'high' },
     system: [{ type: 'text', text: p.sistema, cache_control: { type: 'ephemeral' } }],
     messages: [{ role: 'user', content: p.conteudo }]
   };
   if (p.schema) corpo.output_config.format = { type: 'json_schema', schema: p.schema };
-  if (p.web) corpo.tools = [{ type: 'web_search_20260209', name: 'web_search', max_uses: p.web }];
+  if (p.web) corpo.tools = [{ type: habParam('ferramentaWeb', 'web_search_20260209'), name: 'web_search', max_uses: p.web }];
   var acumulado = [], tent = 0, voltas = 0;
   for (;;) {
     var x;
@@ -4221,6 +4226,7 @@ function verificarSeg(seg, t) {
     var rx = new RegExp('(^|[^\\p{L}])(' + termo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?=$|[^\\p{L}])', 'giu'), m;
     while ((m = rx.exec(sp))) { if (tp.indexOf(m[2]) < 0) { prob.push('expressão em língua indígena alterada ou traduzida: ' + m[2]); break; } }
   });
+  if (HAB()) HAB().verificar(lingBase(), seg.src, t, seg.tipo).forEach(function (x) { if (prob.indexOf(x) < 0) prob.push(x); });
   return prob;
 }
 
@@ -4231,7 +4237,7 @@ function sisGlossario(lng) {
     'Para cada termo candidato, defina o equivalente que a tradução deve usar. Categorias: juridico (leis, institutos, tribunais, decisões, instrumentos internacionais), instituicao (órgãos, entidades, programas, conselhos), indigena (etnônimos, palavras em línguas indígenas, nomes de aldeias e terras indígenas), geografia (biomas, rios, regiões, unidades da federação), conceito (termos técnicos e acadêmicos), sigla.\n' +
     'Decisões: "traduzir" (usar o equivalente), "manter" (fica como no original, p. ex. palavras em língua indígena, nomes de pessoas, aldeias e lugares), "manter-sigla" (a sigla fica no original e o nome por extenso é traduzido).\n' +
     'Regras: (1) para tratados, convenções, declarações, relatórios e órgãos internacionais (ONU, OIT, OEA, Comissão e Corte Interamericana, UNESCO, OMPI, CDB) use a denominação oficial no idioma de chegada e confirme-a na web, de preferência em fontes oficiais (un.org, ohchr.org, ilo.org, oas.org, corteidh.or.cr, wipo.int, unesco.org, cbd.int); (2) para leis e órgãos brasileiros sem equivalente, adote a tradução descritiva mais usada na literatura jurídica e em documentos oficiais de organismos internacionais sobre o Brasil; (3) etnônimos ficam na forma do original (com maiúscula e sem flexão), e palavras, expressões e citações em terena, guarani ou outra língua indígena ficam idênticas ao original: classifique-as como categoria "indigena" e decisão "manter", com "alvo" igual ao original; (4) nunca invente denominação oficial: se não houver versão oficial, diga em "fonte" que é tradução descritiva; (5) informe a URL consultada em "fonte" quando pesquisar.\n' +
-    'Ao final da resposta, devolva um único bloco ```json``` com {"termos":[{"pt":"…","alvo":"…","categoria":"…","decisao":"…","fonte":"…"}]}, incluindo todos os termos candidatos que exigem decisão (pode omitir palavras comuns sem ambiguidade).';
+    'Ao final da resposta, devolva um único bloco ```json``` com {"termos":[{"pt":"…","alvo":"…","categoria":"…","decisao":"…","fonte":"…"}]}, incluindo todos os termos candidatos que exigem decisão (pode omitir palavras comuns sem ambiguidade).' + (HAB() ? HAB().texto(lng.slice(0, 2), 'glossario') : '');
 }
 function sisTraducao(lng, glossario) {
   var b = lng.slice(0, 2);
@@ -4248,13 +4254,45 @@ function sisTraducao(lng, glossario) {
     '8. Tipografia do idioma: ' + tipog + '. Não use travessão (— ou –) como pontuação: use vírgula, dois-pontos ou parênteses.\n' +
     '9. Formatação: o texto traz marcas <gN>…</gN> (itálico, negrito, links, sobrescritos) e <xN/> (chamadas de nota, âncoras, rótulos e imagens, que não se traduzem). Reproduza TODAS as marcas, cada uma uma única vez e com o mesmo número, envolvendo as palavras correspondentes da tradução (a posição pode mudar conforme a sintaxe). Não crie marcas. Mantenha os escapes &amp; &lt; &gt;.\n' +
     '10. Tipos de segmento: "titulo" (título de capítulo ou seção: sem ponto final, regras de maiúsculas do idioma; preserve a numeração inicial); "sigla" (nome por extenso de uma sigla: mantenha o nome oficial em português e acrescente a tradução entre colchetes, ex.: Fundação Nacional dos Povos Indígenas [tradução]); "indice" (termo de índice remissivo: use exatamente a forma empregada no corpo da tradução e no glossário); "meta" (título do livro, sinopse, palavras-chave e textos editoriais).\n' +
-    'Devolva somente o JSON pedido, com um item para cada id recebido.\n\nGLOSSÁRIO (português ⇒ ' + NOME_LINGUA[lng] + ')\n' + glossario;
+    'Devolva somente o JSON pedido, com um item para cada id recebido.' + (HAB() ? HAB().texto(b, 'traducao') : '') + '\n\nGLOSSÁRIO (português ⇒ ' + NOME_LINGUA[lng] + ')\n' + glossario;
 }
 function sisRevisao(lng, glossario) {
   return 'Você é auditor técnico sênior de tradução, com domínio nativo de ' + NOME_LINGUA[lng] + ', com especialização jurídica (direitos humanos, direito indígena, direito constitucional brasileiro, propriedade intelectual) e em antropologia, história e geografia. ' +
     'Recebe pares (original em português do Brasil, tradução) de um livro acadêmico. Compare frase a frase e corrija apenas erros reais: sentido alterado, omissão ou acréscimo, termo jurídico ou técnico impreciso, desvio do glossário, falso cognato, número, data ou chamada autor-data alterados, etnônimo, nome próprio ou expressão em língua indígena traduzidos ou alterados (devem ser idênticos ao original, letra por letra; só a explicação em português que os acompanha é traduzida), gramática, ortografia, regência, concordância, tipografia do idioma, travessão usado como pontuação, marcas <gN>…</gN> e <xN/> perdidas, repetidas ou deslocadas. ' +
-    'Não reescreva por preferência de estilo. Para cada segmento que precise de correção, devolva a tradução completa já corrigida (com todas as marcas), o tipo, a gravidade e o motivo em português (até 160 caracteres). Segmentos corretos não aparecem na resposta.\n\nGLOSSÁRIO\n' + glossario;
+    'Não reescreva por preferência de estilo. Para cada segmento que precise de correção, devolva a tradução completa já corrigida (com todas as marcas), o tipo, a gravidade e o motivo em português (até 160 caracteres). Segmentos corretos não aparecem na resposta.' + (HAB() ? HAB().texto(lng.slice(0, 2), 'revisao') : '') + '\n\nGLOSSÁRIO\n' + glossario;
 }
+/* auditoria independente (habilidade): auditor que não participou da tradução, sem o histórico das rodadas anteriores */
+function sisAuditoria(lng, glossario) {
+  return 'Auditor técnico sênior de tradução, com domínio nativo de ' + NOME_LINGUA[lng] + ' e especialização jurídica (direitos humanos, direito indígena, direito constitucional brasileiro, propriedade intelectual), em antropologia, história e geografia. ' +
+    'Recebe pares (original em português do Brasil, tradução) de um livro acadêmico. Para cada segmento com erro real, devolva a tradução completa corrigida (com todas as marcas <gN>…</gN> e <xN/>), o tipo, a gravidade e o motivo em português (até 160 caracteres). Segmentos corretos não aparecem na resposta.' +
+    (HAB() ? HAB().texto(lng.slice(0, 2), 'auditoria') + HAB().texto(lng.slice(0, 2), 'revisao') : '') + '\n\nGLOSSÁRIO\n' + glossario;
+}
+var SCHEMA_FATOS = { type: 'object', additionalProperties: false, required: ['itens'], properties: { itens: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['id', 'situacao', 'observacao', 'fonte'], properties: { id: { type: 'string' }, situacao: { type: 'string', enum: ['confirmado', 'divergente', 'não localizado'] }, observacao: { type: 'string' }, fonte: { type: 'string' } } } } } };
+/* verificação em fonte primária (habilidade, opcional): leis, datas, números e nomes oficiais conferidos na web; só informa, não altera o texto */
+async function verificarFatos(segs, lng, prog, relato) {
+  var rxF = /\b(Lei|Decreto|Portaria|Resolução|Instrução Normativa|Emenda Constitucional|Medida Provisória|Convenção|Declaração|Tratado|Protocolo|art\.|artigo|processo|registro)\b|\d+([.,]\d+)?\s?%|\b(1[5-9]|20)\d{2}\b/i;
+  var alvo = segs.filter(function (s) { return s.tipo === 'texto' && !s.virtual && rxF.test(desescMarc(s.src).replace(/<[^>]+>/g, '')); });
+  var lotes = []; for (var i = 0; i < alvo.length; i += 12) lotes.push(alvo.slice(i, i + 12));
+  var sis = habTexto('fatos') || 'Confira os dados de fato em fontes primárias e informe confirmado, divergente ou não localizado, com a fonte.', out = [];
+  for (var j = 0; j < lotes.length; j++) {
+    prog('Verificação em fonte primária: ' + (j + 1) + '/' + lotes.length + ' lotes');
+    try {
+      var texto = await svcTrad({ sistema: sis, conteudo: JSON.stringify({ trechos: lotes[j].map(function (s) { return { id: s.id, original: desescMarc(s.src).replace(/<[^>]+>/g, '') }; }) }) + '\n\nAo final, devolva um bloco ```json``` com {"itens":[{"id":"…","situacao":"confirmado|divergente|não localizado","observacao":"…","fonte":"…"}]} só para os trechos com dado a conferir.', web: 8, effort: 'high', maxTokens: 32000 });
+      var r = jsonDoTexto(texto);
+      if (!r) r = await svcTrad({ sistema: 'Converta a lista do texto recebido para o JSON pedido, sem alterar nenhum valor.', conteudo: texto, schema: SCHEMA_FATOS, effort: 'low', maxTokens: 16000 });
+      var por = {}; lotes[j].forEach(function (s) { por[s.id] = s; });
+      (r.itens || []).forEach(function (x) { if (por[x.id]) out.push({ seg: por[x.id], situacao: x.situacao, observacao: x.observacao, fonte: x.fonte }); });
+    } catch (e) {
+      if (e.fatal) throw e;
+      if (e.status === 400 || /web_search|tool/i.test(e.message)) { relato.push('Verificação em fonte primária interrompida: pesquisa na web indisponível nesta conta (' + e.message + ').'); break; }
+      relato.push('Verificação em fonte primária de um lote não concluída: ' + e.message);
+    }
+  }
+  var div = out.filter(function (x) { return x.situacao !== 'confirmado'; }).length;
+  relato.push('Verificação em fonte primária: ' + alvo.length + ' trechos com dados de fato; ' + out.length + ' itens conferidos; ' + div + ' divergentes ou não localizados (ver relatório).');
+  return out;
+}
+
 var SCHEMA_TRAD = { type: 'object', additionalProperties: false, required: ['segmentos'], properties: { segmentos: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['id', 't'], properties: { id: { type: 'string' }, t: { type: 'string' } } } } } };
 var SCHEMA_REV = { type: 'object', additionalProperties: false, required: ['correcoes'], properties: { correcoes: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['id', 't', 'tipo', 'gravidade', 'motivo'], properties: { id: { type: 'string' }, t: { type: 'string' }, tipo: { type: 'string', enum: ['sentido', 'omissão', 'acréscimo', 'terminologia', 'glossário', 'número', 'citação', 'nome próprio', 'gramática', 'ortografia', 'tipografia', 'formatação', 'registro'] }, gravidade: { type: 'string', enum: ['alta', 'média', 'baixa'] }, motivo: { type: 'string' } } } } } };
 var SCHEMA_GLOS = { type: 'object', additionalProperties: false, required: ['termos'], properties: { termos: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['pt', 'alvo', 'categoria', 'decisao', 'fonte'], properties: { pt: { type: 'string' }, alvo: { type: 'string' }, categoria: { type: 'string' }, decisao: { type: 'string' }, fonte: { type: 'string' } } } } } };
@@ -4382,8 +4420,36 @@ async function traduzirSegmentos(segs, lng, glossario, prog, relato) {
     }
   }
   await Promise.all([revisor(), revisor(), revisor()]);
+  // auditoria independente (habilidade): nova rodada por auditor que não participou da tradução
+  var rodadas = +habParam('rodadasRevisao', 1), tamA = +habParam('loteAuditoria', 40);
+  if (rodadas >= 2) {
+    var sisA = sisAuditoria(lng, glossario), alotes = [], aa = [], at = 0, ai = 0, af = 0, nA = 0;
+    segs.filter(function (s) { return s.t; }).forEach(function (s) { if (aa.length && (at + s.src.length > 6000 || aa.length >= tamA)) { alotes.push(aa); aa = []; at = 0; } aa.push(s); at += s.src.length; });
+    if (aa.length) alotes.push(aa);
+    var auditor = async function () {
+      while (ai < alotes.length) {
+        var lote = alotes[ai++];
+        try {
+          var r = await svcTrad({ sistema: sisA, conteudo: JSON.stringify({ pares: lote.map(function (s) { return { id: s.id, tipo: s.tipo, original: s.src, traducao: s.t }; }) }), schema: SCHEMA_REV, effort: 'high', maxTokens: 32000 });
+          var por = {}; lote.forEach(function (s) { por[s.id] = s; });
+          (r.correcoes || []).forEach(function (c) {
+            var s = por[c.id]; if (!s || !c.t || c.t === s.t) return;
+            var pn = verificarSeg(s, c.t); if (pn.some(function (p) { return /formatação|vazia/.test(p); })) return;
+            correcoes.push({ seg: s, antes: s.t, depois: c.t, tipo: c.tipo, gravidade: c.gravidade, motivo: 'auditoria independente: ' + c.motivo, rodada: 'auditoria' });
+            s.t = c.t; s.prob = pn; nA++;
+          });
+          await memoria(lote);
+        } catch (e) { if (e.fatal) throw e; relato.push('Auditoria independente de um lote não concluída: ' + e.message); }
+        af++; prog('Auditoria independente: ' + af + '/' + alotes.length + ' lotes');
+      }
+    };
+    await Promise.all([auditor(), auditor(), auditor()]);
+    TRAD_AUDIT = nA; relato.push('Auditoria independente da tradução: ' + alotes.length + ' lotes, ' + nA + ' correções.');
+  }
+  TRAD_FATOS = HAB() && HAB().verificarFatos() ? await verificarFatos(segs, lng, prog, relato) : [];
   await memoria(segs);
   return correcoes;
+
 }
 
 /* ── edição traduzida completa ── */
@@ -4405,6 +4471,14 @@ async function traduzirEdicao(b, prog) {
     // glossário (reaproveitado entre execuções; refeito quando o editor pede)
     var termosSug = tc.glossarioSug;
     if (!termosSug || !termosSug.length) { termosSug = await montarGlossario(livro, lng, termosIndice, prog, relato); tradGuardar(b, { glossarioSug: termosSug }); }
+    // glossário base da habilidade: as soluções já confirmadas prevalecem sobre a pesquisa automática; as decisões da Editora prevalecem sobre tudo
+    TRAD_FATOS = []; TRAD_AUDIT = 0;
+    if (HAB()) {
+      var gb = HAB().glossarioBase(b);
+      if (gb.length) { termosSug = (termosSug || []).filter(function (x) { return !gb.some(function (g) { return String(g.pt).toLowerCase() === String(x.pt).toLowerCase(); }); }); termosSug = gb.concat(termosSug); }
+      HAB().definirGlossario(b, termosSug);
+      if (HAB().rotulo(b)) relato.push('Habilidade de tradução aplicada: ' + HAB().rotulo(b) + '; glossário base com ' + gb.length + ' termos confirmados.');
+    }
     TRAD_TERMOS_IND = (termosSug || []).filter(function (x) { return /indigena/i.test(x.categoria) && /manter/i.test(x.decisao); }).map(function (x) { return String(x.pt).trim(); })
       .concat(String(tc.glossario || '').split('\n').map(function (l) { var m = /^\s*(.+?)\s*=\s*(.+?)\s*$/.exec(l); return m && m[1] === m[2] ? m[1] : ''; }))
       .filter(function (t, i, a) { return t && t.length >= 3 && a.indexOf(t) === i; });
@@ -4473,11 +4547,13 @@ async function traduzirEdicao(b, prog) {
     if (naoAplicados.length) livro.A.add('grave', 'Tradução', naoAplicados.length + ' segmento(s) ficaram em português por falha na tradução ou na formatação. Veja o relatório da tradução.', {});
     if (restantes.length) livro.A.add('aviso', 'Tradução', restantes.length + ' segmento(s) com apontamento da verificação automática após a revisão. Confira no relatório da tradução.', {});
     livro.A.add('info', 'Tradução', 'Tradução digital do motor, com glossário pesquisado, verificação automática de cada trecho e auditoria técnica final; dispensa revisor nativo.', { sug: 'A tradução com fé pública (juramentada), quando exigida para fins oficiais, só pode ser feita e assinada por tradutor e intérprete público matriculado em Junta Comercial (Lei nº 14.195/2021).' });
+    var divF = (TRAD_FATOS || []).filter(function (x) { return x.situacao !== 'confirmado'; }).length;
+    if (divF) livro.A.add('aviso', 'Tradução', divF + ' dado(s) de fato divergentes ou não localizados na verificação em fonte primária. O que se confirma fica; o que não se confirma sai e é substituído por dado equivalente, com fonte de qualidade igual ou superior.', {});
     if (isbnValido(tc.isbn) && isbnLimpo(tc.isbn) === isbnLimpo(obra.isbn)) livro.A.add('bloqueante', 'Tradução', 'A edição em ' + NOME_LINGUA[lng] + ' está com o mesmo ISBN da edição em português. Cada idioma e cada formato precisam de ISBN próprio.', { norma: 'ABNT NBR ISO 2108' });
     acoesPadrao(livro.A);
     var res = resumoAuditoria(livro.A, obra.emitirComPendencias);
     var uso = { entrada: TRAD_USO.entrada - antes.u.entrada, cache: TRAD_USO.cache - antes.u.cache, saida: TRAD_USO.saida - antes.u.saida, chamadas: TRAD_USO.chamadas - antes.u.chamadas, web: TRAD_USO.web - antes.u.web };
-    var edicao = { b: b, lng: lng, livro: livro, logos: logos, o: oT, epub: blob, res: res, segs: segs, correcoes: correcoes, naoAplicados: naoAplicados, glossario: termosSug, relato: relato, uso: uso, data: new Date() };
+    var edicao = { b: b, lng: lng, livro: livro, logos: logos, o: oT, epub: blob, res: res, segs: segs, correcoes: correcoes, naoAplicados: naoAplicados, glossario: termosSug, relato: relato, uso: uso, data: new Date(), fatos: TRAD_FATOS, habilidade: HAB() ? HAB().rotulo(b) : '' };
     edicao.relatorio = relatorioTraducao(edicao);
     return edicao;
   } finally { LINGUA = 'pt-BR'; TRAD_TERMOS_IND = []; }
@@ -4519,6 +4595,19 @@ function notaDaTraducao(livro, o, termosSug, b) {
   }
   return s;
 }
+/* relatório: habilidade aplicada, etapa por etapa, e verificação em fonte primária */
+function habRelatorio(ed) {
+  var h = HAB() && HAB().paraIdioma(ed.b); if (!h) return '';
+  var e = function (x) { return esc(String(x == null ? '' : x)); };
+  var feito = { preparo: 1, glossario: 1, traducao: 1, verificacao: 1, revisao: 1, auditoria: +h.parametros.rodadasRevisao >= 2, fatos: ed.fatos && ed.fatos.length, composicao: 1 };
+  return '<h2>Habilidade aplicada</h2><p>' + e(h.nome) + ', versão ' + e(h.versao) + ' (processo comum ' + e(h.base) + ').</p><table><tr><th>Etapa</th><th>Situação</th></tr>' +
+    h.etapas.map(function (x) { return '<tr><td>' + e(x.nome) + '</td><td>' + (feito[x.id] ? 'executada pelo motor nesta tradução' : (x.automatica ? 'não executada nesta tradução (ative na aba Tradução)' : 'a cargo do responsável técnico; registrar no acervo')) + '</td></tr>'; }).join('') + '</table>';
+}
+function fatosRelatorio(ed) {
+  if (!ed.fatos || !ed.fatos.length) return '';
+  var e = function (x) { return esc(String(x == null ? '' : x)); };
+  return '<h2>Verificação em fonte primária</h2><table><tr><th>Situação</th><th>Trecho original</th><th>Observação</th><th>Fonte</th></tr>' + ed.fatos.map(function (x) { return '<tr><td class="sev">' + e(x.situacao) + '</td><td>' + e(desescMarc(x.seg.src).replace(/<[^>]+>/g, '')) + '</td><td>' + e(x.observacao) + '</td><td>' + (/^https?:\/\//.test(x.fonte) ? '<a href="' + e(x.fonte) + '">' + e(x.fonte) + '</a>' : e(x.fonte)) + '</td></tr>'; }).join('') + '</table>';
+}
 function relatorioTraducao(ed) {
   var e = function (x) { return esc(String(x == null ? '' : x)); };
   var plano = function (m) { return e(desescMarc(String(m || '')).replace(/<\/?[gx]\d+\/?>/g, '')); };
@@ -4529,6 +4618,7 @@ function relatorioTraducao(ed) {
     '<p>Segmentos: ' + ed.segs.length + ' · Correções da revisão bilíngue: ' + ed.correcoes.length + ' · Com apontamento: ' + pend.length + ' · Não aplicados (ficaram em português): ' + ed.naoAplicados.length + '</p>' +
     '<p><small>Consumo da API nesta execução: ' + ed.uso.chamadas + ' chamadas, ' + ed.uso.entrada.toLocaleString('pt-BR') + ' tokens de entrada, ' + ed.uso.cache.toLocaleString('pt-BR') + ' de cache, ' + ed.uso.saida.toLocaleString('pt-BR') + ' de saída, ' + ed.uso.web + ' pesquisas na web; custo estimado US$ ' + custo.toFixed(2) + '.</small></p>' +
     '<p><small>Esta é uma tradução especializada de padrão editorial, com glossário pesquisado, verificação automática e revisão bilíngue. Não tem fé pública: a tradução juramentada só pode ser feita e assinada por tradutor e intérprete público matriculado em Junta Comercial (Lei nº 14.195/2021). A tradução passa por auditoria técnica final; a planilha bilíngue abaixo e a memória de tradução registram cada trecho para consulta.</small></p>' +
+    habRelatorio(ed) + fatosRelatorio(ed) +
     (ed.relato.length ? '<h2>Registro do processo</h2><ul>' + ed.relato.map(function (x) { return '<li>' + e(x) + '</li>'; }).join('') + '</ul>' : '') +
     '<h2>Segmentos com apontamento</h2>' + (pend.length || ed.naoAplicados.length ? '<table><tr><th>Seção</th><th>Original</th><th>Tradução</th><th>Apontamento</th></tr>' + ed.naoAplicados.concat(pend).map(function (s) { return '<tr><td>' + e(s.secao) + '</td><td>' + plano(s.src) + '</td><td>' + plano(s.t) + '</td><td class="sev">' + e((s.prob || ['não aplicado']).join('; ') || 'não aplicado') + '</td></tr>'; }).join('') + '</table>' : '<p class="ok">Nenhum.</p>') +
     '<h2>Correções da revisão bilíngue</h2>' + (ed.correcoes.length ? '<table><tr><th>Tipo</th><th>Original</th><th>Antes</th><th>Depois</th><th>Motivo</th></tr>' + ed.correcoes.map(function (c) { return '<tr><td>' + e(c.tipo) + '<br><small>' + e(c.gravidade) + '</small></td><td>' + plano(c.seg.src) + '</td><td>' + plano(c.antes) + '</td><td>' + plano(c.depois) + '</td><td>' + e(c.motivo) + '</td></tr>'; }).join('') + '</table>' : '<p>Nenhuma.</p>') +
@@ -4938,6 +5028,7 @@ function montarUI(alvo) {
       'O motor monta um glossário jurídico, indígena e geográfico pesquisado em fontes oficiais, traduz com a formatação preservada, confere cada trecho (números, citações, notas, termos) e faz uma revisão bilíngue independente. ' +
       'A tradução não tem fé pública: a juramentada só pode ser feita e assinada por tradutor e intérprete público matriculado em Junta Comercial. Antes de publicar, registre o ISBN de cada edição.</div>' +
       '<div class="tr-passos"></div>' +
+      '<div class="tr-habilidades"></div>' +
       '<div class="tr-chave linha"></div>' +
       '<div class="acoes"><button class="bt" data-a="tr-preencher">✨ Preencher os campos automaticamente</button></div>' +
       '<div class="tr-idiomas"></div>' +
@@ -5366,7 +5457,8 @@ function montarUI(alvo) {
     setTimeout(renderPassos, 50);
   }
   ui.enviarLivroTraducao = enviarLivro;
-  var _rt = ui.renderTraducao; ui.renderTraducao = function () { renderPassos(); renderChave(); _rt(); };
+  var _rt = ui.renderTraducao; ui.renderTraducao = function () { renderPassos(); renderChave(); _rt(); if (window.HAB_TRAD) window.HAB_TRAD.renderPainel(Q('.tr-habilidades'), ui); };
+  window.__habPainel = function () { if (window.HAB_TRAD) window.HAB_TRAD.renderPainel(Q('.tr-habilidades'), ui); };
   async function preencher(forcar) {
     if (!estado.livro) { ui.msg('Envie o manuscrito na aba Produção: os campos são preenchidos a partir do livro gerado.', 'err'); return; }
     if (!chaveServico()) { ui.msg('Guarde a chave da API do serviço acima para o preenchimento automático.', 'err'); return; }
