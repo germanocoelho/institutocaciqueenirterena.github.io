@@ -52,6 +52,52 @@ def cor_borda(img):
     return tuple(sum(c[i] for c in px) / len(px) / 255 for i in range(3))
 
 
+def quebrar(c, texto, fonte, tam, largura):
+    """Quebra em linhas com hifenização em português (pyphen, se instalado), sem cortar nomes próprios,
+    números nem palavras já hifenizadas."""
+    try:
+        import pyphen
+        hif = pyphen.Pyphen(lang='pt_BR')
+    except Exception:
+        hif = None
+    larg = lambda s: c.stringWidth(s, fonte, tam)
+    linhas, atual = [], []
+    for w in texto.split():
+        prova = ' '.join(atual + [w])
+        if larg(prova) <= largura or not atual:
+            atual.append(w); continue
+        partido = False
+        if hif and w[:1].islower() and '-' not in w and len(w) >= 6:
+            for pos in reversed(hif.positions(w)):
+                if pos < 2 or len(w) - pos < 3:
+                    continue
+                if larg(' '.join(atual + [w[:pos] + '-'])) <= largura:
+                    linhas.append(atual + [w[:pos] + '-']); atual = [w[pos:]]; partido = True
+                    break
+        if not partido:
+            linhas.append(atual); atual = [w]
+    if atual:
+        linhas.append(atual)
+    return linhas
+
+
+def justificado(c, texto, fonte, tam, x, y, largura, entrelinha):
+    """Texto justificado: espaço distribuído entre as palavras; a última linha de cada parágrafo fica alinhada à esquerda."""
+    c.setFont(fonte, tam)
+    for par in [p for p in texto.split('\n') if p.strip()]:
+        linhas = quebrar(c, par.strip(), fonte, tam, largura)
+        for i, pal in enumerate(linhas):
+            if i == len(linhas) - 1 or len(pal) < 2:
+                c.drawString(x, y, ' '.join(pal))
+            else:
+                livre = largura - sum(c.stringWidth(w, fonte, tam) for w in pal)
+                vao, xx = livre / (len(pal) - 1), x
+                for w in pal:
+                    c.drawString(xx, y, w); xx += c.stringWidth(w, fonte, tam) + vao
+            y -= entrelinha
+    return y
+
+
 def capa(a):
     from reportlab.pdfgen import canvas
     from reportlab.lib.utils import ImageReader, simpleSplit
@@ -100,12 +146,9 @@ def capa(a):
         # contracapa: sinopse, autores e ISBN
         mx, larg_txt, y = ox + 15 * MM, (L - 30) * MM, oy + (H - 25) * MM
         if a.sinopse:
-            c.setFont('Times-Roman', 11)
-            for ln in simpleSplit(a.sinopse, 'Times-Roman', 11, larg_txt):
-                c.drawString(mx, y, ln); y -= 14.5
-        y -= 10; c.setFont('Helvetica', 8.5)
-        for ln in simpleSplit('Autoria: ' + '; '.join(autores) + '.', 'Helvetica', 8.5, larg_txt):
-            c.drawString(mx, y, ln); y -= 11
+            y = justificado(c, a.sinopse, 'Times-Roman', 11, mx, y, larg_txt, 14.5)
+        y -= 10
+        y = justificado(c, 'Autoria: ' + '; '.join(autores) + '.', 'Helvetica', 8.5, mx, y, larg_txt, 11)
         c.setFont('Helvetica-Bold', 9); c.drawString(mx, oy + 18 * MM, a.editora)
         if isbn:
             bc = eanbc.Ean13BarcodeWidget(isbn[:12]); bc.barHeight = 18 * MM; bc.barWidth = 0.33 * MM
