@@ -26,6 +26,44 @@
   "Trechos em outras línguas marcados para leitores de tela, hifenização e tradução (WCAG 2.1, 3.1.2): Terena 3": 3,
   "“In”, “et al.”, [S. l.] e [s. n.] em itálico (NBR 6023:2018)": 3
  },
+ "difusao": {
+  "cartaComTexto": true,
+  "conferencia": {
+   "base": "pt:falta en:falta es:falta fr:falta",
+   "bibliotecas": "pt:falta en:falta es:falta fr:falta",
+   "clacso": "pt:falta en:na es:falta fr:na",
+   "crossref": "pt:falta en:falta es:falta fr:falta",
+   "dialnet": "pt:falta en:na es:falta fr:na",
+   "doab": "pt:falta en:falta es:falta fr:falta",
+   "fbn": "pt:falta en:falta es:falta fr:falta",
+   "filac": "pt:pronto en:na es:falta fr:na",
+   "gbooks": "pt:pronto en:falta es:falta fr:falta",
+   "hal": "pt:na en:na es:na fr:falta",
+   "ia": "pt:pronto en:falta es:falta fr:falta",
+   "isbn": "pt:falta en:falta es:falta fr:falta",
+   "iwgia": "pt:na en:falta es:falta fr:na",
+   "lattes": "pt:falta en:falta es:falta fr:falta",
+   "licenca": "pt:falta en:falta es:falta fr:falta",
+   "oapen": "pt:falta en:falta es:falta fr:falta",
+   "ompi": "pt:na en:falta es:falta fr:falta",
+   "onu": "pt:na en:falta es:falta fr:falta",
+   "openalex": "pt:falta en:falta es:falta fr:falta",
+   "openedition": "pt:falta en:falta es:falta fr:falta",
+   "orcid": "pt:falta en:falta es:falta fr:falta",
+   "politicas": "pt:falta en:falta es:falta fr:falta",
+   "scholar": "pt:auto en:falta es:falta fr:falta",
+   "scielo": "pt:falta en:na es:falta fr:na",
+   "scopus": "pt:falta en:falta es:falta fr:falta",
+   "worldcat": "pt:falta en:falta es:falta fr:falta",
+   "zenodo": "pt:pronto en:falta es:falta fr:falta"
+  },
+  "plano": true,
+  "xmlValido": [
+   "datacite",
+   "marc",
+   "onix"
+  ]
+ },
  "epub": {
   "arquivos": 43,
   "avaliacao nos creditos": true,

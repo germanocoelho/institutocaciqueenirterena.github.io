@@ -63,6 +63,17 @@ async def produzir(porta):
         epub = await pg.evaluate("""async () => { const b = window.EBOOK_ICET._interno.estado.epub; const a = new Uint8Array(await b.arrayBuffer()); let s = '';
             for (let i = 0; i < a.length; i += 32768) s += String.fromCharCode.apply(null, a.subarray(i, i + 32768)); return btoa(s); }""")
         html = await pg.evaluate("() => { const I = window.EBOOK_ICET._interno, e = I.estado; return I.htmlImpressao(e.livro, e.logos, I.obra(), {}); }")
+        # módulo de difusão: conferência por destino e metadados de bibliotecas (MARC 21, DataCite 4.6, ONIX)
+        await pg.wait_for_function('window.DIFUSAO_ICET', timeout=30000)
+        dif = await pg.evaluate("""() => { const D = window.DIFUSAO_ICET; const conf = {};
+            D.destinos.forEach(d => { conf[d.id] = ['pt', 'en', 'es', 'fr'].map(b => b + ':' + D.avaliar(d.id, b).tipo).join(' '); });
+            return { conf, xml: { marc: D.marc('pt'), datacite: D.datacite('pt'), onix: D.onix('pt') }, zenodo: D.zenodo('pt'), plano: D.plano().length > 1000,
+                     carta: D.carta('doab', 'pt', 'en').join(' ').length }; }""")
+        import xml.dom.minidom
+        for k, v in dif['xml'].items():
+            xml.dom.minidom.parseString(v.encode('utf-8'))  # erro aqui se o XML estiver malformado
+        json.loads(dif['zenodo'])
+        retrato['difusao'] = {'conferencia': dif['conf'], 'xmlValido': sorted(dif['xml'].keys()), 'plano': dif['plano'], 'cartaComTexto': dif['carta'] > 300}
         os.makedirs(SAIDA, exist_ok=True)
         open(os.path.join(SAIDA, 'livro-teste.epub'), 'wb').write(base64.b64decode(epub))
         open(os.path.join(SAIDA, 'livro-teste.html'), 'w').write(html)
