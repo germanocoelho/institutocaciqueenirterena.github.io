@@ -278,6 +278,8 @@ function render() {
     '<h4>Histórico de versões (aparece nos créditos)</h4><table style="width:100%;font:400 .85rem Inter,sans-serif"><tr><th style="width:12%">Versão</th><th style="width:18%">Data</th><th>O que mudou</th><th></th></tr>' +
     (r.versoes || []).map(function (v, i) { return '<tr><td><input data-v="' + i + '.versao" value="' + esc(v.versao || '') + '" style="width:100%"></td><td><input type="date" data-v="' + i + '.data" value="' + esc(v.data || '') + '" style="width:100%"></td><td><input data-v="' + i + '.descricao" value="' + esc(v.descricao || '') + '" style="width:100%"></td><td><button class="b" data-vx="' + i + '" type="button">Retirar</button></td></tr>'; }).join('') +
     '</table><button class="b" data-d="vmais" type="button">Acrescentar versão</button>' +
+    '<label class="b" style="display:inline-block;cursor:pointer">Comparar com o EPUB da versão anterior<input type="file" accept=".epub,application/epub+zip" data-d="cmp" hidden></label>' +
+    '<p id="md-cmp" aria-live="polite"><small>Mostra o que mudou entre a versão anterior e a edição gerada agora, monta o rascunho da errata ("onde se lê / leia-se") e preenche o resumo da versão.</small></p>' +
     '<h4>Publicação e depósito legal</h4><div class="grade">' +
     '<label>Data de publicação<input type="date" data-r="dataPublicacao" value="' + esc(r.dataPublicacao || '') + '"></label>' +
     '<label>Acesso na Biblioteca Nacional (Art. 16)<select data-r="acessoFbn">' + [['', '(escolher)'], ['aberto-leitura', 'Aberto, só leitura'], ['aberto-reproducao', 'Aberto, leitura e reprodução'], ['embargo', 'Embargo']].map(function (o) { return '<option value="' + o[0] + '"' + (r.acessoFbn === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
@@ -306,6 +308,23 @@ function render() {
   corpo.querySelectorAll('[data-v]').forEach(function (e) { e.addEventListener('change', function () { var p = e.getAttribute('data-v').split('.'); r.versoes[+p[0]][p[1]] = e.value.trim(); gravarRegistro(r); }); });
   corpo.querySelectorAll('[data-vx]').forEach(function (e) { e.addEventListener('click', function () { r.versoes.splice(+e.getAttribute('data-vx'), 1); gravarRegistro(r); render(); }); });
   corpo.querySelector('[data-d="vmais"]').addEventListener('click', function () { (r.versoes = r.versoes || []).push({ versao: '', data: new Date().toISOString().slice(0, 10), descricao: '' }); gravarRegistro(r); render(); });
+  corpo.querySelector('[data-d="cmp"]').addEventListener('change', async function () {
+    var f = this.files[0], info = corpo.querySelector('#md-cmp'); this.value = ''; if (!f) return;
+    var atual = I().estado && I().estado.epub;
+    if (!atual) { info.innerHTML = '<span class="alta">Gere a edição atual no motor antes de comparar.</span>'; return; }
+    if (!window.COMPARAR_ICET || !window.JSZip) { info.innerHTML = '<span class="alta">Módulo de comparação não carregado; recarregue a página.</span>'; return; }
+    info.textContent = 'Comparando…';
+    try {
+      var res = await window.COMPARAR_ICET.comparar(f, atual, { titulo: d.titulo, anterior: f.name });
+      baixar(res.html, nome + '-comparacao-de-versoes.html', 'text/html');
+      info.innerHTML = '<b>' + esc(res.resumo) + '.</b> ' + (res.errata.length ? res.errata.length + ' trecho(s) no rascunho da errata. ' : '') + 'O relatório foi baixado. <button class="b" type="button" data-d="cmpusar">Usar este resumo na última versão</button>';
+      info.querySelector('[data-d="cmpusar"]').addEventListener('click', function () {
+        r.versoes = r.versoes || [];
+        if (!r.versoes.length) r.versoes.push({ versao: '', data: new Date().toISOString().slice(0, 10), descricao: '' });
+        r.versoes[r.versoes.length - 1].descricao = res.resumo; gravarRegistro(r); render();
+      });
+    } catch (e) { info.innerHTML = '<span class="alta">Não foi possível comparar: ' + esc(e.message) + '</span>'; }
+  });
   corpo.querySelector('[data-d="zen"]').addEventListener('click', function () { baixar(zenodo(d, c, r), nome + '-zenodo.json', 'application/json'); });
   corpo.querySelector('[data-d="fbn"]').addEventListener('click', function () { baixar(fichaDeposito(d, c, r), nome + '-deposito-legal-fbn.html', 'text/html'); });
   corpo.querySelector('[data-d="cit"]').addEventListener('click', function () { var t = ['abnt', 'abnt2', 'apa', 'chi'].map(function (k) { return plano(corpo.querySelector('[data-t="' + k + '"]').innerHTML); }).join('\n\n'); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).catch(function () { baixar(t, nome + '-citacoes.txt'); }); });

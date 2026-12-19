@@ -283,3 +283,13 @@ A auditoria aponta, sem corrigir sozinha (a forma certa depende do autor e, para
 - **datas impossíveis** ("31/02/2020", "30 de fevereiro").
 
 Toda segunda-feira, o fluxo `.github/workflows/links-obras.yml` confere os endereços citados nas obras publicadas e lista no resumo da execução os quebrados (página inexistente, domínio que não existe mais).
+
+## Comparação entre versões e errata
+
+No módulo "Metadados e registros", em "Histórico de versões", o botão "Comparar com o EPUB da versão anterior" compara o EPUB escolhido com a edição gerada agora no motor (`comparar.js`). O motor alinha os parágrafos das duas versões, marca palavra a palavra o que saiu e o que entrou e baixa um relatório com:
+
+- o resumo ("3 parágrafos corrigidos, 1 incluído"), que pode ser usado na descrição da última versão do histórico;
+- o rascunho da errata, com a seção, "onde se lê" e "leia-se";
+- todas as mudanças, seção por seção.
+
+A comparação do livro inteiro leva cerca de um segundo. A página exata de cada correção deve ser conferida no PDF antes de publicar a errata.
