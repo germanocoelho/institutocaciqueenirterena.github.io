@@ -3,14 +3,14 @@
   <id>urn:uuid:icet-editora-catalogo</id>
   <title>Editora Cacique Enir Terena</title>
   <subtitle>Selo editorial de autoria indígena do Instituto Cacique Enir Terena (ICET). Leitura aberta e gratuita.</subtitle>
-  <updated>2026-12-16T12:00:00Z</updated>
+  <updated>2026-12-19T22:00:00Z</updated>
   <author><name>Editora Cacique Enir Terena</name><uri>https://institutocaciqueenirterena.com.br/editora/</uri></author>
   <link rel="self" href="https://institutocaciqueenirterena.com.br/editora/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://institutocaciqueenirterena.com.br/editora/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <entry>
     <id>urn:icet:autodeterminacao-cultural</id>
     <title>Autodeterminação Cultural: Bioeconomia e Indicação Geográfica Indígena e seus Impactos na Língua, Saúde e Educação: fundamentos históricos e jurídicos da cerâmica Terena e da ancestralidade Arawak</title>
-    <updated>2026-12-16T12:00:00Z</updated>
+    <updated>2026-12-19T22:00:00Z</updated>
     <author><name>Germano Coelho Ramos Rocha-Silva</name></author>
     <author><name>Cristina Ramos da Silva Ribeiro</name></author>
     <author><name>Maria Auxiliadora Bezerra</name></author>
@@ -29,7 +29,7 @@
   <entry>
     <id>urn:isbn:9786597071401</id>
     <title>Brasil Indígena Integrado: Políticas públicas para os povos indígenas, 2027 a 2030: saúde, educação, propriedade intelectual e proteção dos conhecimentos tradicionais, inovação e empreendedorismo, produção sustentável e governança dos recursos naturais</title>
-    <updated>2026-12-16T12:00:00Z</updated>
+    <updated>2026-12-19T22:00:00Z</updated>
     <author><name>Germano Coelho Ramos Rocha-Silva</name></author>
     <author><name>Cristina Ramos da Silva Ribeiro</name></author>
     <author><name>Oswaldo Ribeiro da Silva</name></author>
