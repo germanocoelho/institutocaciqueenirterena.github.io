@@ -53,6 +53,7 @@ jobs:
       - name: Ace (acessibilidade do EPUB)
         run: |
           cd /tmp/ace && npx ace-puppeteer -s -o "$GITHUB_WORKSPACE/editora/testes/saida/ace" "$GITHUB_WORKSPACE/editora/testes/saida/livro-teste.epub"
+          cd "$GITHUB_WORKSPACE"
           python3 - <<'EOF'
           import json, sys, collections
           j = json.load(open('editora/testes/saida/ace/report.json'))
