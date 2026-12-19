@@ -293,3 +293,7 @@ No módulo "Metadados e registros", em "Histórico de versões", o botão "Compa
 - todas as mudanças, seção por seção.
 
 A comparação do livro inteiro leva cerca de um segundo. A página exata de cada correção deve ser conferida no PDF antes de publicar a errata.
+
+## Ouvir no modo texto
+
+O modo texto tem o botão "Ouvir" (`leitura-ouvir.js`, comum a todas as obras): lê em voz alta com a voz do aparelho, frase a frase, destacando a frase lida e rolando o texto. Começa no parágrafo que está na tela; durante a leitura, tocar num parágrafo recomeça dali; há pausa, parada (também com Esc) e velocidade de 0,8× a 1,5×. Trechos marcados com outra língua usam a voz dessa língua, quando o aparelho tem uma. As línguas indígenas não têm voz sintética, e esses trechos são lidos com a voz do texto principal; a leitura fiel em Terena depende de gravações feitas por falantes.
