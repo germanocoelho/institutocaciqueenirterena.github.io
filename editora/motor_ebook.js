@@ -2968,7 +2968,7 @@ var I18N = {
   en: {
     'Capa': 'Cover', 'Falsa folha de rosto': 'Half-title page', 'Folha de rosto': 'Title page', 'Créditos e ficha catalográfica': 'Copyright page', 'Sumário': 'Contents', 'Colofão': 'Colophon',
     'Licenças das fontes': 'Font licenses', 'Lista de ilustrações': 'List of illustrations', 'Lista de tabelas e quadros': 'List of tables and charts', 'Lista de abreviaturas e siglas': 'List of abbreviations and acronyms',
-    'Índice remissivo': 'Index', 'Pontos de referência': 'Landmarks', 'Início do texto': 'Start of text', 'Referências': 'References', 'Abertura': 'Opening', 'Ficha catalográfica': 'Cataloguing-in-Publication data', 'Sem título': 'Untitled',
+    'Índice remissivo': 'Index', 'Pontos de referência': 'Landmarks', 'Início do texto': 'Start of text', 'Referências': 'References', 'Histórico de versões': 'Version history', 'Versão': 'Version', 'Abertura': 'Opening', 'Ficha catalográfica': 'Cataloguing-in-Publication data', 'Sem título': 'Untitled',
     'Capa do livro “{t}”{por}. {ed}.': 'Cover of the book “{t}”{por}. {ed}.', ', de {a}': ', by {a}', ', organização de {a}': ', edited by {a}',
     '(organizadores)': '(editors)', '(organização)': '(editor)', 'Organização: {a}': 'Edited by {a}', 'Edição: {a}': 'Edited by {a}',
     '{ed}, selo editorial de autoria indígena do {mant}.': '{ed}, the Indigenous-authorship publishing imprint of the {mant}.', ' Autoria indígena: {l}.': ' Indigenous authorship: {l}.',
@@ -3000,7 +3000,7 @@ var I18N = {
   fr: {
     'Capa': 'Couverture', 'Falsa folha de rosto': 'Faux-titre', 'Folha de rosto': 'Page de titre', 'Créditos e ficha catalográfica': 'Mentions légales', 'Sumário': 'Table des matières', 'Colofão': 'Achevé d’éditer',
     'Licenças das fontes': 'Licences des polices', 'Lista de ilustrações': 'Liste des illustrations', 'Lista de tabelas e quadros': 'Liste des tableaux et encadrés', 'Lista de abreviaturas e siglas': 'Liste des abréviations et sigles',
-    'Índice remissivo': 'Index', 'Pontos de referência': 'Repères', 'Início do texto': 'Début du texte', 'Referências': 'Références', 'Abertura': 'Ouverture', 'Ficha catalográfica': 'Notice de catalogage', 'Sem título': 'Sans titre',
+    'Índice remissivo': 'Index', 'Pontos de referência': 'Repères', 'Início do texto': 'Début du texte', 'Referências': 'Références', 'Histórico de versões': 'Historique des versions', 'Versão': 'Version', 'Abertura': 'Ouverture', 'Ficha catalográfica': 'Notice de catalogage', 'Sem título': 'Sans titre',
     'Capa do livro “{t}”{por}. {ed}.': 'Couverture du livre « {t} »{por}. {ed}.', ', de {a}': ', de {a}', ', organização de {a}': ', sous la direction de {a}',
     '(organizadores)': '(sous la direction de)', '(organização)': '(sous la direction de)', 'Organização: {a}': 'Sous la direction de {a}', 'Edição: {a}': 'Édition : {a}',
     '{ed}, selo editorial de autoria indígena do {mant}.': '{ed}, label éditorial consacré aux auteurs autochtones, rattaché à l’institution {mant}.', ' Autoria indígena: {l}.': ' Auteurs autochtones : {l}.',
@@ -3032,7 +3032,7 @@ var I18N = {
   es: {
     'Capa': 'Cubierta', 'Falsa folha de rosto': 'Anteportada', 'Folha de rosto': 'Portada', 'Créditos e ficha catalográfica': 'Página de créditos', 'Sumário': 'Índice', 'Colofão': 'Colofón',
     'Licenças das fontes': 'Licencias de las fuentes', 'Lista de ilustrações': 'Lista de ilustraciones', 'Lista de tabelas e quadros': 'Lista de tablas y cuadros', 'Lista de abreviaturas e siglas': 'Lista de abreviaturas y siglas',
-    'Índice remissivo': 'Índice analítico', 'Pontos de referência': 'Puntos de referencia', 'Início do texto': 'Inicio del texto', 'Referências': 'Referencias', 'Abertura': 'Apertura', 'Ficha catalográfica': 'Ficha catalográfica', 'Sem título': 'Sin título',
+    'Índice remissivo': 'Índice analítico', 'Pontos de referência': 'Puntos de referencia', 'Início do texto': 'Inicio del texto', 'Referências': 'Referencias', 'Histórico de versões': 'Historial de versiones', 'Versão': 'Versión', 'Abertura': 'Apertura', 'Ficha catalográfica': 'Ficha catalográfica', 'Sem título': 'Sin título',
     'Capa do livro “{t}”{por}. {ed}.': 'Cubierta del libro «{t}»{por}. {ed}.', ', de {a}': ', de {a}', ', organização de {a}': ', edición a cargo de {a}',
     '(organizadores)': '(coordinadores)', '(organização)': '(coordinación)', 'Organização: {a}': 'Coordinación: {a}', 'Edição: {a}': 'Edición: {a}',
     '{ed}, selo editorial de autoria indígena do {mant}.': '{ed}, sello editorial de autoría indígena del {mant}.', ' Autoria indígena: {l}.': ' Autoría indígena: {l}.',
@@ -3064,7 +3064,7 @@ var I18N = {
   de: {
     'Capa': 'Umschlag', 'Falsa folha de rosto': 'Schmutztitel', 'Folha de rosto': 'Titelseite', 'Créditos e ficha catalográfica': 'Impressum', 'Sumário': 'Inhalt', 'Colofão': 'Kolophon',
     'Licenças das fontes': 'Schriftlizenzen', 'Lista de ilustrações': 'Abbildungsverzeichnis', 'Lista de tabelas e quadros': 'Tabellen- und Übersichtenverzeichnis', 'Lista de abreviaturas e siglas': 'Abkürzungsverzeichnis',
-    'Índice remissivo': 'Register', 'Pontos de referência': 'Orientierungspunkte', 'Início do texto': 'Textbeginn', 'Referências': 'Literaturverzeichnis', 'Abertura': 'Eröffnung', 'Ficha catalográfica': 'Bibliografische Information', 'Sem título': 'Ohne Titel',
+    'Índice remissivo': 'Register', 'Pontos de referência': 'Orientierungspunkte', 'Início do texto': 'Textbeginn', 'Referências': 'Literaturverzeichnis', 'Histórico de versões': 'Versionsgeschichte', 'Versão': 'Version', 'Abertura': 'Eröffnung', 'Ficha catalográfica': 'Bibliografische Information', 'Sem título': 'Ohne Titel',
     'Capa do livro “{t}”{por}. {ed}.': 'Umschlag des Buches „{t}“{por}. {ed}.', ', de {a}': ' von {a}', ', organização de {a}': ', herausgegeben von {a}',
     '(organizadores)': '(Hrsg.)', '(organização)': '(Hrsg.)', 'Organização: {a}': 'Herausgegeben von {a}', 'Edição: {a}': 'Herausgegeben von {a}',
     '{ed}, selo editorial de autoria indígena do {mant}.': '{ed}, Verlagsmarke für indigene Autorschaft der Einrichtung {mant}.', ' Autoria indígena: {l}.': ' Indigene Autorschaft: {l}.',
@@ -3236,6 +3236,11 @@ function edCip(n) {
   var k = +n, s = (k % 100 >= 11 && k % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[k % 10] || 'th');
   return k + s + ' ed.';
 }
+function dataExtensa(iso) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || '')); if (!m) return String(iso || '');
+  var meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  return (+m[3]) + ' de ' + meses[+m[2] - 1] + ' de ' + m[1];
+}
 function fichaCatalografica(o, livro) {
   var aut = pessoas(o.autores), org = pessoas(o.organizadores), edt = pessoas(o.editores);
   var entradaTitulo = !aut.length || aut.length > 3;
@@ -3355,6 +3360,20 @@ async function montarEditoriais(livro, o, logos) {
   } else if (o.emitirComPendencias) {
     cred.cont.appendChild(el(doc, 'h2', null, [T('Conselho Editorial')]));
     cred.cont.appendChild(el(doc, 'p', null, [T('Em desenvolvimento.')]));
+  }
+  // avaliação por pares e histórico de versões (registrados no módulo Metadados e registros)
+  var reg = o.registro || {}, av = reg.avaliacao || {};
+  if (av.decisao === 'aprovada' || av.decisao === 'aprovada-ajustes') {
+    var modal = { 'duplo-cego': 'por pares em sistema duplo-cego', 'simples-cego': 'por pares em sistema simples-cego', 'aberta': 'por pares em sistema aberto', 'conselho': 'pelo Conselho Editorial' }[av.modalidade] || 'por pares';
+    var dtAp = av.dataAprovacao ? dataExtensa(av.dataAprovacao) : '';
+    cred.cont.appendChild(el(doc, 'p', { 'class': 'avaliacao' }, [TL('Obra avaliada ' + modal + (+av.pareceristas > 0 ? ', com ' + av.pareceristas + ' parecer' + (+av.pareceristas > 1 ? 'es' : '') : '') + ', e aprovada pelo Conselho Editorial' + (dtAp ? ' em ' + dtAp : '') + (av.ato ? ' (' + av.ato.replace(/\.?\s*$/, '') + ')' : '') + '.')]));
+  }
+  var versoes = (reg.versoes || []).filter(function (v) { return v && v.versao; });
+  if (versoes.length) {
+    cred.cont.appendChild(el(doc, 'h2', null, [T('Histórico de versões')]));
+    var ulv = el(doc, 'ul', { 'class': 'versoes' });
+    versoes.forEach(function (v) { ulv.appendChild(el(doc, 'li', null, [T('Versão') + ' ' + v.versao + (v.data ? ' (' + dataExtensa(v.data) + ')' : '') + (v.descricao ? ': ' + TL(v.descricao.replace(/\.?\s*$/, '.')) : '')])); });
+    cred.cont.appendChild(ulv);
   }
   var eq = cfg.equipe, linhasEq = [['Edição', eq.editor], ['Revisão', eq.revisao], ['Projeto gráfico', eq.projetoGrafico], ['Capa', eq.capa], ['Coordenação Editorial Digital', eq.diagramacao]].concat(o._traducao ? [['Tradução', o._traducao.tradutor], ['Revisão da tradução', o._traducao.revisor]] : []).filter(function (x) { return x[1]; });
   if (linhasEq.length) {
@@ -3861,6 +3880,13 @@ function relatorioPendencias(ac, oAlt) {
   if (!o.cdd && !o.cdu) add('Ficha catalográfica', 'Classificação CDD ou CDU', 'Definida pelo(a) bibliotecário(a).');
   if (!cipOficial(o) && (!cfg.equipe.bibliotecario || !cfg.equipe.crb)) add('Ficha catalográfica', 'Bibliotecário(a) responsável e registro no CRB', 'Lei 4.084/1962.');
   if (!cfg.conselho.length && !cfg.editora.conselhoAto) add('Editora', 'Conselho Editorial', 'Aba Editora e conselho.');
+  var regP = o.registro || {}, avP = regP.avaliacao || {};
+  if (!avP.decisao) add('Editora', 'Avaliação da obra pelo Conselho Editorial', 'Registre a modalidade, os pareceres e a aprovação no botão "Metadados e registros". Aparece nos créditos do livro.');
+  else if (avP.decisao === 'nao-aprovada') add('Editora', 'Obra não aprovada pelo Conselho Editorial', 'A publicação depende de nova avaliação.');
+  if (regP.dataPublicacao && !regP.depositoData) {
+    var lim = new Date(regP.dataPublicacao + 'T12:00:00'); lim.setDate(lim.getDate() + 30);
+    add('Depósito legal', 'Depósito legal na Biblioteca Nacional até ' + lim.toLocaleDateString('pt-BR'), 'Lei 10.994/2004 e IN FBN 001/2026: 30 dias corridos após a publicação; livro só digital: um exemplar em PDF/A-2 ou PDF/A-3, em CD ou DVD. Veja "Metadados e registros".');
+  }
   if (!isbnValido(o.isbn)) add('ISBN', 'ISBN do livro digital', o.preparacaoSemIsbn ? 'Em registro: esta é a versão de preparação. Envie o PDF e os dados à agência do ISBN.' : 'Solicite à agência do ISBN ou marque “Versão de preparação, sem ISBN”.');
   if (oAlt) { if (!E.arquivado) add('Produção', 'Projeto e manuscrito arquivados', 'Inclua o projeto (.json) e o manuscrito na mesma versão do Acervo.'); }
   else if (!estado.entrada) add('Produção', 'Manuscrito', 'Envie o manuscrito na aba Produção.');

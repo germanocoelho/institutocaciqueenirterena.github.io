@@ -212,3 +212,13 @@ Além do texto alternativo e das tabelas, a auditoria confere a hierarquia de t�
 Nas referências, o motor aplica as correções de forma da NBR 6023:2018: retira os sinais < > dos endereços, grafa (org.), (coord.) e (ed.) em minúscula, [S. l.] e [s. n.] com espaço, "p." em vez de "pp.", edição como "2. ed.", mês abreviado na data de acesso e itálico em *In*, *et al.*, [*S. l.*] e [*s. n.*]. Também aponta referências com "et al." (a norma recomenda todos os autores, e a política da Editora é listar todos) e jurisprudência sem "julgado em", exigido pela atualização de 2025.
 
 Nas citações, o padrão passou a ser "Conforme a NBR 10520:2023": a autoria entre parênteses fica em maiúsculas e minúsculas, como (Silva, 2020). Siglas de instituições continuam em maiúsculas, e o motor distingue sigla de sobrenome curto pela lista de referências. As opções antigas (pela maioria, AUTOR em maiúsculas, manter) continuam disponíveis.
+
+## Avaliação, versões e depósito legal
+
+No módulo "Metadados e registros" ficam, gravados no projeto da obra:
+
+- **Avaliação da obra**: modalidade (por pares duplo-cego, simples-cego, aberta, ou pelo Conselho Editorial), número de pareceres, decisão, data e ato de aprovação. Quando aprovada, os créditos do livro trazem a frase "Obra avaliada por pares... e aprovada pelo Conselho Editorial em...". Os nomes dos pareceristas não são publicados.
+- **Histórico de versões**: cada versão com data e o que mudou, impresso nos créditos.
+- **Depósito legal**: data de publicação, condição de acesso, titular dos direitos, data do envio e número do recibo. O motor confere as exigências da Instrução Normativa FBN nº 001/2026 (resumo de no mínimo 500 caracteres, de 3 a 10 palavras-chave, ORCID quando houver), conta o prazo de 30 dias corridos e gera a ficha para o depósito, com os metadados do Anexo I e o passo a passo: livro só digital, um exemplar em PDF/A-2 ou PDF/A-3, gravado em CD ou DVD e entregue ao Protocolo da FBN. O EPUB não está entre os formatos aceitos.
+
+A falta da avaliação e o prazo do depósito aparecem também no relatório de pendências.

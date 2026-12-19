@@ -100,7 +100,7 @@ function csl(d) {
 /* ───────── ONIX 3.0 (referência) ───────── */
 function onix(d, c) {
   var agora = new Date(), dt = agora.toISOString().replace(/[-:]/g, '').slice(0, 13);
-  var pub = String(c.dataPublicacao || d.ano).replace(/[^0-9]/g, '');
+  var pub = String(((I().obra().registro || {}).dataPublicacao) || d.ano).replace(/[^0-9]/g, '');
   var contrib = (d.autores.length ? d.autores : d.org).map(function (p, i) { var q = partes(p.nome); return '      <Contributor>\n        <SequenceNumber>' + (i + 1) + '</SequenceNumber>\n        <ContributorRole>' + (d.autores.length ? 'A01' : 'B01') + '</ContributorRole>\n        <PersonName>' + x(p.nome) + '</PersonName>\n        <PersonNameInverted>' + x(q.sob + (q.pre ? ', ' + q.pre : '')) + '</PersonNameInverted>\n        <NamesBeforeKey>' + x(q.pre) + '</NamesBeforeKey>\n        <KeyNames>' + x(q.sob) + '</KeyNames>' + (p.povo ? '\n        <BiographicalNote language="por">' + x(p.nome + ', autor indígena do povo ' + p.povo + '.') + '</BiographicalNote>' : '') + '\n      </Contributor>'; }).join('\n');
   var assuntos = (d.cdd ? '      <Subject>\n        <SubjectSchemeIdentifier>01</SubjectSchemeIdentifier>\n        <SubjectSchemeVersion>23</SubjectSchemeVersion>\n        <SubjectCode>' + x(d.cdd) + '</SubjectCode>\n      </Subject>\n' : '') +
     (c.thema ? c.thema.split(/[;,\s]+/).filter(Boolean).map(function (t, i) { return '      <Subject>\n' + (i === 0 ? '        <MainSubject/>\n' : '') + '        <SubjectSchemeIdentifier>93</SubjectSchemeIdentifier>\n        <SubjectCode>' + x(t) + '</SubjectCode>\n      </Subject>\n'; }).join('') : '') +
@@ -179,6 +179,45 @@ function conferir(d, c) {
   return r;
 }
 
+
+/* ───────── registro editorial (guardado na obra) e depósito legal ───────── */
+function registro() { var o = I().obra(); return JSON.parse(JSON.stringify(o.registro || {})); }
+function gravarRegistro(r) { var it = I(), o = JSON.parse(JSON.stringify(it.obra())); o.registro = r; it.setObra(o); }
+function conferirDeposito(d, c, r) {
+  var l = [], sin = d.sinopse.length;
+  if (sin < 500) l.push(['alta', 'Resumo com ' + sin + ' caracteres; a IN FBN 001/2026 (Anexo I, 1.1) pede no mínimo 500. Amplie a sinopse da obra.']);
+  if (d.chaves.length < 3 || d.chaves.length > 10) l.push(['alta', d.chaves.length + ' palavra(s)-chave; a IN FBN 001/2026 pede de 3 a 10.']);
+  if (!/=\s*\S/.test(c.orcids || '')) l.push(['baixa', 'Nenhum ORCID informado (pedido "quando aplicável").']);
+  if (!r.acessoFbn) l.push(['media', 'Escolha a condição de acesso na Biblioteca Nacional (Art. 16).']);
+  if (r.dataPublicacao && !r.depositoData) {
+    var lim = new Date(r.dataPublicacao + 'T12:00:00'); lim.setDate(lim.getDate() + 30);
+    var dias = Math.ceil((lim - new Date()) / 864e5);
+    l.push([dias < 0 ? 'alta' : dias <= 7 ? 'media' : 'baixa', 'Prazo do depósito: ' + lim.toLocaleDateString('pt-BR') + (dias < 0 ? ' (vencido há ' + (-dias) + ' dia(s); a entrega tardia não afasta a multa do Art. 5º)' : ' (faltam ' + dias + ' dia(s))') + '.']);
+  }
+  if (!r.dataPublicacao) l.push(['baixa', 'Informe a data de publicação para o motor contar o prazo de 30 dias.']);
+  return l;
+}
+function fichaDeposito(d, c, r) {
+  var e = esc, pess = (d.autores.length ? d.autores : d.org);
+  var orc = {}; (c.orcids || '').split('\n').forEach(function (l) { var m = /^\s*(.+?)\s*[=:]\s*(\S+)\s*$/.exec(l); if (m) orc[m[1].toLowerCase()] = m[2]; });
+  var acesso = { 'aberto-leitura': 'Acesso aberto somente para leitura', 'aberto-reproducao': 'Acesso aberto para leitura e reprodução', 'embargo': 'Embargo' + (r.embargoAte ? ' até ' + r.embargoAte : '') }[r.acessoFbn] || '(a definir)';
+  var lin = function (k, v) { return '<tr><th>' + k + '</th><td>' + (v || '<i>(preencher)</i>') + '</td></tr>'; };
+  return '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Depósito legal: ' + e(d.titulo) + '</title><style>body{font:14px/1.55 Georgia,serif;max-width:820px;margin:2rem auto;padding:0 1rem;color:#1b1b1b}h1{font-size:1.3rem}h2{font-size:1.05rem;border-bottom:2px solid #8a5a00;margin-top:1.5rem}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:.35rem .5rem;text-align:left;vertical-align:top}th{width:32%;background:#f6efe3}li{margin:.25rem 0}@media print{body{margin:0}}</style></head><body>' +
+    '<h1>Depósito legal na Fundação Biblioteca Nacional</h1><p>' + e(d.ed.nome) + ' · Lei nº 10.994/2004 e Instrução Normativa FBN nº 001, de 18 de junho de 2026</p>' +
+    '<h2>Metadados da publicação (Art. 13; Anexo I, item 1.1)</h2><table>' +
+    lin('Título', e(d.titulo)) + lin('Subtítulo', e(d.sub)) +
+    lin('Autoria', pess.map(function (p) { return e(p.nome) + (orc[p.nome.toLowerCase()] ? ' (ORCID ' + e(orc[p.nome.toLowerCase()].replace(/^https?:\/\/orcid\.org\//, '')) + ')' : ''); }).join('<br>')) +
+    lin('Tipo de recurso', 'Livro digital (e-book)') + lin('Editora', e(d.ed.nome) + (d.ed.mantenedora ? ', ' + e(d.ed.mantenedora) : '')) +
+    lin('Local', e(d.cidade + (d.uf ? ', ' + d.uf : ''))) + lin('Data de publicação', e(r.dataPublicacao ? new Date(r.dataPublicacao + 'T12:00:00').toLocaleDateString('pt-BR') : d.ano)) +
+    lin('Edição', e(d.edicao) + 'ª edição') + lin('Identificadores', d.isbns.map(function (z) { return 'ISBN ' + e(z.isbn) + ' (' + z.tipo + ')'; }).concat(d.doi ? ['DOI ' + e(d.doi)] : []).join('<br>')) +
+    lin('URL original', e(d.url)) + lin('Extensão', d.paginas ? d.paginas + ' p.' : '') + lin('Formato e tamanho do arquivo', 'PDF/A-2 ou PDF/A-3 (ISO 19005)' + (r.tamanhoArquivo ? ', ' + e(r.tamanhoArquivo) : '')) +
+    lin('Idioma(s)', 'Português') + lin('Resumo', e(d.sinopse) + ' <small>(' + d.sinopse.length + ' caracteres)</small>') +
+    lin('Palavras-chave', e(d.chaves.join('; '))) + lin('Titular dos direitos', e(r.titularDireitos || pess.map(function (p) { return p.nome; }).join('; '))) + lin('Condição de acesso (Art. 16)', e(acesso)) + '</table>' +
+    '<h2>Dados do depositante (Art. 14, II)</h2><table>' + lin('Pessoa jurídica', e(d.ed.mantenedora || d.ed.nome)) + lin('E-mail para o recibo', e(c.email)) + lin('Quantidade total de publicações', '1') + lin('Exemplares', d.isbns.some(function (z) { return z.forma === 'BC'; }) ? 'Edição impressa e digital: 2 exemplares impressos e 1 digital (Art. 11, III)' : 'Só digital: 1 exemplar em formato eletrônico de preservação (Art. 11, II)') + '</table>' +
+    '<h2>Como entregar</h2><ol><li>Gere o PDF do livro no motor e converta-o para PDF/A-2 ou PDF/A-3. O Anexo I, item 3.2, aceita só os formatos listados, e o EPUB não está na lista. A conversão pode ser feita no LibreOffice (Exportar como PDF, opção PDF/A) ou em outro programa de preservação.</li><li>Grave o arquivo em CD ou DVD (Anexo I, item 4.1) e confira se ele abre (a integridade é condição para o recibo, item 4.3).</li><li>Preencha o formulário do site da FBN com os dados acima e anexe esta ficha.</li><li>Entregue ou envie pelos Correios ao Protocolo da FBN, aos cuidados da Divisão de Depósito Legal (Art. 14), em até 30 dias corridos da publicação (Art. 3º, § 1º).</li><li>Guarde o recibo eletrônico, que só é emitido após a conferência (Art. 15), e registre o número no motor.</li></ol>' +
+    '<p><small>Conferir no site da Biblioteca Nacional se o formulário ou o canal de envio mudaram (o Art. 8º permite à FBN adotar uma plataforma on-line).</small></p></body></html>';
+}
+
 /* ───────── interface ───────── */
 var CSS = '#md-modal{position:fixed;inset:0;z-index:99990;background:rgba(5,10,18,.82);display:none;align-items:stretch;justify-content:center;padding:2vh 2vw}#md-modal.on{display:flex}#md-caixa{background:#FAF5EC;color:#1F1712;width:100%;max-width:1150px;border-radius:14px;display:flex;flex-direction:column;overflow:hidden;font:15px/1.55 Lora,Georgia,serif}#md-caixa header{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:1rem 1.4rem;background:#0E1A2B;color:#F4EEE3}#md-caixa header h3{margin:0;font:600 1.1rem Cinzel,serif;color:#E2A93B}#md-caixa button{cursor:pointer}#md-caixa header button{background:none;border:1px solid rgba(244,238,227,.3);color:#F4EEE3;border-radius:8px;padding:.35rem .7rem;font:inherit}#md-corpo{overflow:auto;padding:1.1rem 1.4rem 2rem;flex:1}#md-corpo h4{font:600 1rem Cinzel,serif;color:#7A2E1C;margin:1.3rem 0 .45rem}#md-corpo .cit{background:#fff;border:1px solid rgba(31,23,18,.12);border-radius:8px;padding:.6rem .8rem;margin:.3rem 0}#md-corpo .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.5rem .9rem}#md-corpo label{font:500 .8rem Inter,sans-serif;display:grid;gap:.2rem}#md-corpo input,#md-corpo textarea,#md-corpo select{font:400 .85rem Inter,sans-serif;padding:.35rem .45rem;border:1px solid rgba(31,23,18,.25);border-radius:6px;background:#fff}#md-corpo .b{font:500 .8rem Inter,sans-serif;background:#0E1A2B;color:#F4EEE3;border:0;border-radius:7px;padding:.42rem .75rem;margin:.2rem .3rem .2rem 0}#md-corpo .alta{color:#9b1c1c}#md-corpo .media{color:#8a4b08}#md-corpo .baixa{color:#4b5563}#md-corpo small{color:#5b4a3e}';
 function estilo() { if (document.getElementById('md-css')) return; var s = document.createElement('style'); s.id = 'md-css'; s.textContent = CSS; document.head.appendChild(s); }
@@ -192,7 +231,7 @@ function abrir() {
 }
 function render() {
   var c = lerCfg(), o = I().obra(); c.email = c.email || (((typeof I().cfg === 'function' ? I().cfg() : I().cfg) || {}).editora || {}).email || '';
-  var d = dados(c), corpo = document.getElementById('md-corpo'), conf = conferir(d, c);
+  var d = dados(c), corpo = document.getElementById('md-corpo'), conf = conferir(d, c), r = registro(), depo = conferirDeposito(d, c, r);
   corpo.innerHTML = '<p><small>Gerados a partir dos dados da obra no motor. Corrija título, autores, ISBN, CDD e sinopse na aba da obra; aqui ficam só os dados de registro.</small></p>' +
     '<div class="grade">' +
     '<label>Prefixo DOI da Crossref<input data-c="prefixoDoi" placeholder="10.12345" value="' + esc(c.prefixoDoi || '') + '"></label>' +
@@ -200,11 +239,28 @@ function render() {
     '<label>E-mail do depositante<input data-c="email" value="' + esc(c.email || '') + '"></label>' +
     '<label>Depositante (nome)<input data-c="depositante" placeholder="' + esc(d.ed.mantenedora || '') + '" value="' + esc(c.depositante || '') + '"></label>' +
     '<label>Número de páginas<input data-c="paginas" inputmode="numeric" value="' + esc(c.paginas || '') + '"></label>' +
-    '<label>Data de publicação (AAAA ou AAAAMMDD)<input data-c="dataPublicacao" value="' + esc(c.dataPublicacao || d.ano) + '"></label>' +
     '<label>Códigos Thema (separados por vírgula)<input data-c="thema" placeholder="JBSL1, LNR, JHMC, 1KLSB" value="' + esc(c.thema || '') + '"></label>' +
     '<label>Situação no ONIX<select data-c="situacao"><option value="02"' + (c.situacao === '02' ? ' selected' : '') + '>02 Anunciado (em preparação)</option><option value="04"' + (c.situacao !== '02' ? ' selected' : '') + '>04 Ativo (publicado)</option></select></label>' +
     '<label>Endereço público da obra<input data-c="urlBase" value="' + esc(c.urlBase || d.url) + '"></label>' +
     '<label style="grid-column:1/-1">ORCID dos autores (um por linha: Nome completo = 0000-0000-0000-0000)<textarea data-c="orcids" rows="3">' + esc(c.orcids || '') + '</textarea></label></div>' +
+    '<h4>Avaliação da obra (aparece nos créditos do livro)</h4><div class="grade">' +
+    '<label>Modalidade<select data-r="avaliacao.modalidade">' + [['', '(não registrada)'], ['duplo-cego', 'Por pares, duplo-cego'], ['simples-cego', 'Por pares, simples-cego'], ['aberta', 'Por pares, aberta'], ['conselho', 'Pelo Conselho Editorial']].map(function (o) { return '<option value="' + o[0] + '"' + ((r.avaliacao || {}).modalidade === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
+    '<label>Número de pareceres<input data-r="avaliacao.pareceristas" inputmode="numeric" value="' + esc((r.avaliacao || {}).pareceristas || '') + '"></label>' +
+    '<label>Decisão<select data-r="avaliacao.decisao">' + [['', '(pendente)'], ['aprovada', 'Aprovada'], ['aprovada-ajustes', 'Aprovada com ajustes'], ['nao-aprovada', 'Não aprovada']].map(function (o) { return '<option value="' + o[0] + '"' + ((r.avaliacao || {}).decisao === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
+    '<label>Data da aprovação<input type="date" data-r="avaliacao.dataAprovacao" value="' + esc((r.avaliacao || {}).dataAprovacao || '') + '"></label>' +
+    '<label style="grid-column:1/-1">Ato (ata ou portaria)<input data-r="avaliacao.ato" placeholder="Ata da reunião do Conselho Editorial de 10/12/2026" value="' + esc((r.avaliacao || {}).ato || '') + '"></label></div>' +
+    '<p><small>Os nomes dos pareceristas não são publicados; guarde os pareceres no Acervo da obra.</small></p>' +
+    '<h4>Histórico de versões (aparece nos créditos)</h4><table style="width:100%;font:400 .85rem Inter,sans-serif"><tr><th style="width:12%">Versão</th><th style="width:18%">Data</th><th>O que mudou</th><th></th></tr>' +
+    (r.versoes || []).map(function (v, i) { return '<tr><td><input data-v="' + i + '.versao" value="' + esc(v.versao || '') + '" style="width:100%"></td><td><input type="date" data-v="' + i + '.data" value="' + esc(v.data || '') + '" style="width:100%"></td><td><input data-v="' + i + '.descricao" value="' + esc(v.descricao || '') + '" style="width:100%"></td><td><button class="b" data-vx="' + i + '" type="button">Retirar</button></td></tr>'; }).join('') +
+    '</table><button class="b" data-d="vmais" type="button">Acrescentar versão</button>' +
+    '<h4>Publicação e depósito legal</h4><div class="grade">' +
+    '<label>Data de publicação<input type="date" data-r="dataPublicacao" value="' + esc(r.dataPublicacao || '') + '"></label>' +
+    '<label>Acesso na Biblioteca Nacional (Art. 16)<select data-r="acessoFbn">' + [['', '(escolher)'], ['aberto-leitura', 'Aberto, só leitura'], ['aberto-reproducao', 'Aberto, leitura e reprodução'], ['embargo', 'Embargo']].map(function (o) { return '<option value="' + o[0] + '"' + (r.acessoFbn === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
+    '<label>Titular dos direitos<input data-r="titularDireitos" placeholder="(os autores)" value="' + esc(r.titularDireitos || '') + '"></label>' +
+    '<label>Data do envio à FBN<input type="date" data-r="depositoData" value="' + esc(r.depositoData || '') + '"></label>' +
+    '<label>Número do recibo da FBN<input data-r="depositoRecibo" value="' + esc(r.depositoRecibo || '') + '"></label></div>' +
+    (r.depositoData ? '<p>Depósito enviado em ' + esc(new Date(r.depositoData + 'T12:00:00').toLocaleDateString('pt-BR')) + (r.depositoRecibo ? ', recibo ' + esc(r.depositoRecibo) : ', aguardando o recibo') + '.</p>' : (depo.length ? '<ul>' + depo.map(function (z) { return '<li class="' + z[0] + '">' + esc(z[1]) + '</li>'; }).join('') + '</ul>' : '<p>Metadados prontos para o depósito.</p>')) +
+    '<button class="b" data-d="fbn">Ficha para o depósito legal (FBN)</button>' +
     '<h4>Conferência para o registro</h4>' + (conf.length ? '<ul>' + conf.map(function (z) { return '<li class="' + z[0] + '">' + esc(z[1]) + '</li>'; }).join('') + '</ul>' : '<p>Tudo pronto para ISBN, ONIX e DOI.</p>') +
     '<h4>Como citar</h4><p><small>Sempre com todos os autores, como manda a política da Editora (ABNT NBR 6023:2018 admite listar todos).</small></p>' +
     '<div class="cit"><b>ABNT, livro impresso</b><br><span data-t="abnt">' + abnt(d, false) + '</span></div>' +
@@ -218,6 +274,12 @@ function render() {
     '<p><small>ONIX: um produto por ISBN, com os demais formatos ligados como "outra forma do mesmo livro". Crossref: o livro e ' + d.caps.length + ' capítulos, cada um com seu DOI; o depósito é enviado no painel da Crossref pelo membro (o ICET, conforme o ACT 051/2026). As marcações de indexação vão no cabeçalho do leitor online da obra.</small></p>';
   corpo.querySelectorAll('[data-c]').forEach(function (e) { e.addEventListener('change', function () { var k = e.getAttribute('data-c'); c[k] = e.value.trim(); gravarCfg(c); render(); }); });
   var nome = d.slug;
+  var pega = function (obj, cam) { var k = cam.split('.'); return k.length > 1 ? (obj[k[0]] = obj[k[0]] || {}) : obj; };
+  corpo.querySelectorAll('[data-r]').forEach(function (e) { e.addEventListener('change', function () { var cam = e.getAttribute('data-r'), alvo = pega(r, cam); alvo[cam.split('.').pop()] = e.value.trim(); gravarRegistro(r); render(); }); });
+  corpo.querySelectorAll('[data-v]').forEach(function (e) { e.addEventListener('change', function () { var p = e.getAttribute('data-v').split('.'); r.versoes[+p[0]][p[1]] = e.value.trim(); gravarRegistro(r); }); });
+  corpo.querySelectorAll('[data-vx]').forEach(function (e) { e.addEventListener('click', function () { r.versoes.splice(+e.getAttribute('data-vx'), 1); gravarRegistro(r); render(); }); });
+  corpo.querySelector('[data-d="vmais"]').addEventListener('click', function () { (r.versoes = r.versoes || []).push({ versao: '', data: new Date().toISOString().slice(0, 10), descricao: '' }); gravarRegistro(r); render(); });
+  corpo.querySelector('[data-d="fbn"]').addEventListener('click', function () { baixar(fichaDeposito(d, c, r), nome + '-deposito-legal-fbn.html', 'text/html'); });
   corpo.querySelector('[data-d="cit"]').addEventListener('click', function () { var t = ['abnt', 'abnt2', 'apa', 'chi'].map(function (k) { return plano(corpo.querySelector('[data-t="' + k + '"]').innerHTML); }).join('\n\n'); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).catch(function () { baixar(t, nome + '-citacoes.txt'); }); });
   corpo.querySelector('[data-d="ris"]').addEventListener('click', function () { baixar(ris(d), nome + '.ris', 'application/x-research-info-systems'); });
   corpo.querySelector('[data-d="bib"]').addEventListener('click', function () { baixar(bib(d), nome + '.bib', 'application/x-bibtex'); });
