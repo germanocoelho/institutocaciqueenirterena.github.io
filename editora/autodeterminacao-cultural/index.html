@@ -376,7 +376,7 @@ html{overflow-x:clip}.hero{overflow:hidden}
   },
   "url": "https://institutocaciqueenirterena.com.br"
  },
- "numberOfPages": 415,
+ "numberOfPages": 414,
  "url": "https://institutocaciqueenirterena.com.br/editora/autodeterminacao-cultural/",
  "image": "https://institutocaciqueenirterena.com.br/editora/autodeterminacao-cultural/capa.webp",
  "bookFormat": "https://schema.org/EBook",
@@ -594,7 +594,7 @@ var $$ = function(s, c){ return Array.prototype.slice.call((c || document).query
 function ls(k, v){ try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function pad(n){ n = String(n); while(n.length < 3) n = '0' + n; return n; }
-var VER='20261217a'; /* muda a cada nova edição, para o navegador não mostrar páginas antigas guardadas */
+var VER='20261219a'; /* muda a cada nova edição, para o navegador não mostrar páginas antigas guardadas */
 function src(n, mini){ return (mini ? 't/' : 'p/') + pad(n) + '.webp?v=' + VER; }
 window.LEITOR_ICET = { ver: VER, src: src, get paginas(){ return LIVRO.paginas; }, get atual(){ return atual; }, ir: function(n){ ir(n); } };
 
