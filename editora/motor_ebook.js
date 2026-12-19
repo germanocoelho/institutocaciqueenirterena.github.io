@@ -441,14 +441,19 @@ async function lerZip(buf, nome) {
   if (z.file('word/document.xml')) return lerDocx(buf);
   var mt = z.file('mimetype') ? (await z.file('mimetype').async('string')).trim() : '';
   if (/epub/.test(mt) || z.file('META-INF/container.xml') && !z.file('content.xml')) return lerEpub(z);
+  if (z.file('xl/workbook.xml')) return lerXlsx(z);
+  if (z.file('ppt/presentation.xml')) return lerPptx(z);
+  if (z.file('content.xml') && /presentation/.test(mt)) return lerOdp(z);
+  if (z.file('content.xml') && /spreadsheet/.test(mt)) return lerOds(z);
   if (z.file('content.xml')) return lerOdt(buf);
   // Apple Pages: o pacote traz uma prévia em PDF do documento inteiro
   var prev = z.file('QuickLook/Preview.pdf') || z.file('preview.pdf') || z.file(/Preview\.pdf$/i)[0];
   if (prev && prev.async) { var r = await lerPdf(await prev.async('arraybuffer')); r.avisos.push('Arquivo do Pages lido pela prévia em PDF embutida: estilos de título e notas podem não ser reconhecidos. Para resultado exato, exporte do Pages em Word (.docx).'); return r; }
   if (/\.pages$/i.test(nome)) throw new Error('Este arquivo do Pages não traz prévia em PDF. No Pages, use Arquivo > Exportar para > Word (.docx) e envie o .docx.');
-  var docs = z.file(/\.(docx|odt|md|txt|html?|rtf|tex)$/i);
+  var docs = z.file(EXT_MANUSCRITO).filter(function (f) { return !f.dir && !/(^|\/)(__MACOSX|\.)/.test(f.name); });
   if (docs.length === 1) return lerBytes(await docs[0].async('arraybuffer'), docs[0].name);
-  throw new Error('Arquivo compactado sem manuscrito reconhecível' + (docs.length > 1 ? ' (há ' + docs.length + ' documentos; envie um de cada vez)' : '') + '.');
+  if (docs.length > 1) { var itens = []; for (var f of docs) itens.push({ nome: f.name, buf: await f.async('arraybuffer') }); return lerVarios(itens); }
+  throw new Error('Arquivo compactado sem manuscrito reconhecível.');
 }
 async function lerEpub(z) {
   var cont = await z.file('META-INF/container.xml').async('string');
@@ -1088,8 +1093,8 @@ async function transcreverPdf(pdf, meta) {
   var r = transcreverFim(acc); r.meta = Object.assign(meta || {}, r.meta); return r;
 }
 async function lerImagem(buf, mime) {
-  if (!chaveServico()) throw new Error('Para transcrever imagens de páginas, configure a chave de acesso na aba Tradução.');
   var u = new Uint8Array(buf);
+  if (!chaveServico() || AUTO.fora) return ocrImagens([{ bytes: u, mime: mime }]);
   if (!/^image\/(jpeg|png|gif|webp)$/.test(mime)) { var nz = await normalizarImagem(u, mime); if (!nz) throw new Error('Formato de imagem não suportado; envie em JPG ou PNG.'); u = nz.bytes; mime = nz.mime; }
   return transcreverPaginas([{ mime: mime, b64: bufParaB64(u) }]);
 }
@@ -1183,15 +1188,200 @@ async function lerBytes(buf, nome) {
   if (tipo === 'cfb') return lerDoc(buf);
   if (/^(jpeg|png|gif|webp|bmp|tiff)$/.test(tipo)) return lerImagem(buf, 'image/' + tipo);
   if (/^(heic|heif|avif)$/.test(ext)) return lerImagem(buf, 'image/' + ext);
+  var EXPORTAR = { wpd: 'WordPerfect', wps: 'Microsoft Works', pub: 'Publisher', key: 'Keynote', numbers: 'Numbers', djvu: 'DjVu', xps: 'XPS', oxps: 'XPS', indd: 'InDesign', idml: 'InDesign', gdoc: 'Google Docs', gslides: 'Google Apresentações', gsheet: 'Google Planilhas' };
+  if (EXPORTAR[ext]) throw new Error('Arquivo do ' + EXPORTAR[ext] + ': o motor não lê esse formato diretamente. ' + (/^g/.test(ext) ? 'Esse arquivo é só um atalho; abra o documento no Google e use Arquivo > Fazer download > Microsoft Word (.docx) ou PDF.' : 'No programa de origem, salve ou exporte como Word (.docx), PDF ou RTF e envie o arquivo exportado.'));
   var t = decodificarTexto(buf);
+  if (ext === 'csv' || ext === 'tsv') return lerCsv(t, ext === 'tsv' ? '\t' : null);
+  if (/^(eml|mht|mhtml)$/.test(ext) || /^(MIME-Version|From|Received|Return-Path|Message-ID):/im.test(t.slice(0, 600)) && /Content-Type:/i.test(t.slice(0, 4000))) return lerMime(t);
+  if (/^(adoc|asciidoc|org|rst)$/.test(ext)) return lerMarcacao(t, ext);
   if (tipo === 'rtf') return lerRtf(t);
   if (ext === 'fodt' || /<office:document[\s>]/.test(t.slice(0, 4000))) { await libs(); return lerFodt(t); }
   if (ext === 'md' || ext === 'markdown') return lerMd(t);
   if (ext === 'tex' || ext === 'latex' || /\\documentclass|\\begin\{document\}/.test(t.slice(0, 20000))) return lerTex(t);
   if (/^(html|htm|xhtml|xml)$/.test(ext) || /^\s*(<!doctype html|<html|<\?xml[^>]*>\s*<html)/i.test(t.slice(0, 500))) return lerHtml(t);
-  if (/[\x00-\x08\x0e-\x1a]/.test(t.slice(0, 2000))) throw new Error('Formato não reconhecido (.' + ext + '). Envie em Word, LibreOffice, PDF, RTF, EPUB, texto ou imagem das páginas.');
+  if (/[\x00-\x08\x0e-\x1a]/.test(t.slice(0, 2000))) throw new Error('Formato não reconhecido (.' + ext + '). Envie em Word, LibreOffice, PDF, RTF, EPUB, Pages, LaTeX, Markdown, texto, HTML, apresentação, planilha, e-mail ou fotos das páginas; outros programas costumam ter a opção Salvar como Word (.docx) ou PDF.');
   return lerTxtComTitulos(t);
 }
+
+/* ───────────────────────── 1c. MAIS FORMATOS E MANUSCRITO EM VÁRIOS ARQUIVOS ─────────────────────────
+   Apresentações (.pptx, .odp: cada slide vira seção), planilhas (.xlsx, .ods, .csv, .tsv: cada folha vira tabela),
+   e-mail e página salva (.eml, .mht, .mhtml), marcações de texto (AsciiDoc, Org, reStructuredText), fotos de
+   páginas sem chave de serviço (reconhecimento de texto no navegador) e vários arquivos de uma vez (ou um .zip
+   com vários documentos), juntados em ordem de nome, com as notas renumeradas em sequência. */
+var EXT_MANUSCRITO = /\.(docx|docm|dotx|doc|odt|ott|fodt|rtf|pdf|epub|pages|tex|latex|md|markdown|txt|text|html?|xhtml|xml|pptx|odp|xlsx|ods|csv|tsv|eml|mht|mhtml|adoc|asciidoc|org|rst|jpe?g|png|gif|webp|bmp|tiff?|heic|heif|avif)$/i;
+function ordemNatural(a, b) { return a.localeCompare(b, 'pt', { numeric: true, sensitivity: 'base' }); }
+function xmlDe(t) { return new DOMParser().parseFromString(t, 'application/xml'); }
+function porTag(no, nome) { return Array.prototype.slice.call(no.getElementsByTagName('*')).filter(function (e) { return e.localName === nome; }); }
+function tabelaHtml(linhas, titulo) {
+  linhas = linhas.filter(function (l) { return l.some(function (c) { return String(c).trim(); }); }); if (!linhas.length) return '';
+  var n = Math.max.apply(null, linhas.map(function (l) { return l.length; }));
+  return (titulo ? '<h2>' + esc(titulo) + '</h2>' : '') + '<table><thead><tr>' + linhas[0].concat(new Array(n - linhas[0].length).fill('')).map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    linhas.slice(1).map(function (l) { return '<tr>' + l.concat(new Array(n - l.length).fill('')).map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+}
+function lerCsv(t, sep) {
+  sep = sep || (/\t/.test(t.split('\n')[0]) ? '\t' : (t.split('\n')[0].split(';').length > t.split('\n')[0].split(',').length ? ';' : ','));
+  var linhas = [], l = [], c = '', q = false;
+  for (var i = 0; i < t.length; i++) {
+    var ch = t[i];
+    if (q) { if (ch === '"' && t[i + 1] === '"') { c += '"'; i++; } else if (ch === '"') q = false; else c += ch; }
+    else if (ch === '"') q = true; else if (ch === sep) { l.push(c); c = ''; } else if (ch === '\n') { l.push(c.replace(/\r$/, '')); linhas.push(l); l = []; c = ''; } else c += ch;
+  }
+  if (c || l.length) { l.push(c.replace(/\r$/, '')); linhas.push(l); }
+  return { html: tabelaHtml(linhas), meta: {}, avisos: ['Planilha importada como tabela: escreva o título acima e a fonte abaixo da tabela no manuscrito.'] };
+}
+async function lerXlsx(z) {
+  var ss = [], f = z.file('xl/sharedStrings.xml');
+  if (f) ss = porTag(xmlDe(await f.async('string')), 'si').map(function (si) { return porTag(si, 't').map(function (t) { return t.textContent; }).join(''); });
+  var wb = xmlDe(await z.file('xl/workbook.xml').async('string')), rels = xmlDe(await z.file('xl/_rels/workbook.xml.rels').async('string')), alvo = {};
+  porTag(rels, 'Relationship').forEach(function (r) { alvo[r.getAttribute('Id')] = r.getAttribute('Target').replace(/^\/?(xl\/)?/, 'xl/'); });
+  var html = '';
+  for (var sh of porTag(wb, 'sheet')) {
+    var id = sh.getAttribute('r:id') || sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id'), arq = z.file(alvo[id]); if (!arq) continue;
+    var linhas = porTag(xmlDe(await arq.async('string')), 'row').map(function (row) {
+      var l = []; porTag(row, 'c').forEach(function (c) {
+        var ref = c.getAttribute('r') || '', col = 0; (ref.match(/^[A-Z]+/) || [''])[0].split('').forEach(function (ch) { col = col * 26 + ch.charCodeAt(0) - 64; });
+        var v = porTag(c, 'v')[0], tipo = c.getAttribute('t'), val = tipo === 's' && v ? ss[+v.textContent] : tipo === 'inlineStr' ? porTag(c, 't').map(function (t) { return t.textContent; }).join('') : v ? v.textContent : '';
+        while (col && l.length < col - 1) l.push(''); l.push(val);
+      }); return l;
+    });
+    html += tabelaHtml(linhas, sh.getAttribute('name'));
+  }
+  return { html: html, meta: {}, avisos: ['Planilha importada: cada folha virou uma tabela, com o nome da folha como título. Fórmulas entram pelo valor calculado.'] };
+}
+async function lerOds(z) {
+  var d = xmlDe(await z.file('content.xml').async('string')), html = '';
+  porTag(d, 'table').forEach(function (tb) {
+    var linhas = porTag(tb, 'table-row').map(function (r) {
+      var l = []; porTag(r, 'table-cell').forEach(function (c) { var rep = Math.min(50, +(c.getAttribute('table:number-columns-repeated') || 1)), v = porTag(c, 'p').map(function (p) { return p.textContent; }).join(' '); for (var i = 0; i < rep; i++) l.push(v); });
+      while (l.length && !String(l[l.length - 1]).trim()) l.pop(); return l;
+    });
+    html += tabelaHtml(linhas, tb.getAttribute('table:name'));
+  });
+  return { html: html, meta: {}, avisos: ['Planilha importada: cada folha virou uma tabela.'] };
+}
+async function lerPptx(z) {
+  var nomes = Object.keys(z.files).filter(function (n) { return /^ppt\/slides\/slide\d+\.xml$/.test(n); }).sort(ordemNatural), out = [];
+  for (var n of nomes) {
+    var d = xmlDe(await z.file(n).async('string')), titulo = '', paras = [];
+    porTag(d, 'sp').forEach(function (sp) {
+      var ph = porTag(sp, 'ph')[0], eTit = ph && /title|ctrTitle/i.test(ph.getAttribute('type') || '');
+      porTag(sp, 'p').forEach(function (p) { var t = porTag(p, 't').map(function (x) { return x.textContent; }).join('').trim(); if (!t) return; if (eTit && !titulo) titulo = t; else paras.push(t); });
+    });
+    out.push('<h2>' + esc(titulo || ('Slide ' + n.match(/\d+/)[0])) + '</h2>' + paras.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join(''));
+  }
+  return { html: out.join('\n'), meta: {}, avisos: ['Apresentação importada: cada slide virou uma seção, com o título do slide. Imagens e notas do apresentador não são importadas.'] };
+}
+async function lerOdp(z) {
+  var d = xmlDe(await z.file('content.xml').async('string')), out = [];
+  porTag(d, 'page').forEach(function (pg, i) {
+    var ps = porTag(pg, 'p').map(function (p) { return p.textContent.trim(); }).filter(Boolean);
+    out.push('<h2>' + esc(ps[0] || pg.getAttribute('draw:name') || ('Slide ' + (i + 1))) + '</h2>' + ps.slice(1).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join(''));
+  });
+  return { html: out.join('\n'), meta: {}, avisos: ['Apresentação importada: cada slide virou uma seção.'] };
+}
+/* e-mail (.eml) e página salva (.mht): parte HTML (ou texto) decodificada, com as imagens embutidas */
+function lerMime(t) {
+  function cabecalhos(bloco) { var h = {}; bloco.replace(/\r?\n[ \t]+/g, ' ').split(/\r?\n/).forEach(function (l) { var m = /^([\w-]+):\s*(.*)$/.exec(l); if (m) h[m[1].toLowerCase()] = m[2]; }); return h; }
+  function decodificar(corpo, h) {
+    var cte = (h['content-transfer-encoding'] || '').toLowerCase(), cs = (/charset="?([\w-]+)/i.exec(h['content-type'] || '') || [])[1] || 'utf-8', bytes;
+    if (cte === 'base64') { var b = atob(corpo.replace(/\s+/g, '')); bytes = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) bytes[i] = b.charCodeAt(i); }
+    else if (cte === 'quoted-printable') { var q = corpo.replace(/=\r?\n/g, ''), arr = []; for (var j = 0; j < q.length; j++) { if (q[j] === '=' && /^[0-9A-F]{2}$/i.test(q.substr(j + 1, 2))) { arr.push(parseInt(q.substr(j + 1, 2), 16)); j += 2; } else arr.push(q.charCodeAt(j) & 255); } bytes = new Uint8Array(arr); }
+    else return { bytes: new TextEncoder().encode(corpo), texto: function () { return corpo; } }; // 7bit/8bit: o arquivo inteiro já foi decodificado
+    return { bytes: bytes, texto: function () { try { return new TextDecoder(cs).decode(bytes); } catch (e) { return new TextDecoder('utf-8').decode(bytes); } } };
+  }
+  var partes = [];
+  (function dividir(bloco) {
+    var i = bloco.search(/\r?\n\r?\n/), h = cabecalhos(bloco.slice(0, i)), corpo = bloco.slice(i).replace(/^\r?\n\r?\n/, ''), ct = h['content-type'] || 'text/plain';
+    var fr = /boundary="?([^";]+)"?/i.exec(ct);
+    if (/^multipart\//i.test(ct) && fr) corpo.split('--' + fr[1]).slice(1).forEach(function (p) { if (!/^--/.test(p)) dividir(p.replace(/^\r?\n/, '')); });
+    else partes.push({ h: h, ct: ct.split(';')[0].trim().toLowerCase(), corpo: corpo });
+  })(t);
+  var hp = partes.filter(function (p) { return p.ct === 'text/html'; })[0], tp = partes.filter(function (p) { return p.ct === 'text/plain'; })[0];
+  var topo = cabecalhos(t.slice(0, t.search(/\r?\n\r?\n/))), assunto = topo.subject || '';
+  if (hp) {
+    var html = decodificar(hp.corpo, hp.h).texto();
+    partes.filter(function (p) { return /^image\//.test(p.ct); }).forEach(function (p) {
+      var url = URL.createObjectURL(new Blob([decodificar(p.corpo, p.h).bytes], { type: p.ct })), loc = p.h['content-location'], cid = (p.h['content-id'] || '').replace(/[<>]/g, '');
+      if (loc) html = html.split(loc).join(url); if (cid) html = html.split('cid:' + cid).join(url);
+    });
+    var r = lerHtml(html); if (!r.meta.titulo) r.meta.titulo = assunto; return r;
+  }
+  if (tp) { var r2 = lerTxtComTitulos(decodificar(tp.corpo, tp.h).texto()); r2.meta = { titulo: assunto }; return r2; }
+  throw new Error('Mensagem sem texto legível.');
+}
+/* AsciiDoc, Org e reStructuredText: títulos e ênfases convertidos para Markdown, lido pelo leitor de Markdown */
+function lerMarcacao(t, ext) {
+  var ls = t.replace(/\r/g, '').split('\n'), out = [];
+  // negrito antes do itálico, para o asterisco do itálico convertido não virar negrito
+  if (/^(adoc|asciidoc)$/.test(ext)) ls.forEach(function (l) { var m = /^(={1,6})\s+(.*)$/.exec(l); out.push(m ? '#'.repeat(m[1].length) + ' ' + m[2] : l.replace(/^\*\s/, '- ').replace(/(^|\W)\*([^*\s][^*]*)\*(?=\W|$)/g, '$1**$2**').replace(/(^|\W)_([^_]+)_(?=\W|$)/g, '$1*$2*')); });
+  else if (ext === 'org') {
+    var temTitulo = ls.some(function (l) { return /^#\+TITLE:/i.test(l); });
+    ls.forEach(function (l) { if (/^#\+/.test(l)) { var tt = /^#\+TITLE:\s*(.*)$/i.exec(l); if (tt) out.push('# ' + tt[1]); return; } var m = /^(\*{1,6})\s+(.*)$/.exec(l); out.push(m ? '#'.repeat(Math.min(6, m[1].length + (temTitulo ? 1 : 0))) + ' ' + m[2] : l.replace(/^\s*-\s/, '- ').replace(/(^|\W)\*([^*]+)\*(?=\W|$)/g, '$1**$2**').replace(/(^|\W)\/([^/]+)\/(?=\W|$)/g, '$1*$2*')); });
+  }
+  else { // rst: título sublinhado (e às vezes sobrelinhado); o nível segue a ordem em que cada caractere aparece
+    // o estilo do título é o caractere do sublinhado mais a presença de sobrelinha; o nível segue a ordem em que cada estilo aparece
+    var niveis = [], ADORNO = /^([=\-~^"'`#*+:.])\1{2,}\s*$/;
+    for (var i = 0; i < ls.length; i++) {
+      var sobre = ADORNO.test(ls[i]) && ls[i + 1] && ls[i + 1].trim() && ls[i + 2] && ls[i + 2].trim() === ls[i].trim();
+      var linha = sobre ? ls[i + 1] : ls[i], sub = sobre ? ls[i + 2] : (ls[i + 1] || ''), m = ADORNO.exec(sub);
+      if (linha.trim() && !ADORNO.test(linha) && m && sub.trim().length >= linha.trim().length) {
+        var chave = (sobre ? 'o' : '') + m[1]; if (niveis.indexOf(chave) < 0) niveis.push(chave);
+        out.push('#'.repeat(Math.min(6, niveis.indexOf(chave) + 1)) + ' ' + linha.trim()); i += sobre ? 2 : 1; continue;
+      }
+      out.push(ls[i].replace(/``([^`]+)``/g, '$1'));
+    }
+  }
+  var r = lerMd(out.join('\n')); r.avisos = (r.avisos || []).concat(['Texto em ' + ({ adoc: 'AsciiDoc', asciidoc: 'AsciiDoc', org: 'Org', rst: 'reStructuredText' }[ext]) + ' convertido: confira títulos, listas e notas.']); return r;
+}
+/* fotos de páginas sem chave de serviço: reconhecimento de texto no navegador (Tesseract, português) */
+async function ocrImagens(imgs) {
+  var T = await tesseractLib(), w = await T.createWorker('por', 1, { workerPath: BASE + 'lib/ocr/worker.min.js', corePath: BASE + 'lib/ocr/', langPath: BASE + 'lib/ocr/', gzip: true }), textos = [];
+  try {
+    for (var i = 0; i < imgs.length; i++) {
+      ui.msg('Lendo as fotos das páginas (reconhecimento de texto no navegador): ' + (i + 1) + ' de ' + imgs.length + '. Mantenha a página aberta.');
+      var url = URL.createObjectURL(new Blob([imgs[i].bytes], { type: imgs[i].mime }));
+      try { var r = await w.recognize(url); textos.push((r && r.data && r.data.text) || ''); } finally { URL.revokeObjectURL(url); }
+    }
+  } finally { try { await w.terminate(); } catch (e) {} }
+  var res = montarTextoOcr(textos, {});
+  res.avisos = (res.avisos || []).filter(function (a) { return !/^PDF digitalizado/.test(a); }).concat(['Texto reconhecido nas fotos pelo próprio navegador: confira com o original, sobretudo nomes próprios, acentos e números. Letra à mão não é reconhecida com fidelidade; para manuscritos à mão, configure a chave do serviço ou digite o texto.']);
+  return res;
+}
+/* vários documentos (seleção múltipla ou .zip): lidos em ordem de nome e juntados, com as notas renumeradas */
+function renumerarNotas(html, off) {
+  var d = new DOMParser().parseFromString('<body>' + html + '</body>', 'text/html'), max = { footnote: off.footnote, endnote: off.endnote };
+  d.body.querySelectorAll('[id]').forEach(function (e) { var m = /^(footnote|endnote)(-ref)?-(\d+)$/.exec(e.id); if (m) { var n = +m[3] + off[m[1]]; max[m[1]] = Math.max(max[m[1]], n); e.id = m[1] + (m[2] || '') + '-' + n; } });
+  d.body.querySelectorAll('a[href^="#footnote-"],a[href^="#endnote-"]').forEach(function (a) { var m = /^#(footnote|endnote)(-ref)?-(\d+)$/.exec(a.getAttribute('href')); if (!m) return; var n = +m[3] + off[m[1]]; a.setAttribute('href', '#' + m[1] + (m[2] || '') + '-' + n); if (!m[2] && /^\[?\d+\]?$/.test(a.textContent.trim())) a.textContent = a.textContent.replace(/\d+/, n); });
+  return { html: d.body.innerHTML, max: max };
+}
+async function lerVarios(itens) {
+  itens = itens.filter(function (x) { return !/(^|\/)(__MACOSX|\.)/.test(x.nome); }).sort(function (a, b) { return ordemNatural(a.nome, b.nome); });
+  var soImagens = itens.every(function (x) { return /\.(jpe?g|png|gif|webp|bmp|tiff?|heic|heif|avif)$/i.test(x.nome); });
+  if (soImagens) {
+    if (chaveServico() && !AUTO.fora) { var ims = []; for (var x of itens) { var u0 = new Uint8Array(x.buf), mm = 'image/' + (assinatura(u0) || 'jpeg'); if (!/^image\/(jpeg|png|gif|webp)$/.test(mm)) { var nz0 = await normalizarImagem(u0, mm); if (nz0) { u0 = nz0.bytes; mm = nz0.mime; } } ims.push({ mime: mm, b64: bufParaB64(u0) }); } return transcreverPaginas(ims); }
+    return ocrImagens(itens.map(function (x) { var u = new Uint8Array(x.buf); return { bytes: u, mime: 'image/' + (assinatura(u) || 'jpeg') }; }));
+  }
+  var partes = [], avisos = [], meta = {}, off = { footnote: 0, endnote: 0 };
+  for (var i = 0; i < itens.length; i++) {
+    ui.msg('Lendo ' + itens[i].nome + ' (' + (i + 1) + ' de ' + itens.length + ')…');
+    var r = await lerBytes(itens[i].buf, itens[i].nome), rn = renumerarNotas(r.html, off); off = rn.max;
+    partes.push(rn.html);
+    (r.avisos || []).forEach(function (a) { avisos.push(itens[i].nome + ': ' + a); });
+    if (!meta.titulo && r.meta && r.meta.titulo) meta = r.meta;
+  }
+  avisos.unshift('Manuscrito montado a partir de ' + itens.length + ' arquivos, nesta ordem: ' + itens.map(function (x) { return x.nome.replace(/^.*\//, ''); }).join('; ') + '. Confira a ordem dos capítulos; para mudar, numere os nomes dos arquivos (01, 02, 03…).');
+  return { html: partes.join('\n'), meta: meta, avisos: avisos };
+}
+/* vários arquivos escolhidos ou arrastados de uma vez: viram um .zip, que o motor guarda e lê como um manuscrito só */
+async function juntarArquivos(files) {
+  files = Array.prototype.slice.call(files).sort(function (a, b) { return ordemNatural(a.name, b.name); });
+  if (files.length === 1) return files[0];
+  await libs();
+  var z = new window.JSZip(); for (var f of files) z.file(f.name, await f.arrayBuffer());
+  var base = files[0].name.replace(/\.[^.]+$/, '');
+  return new File([await z.generateAsync({ type: 'blob' })], base + ' e mais ' + (files.length - 1) + ' arquivo' + (files.length > 2 ? 's' : '') + '.zip', { type: 'application/zip' });
+}
+
 /* texto puro: títulos inferidos pelo formato das linhas (CAPÍTULO 1, 1.2 Seção, linhas em maiúsculas) */
 function lerTxtComTitulos(texto) {
   var r = lerTxt(texto), d = new DOMParser().parseFromString('<body>' + r.html + '</body>', 'text/html');
@@ -5100,7 +5290,7 @@ function montarUI(alvo) {
     '<div class="tabs"><button class="tab on" data-p="prod">Produção</button><button class="tab" data-p="obra">Dados da obra</button><button class="tab" data-p="ed">Editora e conselho</button><button class="tab" data-p="lg">Logomarcas</button><button class="tab" data-p="tr">Tradução</button><button class="tab" data-p="ac">📚 Acervo</button></div>' +
     '<div class="pane on" data-p="prod">' +
       '<div class="prep-painel"></div>' +
-      '<div class="drop" tabindex="0" role="button" aria-label="Enviar manuscrito"><b>Arraste o manuscrito aqui</b> ou clique para escolher<small>Qualquer formato: Word (.docx, .doc), LibreOffice (.odt, .fodt), PDF (inclusive digitalizado), RTF, EPUB, Pages, LaTeX, Markdown, texto, HTML ou fotos das páginas. O .docx com estilos de título dá o resultado mais exato.</small><input type="file" hidden></div>' +
+      '<div class="drop" tabindex="0" role="button" aria-label="Enviar manuscrito"><b>Arraste o manuscrito aqui</b> ou clique para escolher<small>Qualquer formato: Word (.docx, .doc), LibreOffice (.odt, .fodt), PDF (inclusive digitalizado), RTF, EPUB, Pages, LaTeX, Markdown, texto, HTML, apresentações (.pptx, .odp), planilhas (.xlsx, .ods, .csv), e-mail (.eml), página salva (.mht) ou fotos das páginas. Pode enviar vários arquivos de uma vez (um por capítulo, por exemplo) ou um .zip: eles são juntados na ordem dos nomes. O .docx com estilos de título dá o resultado mais exato.</small><input type="file" multiple hidden></div>' +
       '<div class="opc">' +
         '<label>Numeração <select data-o="numeracao"><option value="auto">Automática</option><option value="abnt">Progressiva ABNT (1, 1.1, 1.1.1)</option><option value="capitulo">Capítulo 1, 2, 3</option><option value="nenhuma">Sem numeração</option></select></label>' +
         '<label>Listas <select data-o="listas"><option value="auto">Automáticas (3+ itens)</option><option value="sempre">Sempre</option><option value="nunca">Nunca</option></select></label>' +
@@ -5190,10 +5380,10 @@ function montarUI(alvo) {
   var drop = Q('.drop'), inp = drop.querySelector('input');
   drop.addEventListener('click', function () { inp.click(); });
   drop.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inp.click(); } });
-  inp.addEventListener('change', function () { if (inp.files[0]) receberArquivo(inp.files[0]); inp.value = ''; });
+  inp.addEventListener('change', function () { var fs = Array.prototype.slice.call(inp.files); inp.value = ''; if (fs.length) juntarArquivos(fs).then(receberArquivo, function (e) { ui.msg(e.message, 'err'); }); });
   ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('sobre'); }); });
   ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('sobre'); }); });
-  drop.addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files[0]; if (f) receberArquivo(f); });
+  drop.addEventListener('drop', function (e) { var fs = e.dataTransfer ? Array.prototype.slice.call(e.dataTransfer.files) : []; if (fs.length) juntarArquivos(fs).then(receberArquivo, function (er) { ui.msg(er.message, 'err'); }); });
 
   // opções e formulário da obra
   QA('[data-o]').forEach(function (x) { x.addEventListener('change', function () { obra[x.getAttribute('data-o')] = x.type === 'checkbox' ? x.checked : x.value; obraGuardar(); }); });
@@ -5792,7 +5982,7 @@ window.EBOOK_ICET = {
   registradas: ISBN_REGISTRADOS, separarEditores: separarEditores,
   versao: VERSAO, iniciar: iniciar, admEntrou: admEntrou,
   // API para testes e automação
-  _interno: { importarAssistida: importarAssistida, relatorioPendencias: relatorioPendencias, irProducao: function () { if (ui.irProducao) ui.irProducao(); }, htmlLeitura: htmlLeitura, paginarEpub: paginarEpub, htmlImpressao: htmlImpressao, silabarPt: silabarPt, ajusteHifensJs: AJUSTE_HIFENS_JS, lerArquivo: lerArquivo, processar: processar, processarIlustracoes: processarIlustracoes, montarEditoriais: montarEditoriais, empacotar: empacotar, auditarObra: auditarObra, resumoAuditoria: resumoAuditoria, relatorioHtml: relatorioHtml, isbnValido: isbnValido, extrairCitacoes: extrairCitacoes, libs: libs, cfg: function () { return cfg; }, cfgSalvarNuvem: cfgSalvarNuvem, obra: function () { return obra; }, setObra: function (o) { obra = mesclar(clone(OBRA_PADRAO), o); obraGuardar(); if (ui.preencherForm) ui.preencherForm(); }, estado: estado, receberArquivo: receberArquivo, produzir: produzir, logosDaObra: logosDaObra, gerarCapa: gerarCapa, carimbarMarca: carimbarMarca, traduzirEdicao: traduzirEdicao, exportarMemoriaCompleta: exportarMemoriaCompleta, importarMemoria: importarMemoria, cifrarSegredo: cifrarSegredo, decifrarSegredo: decifrarSegredo, senhaAdm: function () { return _senhaAdm; }, bufParaB64: bufParaB64, baixar: baixar, slug: slug, setLingua: function (l) { LINGUA = l; }, setTermosInd: function (l) { TRAD_TERMOS_IND = l; }, deMarcacao: deMarcacao, verificarSeg: verificarSeg, auto: AUTO, autoParar: autoParar }
+  _interno: { lerBytes: lerBytes, juntarArquivos: juntarArquivos, importarAssistida: importarAssistida, relatorioPendencias: relatorioPendencias, irProducao: function () { if (ui.irProducao) ui.irProducao(); }, htmlLeitura: htmlLeitura, paginarEpub: paginarEpub, htmlImpressao: htmlImpressao, silabarPt: silabarPt, ajusteHifensJs: AJUSTE_HIFENS_JS, lerArquivo: lerArquivo, processar: processar, processarIlustracoes: processarIlustracoes, montarEditoriais: montarEditoriais, empacotar: empacotar, auditarObra: auditarObra, resumoAuditoria: resumoAuditoria, relatorioHtml: relatorioHtml, isbnValido: isbnValido, extrairCitacoes: extrairCitacoes, libs: libs, cfg: function () { return cfg; }, cfgSalvarNuvem: cfgSalvarNuvem, obra: function () { return obra; }, setObra: function (o) { obra = mesclar(clone(OBRA_PADRAO), o); obraGuardar(); if (ui.preencherForm) ui.preencherForm(); }, estado: estado, receberArquivo: receberArquivo, produzir: produzir, logosDaObra: logosDaObra, gerarCapa: gerarCapa, carimbarMarca: carimbarMarca, traduzirEdicao: traduzirEdicao, exportarMemoriaCompleta: exportarMemoriaCompleta, importarMemoria: importarMemoria, cifrarSegredo: cifrarSegredo, decifrarSegredo: decifrarSegredo, senhaAdm: function () { return _senhaAdm; }, bufParaB64: bufParaB64, baixar: baixar, slug: slug, setLingua: function (l) { LINGUA = l; }, setTermosInd: function (l) { TRAD_TERMOS_IND = l; }, deMarcacao: deMarcacao, verificarSeg: verificarSeg, auto: AUTO, autoParar: autoParar }
 };
 function auto() {
   var alvo = document.getElementById('editora-ebook-motor');

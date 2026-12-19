@@ -322,3 +322,17 @@ A espessura do papel varia por fabricante: confirme a lombada com a gráfica ant
 ## Módulos do motor
 
 As regras de revisão (normalização das referências pela NBR 6023, marcação de línguas, conferência de consistência e auditoria de acessibilidade complementar) ficam em `editora/motor-regras.js`, carregado antes de `motor_ebook.js`. O motor entrega a elas só as funções auxiliares de que precisam. A conferência automática do GitHub prova, a cada alteração, que a separação não muda o resultado do livro de teste.
+
+## Formatos de manuscrito
+
+O motor reconhece o tipo pelo conteúdo do arquivo, não só pela extensão, e aceita:
+
+- **documentos**: Word (.docx, .docm, .dotx, .doc), LibreOffice (.odt, .ott, .fodt), RTF, PDF com texto, EPUB, Pages, LaTeX, Markdown, AsciiDoc, Org, reStructuredText, texto puro e HTML;
+- **digitalizados**: PDF digitalizado e fotos das páginas (.jpg, .png, .webp, .gif, .bmp, .tif, .heic), lidos pelo serviço quando há chave e, sem chave, pelo reconhecimento de texto do próprio navegador (Tesseract, em português). Letra à mão só é reconhecida com fidelidade pelo serviço;
+- **apresentações** (.pptx, .odp): cada slide vira uma seção, com o título do slide;
+- **planilhas** (.xlsx, .ods, .csv, .tsv): cada folha vira uma tabela;
+- **e-mail e página salva** (.eml, .mht, .mhtml), com as imagens embutidas.
+
+Para formatos que o navegador não consegue ler (WordPerfect, Works, Publisher, Keynote, Numbers, DjVu, XPS, InDesign, atalhos do Google Docs), o motor explica como exportar para Word ou PDF.
+
+**Vários arquivos**: é possível escolher ou arrastar vários arquivos de uma vez (por exemplo, um capítulo de cada autor) ou enviar um .zip. Os arquivos são lidos na ordem dos nomes, em ordem natural (1, 2, 10), juntados num manuscrito só e guardados juntos; as notas de cada arquivo continuam no seu capítulo. Para mudar a ordem, numere os nomes (01, 02, 03…). Fotos de páginas enviadas juntas formam um único texto, na ordem dos nomes.
