@@ -305,3 +305,12 @@ O modo texto tem o botão "Ouvir" (`leitura-ouvir.js`, comum a todas as obras): 
 ## Cópia de segurança automática do projeto
 
 Com o ADM aberto, o Acervo grava a cada 10 minutos, quando há mudança, uma cópia cifrada do projeto aberto no motor em `editora/acervo/copias/` (um arquivo por obra, com nome derivado do título por SHA-256, sem revelar o título). A capa, que é grande e quase nunca muda, vai num arquivo à parte, gravado só quando muda; cada cópia do projeto ocupa poucos KB. Cada gravação substitui a anterior, e o histórico do repositório guarda as versões antigas. Na aba "Importar e exportar" do Acervo ficam a data da última cópia, o botão "Fazer cópia agora" e a lista de cópias guardadas, com "Restaurar no motor".
+
+## Arquivos para gráfica
+
+`editora/ferramentas/grafica.py` prepara a impressão:
+
+- **Miolo**: `python3 grafica.py miolo livro.pdf miolo-grafica.pdf` acrescenta 3 mm de sangria em volta de cada página e grava as caixas de corte (TrimBox) e de sangria (BleedBox), que as gráficas usam para cortar.
+- **Capa aberta**: `python3 grafica.py capa --paginas 415 --papel offset90 --imagem capa.jpg --titulo "..." --autores "A; B" --sinopse "..." [--isbn ...] --saida capa` calcula a lombada pelo número de folhas e pela espessura aproximada do papel (offset 75, 90 e 120 g, pólen 80 e 90 g, couchê 115 g; com `--espessura` vale o valor informado pela gráfica) e gera dois arquivos: a arte (contracapa com sinopse, todos os autores e código de barras do ISBN; lombada com o título de cima para baixo, conforme a ABNT NBR 12225; frente com a imagem da capa; sangria e marcas de corte e de dobra) e o gabarito, com as linhas de corte, dobra, sangria e margem de segurança. Sem ISBN, fica reservado o espaço do código de barras. Se a imagem da capa não tiver a proporção da frente do livro, a ferramenta avisa e encaixa a imagem pela altura.
+
+A espessura do papel varia por fabricante: confirme a lombada com a gráfica antes de fechar a capa.
