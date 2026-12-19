@@ -155,7 +155,7 @@ var OBRA_PADRAO = {
   titulo: '', subtitulo: '', autores: '', organizadores: '', editores: '', edicao: '1', ano: String(new Date().getFullYear()),
   local: '', isbn: '', isbnImpresso: '', isbnHtml: '', exemplares: [], cdd: '', cdu: '', cutter: '', assuntos: '', palavrasChave: '', serie: '',
   sinopse: '', notaPrograma: '', notasRevisao: '', logosObra: [], traducoes: {}, marcaEditora: { rosto: 'auto', falsaRosto: '', creditos: '', colofao: 'auto', capa: 'auto', capaAutores: '', capaPosicao: 'auto', html: 'auto' }, licenca: 'todos', direitosTexto: '', capaGerada: false, correcoes: { tabelas: {}, refsNovas: [], refsEdit: {}, citIgnorar: {}, textos: [] }, termosIndice: '', ctDeclaracao: false, ctTexto: '', dedicatoria: '', epigrafe: '',
-  numeracao: 'auto', estiloCitacao: 'maioria', emitirComPendencias: false, preparacaoSemIsbn: false, ocultarResponsavelFicha: false, semTravessao: true, revisaoAuto: true, indice: true, listas: 'auto', capaPropria: ''
+  numeracao: 'auto', estiloCitacao: 'norma', emitirComPendencias: false, preparacaoSemIsbn: false, ocultarResponsavelFicha: false, semTravessao: true, revisaoAuto: true, indice: true, listas: 'auto', capaPropria: ''
 };
 var obra = clone(OBRA_PADRAO);
 var _origemSug = {};
@@ -1667,10 +1667,12 @@ function extrairCitacoes(texto) {
   }
   return cit;
 }
-function padronizarCitacoes(livro, alvo) {
-  var n = 0;
+function padronizarCitacoes(livro, alvo, pessoas) {
+  var n = 0; pessoas = pessoas || {};
   function conv(autor) {
-    if (/^[A-ZÀ-Ý0-9\/\-]{2,10}$/.test(autor.trim())) return autor;
+    // sigla de instituição fica em maiúsculas (NBR 10520:2023, 4.1.2); sobrenome de pessoa que consta das
+    // referências como "SOBRENOME, Prenome" é convertido mesmo quando curto (SILVA, LIMA)
+    if (/^[A-ZÀ-Ý0-9\/\-]{2,10}$/.test(autor.trim()) && !(alvo !== 'alta' && pessoas[N(autor.trim())])) return autor;
     if (alvo === 'alta') return autor.replace(/[^;]+/g, function (a) { return a.replace(/^(\s*)(.*?)(\s+et al\.?)?\s*$/i, function (m, e, nome, etal) { return e + nome.toUpperCase() + (etal || ''); }); });
     return autor.replace(/[A-ZÀ-Ý][A-ZÀ-Ý'’\-]+/g, function (w) { return /^(DE|DA|DO|DOS|DAS|E)$/.test(w) ? w.toLowerCase() : w.charAt(0) + w.slice(1).toLowerCase(); });
   }
@@ -1798,6 +1800,56 @@ function casaCitacao(c, refs) {
     return r.anos.some(function (a) { return a === c.ano || a.replace(/[a-z]$/, '') === c.ano; });
   });
 }
+/* NBR 6023:2018 (com as atualizações de 2025): correções de forma que não alteram o conteúdo da referência.
+   Sinais < > nos endereços eletrônicos; responsabilidade em minúscula (org.), (coord.), (ed.); [S. l.] e [s. n.]
+   com espaço; "p." e não "pp."; edição "2. ed."; data de acesso com mês abreviado; In, et al., [S. l.] e [s. n.]
+   em itálico. Devolve o texto atualizado da referência. */
+var MESES_ABNT = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
+var MESES_EXT = { janeiro: 0, fevereiro: 1, marco: 2, 'março': 2, abril: 3, maio: 4, junho: 5, julho: 6, agosto: 7, setembro: 8, outubro: 9, novembro: 10, dezembro: 11 };
+function normalizarRef6023(p, nbr) {
+  function conta(k) { nbr.n[k] = (nbr.n[k] || 0) + 1; }
+  var regras = [
+    [/(Dispon[ií]vel em:\s*)<\s*([^<>\s]+)\s*>/gi, '$1$2', 'Sinais < > retirados dos endereços eletrônicos (NBR 6023:2018)'],
+    [/\((Orgs?|Coords?|Eds?|Comps?|Trads?)\.\)/g, function (m, x) { return '(' + x.toLowerCase() + '.)'; }, 'Indicação de responsabilidade em minúscula: (org.), (coord.), (ed.) (NBR 6023:2018, 8.1.1.4)'],
+    [/\[\s*S\.?\s*l\.?\s*\]/gi, '[S. l.]', 'Local não identificado grafado [S. l.] (NBR 6023:2018, 8.4.1.6)'],
+    [/\[\s*s\.?\s*n\.?\s*\]/gi, '[s. n.]', 'Editora não identificada grafada [s. n.] (NBR 6023:2018, 8.5.1.3)'],
+    [/\[\s*S\.?\s*l\.?\s*:\s*s\.?\s*n\.?\s*\]/gi, '[S. l.: s. n.]', 'Local e editora não identificados grafados [S. l.: s. n.] (NBR 6023:2018)'],
+    [/\bpp\.\s*(?=\d)/g, 'p. ', 'Páginas indicadas com “p.” e não “pp.” (NBR 6023:2018, 8.9)'],
+    [/\b(\d{1,2})\s*(?:ª|a\.?|º)\s*(?:ed\.|edi[çc][ãa]o)/gi, '$1. ed.', 'Edição grafada “2. ed.” (NBR 6023:2018, 8.3)'],
+    [/(Acesso em:\s*)(\d{1,2})\s*(?:de\s+)?(janeiro|fevereiro|mar[çc]o|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\s*(?:de\s+)?(\d{4})/gi, function (m, a, d, mes, ano) { return a + (+d) + ' ' + MESES_ABNT[MESES_EXT[mes.toLowerCase()]] + ' ' + ano; }, 'Data de acesso com o mês abreviado (NBR 6023:2018, anexo A)'],
+    [/(Acesso em:\s*)(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})/g, function (m, a, d, mm, ano) { return +mm >= 1 && +mm <= 12 ? a + (+d) + ' ' + MESES_ABNT[+mm - 1] + ' ' + ano : m; }, 'Data de acesso com o mês abreviado (NBR 6023:2018, anexo A)'],
+    [/(Acesso em:\s*\d{1,2}\s+)(jan|fev|mar|abr|jun|jul|ago|set|out|nov|dez)(?=\s+\d{4})/gi, function (m, a, mes) { return a + mes.toLowerCase() + '.'; }, 'Data de acesso com o mês abreviado (NBR 6023:2018, anexo A)']
+  ];
+  var w = p.ownerDocument.createTreeWalker(p, NodeFilter.SHOW_TEXT, null), tn, nos = [];
+  while ((tn = w.nextNode())) nos.push(tn);
+  nos.forEach(function (tn) {
+    var v = tn.nodeValue;
+    regras.forEach(function (r) { var antes = v; v = v.replace(r[0], r[1]); if (v !== antes) conta(r[2]); });
+    if (v !== tn.nodeValue) tn.nodeValue = v;
+  });
+  // itálico em In:, et al., [S. l.] e [s. n.] (NBR 6023:2018)
+  var RX_IT = /(\bIn\b(?=:)|\bet al\.|\[S\. l\.(?=[\]:])|\bs\. n\.(?=\]))/g;
+  var doc = p.ownerDocument;
+  nos = []; w = doc.createTreeWalker(p, NodeFilter.SHOW_TEXT, null);
+  while ((tn = w.nextNode())) if (!tn.parentNode.closest('em,i')) nos.push(tn);
+  nos.forEach(function (tn) {
+    if (!RX_IT.test(tn.nodeValue)) return; RX_IT.lastIndex = 0;
+    var frag = doc.createDocumentFragment(), v = tn.nodeValue, ult = 0, m;
+    while ((m = RX_IT.exec(v))) {
+      if (m.index > ult) frag.appendChild(doc.createTextNode(v.slice(ult, m.index)));
+      var txtIt = m[0].charAt(0) === '[' ? m[0].slice(1) : m[0];
+      if (m[0].charAt(0) === '[') frag.appendChild(doc.createTextNode('['));
+      var e = doc.createElement('em'); e.textContent = txtIt; frag.appendChild(e);
+      ult = m.index + m[0].length; conta('“In”, “et al.”, [S. l.] e [s. n.] em itálico (NBR 6023:2018)');
+    }
+    frag.appendChild(doc.createTextNode(v.slice(ult)));
+    tn.parentNode.replaceChild(frag, tn);
+  });
+  var t = txt(p);
+  if (/\bet al\./.test(t.slice(0, Math.max(60, t.indexOf('.') + 1)))) nbr.etal++;
+  if (/(Supremo Tribunal|Superior Tribunal|Tribunal (Regional|de Justi[çc]a|Superior))/i.test(t) && /(Relator|Rel\.|Recurso|Ac[óo]rd[ãa]o|Habeas|Mandado|A[çc][ãa]o Direta|RE\s|RMS|REsp|ADI|ADPF)/.test(t) && !/julgado em/i.test(t)) nbr.jur.push(t);
+  return t;
+}
 function processarRefs(nos, A, onde, doc, corr) {
   corr = corr || correcoesVazias();
   // nós = elementos contíguos da seção de referências
@@ -1815,7 +1867,7 @@ function processarRefs(nos, A, onde, doc, corr) {
       grupoAtual.push(p);
     });
   });
-  var foraOrdem = 0, caixaFix = 0, semAno = 0, semAcesso = 0, semDestaque = 0, sd = 0, destaques = {}, autoDest = 0;
+  var foraOrdem = 0, caixaFix = 0, semAno = 0, semAcesso = 0, semDestaque = 0, sd = 0, destaques = {}, autoDest = 0, nbr = { n: {}, etal: 0, jur: [] };
   grupos.forEach(function (g) {
     g.forEach(function (p) {
       var t = txt(p);
@@ -1825,6 +1877,7 @@ function processarRefs(nos, A, onde, doc, corr) {
         var m = /^(\s*)([A-Za-zÀ-ÿ][A-Za-zà-ÿ'’\-]+(?:\s+(?:[A-Za-zÀ-ÿ][a-zà-ÿ'’\-]+|J[uú]nior|Filho|Neto|Sobrinho))?)(,\s)/.exec(primeiro.nodeValue);
         if (m && !/\d/.test(m[2]) && m[2] !== m[2].toUpperCase() && !/^(de|da|do|in|apud)$/i.test(m[2])) { primeiro.nodeValue = m[1] + m[2].toUpperCase() + m[3] + primeiro.nodeValue.slice(m[0].length); caixaFix++; t = txt(p); }
       }
+      t = normalizarRef6023(p, nbr);
       var chave = chaveRef(t, anteriorChave); anteriorChave = chave;
       var anos = anosRef(t);
       var acaoRef = { tipo: 'ref-editar', fp: fpRef(t), texto: refParaMd(p) };
@@ -1843,7 +1896,7 @@ function processarRefs(nos, A, onde, doc, corr) {
   if (caixaFix) A.corr('Sobrenomes de entrada das referências passados para MAIÚSCULAS (NBR 6023)', caixaFix);
   if (foraOrdem) A.corr('Referências reordenadas alfabeticamente (NBR 6023, sistema alfabético)', foraOrdem);
   if (semDestaque) A.add('aviso', 'Referências', semDestaque + ' referência(s) sem destaque tipográfico no título (negrito ou itálico).', { onde: onde, norma: 'NBR 6023', sug: 'Destaque o título principal de cada obra, sempre com o mesmo recurso.' });
-  if (autoDest) A.corr('Destaque em negrito aplicado ao título de referências (NBR 6023) — confira os casos atípicos', autoDest);
+  if (autoDest) A.corr('Destaque em negrito aplicado ao título de referências (NBR 6023); confira os casos atípicos', autoDest);
   if (destaques.negrito && destaques.italico && destaques.negrito + destaques.italico > 4) {
     var maior = destaques.negrito >= destaques.italico ? 'strong' : 'em', menor = maior === 'strong' ? 'em,i' : 'strong,b', trocas = 0;
     itens.forEach(function (it) { it.el.querySelectorAll(menor).forEach(function (x) { var y = el(it.el.ownerDocument, maior); while (x.firstChild) y.appendChild(x.firstChild); x.parentNode.replaceChild(y, x); trocas++; }); });
@@ -1851,6 +1904,9 @@ function processarRefs(nos, A, onde, doc, corr) {
   }
   if (destaques.negrito && destaques.italico) A.add('aviso', 'Referências', 'Destaque misturado nas referências: ' + destaques.negrito + ' em negrito e ' + destaques.italico + ' em itálico.', { onde: onde, norma: 'NBR 6023', sug: 'Use um único recurso de destaque em todas as referências.' });
   if (sd) A.add('aviso', 'Referências', 'Uso de “[s.d.]” em ' + sd + ' referência(s). A norma pede data, ainda que aproximada.', { onde: onde, norma: 'NBR 6023' });
+  Object.keys(nbr.n).forEach(function (k) { A.corr(k, nbr.n[k]); });
+  if (nbr.etal) A.add('info', 'Referências', nbr.etal + ' referência(s) com “et al.”. A NBR 6023:2018 (8.1.1.2) recomenda indicar todos os autores, e a política da Editora é sempre listar todos.', { onde: onde, norma: 'NBR 6023:2018, 8.1.1.2', sug: 'Substitua “et al.” pelos nomes de todos os autores da obra.' });
+  if (nbr.jur.length) A.add('aviso', 'Referências', nbr.jur.length + ' referência(s) de jurisprudência sem a data de julgamento (“julgado em”): ' + nbr.jur.slice(0, 3).map(function (x) { return '“' + x.slice(0, 70) + '…”'; }).join('; '), { onde: onde, norma: 'NBR 6023:2025, 7.11.3', sug: 'Acrescente “julgado em” com a data do julgamento, quando disponível (ex.: Relator: Ministro Gilmar Mendes, julgado em 23 abr. 2015.).' });
   return { itens: itens, grupos: grupos };
 }
 
@@ -2315,20 +2371,23 @@ async function processar(entrada, opcoes, progresso) {
       });
     }
     var diag = parecido ? ' Possível erro de digitação: há referência de ' + parecido + ' (' + x.c.ano + ').' : anosRef.length ? ' Há referência de ' + x.c.autor + ' com outro ano (' + anosRef.slice(0, 4).join(', ') + '): verifique se o ano da citação ou o da referência está errado.' : ' Nenhuma obra de ' + x.c.autor + ' nas referências.';
-    A.add(x.c.tipo === 'parentetica' ? 'grave' : 'aviso', 'Citações', 'Citação sem referência correspondente: ' + rot + (x.n > 1 ? ' — ' + x.n + ' ocorrências' : '') + '.' + diag, { onde: x.onde, norma: 'NBR 10520 / NBR 6023', sug: anosRef.length ? 'Corrija o ano na citação ou na referência.' : 'Inclua a obra nas referências, corrija a autoria ou marque como “não é citação” se for fonte de dados já identificada.',
+    A.add(x.c.tipo === 'parentetica' ? 'grave' : 'aviso', 'Citações', 'Citação sem referência correspondente: ' + rot + (x.n > 1 ? ', ' + x.n + ' ocorrências' : '') + '.' + diag, { onde: x.onde, norma: 'NBR 10520 / NBR 6023', sug: anosRef.length ? 'Corrija o ano na citação ou na referência.' : 'Inclua a obra nas referências, corrija a autoria ou marque como “não é citação” se for fonte de dados já identificada.',
       acao: { tipo: 'citacao', autor: x.c.autor, ano: x.c.ano, forma: x.c.tipo, anosRef: anosRef, parecido: parecido, refs: mesmos.slice(0, 3).map(function (r) { return { fp: fpRef(r.texto), texto: refParaMd(r.el) }; }) } });
   });
   if (todasRefs.length) {
     var naoCit = todasRefs.filter(function (r) { return !citadas.some(function (c) { return casaCitacao(c, [r]); }); });
     if (naoCit.length) A.add('info', 'Referências', naoCit.length + ' referência(s) não citada(s) no texto (aceitável em bibliografia de livro, mas confira).', { norma: 'NBR 6023', sug: naoCit.slice(0, 5).map(function (r) { return r.texto.slice(0, 60) + '…'; }).join(' | ') });
   }
-  var estiloCit = opcoes.estiloCitacao || 'maioria';
-  if (estilos.alta && estilos.mista && estiloCit !== 'manter') {
-    var alvoEst = estiloCit === 'alta' ? 'alta' : estiloCit === 'mista' ? 'mista' : (estilos.alta >= estilos.mista ? 'alta' : 'mista');
-    var nPad = padronizarCitacoes(livro, alvoEst);
-    A.corr('Autoria nas citações entre parênteses padronizada em ' + (alvoEst === 'alta' ? 'MAIÚSCULAS' : 'maiúsculas e minúsculas') + ' (NBR 10520)', nPad);
+  var estiloCit = opcoes.estiloCitacao || 'norma';
+  var pessoasRef = {};
+  todasRefs.forEach(function (r) { var m = /^\s*([A-ZÀ-Ý][A-ZÀ-Ý'’\- ]{1,40}),\s+[A-ZÀ-Ý][a-zà-ÿ]/.exec(r.texto); if (m) pessoasRef[N(m[1].trim())] = 1; });
+  if (estiloCit === 'norma' ? estilos.alta : (estilos.alta && estilos.mista && estiloCit !== 'manter')) {
+    var alvoEst = estiloCit === 'norma' || estiloCit === 'mista' ? 'mista' : estiloCit === 'alta' ? 'alta' : (estilos.alta >= estilos.mista ? 'alta' : 'mista');
+    var nPad = padronizarCitacoes(livro, alvoEst, pessoasRef);
+    A.corr('Autoria nas citações entre parênteses padronizada em ' + (alvoEst === 'alta' ? 'MAIÚSCULAS' : 'maiúsculas e minúsculas') + (alvoEst === 'mista' ? ' (NBR 10520:2023, 4.1.1)' : ' (NBR 10520)'), nPad);
+    if (alvoEst === 'alta') A.add('info', 'Citações', 'As citações ficaram em MAIÚSCULAS por escolha do editor; a NBR 10520:2023 pede o sobrenome em maiúsculas e minúsculas, como em (Silva, 2020).', { norma: 'NBR 10520:2023, 4.1.1', sug: 'Para seguir a versão vigente, escolha "Conforme a NBR 10520:2023" na opção de citações.' });
     estilos = { alta: 0, mista: 0 };
-  }
+  } else if (estilos.alta && !estilos.mista && estiloCit !== 'manter') A.add('info', 'Citações', 'Todas as citações entre parênteses estão em MAIÚSCULAS; a NBR 10520:2023 pede maiúsculas e minúsculas, como em (Silva, 2020).', { norma: 'NBR 10520:2023, 4.1.1', sug: 'Escolha "Conforme a NBR 10520:2023" na opção de citações para converter automaticamente (as siglas de instituições continuam em maiúsculas).' });
   if (estilos.alta && estilos.mista) A.add('aviso', 'Citações', 'Autoria nas citações entre parênteses aparece ora em MAIÚSCULAS (' + estilos.alta + '), ora em maiúsculas e minúsculas (' + estilos.mista + ').', { norma: 'NBR 10520', sug: 'Padronize a grafia da autoria em todas as citações, conforme a versão vigente da NBR 10520 adotada pela Editora.' });
   if (!todasRefs.length && !livro.secoes.some(function (s) { return s.refs && s.refs.length; }) && livro.secoes.some(function (s) { return extrairCitacoes(s.cont.textContent).length > 2; })) A.add('grave', 'Referências', 'O texto tem citações no sistema autor-data, mas o manuscrito não tem seção de Referências.', { norma: 'NBR 6023', sug: 'Inclua a seção REFERÊNCIAS ao final.' });
 
@@ -2548,7 +2607,7 @@ async function processarIlustracoes(livro) {
         if (origemTit === 'editor') A.corr('Títulos de tabela definidos pelo editor');
         if (leg.nota) { notaTab = el(doc, 'p', { 'class': 'fonte' }, ['Nota: ' + leg.nota]); A.corr('Texto explicativo das legendas transferido para “Nota” abaixo da tabela (IBGE)'); }
         legendas.push({ tipo: tipo, numOrig: leg.num, prefixo: pref, secao: s, reg: item });
-      } else A.add('grave', 'Ilustrações', 'Tabela sem título (identificação acima da tabela).', { onde: s.titulo, norma: 'IBGE — Normas de apresentação tabular / NBR 6029', sug: 'Escreva acima da tabela: “Tabela N – Título”.', acao: { tipo: 'tabela-titulo', fp: fpT, proposta: '' } });
+      } else A.add('grave', 'Ilustrações', 'Tabela sem título (identificação acima da tabela).', { onde: s.titulo, norma: 'IBGE, Normas de apresentação tabular / NBR 6029', sug: 'Escreva acima da tabela: “Tabela N – Título”.', acao: { tipo: 'tabela-titulo', fp: fpT, proposta: '' } });
       wrap.appendChild(tb);
       if (notaTab) wrap.appendChild(notaTab);
       if (!fonte && leg && leg.fonte) { fonte = el(doc, 'p', null, [/^Fontes?\s*:/i.test(leg.fonte) ? leg.fonte : 'Fonte: ' + leg.fonte.charAt(0).toLowerCase() + leg.fonte.slice(1)]); A.corr('Fonte separada do título da tabela e posta abaixo dela (IBGE)'); }
@@ -2558,7 +2617,7 @@ async function processarIlustracoes(livro) {
         String(fEd[kEd]).split(/\n+/).forEach(function (l, il, arr) { l = l.trim(); if (!l) return; var pf = el(doc, 'p', { 'class': 'fonte' }, [l]); if (il < arr.length - 1) wrap.appendChild(pf); else fonte = pf; });
         A.corr('Fontes de tabela definidas pelo editor (IBGE)');
       }
-      if (fonte) { fonte.className = 'fonte'; wrap.appendChild(fonte); if (notaAntes) { notaAntes.className = 'fonte'; wrap.appendChild(notaAntes); } } else A.add('aviso', 'Ilustrações', 'Tabela sem indicação de fonte' + (titulo ? ': “' + titulo.slice(0, 70) + '”' : '') + '.', { onde: s.titulo, norma: 'IBGE — Normas de apresentação tabular', sug: 'Abaixo da tabela, informe “Fonte: …”, mesmo que seja elaboração própria.' });
+      if (fonte) { fonte.className = 'fonte'; wrap.appendChild(fonte); if (notaAntes) { notaAntes.className = 'fonte'; wrap.appendChild(notaAntes); } } else A.add('aviso', 'Ilustrações', 'Tabela sem indicação de fonte' + (titulo ? ': “' + titulo.slice(0, 70) + '”' : '') + '.', { onde: s.titulo, norma: 'IBGE, Normas de apresentação tabular', sug: 'Abaixo da tabela, informe “Fonte: …”, mesmo que seja elaboração própria.' });
       if (!tb.querySelector('th')) {
         var r1 = tb.querySelector('tr');
         var cab = r1 && tb.querySelectorAll('tr').length > 1 && (Array.prototype.every.call(r1.children, function (td) { return td.querySelector('strong') && txt(td.querySelector('strong')) === txt(td); }) || Array.prototype.every.call(r1.children, function (td) { var t = txt(td); return t && t.length < 60 && !/^\d/.test(t); }));
@@ -2684,7 +2743,7 @@ function auditarAcessibilidade(livro) {
 
 function registrarTitulosAuto(livro) {
   (livro.titulosAuto || []).forEach(function (x) {
-    livro.A.add('aviso', 'Ilustrações', 'Tabela sem título no manuscrito. Título proposto ' + (x.sug ? 'automaticamente' : 'a partir do cabeçalho') + ': “' + x.no.nodeValue + '” (' + x.item.rotulo + '). Revise.', { onde: x.secao, norma: 'IBGE — Normas de apresentação tabular / NBR 6029', acao: { tipo: 'tabela-titulo', fp: x.fp, proposta: x.no.nodeValue } });
+    livro.A.add('aviso', 'Ilustrações', 'Tabela sem título no manuscrito. Título proposto ' + (x.sug ? 'automaticamente' : 'a partir do cabeçalho') + ': “' + x.no.nodeValue + '” (' + x.item.rotulo + '). Revise.', { onde: x.secao, norma: 'IBGE, Normas de apresentação tabular / NBR 6029', acao: { tipo: 'tabela-titulo', fp: x.fp, proposta: x.no.nodeValue } });
   });
   if ((livro.titulosAuto || []).length) livro.A.corr('Tabelas sem título receberam título proposto', livro.titulosAuto.length);
 }
@@ -3839,7 +3898,7 @@ function relatorioHtml(livro, o, res, revisao) {
   var corr = Object.keys(A.correcoes).map(function (k) { return '<tr><td>' + esc(k) + '</td><td style="text-align:right">' + A.correcoes[k] + '</td></tr>'; }).join('');
   var rev = (revisao || []).filter(function (r) { return !r.erro; }).map(function (r) { return '<tr><td>' + esc(r.secao) + '</td><td>' + esc(r.tipo) + '</td><td>' + esc(r.trecho) + '</td><td><b>' + esc(r.correcao) + '</b></td><td>' + esc(r.explicacao) + '</td></tr>'; }).join('');
   var errosRev = (revisao || []).filter(function (r) { return r.erro; });
-  return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Auditoria editorial — ' + esc(o.titulo) + '</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>' +
+  return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Auditoria editorial: ' + esc(o.titulo) + '</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>' +
     'body{font-family:Georgia,serif;color:#1c140c;max-width:1100px;margin:0 auto;padding:24px 16px;background:#fbf8f2}h1{font-size:1.5rem;margin:0 0 .3rem}h2{font-size:1.1rem;margin:2rem 0 .6rem;border-bottom:2px solid #8B3A0F;padding-bottom:.3rem}' +
     'table{border-collapse:collapse;width:100%;font-size:.86rem;background:#fff}td,th{border:1px solid #e3d9c6;padding:.4rem .5rem;vertical-align:top;text-align:left}th{background:#f1e8d6}' +
     '.selo{display:inline-block;padding:.5rem 1rem;border-radius:6px;font-weight:bold;color:#fff;margin:.6rem 0}.apr{background:#2D6A4F}.ress{background:#b7791f}.rep{background:#9b1c1c}' +
@@ -3855,7 +3914,7 @@ function relatorioHtml(livro, o, res, revisao) {
     (function () { var C = o.correcoes || {}; var l = [['Correções de texto (revisão e citações)', (C.textos || []).length], ['Títulos de tabela definidos', Object.keys(C.tabelas || {}).length], ['Referências incluídas', (C.refsNovas || []).length], ['Referências corrigidas', Object.keys(C.refsEdit || {}).length], ['Ocorrências marcadas como “não é citação”', Object.keys(C.citIgnorar || {}).length]].filter(function (x) { return x[1]; });
       return l.length ? '<h2>Decisões do editor registradas no projeto</h2><table><tr><th>Decisão</th><th>Qtd.</th></tr>' + l.map(function (x) { return '<tr><td>' + x[0] + '</td><td style="text-align:right">' + x[1] + '</td></tr>'; }).join('') + '</table>' : ''; })() +
     '<h2>Correções automáticas aplicadas</h2>' + (corr ? '<table><tr><th>Correção</th><th>Qtd.</th></tr>' + corr + '</table>' : '<p>Nenhuma.</p>') +
-    (revisao ? '<h2>Revisão linguística assistida automaticamente (sugestões — não aplicadas)</h2>' + (rev ? '<table><tr><th>Seção</th><th>Tipo</th><th>Trecho</th><th>Sugestão</th><th>Motivo</th></tr>' + rev + '</table>' : '<p>Nenhum problema objetivo apontado.</p>') + (errosRev.length ? '<p><small>' + errosRev.length + ' trecho(s) não puderam ser revisados: ' + esc(errosRev[0].erro) + '</small></p>' : '') : '') +
+    (revisao ? '<h2>Revisão linguística assistida automaticamente (sugestões, não aplicadas)</h2>' + (rev ? '<table><tr><th>Seção</th><th>Tipo</th><th>Trecho</th><th>Sugestão</th><th>Motivo</th></tr>' + rev + '</table>' : '<p>Nenhum problema objetivo apontado.</p>') + (errosRev.length ? '<p><small>' + errosRev.length + ' trecho(s) não puderam ser revisados: ' + esc(errosRev[0].erro) + '</small></p>' : '') : '') +
     (String(o.notasRevisao || '').trim() ? '<h2>Notas da revisão técnica</h2><p class="meta">Pontos verificados pela Coordenação Editorial Digital que dependem de decisão ou de fonte dos autores. Nada foi alterado no texto quanto a eles.</p><ol>' + o.notasRevisao.split(/\n+/).filter(function (l) { return l.trim(); }).map(function (l) { return '<li>' + esc(l.trim()) + '</li>'; }).join('') + '</ol>' : '') +
     ((o.exemplares || []).length ? '<h2>Exemplares controlados em HTML</h2><table><tr><th>Nº</th><th>Destinatário</th><th>Data</th></tr>' + o.exemplares.map(function (x) { return '<tr><td>' + String(x.n).padStart(3, '0') + '</td><td>' + esc(x.destinatario) + '</td><td>' + esc(x.data) + '</td></tr>'; }).join('') + '</table>' : '') +
     (o.emitirComPendencias ? '<h2>Emissão</h2><p>Versão final emitida por decisão do editor. Pendências declaradas no próprio livro como “em desenvolvimento”: ' + esc([!cfg.conselho.length ? 'conselho editorial' : '', !(cfg.equipe.bibliotecario && cfg.equipe.crb) ? 'responsável pela ficha catalográfica (CRB)' : '', estado.logos.some(function (l) { return !l.autorizado; }) ? 'autorização de uso das marcas' : ''].filter(Boolean).join('; ') || 'nenhuma') + '.</p>' : '') +
@@ -5081,7 +5140,7 @@ function montarUI(alvo) {
       '<div class="opc">' +
         '<label>Numeração <select data-o="numeracao"><option value="auto">Automática</option><option value="abnt">Progressiva ABNT (1, 1.1, 1.1.1)</option><option value="capitulo">Capítulo 1, 2, 3</option><option value="nenhuma">Sem numeração</option></select></label>' +
         '<label>Listas <select data-o="listas"><option value="auto">Automáticas (3+ itens)</option><option value="sempre">Sempre</option><option value="nunca">Nunca</option></select></label>' +
-        '<label>Citações <select data-o="estiloCitacao"><option value="maioria">Padronizar pela maioria</option><option value="alta">AUTOR, ano</option><option value="mista">Autor, ano</option><option value="manter">Manter como no manuscrito</option></select></label>' +
+        '<label>Citações <select data-o="estiloCitacao"><option value="norma">Conforme a NBR 10520:2023 (Silva, 2020)</option><option value="maioria">Padronizar pela maioria</option><option value="alta">AUTOR, ano</option><option value="mista">Autor, ano</option><option value="manter">Manter como no manuscrito</option></select></label>' +
         '<label><input type="checkbox" data-o="indice"> Índice remissivo</label>' +
         '<label><input type="checkbox" data-o="ocultarResponsavelFicha"> Omitir responsável pela ficha</label>' +
         '<label title="Padrão da Editora: rótulos e intervalos sem travessão, textos editoriais em frases corridas e auditoria de estilo que aponta travessões, setas e marcadores no texto"><input type="checkbox" data-o="semTravessao"> Estilo sem travessões</label>' +
@@ -5124,7 +5183,7 @@ function montarUI(alvo) {
       '<div class="grade">' + cfgCampo('editora.nome', 'Nome da editora') + cfgCampo('editora.mantenedora', 'Mantenedora') + cfgCampo('editora.cidade', 'Cidade') + cfgCampo('editora.uf', 'UF') + cfgCampo('editora.endereco', 'Endereço') + cfgCampo('editora.email', 'E-mail') + cfgCampo('editora.site', 'Site') +
       cfgCampo('equipe.editor', 'Edição (editor/a responsável)') + cfgCampo('equipe.revisao', 'Revisão') + cfgCampo('equipe.projetoGrafico', 'Projeto gráfico') + cfgCampo('equipe.capa', 'Capa') + cfgCampo('equipe.diagramacao', 'Coordenação Editorial Digital') + cfgCampo('editora.conselhoAto', 'Ato de constituição do Conselho (ex.: aprovado por portaria interna da Diretoria…)') +
       cfgCampo('equipe.bibliotecario', 'Bibliotecário(a) da ficha') + cfgCampo('equipe.crb', 'Registro CRB (ex.: CRB-1/1234)') + '</div>' +
-      '<div class="campo" style="margin-top:.8rem"><label>Conselho editorial (um membro por linha: Nome — titulação e vínculo)</label><textarea data-conselho style="min-height:8rem"></textarea></div>' +
+      '<div class="campo" style="margin-top:.8rem"><label>Conselho editorial (um membro por linha: Nome; titulação e vínculo)</label><textarea data-conselho style="min-height:8rem"></textarea></div>' +
       '<div class="campo"><label>Política do selo</label><textarea data-c="editora.politica"></textarea></div>' +
       '<label style="font-size:.78rem;display:flex;gap:.4rem;margin:.6rem 0"><input type="checkbox" data-c="regras.exigeAutorIndigena"> Exigir ao menos um autor indígena (regra do selo)</label>' +
       '<div class="acoes"><button class="bt pri" data-a="salvar-cfg">💾 Salvar na nuvem (todos os ADM)</button></div>' +
@@ -5179,7 +5238,7 @@ function montarUI(alvo) {
 
   // configuração
   QA('[data-c]').forEach(function (x) { x.addEventListener('input', function () { setC(x.getAttribute('data-c'), x.type === 'checkbox' ? x.checked : x.value); cfgGuardarLocal(); }); x.addEventListener('change', function () { x.dispatchEvent(new Event('input')); }); });
-  Q('[data-conselho]').addEventListener('input', function (e) { cfg.conselho = e.target.value.split(/\n+/).map(function (l) { l = l.trim(); if (!l) return null; var p = l.split(/\s+[—–-]\s+/); return { nome: p[0].trim(), vinculo: p.slice(1).join(' — ').trim() }; }).filter(Boolean); cfgGuardarLocal(); });
+  Q('[data-conselho]').addEventListener('input', function (e) { cfg.conselho = e.target.value.split(/\n+/).map(function (l) { l = l.trim(); if (!l) return null; var p = l.split(/\s*;\s*|\s+[—–-]\s+/); return { nome: p[0].trim(), vinculo: p.slice(1).join(', ').trim() }; }).filter(Boolean); cfgGuardarLocal(); });
   function salvarNuvem(btn) { btn.disabled = true; cfgSalvarNuvem().then(function () { ui.msg('Configuração salva na nuvem.', 'ok'); if (window.notif) window.notif('💾 Editora: configuração salva', 'ok'); }, function (e) { ui.msg('Salvo neste navegador. Nuvem: ' + e.message, 'err'); }).then(function () { btn.disabled = false; }); }
   Q('[data-a="salvar-cfg"]').addEventListener('click', function (e) { salvarNuvem(e.target); });
   Q('[data-a="salvar-lg"]').addEventListener('click', function (e) { salvarNuvem(e.target); });
@@ -5412,7 +5471,7 @@ function montarUI(alvo) {
   Q('[data-f="ctDeclaracao"]').addEventListener('change', function (e) { var ta = Q('[data-f="ctTexto"]'); if (e.target.checked && !ta.value) { ta.value = ta.placeholder; obra.ctTexto = ta.value; obraGuardar(); } });
   ui.preencherCfg = function () {
     QA('[data-c]').forEach(function (x) { var v = getC(x.getAttribute('data-c')); if (x.type === 'checkbox') x.checked = !!v; else x.value = v == null ? '' : v; });
-    Q('[data-conselho]').value = cfg.conselho.map(function (m) { return m.nome + (m.vinculo ? ' — ' + m.vinculo : ''); }).join('\n');
+    Q('[data-conselho]').value = cfg.conselho.map(function (m) { return m.nome + (m.vinculo ? '; ' + m.vinculo : ''); }).join('\n');
     ui.renderLogos(); if (ui.renderMarca) ui.renderMarca();
   };
   /* marca da Editora: versões guardadas no site e escolha, livro a livro, de onde e como aplicá-la */

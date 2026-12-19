@@ -204,3 +204,11 @@ O botão "🏷 Metadados e registros", na barra de ações do projeto, abre o m�
 Antes de gerar, o módulo confere a prontidão para o registro: ISBN com dígito verificador válido, ISBN distinto por formato e por idioma, formato do DOI, e-mail do depositante, número de páginas, CDD, Thema e a presença de autor indígena. Enquanto houver pendência grave, os arquivos ONIX e Crossref saem marcados como rascunho. Os dados de registro (prefixo DOI, e-mail, páginas, Thema, ORCID) ficam guardados no navegador.
 
 Os leitores da obra *Autodeterminação Cultural* (português e inglês) já trazem as marcações de indexação, com a ligação entre a edição original e a tradução. Quando o ISBN e o DOI forem atribuídos, basta gerar as marcações de novo no módulo e substituir o bloco "Indexação acadêmica" no cabeçalho de cada leitor.
+
+## Acessibilidade e normas ABNT na produção
+
+Além do texto alternativo e das tabelas, a auditoria confere a hierarquia de títulos (sem saltar níveis), textos alternativos que são só o nome do arquivo, longos demais ou repetidos, links do tipo "clique aqui" e tabelas usadas só para diagramação (WCAG 2.1, EPUB Accessibility 1.1, LBI art. 68). Parágrafos que imitam lista com marcadores viram listas reais, que os leitores de tela anunciam como lista, e títulos vazios saem da navegação.
+
+Nas referências, o motor aplica as correções de forma da NBR 6023:2018: retira os sinais < > dos endereços, grafa (org.), (coord.) e (ed.) em minúscula, [S. l.] e [s. n.] com espaço, "p." em vez de "pp.", edição como "2. ed.", mês abreviado na data de acesso e itálico em *In*, *et al.*, [*S. l.*] e [*s. n.*]. Também aponta referências com "et al." (a norma recomenda todos os autores, e a política da Editora é listar todos) e jurisprudência sem "julgado em", exigido pela atualização de 2025.
+
+Nas citações, o padrão passou a ser "Conforme a NBR 10520:2023": a autoria entre parênteses fica em maiúsculas e minúsculas, como (Silva, 2020). Siglas de instituições continuam em maiúsculas, e o motor distingue sigla de sobrenome curto pela lista de referências. As opções antigas (pela maioria, AUTOR em maiúsculas, manter) continuam disponíveis.
