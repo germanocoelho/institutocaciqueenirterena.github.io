@@ -193,6 +193,7 @@ html[data-tema="escuro"] #texto table,html[data-tema="escuro"] #texto td,html[da
 {corpo}
 </main>
 <script src="{ouvir}" defer></script>
+<script src="{contagem}" defer></script>
 <script>
 (function(){{
 var h=document.documentElement;function ls(k,v){{try{{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}}catch(e){{return null}}}}
@@ -230,8 +231,9 @@ def main():
     achadas, total = marcar_paginas(corpo, raiz, os.path.join(a.pasta, 'texto.json'))
     meta, titulo = cabecalho(os.path.join(a.pasta, 'index.html'))
     t = TX[lng]
-    ouvir = a.css.rsplit('/', 1)[0] + '/leitura-ouvir.js?v=20261219b' if '/' in a.css else 'leitura-ouvir.js?v=20261219a'
-    html = PAGINA.format(lang=a.idioma, titulo=titulo, meta=meta, css=a.css, ouvir=ouvir, corpo=str(raiz), **t)
+    pasta_js = a.css.rsplit('/', 1)[0] + '/' if '/' in a.css else ''
+    ouvir, contagem = pasta_js + 'leitura-ouvir.js?v=20261219c', pasta_js + 'contagem.js?v=20261219a'
+    html = PAGINA.format(lang=a.idioma, titulo=titulo, meta=meta, css=a.css, ouvir=ouvir, contagem=contagem, corpo=str(raiz), **t)
     open(os.path.join(a.pasta, 'leitura.html'), 'w', encoding='utf-8').write(html)
     print('leitura.html: %d KB, %d imagens, marcadores em %d de %d páginas' % (len(html.encode()) // 1024, nimg, achadas, total))
 

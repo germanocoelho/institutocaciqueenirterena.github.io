@@ -94,6 +94,7 @@ function falar() {
   marcar(item); S.speak(u);
 }
 function iniciar(desde) {
+  if (!ativo && window.ICET_CONTAR) window.ICET_CONTAR(location.pathname + '#ouvir', 'ouvir', true);
   S.cancel(); montarFila(desde || visivel()); pos = 0; ativo = true; pausado = false;
   bPlay.textContent = TX.pausar; bParar.hidden = false; falar();
 }

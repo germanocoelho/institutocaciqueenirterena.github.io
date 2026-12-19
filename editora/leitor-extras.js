@@ -20,6 +20,7 @@ var TX = EN ? {
   apagar: 'Retirar deste aparelho', apagado: 'Retirado.', semSuporte: 'Este navegador não permite a leitura sem internet.', disp: 'Disponível em', aces: 'Acesso em'
 };
 function $(s) { return document.querySelector(s); }
+function contar(ev) { if (window.ICET_CONTAR) window.ICET_CONTAR(location.pathname + '#' + ev, ev, true); } // estatística sem dados pessoais (contagem.js)
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
 /* ───── dados da obra (JSON-LD do cabeçalho) ───── */
@@ -59,22 +60,22 @@ var ESTILO = '.lt-cit{padding:8px 10px;font-size:.86rem;line-height:1.5}.lt-cit 
 var st = document.createElement('style'); st.textContent = ESTILO; document.head.appendChild(st);
 
 botao('lt-citar', TX.citar, '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h4v4c0 3-2 5-4 6M15 7h4v4c0 3-2 5-4 6"/></svg>').addEventListener('click', function () {
-  var o = obra(); if (!o) return;
+  var o = obra(); if (!o) return; contar('citar');
   var cs = citacoes(o);
   var r = abrir('cit', TX.titulo, '<div class="lt-cit">' + cs.map(function (c, i) { return '<h5>' + esc(c[0]) + '</h5><div class="ref" id="lt-cit' + i + '">' + c[1] + '</div><button class="b" data-cp="' + i + '">' + TX.copiar + '</button>'; }).join('') +
     '<h5>' + (EN ? 'Reference managers' : 'Gerenciadores de referências') + '</h5><button class="b" data-dl="ris">' + TX.ris + '</button><button class="b" data-dl="bib">' + TX.bib + '</button></div>');
   if (!r) return;
   r.querySelectorAll('[data-cp]').forEach(function (b) { b.addEventListener('click', function () { var t = document.getElementById('lt-cit' + b.getAttribute('data-cp')).textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = TX.copiado; setTimeout(function () { b.textContent = TX.copiar; }, 1500); }).catch(function () {}); }); });
   var slug = location.pathname.split('/').filter(Boolean).filter(function (x) { return x !== 'en' && x !== 'index.html'; }).pop() || 'livro';
-  r.querySelector('[data-dl="ris"]').addEventListener('click', function () { baixar(ris(o), slug + '.ris', 'application/x-research-info-systems'); });
-  r.querySelector('[data-dl="bib"]').addEventListener('click', function () { baixar(bib(o), slug + '.bib', 'application/x-bibtex'); });
+  r.querySelector('[data-dl="ris"]').addEventListener('click', function () { baixar(ris(o), slug + '.ris', 'application/x-research-info-systems'); contar('baixar-ris'); });
+  r.querySelector('[data-dl="bib"]').addEventListener('click', function () { baixar(bib(o), slug + '.bib', 'application/x-bibtex'); contar('baixar-bibtex'); });
 });
 
 /* ───── modo texto (leitura.html, gerado do EPUB) ───── */
 var TEXTO_URL = new URL('leitura.html', location.href).href;
 fetch(TEXTO_URL, { method: 'HEAD' }).then(function (r) {
   if (!r.ok) return;
-  botao('lt-texto', EN ? 'Text' : 'Texto', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 10h16M4 14h12M4 18h9"/></svg>').addEventListener('click', function () { location.href = TEXTO_URL + '#pg-' + (L.atual || 1); });
+  botao('lt-texto', EN ? 'Text' : 'Texto', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 10h16M4 14h12M4 18h9"/></svg>').addEventListener('click', function () { contar('modo-texto'); location.href = TEXTO_URL + '#pg-' + (L.atual || 1); });
   // link visível fora do leitor, para quem usa leitor de tela ou celular
   var capa = document.getElementById('livro3d');
   if (capa && !document.getElementById('lt-texto-link')) {
@@ -115,7 +116,7 @@ async function guardar(info, prog) {
     try { if (!(await c.match(l[i]))) { var r = await fetch(l[i], { cache: 'no-cache' }); if (r.ok) await c.put(l[i], r); else falhas++; } } catch (e) { falhas++; }
   }
   prog.value = 1; try { localStorage.setItem(CACHE, falhas ? '' : (L.ver || '1')); } catch (e) {}
-  info.textContent = falhas ? TX.erro : TX.pronto;
+  info.textContent = falhas ? TX.erro : TX.pronto; if (!falhas) contar('sem-internet');
 }
 botao('lt-off', TX.off, '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>').addEventListener('click', function () {
   if (!('caches' in window)) { abrir('off', TX.offT, '<div class="lt-cit"><p>' + TX.semSuporte + '</p></div>'); return; }
