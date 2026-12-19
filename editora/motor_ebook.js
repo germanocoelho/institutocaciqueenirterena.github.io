@@ -2622,6 +2622,64 @@ async function processarIlustracoes(livro) {
   if (semAlt) A.add('grave', 'Acessibilidade', semAlt + ' imagem(ns) sem texto alternativo e sem legenda.', { norma: 'Lei 13.146/2015 (LBI), art. 68; WCAG 2.1 (1.1.1)', sug: 'Descreva cada imagem no texto alternativo do Word.' });
   if (semLeg) A.add('grave', 'Ilustrações', semLeg + ' ilustração(ões) sem identificação (título).', { norma: 'NBR 6029', sug: 'Acima da imagem: “Figura N – Título”.' });
   if (semFonte) A.add('aviso', 'Ilustrações', semFonte + ' ilustração(ões) sem indicação de fonte.', { norma: 'NBR 6029', sug: 'Abaixo da imagem: “Fonte: …” (inclusive “Fonte: acervo do autor”).' });
+  auditarAcessibilidade(livro);
+}
+/* Auditoria de acessibilidade complementar (WCAG 2.1 AA, EPUB Accessibility 1.1, LBI art. 68): hierarquia de
+   títulos, qualidade dos textos alternativos, listas simuladas com marcadores (convertidas em listas reais),
+   textos de link sem sentido fora do contexto e tabelas usadas só para diagramação. */
+function auditarAcessibilidade(livro) {
+  var A = livro.A, doc = livro.doc, saltos = [], vazios = 0, altArq = 0, altLongo = 0, altRep = {}, listas = 0, itensLista = 0, linkGen = [], tabLayout = 0;
+  var MARC = /^\s*([•◦▪▫●○■□►▸‣⁃✓✔\-–\*])\s+/;
+  livro.secoes.forEach(function (s) {
+    var ant = 0;
+    s.cont.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach(function (h) {
+      var n = +h.tagName.charAt(1);
+      if (!txt(h).trim() && !h.querySelector('img')) { vazios++; h.remove(); return; }
+      if (ant && n > ant + 1) saltos.push((s.titulo || '') + ': ' + txt(h).slice(0, 60));
+      ant = n;
+    });
+    s.cont.querySelectorAll('img').forEach(function (im) {
+      var a = (im.getAttribute('alt') || '').trim(); if (!a) return;
+      if (/\.(jpe?g|png|gif|webp|bmp|tiff?|svg|emf|wmf)$/i.test(a) || /^(img|image|imagem|foto|figura|picture|pic|dsc|whatsapp)[\s_\-]*[\d_\-]*$/i.test(a)) altArq++;
+      if (a.length > 250) altLongo++;
+      altRep[a] = (altRep[a] || 0) + 1;
+    });
+    // listas simuladas: dois ou mais parágrafos seguidos que começam com o mesmo marcador viram uma lista real
+    var ps = Array.prototype.slice.call(s.cont.querySelectorAll('p'));
+    for (var i = 0; i < ps.length; i++) {
+      var m = MARC.exec(txt(ps[i])); if (!m || ps[i].closest('li,table,blockquote,aside')) continue;
+      var grupo = [ps[i]], j = i + 1;
+      while (j < ps.length && ps[j] === grupo[grupo.length - 1].nextElementSibling) { var m2 = MARC.exec(txt(ps[j])); if (!m2 || m2[1] !== m[1]) break; grupo.push(ps[j]); j++; }
+      if (grupo.length >= 2) {
+        var ul = el(doc, 'ul'); grupo[0].parentNode.insertBefore(ul, grupo[0]);
+        grupo.forEach(function (p) {
+          var li = el(doc, 'li'); while (p.firstChild) li.appendChild(p.firstChild);
+          var w = doc.createTreeWalker(li, NodeFilter.SHOW_TEXT, null), t;
+          while ((t = w.nextNode())) { if (!t.nodeValue.trim()) continue; t.nodeValue = t.nodeValue.replace(MARC, ''); break; }
+          ul.appendChild(li); p.remove();
+        });
+        listas++; itensLista += grupo.length; i = j - 1;
+      }
+    }
+    s.cont.querySelectorAll('a[href]').forEach(function (a) {
+      if (/^(clique aqui|aqui|neste link|este link|link|saiba mais|leia mais|acesse|veja aqui|click here|here|more)\.?$/i.test(txt(a).trim())) linkGen.push((s.titulo || '') + ': “' + txt(a).trim() + '”');
+    });
+    s.cont.querySelectorAll('table').forEach(function (tb) {
+      var linhas = tb.querySelectorAll('tr');
+      var umaCol = Array.prototype.every.call(linhas, function (tr) { return tr.children.length <= 1; });
+      if (linhas.length && umaCol && !tb.querySelector('caption')) tabLayout++;
+    });
+  });
+  if (vazios) A.corr('Títulos vazios removidos da estrutura de navegação (WCAG 1.3.1)', vazios);
+  if (listas) A.corr('Parágrafos com marcadores convertidos em listas reais, lidas como lista pelos leitores de tela (WCAG 1.3.1)', listas);
+  if (saltos.length) A.add('aviso', 'Acessibilidade', saltos.length + ' título(s) pulam nível na hierarquia (por exemplo, de seção primária direto para terciária): ' + saltos.slice(0, 4).join('; ') + (saltos.length > 4 ? '…' : '') + '.', { norma: 'WCAG 2.1 (1.3.1 e 2.4.6); NBR 6024', sug: 'No Word, use os estilos de título em sequência (Título 1, Título 2, Título 3), sem saltar níveis.' });
+  if (altArq) A.add('grave', 'Acessibilidade', altArq + ' imagem(ns) com texto alternativo que é só o nome do arquivo ou um rótulo genérico.', { norma: 'Lei 13.146/2015 (LBI), art. 68; WCAG 2.1 (1.1.1)', sug: 'Substitua por uma frase que diga o que a imagem mostra e por que ela está ali.' });
+  if (altLongo) A.add('aviso', 'Acessibilidade', altLongo + ' imagem(ns) com texto alternativo acima de 250 caracteres.', { norma: 'WCAG 2.1 (1.1.1); DIAGRAM Center, Image Description Guidelines', sug: 'Deixe no texto alternativo uma frase curta e leve a descrição detalhada para o corpo do texto ou para a legenda.' });
+  var rep = Object.keys(altRep).filter(function (k) { return altRep[k] >= 3; });
+  if (rep.length) A.add('aviso', 'Acessibilidade', 'Texto alternativo repetido em várias imagens diferentes: ' + rep.slice(0, 3).map(function (k) { return '“' + k.slice(0, 50) + '” (' + altRep[k] + ' vezes)'; }).join('; ') + '.', { norma: 'WCAG 2.1 (1.1.1)', sug: 'Cada imagem deve ter a sua própria descrição.' });
+  if (linkGen.length) A.add('aviso', 'Acessibilidade', linkGen.length + ' link(s) com texto que não faz sentido fora do contexto: ' + linkGen.slice(0, 4).join('; ') + '.', { norma: 'WCAG 2.1 (2.4.4)', sug: 'Use como texto do link o nome do destino (por exemplo, “Convenção 169 da OIT”), não “clique aqui”.' });
+  if (tabLayout) A.add('aviso', 'Acessibilidade', tabLayout + ' tabela(s) de uma só coluna, sem título, provavelmente usadas só para diagramação.', { norma: 'WCAG 2.1 (1.3.1)', sug: 'Transforme em parágrafos ou em caixa de destaque; tabela só para dados.' });
+  livro.a11y = { saltos: saltos.length, listas: listas, itensLista: itensLista, altArq: altArq, altLongo: altLongo, linkGen: linkGen.length, tabLayout: tabLayout };
 }
 
 function registrarTitulosAuto(livro) {
