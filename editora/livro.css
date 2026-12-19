@@ -53,7 +53,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 h1 { font-size: 1.55em; font-weight: 700; margin: 0 0 1.4em; }
 h2 { font-size: 1.16em; font-weight: 700; margin: 2em 0 .8em; color: #5A2414; }
-h2 .indicativo, h3 .indicativo { color: #B0702F; font-weight: 400; }
+h2 .indicativo, h3 .indicativo { color: #A2672B; font-weight: 400; }
 h3 { font-family: "Literata", Georgia, serif; font-size: 1.05em; font-weight: 700; margin: 1.6em 0 .6em; }
 h4 { font-family: "Literata", Georgia, serif; font-size: 1em; font-weight: 700; font-style: italic; margin: 1.4em 0 .5em; }
 h5, h6 { font-family: "Literata", Georgia, serif; font-size: 1em; font-weight: 400; font-style: italic; margin: 1.2em 0 .4em; }
@@ -65,12 +65,12 @@ h5, h6 { font-family: "Literata", Georgia, serif; font-size: 1em; font-weight: 4
 /* ---------- projeto gráfico: barro Terena ----------
    Espiral, pontilhado e barra do pote: elementos abstraídos da linguagem
    gráfica da cerâmica Terena, em traço autoral (sem grafismos de família/clã).
-   Argila #8C2F1C · ocre de queima #B0702F · engobe #F4EADA                     */
+   Argila #8C2F1C · ocre de queima #A2672B (tom escurecido para contraste 4,66:1, WCAG AA) · engobe #F4EADA                     */
 .abre-capitulo { margin: 3.2em 0 2.4em; text-align: left; }
 .abre-capitulo .emblema { display: block; height: 2.1em; width: auto; margin: 0 0 1.1em -.15em; }
 .abre-capitulo .rotulo-cap {
   display: block; font-family: "Cinzel", Georgia, serif; font-size: .74em;
-  letter-spacing: .26em; color: #B0702F; margin-bottom: .55em; text-transform: uppercase;
+  letter-spacing: .26em; color: #A2672B; margin-bottom: .55em; text-transform: uppercase;
 }
 .abre-capitulo h1 { margin: 0; font-size: 1.6em; letter-spacing: .01em; }
 .abre-capitulo .pontilhado, .pontilhado { display: block; height: .42em; width: auto; margin: 1.15em 0 0; }
@@ -125,8 +125,8 @@ td p, th p { text-indent: 0; text-align: justify; text-align-last: left; -webkit
 td.longo, td.longo p { text-align: justify; text-justify: inter-word; -webkit-hyphens: auto; -epub-hyphens: auto; hyphens: auto; }
 
 /* ---------- notas (NBR 10520) ---------- */
-a.noteref { color: #B0702F; font-size: .72em; vertical-align: super; line-height: 0; text-decoration: none; }
-span.chamadas { color: #B0702F; font-size: .72em; vertical-align: super; line-height: 0; }
+a.noteref { color: #A2672B; font-size: .72em; vertical-align: super; line-height: 0; text-decoration: none; }
+span.chamadas { color: #A2672B; font-size: .72em; vertical-align: super; line-height: 0; }
 span.chamadas a { color: inherit; text-decoration: none; }
 hr.notas-sep { width: 22%; margin: 2.4em 0 1em; border: 0; border-top: 1px dotted #B0702F; text-align: left; }
 aside.nota { font-size: .82em; line-height: 1.35; margin: 0 0 .5em; }
@@ -156,7 +156,7 @@ nav.sumario li > a { display: block; padding-left: 3em; text-indent: -3em; text-
 nav.sumario .s-parte > a { padding-left: 0; text-indent: 0; }
 nav.sumario li li { margin: .3em 0 .3em 1.4em; }
 nav.sumario .s-parte { font-family: "Cinzel", Georgia, serif; font-weight: 700; margin-top: 1.3em; color: #8C2F1C; }
-nav.sumario .s-num { color: #B0702F; }
+nav.sumario .s-num { color: #A2672B; }
 nav.sumario .s-cap { font-weight: 700; }
 nav.sumario .s-num { display: inline-block; width: 3em; text-indent: 0; }
 nav.sumario .s-autoria { display: block; font-size: .85em; font-style: italic; font-weight: 400; text-indent: 0; padding-left: 3em; }
@@ -277,3 +277,8 @@ img.marca-escura { display: none !important; }
 /* trechos em outras línguas: sem hifenização pelas regras do português */
 [lang]:not([lang^="pt"]) { -webkit-hyphens: manual; -epub-hyphens: manual; hyphens: manual; }
 table.bilingue td, table.bilingue th { vertical-align: top; width: 50%; }
+
+/* links distinguíveis sem depender da cor (WCAG 1.4.1); sumário e chamadas de nota ficam sem sublinhado */
+p a, li a, td a, dd a, aside a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+nav.sumario a, nav a, a.noteref, .capa a { text-decoration: none; }
+.tabela:focus { outline: 2px solid #8C2F1C; outline-offset: 2px; }

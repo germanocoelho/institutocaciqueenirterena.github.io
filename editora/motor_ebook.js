@@ -2597,12 +2597,12 @@ async function processarIlustracoes(livro) {
       // "Nota:" logo abaixo da tabela e "Fonte:" em seguida: a fonte é reconhecida e passa para antes da nota (IBGE: fonte, depois notas)
       if (!fonte && aposFonte && aposFonte.tagName === 'P' && RX_NOTA_TAB.test(txt(aposFonte)) && ehFonte(aposFonte.nextElementSibling)) { notaAntes = aposFonte; fonte = aposFonte.nextElementSibling; A.corr('Fonte da tabela posta antes da nota (IBGE)'); }
       var tipo = (leg && leg.tipo) || 'Tabela', titulo = leg ? leg.titulo : '', notaTab = null;
-      var wrap = el(doc, 'div', { 'class': 'tabela', id: 'tb-' + pad(livro.tabelas.length + livro.ilustracoes.length + 1, 3) });
+      var wrap = el(doc, 'div', { 'class': 'tabela', id: 'tb-' + pad(livro.tabelas.length + livro.ilustracoes.length + 1, 3), tabindex: '0', role: 'region', 'aria-label': 'Tabela' }); // região rolável alcançável pelo teclado (WCAG 2.1.1)
       tb.parentNode.insertBefore(wrap, tb);
       var item = { id: wrap.id, secao: s, rotulo: tipo, titulo: titulo || '(sem título)' };
       if (leg) {
         var pref = doc.createTextNode(tipo + sepRot()), tnTit = doc.createTextNode(titulo);
-        tb.insertBefore(el(doc, 'caption', null, [pref, tnTit]), tb.firstChild); if (cap) cap.remove();
+        tb.insertBefore(el(doc, 'caption', { id: wrap.id + '-t' }, [pref, tnTit]), tb.firstChild); if (cap) cap.remove(); wrap.removeAttribute('aria-label'); wrap.setAttribute('aria-labelledby', wrap.id + '-t');
         if (origemTit === 'auto') { (livro.titulosAuto = livro.titulosAuto || []).push({ fp: fpT, no: tnTit, item: item, tb: tb, secao: s.titulo }); }
         if (origemTit === 'editor') A.corr('Títulos de tabela definidos pelo editor');
         if (leg.nota) { notaTab = el(doc, 'p', { 'class': 'fonte' }, ['Nota: ' + leg.nota]); A.corr('Texto explicativo das legendas transferido para “Nota” abaixo da tabela (IBGE)'); }
@@ -3680,7 +3680,7 @@ async function empacotar(livro, o, logos, editoriais, opcoes) {
   function add(caminho, dados, mime, id, props) { zip.file('OEBPS/' + caminho, dados); manifesto.push({ id: id, href: caminho, mime: mime, props: props }); arquivos[caminho] = true; }
 
   // CSS e fontes
-  var css = await (await fetch(BASE + 'livro.css?v=' + VERSAO + '-20261207')).text();
+  var css = await (await fetch(BASE + 'livro.css?v=' + VERSAO + '-20261219')).text();
   add('css/livro.css', css, 'text/css', 'css');
   for (var i = 0; i < FONTES_EPUB.length; i++) {
     var fb = new Uint8Array(await (await fetch(BASE + 'fontes/' + FONTES_EPUB[i])).arrayBuffer());
@@ -3813,7 +3813,7 @@ async function empacotar(livro, o, logos, editoriais, opcoes) {
   md.push('<meta property="schema:accessMode">textual</meta>', '<meta property="schema:accessMode">visual</meta>');
   var a11yGrave = A.itens.some(function (x) { return x.cat === 'Acessibilidade' && (x.sev === 'grave' || x.sev === 'bloqueante'); });
   md.push('<meta property="schema:accessModeSufficient">textual' + (a11yGrave ? ',visual' : '') + '</meta>');
-  ['tableOfContents', 'readingOrder', 'structuralNavigation', 'displayTransformability'].concat(a11yGrave ? [] : ['alternativeText']).concat(indiceSec ? ['index'] : []).concat(livro.tabelas.length ? ['table'] : []).forEach(function (f) { md.push('<meta property="schema:accessibilityFeature">' + f + '</meta>'); });
+  ['tableOfContents', 'readingOrder', 'structuralNavigation', 'displayTransformability'].concat(a11yGrave ? [] : ['alternativeText']).concat(indiceSec ? ['index'] : []).forEach(function (f) { md.push('<meta property="schema:accessibilityFeature">' + f + '</meta>'); });
   md.push('<meta property="schema:accessibilityHazard">none</meta>');
   md.push('<meta property="schema:accessibilitySummary">' + esc(T('Livro digital refluível com sumário navegável, ordem de leitura lógica, títulos estruturados, notas interativas{alt} e texto ajustável pelo leitor. Produzido pela {ed}.', { alt: a11yGrave ? '' : T(', textos alternativos nas imagens'), ed: cfg.editora.nome })) + '</meta>');
   if (!a11yGrave && !A.itens.some(function (x) { return x.cat === 'Técnico' && x.sev === 'bloqueante'; })) md.push('<meta property="dcterms:conformsTo">EPUB Accessibility 1.1 - WCAG 2.1 Level AA</meta>', '<meta property="a11y:certifiedBy">' + esc(cfg.editora.nome) + '</meta>');
