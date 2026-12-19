@@ -67,6 +67,7 @@ async def produzir(porta):
         open(os.path.join(SAIDA, 'livro-teste.epub'), 'wb').write(base64.b64decode(epub))
         open(os.path.join(SAIDA, 'livro-teste.html'), 'w').write(html)
         p2 = await br.new_page()
+        await p2.add_init_script('window.print = function () {};')  # a página de impressão chama print() sozinha
         await p2.route(re.compile(r'^https?://(?!127\.0\.0\.1).*'), lambda r: r.abort())
         await p2.goto('http://127.0.0.1:%d/editora/' % porta)
         await p2.set_content(html, wait_until='load')
