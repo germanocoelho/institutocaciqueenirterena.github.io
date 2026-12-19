@@ -4008,7 +4008,7 @@ var TRAD_USO = { entrada: 0, cache: 0, saida: 0, chamadas: 0, web: 0 };
 function HAB() { return window.HAB_TRAD || null; }
 function habTexto(chave) { var h = HAB(); return h ? h.texto(lingBase(), chave) : ''; }
 function habParam(k, padrao) { var h = HAB(); return h ? h.parametro(lingBase(), k, padrao) : padrao; }
-var TRAD_FATOS = [], TRAD_AUDIT = 0;
+var TRAD_FATOS = [], TRAD_AUDIT = 0, TRAD_ASSIST = false;
 function tradCfg(b) { var t = (obra.traducoes || {})[b] || {}; var c = mesclar(clone(TRAD_PADRAO), t); if (!c.variante) c.variante = IDIOMAS[b].variantes[0][0]; if (t.sel === undefined) c.sel = b === 'en'; if (!Array.isArray(c.sugeridos)) c.sugeridos = []; return c; }
 function tradGuardar(b, campos) { obra.traducoes = obra.traducoes || {}; obra.traducoes[b] = mesclar(tradCfg(b), campos || {}); obraGuardar(); }
 function esperar(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
@@ -4362,6 +4362,13 @@ async function traduzirSegmentos(segs, lng, glossario, prog, relato) {
   segs.forEach(function (s) { var m = mem[s.k]; if (m && m.t && !verificarSeg(s, m.t).some(function (p) { return /formatação|vazia/.test(p); })) { s.t = m.t; s.origem = m.origem || 'memória'; s.revisado = !!m.revisado; } });
   var pend = segs.filter(function (s) { return !s.t; });
   relato.push(segs.length + ' segmentos; ' + (segs.length - pend.length) + ' recuperados da memória de tradução.');
+  if (TRAD_ASSIST) {
+    // tradução assistida (sem chave): o que falta vai num pacote de lotes; com tudo na memória, a edição é composta
+    if (pend.length) { var ex = new Error('faltam ' + pend.length + ' trechos para a tradução assistida'); ex.assistida = true; ex.pacote = pacoteAssistido(pend, segs.length, lng, glossario); throw ex; }
+    segs.forEach(function (s) { s.prob = verificarSeg(s, s.t); });
+    relato.push('Tradução assistida: todos os trechos vieram da memória de tradução (traduzidos, revisados e auditados fora do motor pela habilidade do idioma); verificações automáticas refeitas aqui.');
+    return [];
+  }
   var sis = sisTraducao(lng, glossario);
   // lotes por seção, até ~5.000 caracteres
   var lotes = [], atual = [], tam = 0;
@@ -4453,10 +4460,11 @@ async function traduzirSegmentos(segs, lng, glossario, prog, relato) {
 }
 
 /* ── edição traduzida completa ── */
-async function traduzirEdicao(b, prog) {
+async function traduzirEdicao(b, prog, opts) {
   var tc = tradCfg(b), lng = tc.variante, relato = [];
+  TRAD_ASSIST = !!(opts && opts.assistida);
   if (!estado.entrada) throw new Error('Envie o manuscrito e gere a edição em português primeiro.');
-  if (!chaveServico()) throw new Error('Configure a chave de acesso no painel para traduzir.');
+  if (!chaveServico() && !TRAD_ASSIST) throw new Error('Configure a chave de acesso no painel para traduzir, ou use a tradução assistida (sem chave).');
   var antes = { u: clone(TRAD_USO) };
   LINGUA = lng; TRAD_LIVRE = {};
   try {
@@ -4470,7 +4478,8 @@ async function traduzirEdicao(b, prog) {
     var termosIndice = String(obra.termosIndice || '').split(/\n|;/).concat(livro.termosIndice || []).map(function (t) { return t.trim(); }).filter(function (t, i, a) { return t && a.indexOf(t) === i; });
     // glossário (reaproveitado entre execuções; refeito quando o editor pede)
     var termosSug = tc.glossarioSug;
-    if (!termosSug || !termosSug.length) { termosSug = await montarGlossario(livro, lng, termosIndice, prog, relato); tradGuardar(b, { glossarioSug: termosSug }); }
+    if ((!termosSug || !termosSug.length) && TRAD_ASSIST) termosSug = [];
+    else if (!termosSug || !termosSug.length) { termosSug = await montarGlossario(livro, lng, termosIndice, prog, relato); tradGuardar(b, { glossarioSug: termosSug }); }
     // glossário base da habilidade: as soluções já confirmadas prevalecem sobre a pesquisa automática; as decisões da Editora prevalecem sobre tudo
     TRAD_FATOS = []; TRAD_AUDIT = 0;
     if (HAB()) {
@@ -4625,6 +4634,46 @@ function relatorioTraducao(ed) {
     '<h2>Glossário terminológico</h2><table><tr><th>Português</th><th>' + e(NOME_LINGUA[ed.lng]) + '</th><th>Categoria</th><th>Decisão</th><th>Fonte</th></tr>' + (ed.glossario || []).map(function (x) { return '<tr><td>' + e(x.pt) + '</td><td>' + e(x.alvo) + '</td><td>' + e(x.categoria) + '</td><td>' + e(x.decisao) + '</td><td>' + (/^https?:\/\//.test(x.fonte) ? '<a href="' + e(x.fonte) + '">' + e(x.fonte) + '</a>' : e(x.fonte)) + '</td></tr>'; }).join('') + '</table>' +
     '<h2>Planilha bilíngue (para a revisão humana)</h2><table><tr><th>#</th><th>Seção</th><th>Original</th><th>Tradução</th></tr>' + ed.segs.map(function (s, i) { return '<tr><td>' + (i + 1) + '</td><td><small>' + e(s.secao) + '</small></td><td>' + plano(s.src) + '</td><td>' + plano(s.t) + '</td></tr>'; }).join('') + '</table></body></html>';
   return h;
+}
+/* tradução assistida (sem chave de API): o motor exporta em lotes os trechos que faltam, com as instruções completas
+   da habilidade do idioma e o glossário; a tradução é feita fora do motor (por exemplo, numa conversa com o Claude na
+   assinatura do usuário) e a resposta volta para a memória de tradução, de onde o motor compõe a edição sem chave */
+function pacoteAssistido(pend, total, lng, glossario) {
+  var lotes = [], atual = [], tam = 0;
+  pend.forEach(function (s) { if (atual.length && (tam + s.src.length > 14000 || atual.length >= 90)) { lotes.push(atual); atual = []; tam = 0; } atual.push(s); tam += s.src.length; });
+  if (atual.length) lotes.push(atual);
+  var b = lng.slice(0, 2);
+  return {
+    formato: 'icet-traducao-assistida/1', gerado: new Date().toISOString(), obra: { titulo: obra.titulo, subtitulo: obra.subtitulo, edicao: obra.edicao },
+    idioma: b, variante: lng, habilidade: HAB() ? HAB().rotulo(b) : '', trechosNoLivro: total, trechosNestePacote: pend.length,
+    comoUsar: 'Leve este arquivo a uma conversa com o Claude e peça: "Traduza este pacote do motor editorial seguindo as instruções dele." Traduza lote por lote; devolva um único arquivo JSON no formato descrito em "resposta". No motor, use "📥 Importar tradução assistida" e depois clique de novo em "📦 Tradução assistida". O motor só compõe a edição quando todos os trechos estiverem na memória; o que ainda faltar, ou o que for recusado pelas verificações, volta num novo pacote.',
+    instrucoesDoTradutor: sisTraducao(lng, glossario),
+    instrucoesDaRevisao: sisRevisao(lng, glossario).replace(/\n\nGLOSSÁRIO[\s\S]*$/, ''),
+    instrucoesDaAuditoria: sisAuditoria(lng, glossario).replace(/\n\nGLOSSÁRIO[\s\S]*$/, ''),
+    processo: 'Para cada lote: traduza seguindo "instrucoesDoTradutor"; revise o par original e tradução seguindo "instrucoesDaRevisao"; faça a auditoria independente seguindo "instrucoesDaAuditoria"; só então grave a tradução final. Preserve todas as marcas <gN>…</gN> e <xN/> exatamente, na ordem que o idioma pedir, e as entidades &amp; &lt; &gt;.',
+    resposta: { formato: 'icet-traducao-assistida-resposta/1', idioma: b, variante: lng, segmentos: [{ k: '(o k de cada trecho, sem alterar)', tipo: '(o tipo, sem alterar)', original: '(o original, sem alterar)', traducao: '(a tradução final, com as mesmas marcas)' }] },
+    lotes: lotes.map(function (l, i) { return { lote: i + 1, trechos: l.map(function (s) { return { k: s.k, tipo: s.tipo, secao: s.secao || '', original: s.src }; }) }; })
+  };
+}
+function marcasDe(s) { return (String(s).match(/<\/?[gx]\d+\/?>/g) || []).slice().sort().join(' '); }
+async function importarAssistida(j) {
+  if (!j || !/^icet-traducao-assistida-resposta\//.test(j.formato || '') || !Array.isArray(j.segmentos)) throw new Error('arquivo não é uma resposta de tradução assistida do motor');
+  var lng = j.variante || (IDIOMAS[j.idioma] && tradCfg(j.idioma).variante); if (!lng) throw new Error('idioma ausente na resposta');
+  var pares = [], recusados = [], avisos = [], ant = LINGUA; LINGUA = lng;
+  try {
+    for (var i = 0; i < j.segmentos.length; i++) {
+      var x = j.segmentos[i], t = String(x.traducao || '').trim();
+      if (!x.k || !x.original || !t) { recusados.push({ k: x.k, motivo: 'trecho incompleto' }); continue; }
+      if (await resumoHash(lng + '|' + x.tipo + '|' + x.original) !== x.k) { recusados.push({ k: x.k, motivo: 'original ou tipo alterado' }); continue; }
+      if (marcasDe(x.original) !== marcasDe(t)) { recusados.push({ k: x.k, motivo: 'marcas de formatação diferentes do original' }); continue; }
+      // números, chamadas e resíduos não recusam: podem ser legítimos (CF/88 ⇒ 1988 Constitution) e vão como apontamento para o relatório
+      var pr = verificarSeg({ src: x.original, tipo: x.tipo, virtual: true }, t);
+      if (pr.length) avisos.push({ k: x.k, avisos: pr });
+      pares.push({ k: x.k, v: { src: x.original, t: t, lng: lng, tipo: x.tipo, origem: 'assistida', revisado: true, data: new Date().toISOString() } });
+    }
+  } finally { LINGUA = ant; }
+  await tmGravar(pares);
+  return { aceitos: pares.length, recusados: recusados, avisos: avisos, idioma: String(lng).slice(0, 2) };
 }
 /* memória de tradução: exportação para o revisor humano e reimportação das correções */
 async function exportarMemoria(b) {
@@ -5033,6 +5082,8 @@ function montarUI(alvo) {
       '<div class="acoes"><button class="bt" data-a="tr-preencher">✨ Preencher os campos automaticamente</button></div>' +
       '<div class="tr-idiomas"></div>' +
       '<div class="acoes"><button class="bt" data-a="tr-estimar">Estimar custo</button><button class="bt pri" data-a="tr-traduzir">🌐 Traduzir os idiomas marcados</button></div>' +
+      '<div class="acoes"><button class="bt" data-a="tr-assistida">📦 Tradução assistida (sem chave)</button><label class="bt" style="cursor:pointer">📥 Importar tradução assistida<input type="file" accept="application/json,.json" data-a="tr-assistida-imp" hidden></label></div>' +
+      '<p style="font-size:.72rem;color:rgba(247,242,232,.75);margin:.2rem 0 0">Sem chave de API: o motor exporta os trechos que faltam, com as instruções da habilidade do idioma; a tradução é feita numa conversa com o Claude na sua assinatura; a resposta volta pelo botão de importar e o motor compõe a edição. Repita até não faltar nenhum trecho.</p>' +
       '<div class="msg tr-msg" role="status" aria-live="polite"></div>' +
       '<div class="tr-resultados"></div></div>' +
     '<div class="pane" data-p="ac"><div class="acervo-raiz"></div></div>';
@@ -5444,7 +5495,7 @@ function montarUI(alvo) {
     box.innerHTML =
       '<div class="passo"><b>1.</b> Livro a traduzir: ' + (livroOk ? '<span class="ok">✓ ' + esc((estado.arquivo && estado.arquivo.name) || obra.titulo || 'carregado') + ' (' + esc(obra.titulo || '') + ')</span>' : lendo ? '<span>lendo e preparando o livro…</span>' : '<span class="falta">falta enviar o livro</span>') +
         ' <label class="bt" style="cursor:pointer">📄 ' + (livroOk ? 'Trocar o livro' : 'Enviar o livro (qualquer formato)') + '<input type="file" data-tp="livro" hidden></label></div>' +
-      '<div class="passo"><b>2.</b> Chave de acesso do serviço: ' + (chaveOk ? '<span class="ok">✓ configurada</span>' : '<span class="falta">falta guardar a chave (campo logo abaixo)</span>') + '</div>' +
+      '<div class="passo"><b>2.</b> Chave de acesso do serviço: ' + (chaveOk ? '<span class="ok">✓ configurada</span>' : '<span class="falta">falta guardar a chave (campo logo abaixo), ou use a tradução assistida, sem chave, no fim da aba</span>') + '</div>' +
       '<div class="passo"><b>3.</b> Idiomas: ' + (sel.length ? '<span class="ok">✓ ' + sel.map(function (b) { return IDIOMAS[b].nomeProprio; }).join(', ') + '</span>' : '<span class="falta">marque ao menos um idioma</span>') + '</div>' +
       '<div class="passo"><b>4.</b> ' + (livroOk && chaveOk && sel.length ? '<span class="ok">Tudo pronto: clique em “🌐 Traduzir os idiomas marcados”, no fim da aba.</span>' : '<span>Depois dos passos acima, clique em “🌐 Traduzir os idiomas marcados”, no fim da aba.</span>') + '</div>';
     box.querySelector('[data-tp="livro"]').addEventListener('change', function (e) { enviarLivro(e.target.files[0]); });
@@ -5492,6 +5543,36 @@ function montarUI(alvo) {
       ui.msg('Tradução concluída: ' + sel.map(function (b) { return IDIOMAS[b].nomeProprio + ' (' + estado.traducoes[b].res.status + ')'; }).join('; ') + '. Baixe as edições abaixo.', 'ok');
     } catch (e) { console.error(e); ui.msg('Tradução interrompida: ' + e.message + '. O que já foi traduzido ficou na memória e será reaproveitado.', 'err'); }
     finally { estado.rodando = false; ui.travar(false); }
+  });
+  Q('[data-a="tr-assistida"]').addEventListener('click', async function () {
+    if (estado.rodando) { ui.msg('Aguarde: há uma produção em andamento.', 'err'); return; }
+    if (!estado.entrada) { ui.msg('Envie primeiro o livro (passo 1 desta aba).', 'err'); return; }
+    var sel = Object.keys(IDIOMAS).filter(function (b) { return tradCfg(b).sel; });
+    if (!sel.length) { ui.msg('Marque ao menos um idioma.', 'err'); return; }
+    if (!estado.livro || !estado.epub) { ui.msg('Gerando primeiro a edição em português…'); await produzir(); if (!estado.epub) { ui.msg('A edição em português não foi gerada; veja a aba Produção.', 'err'); return; } }
+    estado.rodando = true; ui.travar(true); var res = [];
+    try {
+      for (var i = 0; i < sel.length; i++) {
+        var b = sel[i];
+        try {
+          var ed = await traduzirEdicao(b, function (m) { ui.msg(IDIOMAS[b].nomeProprio + ': ' + m + '…', ''); }, { assistida: true });
+          estado.traducoes[b] = ed; res.push(IDIOMAS[b].nomeProprio + ': edição composta (' + ed.res.status + ')');
+        } catch (e) {
+          if (!e.assistida) throw e;
+          var pk = e.pacote, nome = 'traducao-assistida-' + b + '-' + slug(obra.titulo || 'obra') + '-' + pk.trechosNestePacote + '-trechos.json';
+          baixar(new Blob([JSON.stringify(pk, null, 1)], { type: 'application/json' }), nome);
+          res.push(IDIOMAS[b].nomeProprio + ': faltam ' + pk.trechosNestePacote + ' de ' + pk.trechosNoLivro + ' trechos, em ' + pk.lotes.length + ' lotes (arquivo ' + nome + ' baixado)');
+        }
+      }
+      ui.renderTraducao(); ui.msg(res.join('. ') + '.', 'ok');
+    } catch (e) { console.error(e); ui.msg('Tradução assistida interrompida: ' + e.message, 'err'); }
+    finally { estado.rodando = false; ui.travar(false); TRAD_ASSIST = false; }
+  });
+  Q('[data-a="tr-assistida-imp"]').addEventListener('change', function (ev) {
+    var f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
+    f.text().then(function (t) { return importarAssistida(JSON.parse(t)); }).then(function (r) {
+      ui.msg(r.aceitos + ' trecho(s) gravados na memória de tradução (' + (IDIOMAS[r.idioma] ? IDIOMAS[r.idioma].nomeProprio : r.idioma) + ')' + (r.recusados.length ? '; ' + r.recusados.length + ' recusado(s), que voltam no próximo pacote: ' + r.recusados.slice(0, 3).map(function (x) { return x.motivo; }).join('; ') : '') + (r.avisos.length ? '; ' + r.avisos.length + ' com apontamento, que vai para o relatório' : '') + '. Clique em "📦 Tradução assistida" para compor a edição ou gerar o próximo pacote.', r.aceitos ? 'ok' : 'err');
+    }, function (e) { ui.msg('Importação recusada: ' + e.message, 'err'); });
   });
   ui.renderLogos = function () {
     var box = Q('.logos-ed'); box.innerHTML = '';
@@ -5628,7 +5709,7 @@ window.EBOOK_ICET = {
   registradas: ISBN_REGISTRADOS, separarEditores: separarEditores,
   versao: VERSAO, iniciar: iniciar, admEntrou: admEntrou,
   // API para testes e automação
-  _interno: { relatorioPendencias: relatorioPendencias, irProducao: function () { if (ui.irProducao) ui.irProducao(); }, htmlLeitura: htmlLeitura, paginarEpub: paginarEpub, htmlImpressao: htmlImpressao, silabarPt: silabarPt, ajusteHifensJs: AJUSTE_HIFENS_JS, lerArquivo: lerArquivo, processar: processar, processarIlustracoes: processarIlustracoes, montarEditoriais: montarEditoriais, empacotar: empacotar, auditarObra: auditarObra, resumoAuditoria: resumoAuditoria, relatorioHtml: relatorioHtml, isbnValido: isbnValido, extrairCitacoes: extrairCitacoes, libs: libs, cfg: function () { return cfg; }, cfgSalvarNuvem: cfgSalvarNuvem, obra: function () { return obra; }, setObra: function (o) { obra = mesclar(clone(OBRA_PADRAO), o); obraGuardar(); if (ui.preencherForm) ui.preencherForm(); }, estado: estado, receberArquivo: receberArquivo, produzir: produzir, logosDaObra: logosDaObra, gerarCapa: gerarCapa, carimbarMarca: carimbarMarca, traduzirEdicao: traduzirEdicao, exportarMemoriaCompleta: exportarMemoriaCompleta, importarMemoria: importarMemoria, cifrarSegredo: cifrarSegredo, decifrarSegredo: decifrarSegredo, senhaAdm: function () { return _senhaAdm; }, bufParaB64: bufParaB64, baixar: baixar, slug: slug, setLingua: function (l) { LINGUA = l; }, setTermosInd: function (l) { TRAD_TERMOS_IND = l; }, deMarcacao: deMarcacao, verificarSeg: verificarSeg, auto: AUTO, autoParar: autoParar }
+  _interno: { importarAssistida: importarAssistida, relatorioPendencias: relatorioPendencias, irProducao: function () { if (ui.irProducao) ui.irProducao(); }, htmlLeitura: htmlLeitura, paginarEpub: paginarEpub, htmlImpressao: htmlImpressao, silabarPt: silabarPt, ajusteHifensJs: AJUSTE_HIFENS_JS, lerArquivo: lerArquivo, processar: processar, processarIlustracoes: processarIlustracoes, montarEditoriais: montarEditoriais, empacotar: empacotar, auditarObra: auditarObra, resumoAuditoria: resumoAuditoria, relatorioHtml: relatorioHtml, isbnValido: isbnValido, extrairCitacoes: extrairCitacoes, libs: libs, cfg: function () { return cfg; }, cfgSalvarNuvem: cfgSalvarNuvem, obra: function () { return obra; }, setObra: function (o) { obra = mesclar(clone(OBRA_PADRAO), o); obraGuardar(); if (ui.preencherForm) ui.preencherForm(); }, estado: estado, receberArquivo: receberArquivo, produzir: produzir, logosDaObra: logosDaObra, gerarCapa: gerarCapa, carimbarMarca: carimbarMarca, traduzirEdicao: traduzirEdicao, exportarMemoriaCompleta: exportarMemoriaCompleta, importarMemoria: importarMemoria, cifrarSegredo: cifrarSegredo, decifrarSegredo: decifrarSegredo, senhaAdm: function () { return _senhaAdm; }, bufParaB64: bufParaB64, baixar: baixar, slug: slug, setLingua: function (l) { LINGUA = l; }, setTermosInd: function (l) { TRAD_TERMOS_IND = l; }, deMarcacao: deMarcacao, verificarSeg: verificarSeg, auto: AUTO, autoParar: autoParar }
 };
 function auto() {
   var alvo = document.getElementById('editora-ebook-motor');

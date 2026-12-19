@@ -163,6 +163,10 @@ Ao traduzir, o motor aplica a habilidade do idioma em todas as etapas: o glossá
 
 A habilidade evolui pelo próprio motor, na aba Tradução, em "Habilidades de tradução do motor": **Ver processo** mostra e imprime tudo; **Registrar regra** cria uma nova versão com a regra; **Levar o glossário da Editora** incorpora ao glossário base os termos definidos no cartão do idioma; **Importar habilidade** aceita uma versão nova em .json; **Publicar para todos os ADM** grava no site a nova versão e o manifesto; **Verificar atualizações** recarrega do site. O motor consulta o manifesto a cada abertura e usa sempre a versão mais nova. Os parâmetros da habilidade permitem trocar, sem mexer no código, o modelo de linguagem (`modelo`), a ferramenta de pesquisa na web (`ferramentaWeb`), o número de rodadas de revisão (`rodadasRevisao`) e o tamanho dos lotes da auditoria (`loteAuditoria`).
 
+### Tradução assistida, sem chave de API
+
+Quem não tem chave de API traduz pela própria assinatura do Claude. Na aba Tradução, **📦 Tradução assistida (sem chave)** gera a edição em português, separa os trechos e baixa um pacote em JSON com os trechos que ainda faltam, divididos em lotes, junto com as instruções completas da habilidade do idioma (tradutor, revisor e auditor) e o glossário. O pacote vai para uma conversa com o Claude, que traduz, revisa e audita lote por lote e devolve um arquivo de resposta. **📥 Importar tradução assistida** confere cada trecho (identificador, original intacto e marcas de formatação) e grava na memória de tradução; números, chamadas autor-data e resíduos de português não recusam o trecho, viram apontamento no relatório. Ao clicar de novo em Tradução assistida, o motor baixa um novo pacote só com o que ainda falta ou compõe a edição, quando todos os trechos já estão na memória. Nenhuma chamada à API é feita nesse modo.
+
 ## Acervo da Editora (aba 📚 Acervo)
 
 Controle dos livros publicados, como numa editora de e-books: títulos, edições, versões, ISBN, exemplares numerados e os arquivos de cada versão.
