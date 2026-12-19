@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /editora/acervo/
+Disallow: /editora/testes/
+
+Sitemap: https://institutocaciqueenirterena.com.br/sitemap.xml

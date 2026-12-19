@@ -70,6 +70,29 @@ botao('lt-citar', TX.citar, '<svg viewBox="0 0 24 24" fill="none" stroke="curren
   r.querySelector('[data-dl="bib"]').addEventListener('click', function () { baixar(bib(o), slug + '.bib', 'application/x-bibtex'); });
 });
 
+/* ───── modo texto (leitura.html, gerado do EPUB) ───── */
+var TEXTO_URL = new URL('leitura.html', location.href).href;
+fetch(TEXTO_URL, { method: 'HEAD' }).then(function (r) {
+  if (!r.ok) return;
+  botao('lt-texto', EN ? 'Text' : 'Texto', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 10h16M4 14h12M4 18h9"/></svg>').addEventListener('click', function () { location.href = TEXTO_URL + '#pg-' + (L.atual || 1); });
+  // link visível fora do leitor, para quem usa leitor de tela ou celular
+  var capa = document.getElementById('livro3d');
+  if (capa && !document.getElementById('lt-texto-link')) {
+    var a = document.createElement('a'); a.id = 'lt-texto-link'; a.href = TEXTO_URL;
+    a.textContent = EN ? 'Read as plain text (accessible, adjustable size)' : 'Ler em texto corrido (acessível, letra ajustável)';
+    a.style.cssText = 'display:block;width:max-content;max-width:90%;margin:1.2em auto 0;font:15px/1.4 system-ui,sans-serif;color:inherit;text-decoration:underline;text-underline-offset:.2em';
+    capa.parentNode.insertBefore(a, capa.nextSibling);
+  }
+}).catch(function () {});
+// vindo do modo texto: abre o leitor de páginas na página que estava na tela
+try {
+  var volta = localStorage.getItem('icet_ir_pagina');
+  if (volta && /leitura\.html/.test(document.referrer)) {
+    localStorage.removeItem('icet_ir_pagina');
+    setTimeout(function () { var c = document.getElementById('livro3d'); if (c) c.click(); setTimeout(function () { if (L.ir) L.ir(+volta); }, 900); }, 600);
+  }
+} catch (e) {}
+
 /* ───── leitura sem internet ───── */
 var SW = 'serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
 var raiz = new URL(/\/en\/[^/]*$/.test(location.pathname) ? '../../' : '../', location.href).href; // pasta editora/
@@ -83,6 +106,10 @@ function listaArquivos() {
 }
 async function guardar(info, prog) {
   var c = await caches.open(CACHE), l = listaArquivos(), falhas = 0;
+  try { // modo texto e as suas imagens
+    var rt = await fetch(TEXTO_URL, { cache: 'no-cache' });
+    if (rt.ok) { var h = await rt.text(); l.push(TEXTO_URL); (h.match(/src="(leitura-img\/[^"]+)"/g) || []).forEach(function (m) { l.push(new URL(m.slice(5, -1), TEXTO_URL).href); }); var css = /<link rel="stylesheet" href="([^"]+)"/.exec(h); if (css) l.push(new URL(css[1], TEXTO_URL).href); }
+  } catch (e) {}
   for (var i = 0; i < l.length; i++) {
     if (i % 5 === 0) { info.textContent = TX.guardando.replace('{n}', Math.min(L.paginas, Math.ceil(i / 2))).replace('{t}', L.paginas); prog.value = i / l.length; }
     try { if (!(await c.match(l[i]))) { var r = await fetch(l[i], { cache: 'no-cache' }); if (r.ok) await c.put(l[i], r); else falhas++; } } catch (e) { falhas++; }

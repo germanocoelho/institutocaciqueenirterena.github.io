@@ -264,3 +264,12 @@ Em qualquer computador com Ghostscript e Python (`pip install pikepdf`):
     python3 editora/ferramentas/pdfa.py livro.pdf livro-pdfa.pdf --titulo "Título: subtítulo" --autores "Nome 1; Nome 2" --assunto "sinopse" --chaves "a; b; c"
 
 O script grava título, todos os autores, editora, sinopse e palavras-chave nos metadados, sem nome de programa, e confere a identificação PDF/A, o perfil de cor e as fontes incorporadas. O PDF/A-2b não guarda as etiquetas de acessibilidade do PDF original; para leitura acessível, o EPUB continua sendo o formato indicado.
+
+## Modo texto do leitor
+
+Cada obra publicada tem, além do leitor de páginas, uma página de leitura em texto corrido (`leitura.html`), gerada do EPUB por `editora/ferramentas/leitura_texto.py`:
+
+    python3 editora/ferramentas/leitura_texto.py livro.epub editora/<obra>             # português
+    python3 editora/ferramentas/leitura_texto.py livro-en.epub editora/<obra>/en --idioma en --css ../../livro.css
+
+A página traz títulos, listas, tabelas, notas e marcações de língua do EPUB, letra ajustável, temas claro, sépia e escuro, e marcadores de página localizados pelo texto de cada página do PDF (`texto.json`). O botão "Texto" do leitor abre o modo texto na mesma página, e "Ver como livro impresso" volta ao leitor na página que estava na tela. A página passou no axe (WCAG 2.1 AA) nos três temas, é incluída na leitura sem internet e é indicada aos buscadores (`citation_fulltext_html_url`, `sitemap.xml`). Regenere a página sempre que sair uma nova versão do livro.

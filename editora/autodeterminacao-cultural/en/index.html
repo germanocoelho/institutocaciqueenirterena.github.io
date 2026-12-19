@@ -309,6 +309,8 @@ html{overflow-x:clip}.hero{overflow:hidden}
 <meta name="citation_publication_date" content="2026">
 <meta name="citation_publisher" content="Editora Cacique Enir Terena">
 <meta name="citation_language" content="en">
+<meta name="citation_fulltext_html_url" content="https://institutocaciqueenirterena.com.br/editora/autodeterminacao-cultural/en/leitura.html">
+<link rel="alternate" type="text/html" href="leitura.html" title="Plain text">
 <meta name="citation_public_url" content="https://institutocaciqueenirterena.com.br/editora/autodeterminacao-cultural/en/">
 <script type="application/ld+json">
 {
@@ -584,7 +586,7 @@ function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c
 function pad(n){ n = String(n); while(n.length < 3) n = '0' + n; return n; }
 var VER='20261217en15'; /* muda a cada nova edição, para o navegador não mostrar páginas antigas guardadas */
 function src(n, mini){ return (mini ? 't/' : 'p/') + pad(n) + '.webp?v=' + VER; }
-window.LEITOR_ICET = { ver: VER, src: src, get paginas(){ return LIVRO.paginas; } };
+window.LEITOR_ICET = { ver: VER, src: src, get paginas(){ return LIVRO.paginas; }, get atual(){ return atual; }, ir: function(n){ ir(n); } };
 
 /* ───── idiomas ───── */
 var T = {
@@ -924,6 +926,6 @@ observar();
 })();
 </script>
 <script src="../../etnico.js?v=20261215c"></script>
-<script src="../../leitor-extras.js?v=20261219b" defer></script>
+<script src="../../leitor-extras.js?v=20261219c" defer></script>
 </body>
 </html>
