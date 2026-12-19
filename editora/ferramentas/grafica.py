@@ -191,6 +191,12 @@ def capa(a):
         c = canvas.Canvas(nome, pagesize=(W, Hp))
         c.setTitle(a.titulo + (' (gabarito da capa)' if guias else ' (capa)')); c.setAuthor('; '.join(autores)); c.setCreator(a.editora); c.setProducer(a.editora)
         desenhar(c, guias); c.showPage(); c.save()
+        try:  # regrava sem os comentários internos do gerador
+            import pikepdf
+            with pikepdf.open(nome, allow_overwriting_input=True) as pdf:
+                pdf.save(nome)
+        except ImportError:
+            pass
     print('Lombada: %.1f mm (%d páginas, papel %s, %.3f mm por folha, valor aproximado)' % (lomb, a.paginas, a.papel if not a.espessura else 'informado', esp))
     print('Capa aberta: %.1f × %.1f mm com sangria de %.0f mm. Arquivos: %s-arte.pdf e %s-gabarito.pdf' % (larg_tot, alt_tot, S, base, base))
     for x in avisos:
