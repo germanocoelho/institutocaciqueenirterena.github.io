@@ -174,7 +174,7 @@ $$('.selo .n img, .selo .nucleo img').forEach(function(im){
   addEventListener('pointermove', function(e){
     if(e.pointerType && e.pointerType !== 'mouse') return;
     x = e.clientX; y = e.clientY;
-    if(!mr.classList.contains('vis')){ px = x; py = y; mr.classList.add('vis'); }
+    if(!mr.classList.contains('mr-vis')){ px = x; py = y; mr.classList.add('mr-vis'); }
     mr.classList.remove('oculto'); acomodar();
   }, { passive: true });
   document.addEventListener('mouseleave', function(){ mr.classList.add('oculto'); });
@@ -208,7 +208,7 @@ $$('.selo .n img, .selo .nucleo img').forEach(function(im){
     penas.style.transform = 'rotate(' + ((pa - ang) * .9 - chacoalho * .8).toFixed(2) + 'deg)';
     var agora = performance.now(); ultQuadro = agora;
     /* esconde a seta do sistema só com o maracá visível e animando; em qualquer falha a seta volta */
-    mostrarSistema(!(mr.classList.contains('vis') && mr.style.display !== 'none' && mr.isConnected && mr.getBoundingClientRect().width > 0));
+    mostrarSistema(!(mr.classList.contains('mr-vis') && mr.style.display !== 'none' && mr.isConnected && mr.getBoundingClientRect().width > 0 && getComputedStyle(mr).clip === 'auto'));
     if(vel > 2 && agora - ultSem > 55){ ultSem = agora; petala(); }
     requestAnimationFrame(quadro);
   })();
