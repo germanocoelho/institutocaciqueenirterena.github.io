@@ -222,3 +222,13 @@ No módulo "Metadados e registros" ficam, gravados no projeto da obra:
 - **Depósito legal**: data de publicação, condição de acesso, titular dos direitos, data do envio e número do recibo. O motor confere as exigências da Instrução Normativa FBN nº 001/2026 (resumo de no mínimo 500 caracteres, de 3 a 10 palavras-chave, ORCID quando houver), conta o prazo de 30 dias corridos e gera a ficha para o depósito, com os metadados do Anexo I e o passo a passo: livro só digital, um exemplar em PDF/A-2 ou PDF/A-3, gravado em CD ou DVD e entregue ao Protocolo da FBN. O EPUB não está entre os formatos aceitos.
 
 A falta da avaliação e o prazo do depósito aparecem também no relatório de pendências.
+
+## Línguas indígenas no texto
+
+Palavras e trechos em Terena, Kaiowá, Kadiwéu, Ofayé, Guarani ou em línguas estrangeiras recebem o código de língua (ISO 639-3) no livro. Com isso, o leitor de tela troca a pronúncia, a hifenização do português não corta essas palavras e a tradução automática não as traduz. Há três formas de marcar:
+
+- **Lista da obra**: no campo "Palavras em línguas indígenas ou estrangeiras", uma por linha, no formato `palavra; código` (por exemplo, `ter` para Terena, `kgk` para Kaiowá, `kbc` para Kadiwéu, `opy` para Ofayé). Todas as ocorrências no texto são marcadas, menos nas referências.
+- **No manuscrito**: trechos longos escritos assim no Word, `[[ter: trecho em Terena]]`. A marcação some no livro e o trecho fica identificado. Marcação malformada aparece como pendência grave, para não ficar visível no livro.
+- **Tabela bilíngue**: uma tabela cuja primeira linha traz os nomes das línguas (por exemplo, "Terena" e "Português") vira texto paralelo, com cada coluna marcada na sua língua.
+
+As línguas usadas entram também nos metadados do EPUB (`dc:language`).

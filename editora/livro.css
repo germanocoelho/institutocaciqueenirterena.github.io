@@ -274,3 +274,6 @@ img.marca-escura { display: none !important; }
 .falsa-rosto .f-marca { display: inline-block; width: 30%; max-width: 8em; height: auto; margin-top: 2.4em; }
 .creditos p.cr-marca-p { text-align: center; text-align-last: center; margin: 1.6em 0 0; }
 .creditos .cr-marca { display: inline-block; width: 26%; max-width: 7em; height: auto; }
+/* trechos em outras línguas: sem hifenização pelas regras do português */
+[lang]:not([lang^="pt"]) { -webkit-hyphens: manual; -epub-hyphens: manual; hyphens: manual; }
+table.bilingue td, table.bilingue th { vertical-align: top; width: 50%; }

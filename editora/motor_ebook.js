@@ -154,7 +154,7 @@ function logoDados(l) {
 var OBRA_PADRAO = {
   titulo: '', subtitulo: '', autores: '', organizadores: '', editores: '', edicao: '1', ano: String(new Date().getFullYear()),
   local: '', isbn: '', isbnImpresso: '', isbnHtml: '', exemplares: [], cdd: '', cdu: '', cutter: '', assuntos: '', palavrasChave: '', serie: '',
-  sinopse: '', notaPrograma: '', notasRevisao: '', logosObra: [], traducoes: {}, marcaEditora: { rosto: 'auto', falsaRosto: '', creditos: '', colofao: 'auto', capa: 'auto', capaAutores: '', capaPosicao: 'auto', html: 'auto' }, licenca: 'todos', direitosTexto: '', capaGerada: false, correcoes: { tabelas: {}, refsNovas: [], refsEdit: {}, citIgnorar: {}, textos: [] }, termosIndice: '', ctDeclaracao: false, ctTexto: '', dedicatoria: '', epigrafe: '',
+  sinopse: '', notaPrograma: '', notasRevisao: '', logosObra: [], traducoes: {}, marcaEditora: { rosto: 'auto', falsaRosto: '', creditos: '', colofao: 'auto', capa: 'auto', capaAutores: '', capaPosicao: 'auto', html: 'auto' }, licenca: 'todos', direitosTexto: '', capaGerada: false, correcoes: { tabelas: {}, refsNovas: [], refsEdit: {}, citIgnorar: {}, textos: [] }, termosIndice: '', termosLinguas: '', ctDeclaracao: false, ctTexto: '', dedicatoria: '', epigrafe: '',
   numeracao: 'auto', estiloCitacao: 'norma', emitirComPendencias: false, preparacaoSemIsbn: false, ocultarResponsavelFicha: false, semTravessao: true, revisaoAuto: true, indice: true, listas: 'auto', capaPropria: ''
 };
 var obra = clone(OBRA_PADRAO);
@@ -2683,6 +2683,73 @@ async function processarIlustracoes(livro) {
   if (semFonte) A.add('aviso', 'Ilustrações', semFonte + ' ilustração(ões) sem indicação de fonte.', { norma: 'NBR 6029', sug: 'Abaixo da imagem: “Fonte: …” (inclusive “Fonte: acervo do autor”).' });
   auditarAcessibilidade(livro);
 }
+/* Línguas indígenas e outras línguas no texto (WCAG 2.1, 3.1.2; EPUB 3): cada trecho recebe lang e xml:lang com o
+   código ISO 639-3, para o leitor de tela trocar a pronúncia, a hifenização do português não cortar a palavra e a
+   tradução automática não traduzir o trecho. Três fontes: marcação no manuscrito [[ter: texto]], a lista de termos
+   da obra ("termo; código") e tabelas bilíngues cujo cabeçalho traz o nome das línguas. */
+var LINGUAS_NOMES = { ter: 'Terena', kgk: 'Kaiowá', kbc: 'Kadiwéu', opy: 'Ofayé', gn: 'Guarani', 'pt-BR': 'português', pt: 'português', en: 'inglês', es: 'espanhol', fr: 'francês', la: 'latim' };
+var LINGUA_POR_NOME = { terena: 'ter', kaiowa: 'kgk', 'kaiowá': 'kgk', kaiwa: 'kgk', 'kaiwá': 'kgk', kadiweu: 'kbc', 'kadiwéu': 'kbc', ofaye: 'opy', 'ofayé': 'opy', ofaie: 'opy', 'ofaié': 'opy', guarani: 'gn', portugues: 'pt-BR', 'português': 'pt-BR', ingles: 'en', 'inglês': 'en', english: 'en', espanhol: 'es', castelhano: 'es', 'español': 'es', frances: 'fr', 'francês': 'fr', latim: 'la' };
+function marcarLinguas(livro, o) {
+  var A = livro.A, doc = livro.doc, cont = {}, bil = 0, invalidos = {};
+  var RX_COD = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/;
+  function conta(l) { cont[l] = (cont[l] || 0) + 1; }
+  function span(l, filhos) { var sp = el(doc, 'span', { lang: l, 'xml:lang': l }); filhos.forEach(function (f) { sp.appendChild(f); }); conta(l); return sp; }
+  var BLOCOS = 'p,li,td,th,h1,h2,h3,h4,h5,h6,blockquote,figcaption,caption,dd,dt';
+  livro.secoes.forEach(function (s) {
+    // 1. marcação explícita no manuscrito: [[ter: texto]]
+    s.cont.querySelectorAll(BLOCOS).forEach(function (b) {
+      if (b.innerHTML.indexOf('[[') < 0 || b.querySelector('p,li,td,th,blockquote')) return;
+      var h = b.innerHTML.replace(/\[\[\s*([A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*)\s*:\s*([\s\S]*?)\]\]/g, function (m, l, t) {
+        l = l.toLowerCase(); if (!RX_COD.test(l)) { invalidos[l] = 1; return t; }
+        conta(l); return '<span lang="' + l + '" xml:lang="' + l + '">' + t + '</span>';
+      });
+      if (h !== b.innerHTML) b.innerHTML = h;
+    });
+    // 3. tabelas bilíngues: cabeçalho com nomes de línguas, cada coluna marcada
+    s.cont.querySelectorAll('table').forEach(function (tb) {
+      var linhas = Array.prototype.slice.call(tb.querySelectorAll('tr')); if (linhas.length < 2) return;
+      var cods = Array.prototype.map.call(linhas[0].children, function (c) { return LINGUA_POR_NOME[txt(c).trim().toLowerCase().replace(/[.:]$/, '')] || null; });
+      if (cods.filter(Boolean).length < 2 || !cods.some(function (c) { return c && !/^pt/.test(c); })) return;
+      linhas.slice(1).forEach(function (tr) { Array.prototype.forEach.call(tr.children, function (c, i) { if (cods[i] && !/^pt/.test(cods[i])) { c.setAttribute('lang', cods[i]); c.setAttribute('xml:lang', cods[i]); conta(cods[i]); } }); });
+      tb.classList.add('bilingue'); bil++;
+    });
+  });
+  // 2. termos da obra: "termo; código", um por linha
+  var termos = String(o.termosLinguas || '').split(/\n+/).map(function (l) { var p = l.split(/\s*;\s*/); return { t: (p[0] || '').trim(), l: (p[1] || '').trim().toLowerCase() }; })
+    .filter(function (x) { if (x.t && x.l && !RX_COD.test(x.l)) invalidos[x.l] = 1; return x.t.length >= 2 && RX_COD.test(x.l); })
+    .sort(function (a, b) { return b.t.length - a.t.length; });
+  if (termos.length) {
+    var escRx = function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+    var rx = new RegExp('(^|[^\\p{L}\\p{N}])(' + termos.map(function (x) { return escRx(x.t); }).join('|') + ')(?=$|[^\\p{L}\\p{N}])', 'giu');
+    var mapa = {}; termos.forEach(function (x) { mapa[x.t.toLowerCase()] = x.l; });
+    livro.secoes.forEach(function (s) {
+      if (/^(referencias|ficha|creditos)$/.test(s.tipo)) return;
+      var w = doc.createTreeWalker(s.cont, NodeFilter.SHOW_TEXT, null), n, nos = [];
+      while ((n = w.nextNode())) if (n.parentNode && !n.parentNode.closest('[lang],a,code,.ref,.referencias')) nos.push(n);
+      nos.forEach(function (n) {
+        var v = n.nodeValue; rx.lastIndex = 0; if (!rx.test(v)) return; rx.lastIndex = 0;
+        var frag = doc.createDocumentFragment(), ult = 0, m;
+        while ((m = rx.exec(v))) {
+          var ini = m.index + m[1].length;
+          if (ini > ult) frag.appendChild(doc.createTextNode(v.slice(ult, ini)));
+          frag.appendChild(span(mapa[m[2].toLowerCase()], [doc.createTextNode(m[2])]));
+          ult = ini + m[2].length;
+        }
+        frag.appendChild(doc.createTextNode(v.slice(ult)));
+        n.parentNode.replaceChild(frag, n);
+      });
+    });
+  }
+  var sobras = [];
+  livro.secoes.forEach(function (s) { var m = s.cont.textContent.match(/\[\[[^\]]{0,40}/g); if (m) sobras = sobras.concat(m.map(function (x) { return (s.titulo || '') + ': ' + x; })); });
+  if (sobras.length) A.add('grave', 'Acessibilidade', sobras.length + ' marcação(ões) de língua não reconhecida(s), que ficariam visíveis no livro: ' + sobras.slice(0, 3).join('; ') + '.', { norma: 'ISO 639-3', sug: 'Use o formato [[ter: trecho]], com o código de língua, dois-pontos e o trecho, fechando com ]].' });
+  var total = Object.keys(cont).reduce(function (a, k) { return a + cont[k]; }, 0);
+  if (total) A.corr('Trechos em outras línguas marcados para leitores de tela, hifenização e tradução (WCAG 2.1, 3.1.2): ' + Object.keys(cont).map(function (k) { return (LINGUAS_NOMES[k] || k) + ' ' + cont[k]; }).join(', '), total);
+  if (bil) A.corr('Tabelas bilíngues com cada coluna marcada na sua língua', bil);
+  if (Object.keys(invalidos).length) A.add('aviso', 'Acessibilidade', 'Código de língua inválido: ' + Object.keys(invalidos).join(', ') + '.', { norma: 'ISO 639-3; BCP 47', sug: 'Use o código de três letras da ISO 639-3, por exemplo ter (Terena), kgk (Kaiowá), kbc (Kadiwéu), opy (Ofayé).' });
+  livro.linguas = Object.keys(cont).filter(function (k) { return !/^pt/.test(k); });
+}
+
 /* Auditoria de acessibilidade complementar (WCAG 2.1 AA, EPUB Accessibility 1.1, LBI art. 68): hierarquia de
    títulos, qualidade dos textos alternativos, listas simuladas com marcadores (convertidas em listas reais),
    textos de link sem sentido fora do contexto e tabelas usadas só para diagramação. */
@@ -3730,7 +3797,7 @@ async function empacotar(livro, o, logos, editoriais, opcoes) {
   aut.forEach(function (p, i) { md.push('<dc:creator id="aut' + i + '">' + esc(p.nome) + '</dc:creator>', '<meta refines="#aut' + i + '" property="role" scheme="marc:relators">aut</meta>', '<meta refines="#aut' + i + '" property="file-as">' + esc(nomeFicha(p.nome)) + '</meta>'); });
   org.forEach(function (p, i) { md.push('<dc:creator id="org' + i + '">' + esc(p.nome) + '</dc:creator>', '<meta refines="#org' + i + '" property="role" scheme="marc:relators">edt</meta>', '<meta refines="#org' + i + '" property="file-as">' + esc(nomeFicha(p.nome)) + '</meta>'); });
   edt.forEach(function (p, i) { md.push('<dc:contributor id="edt' + i + '">' + esc(p.nome) + '</dc:contributor>', '<meta refines="#edt' + i + '" property="role" scheme="marc:relators">edt</meta>', '<meta refines="#edt' + i + '" property="file-as">' + esc(nomeFicha(p.nome)) + '</meta>'); });
-  md.push('<dc:language>' + LINGUA + '</dc:language>', '<dc:publisher>' + esc(cfg.editora.nome) + '</dc:publisher>', '<dc:date>' + esc(/^\d{4}$/.test(o.ano) ? o.ano : String(new Date().getFullYear())) + '</dc:date>');
+  md.push('<dc:language>' + LINGUA + '</dc:language>'); (livro.linguas || []).forEach(function (l) { if (l !== LINGUA) md.push('<dc:language>' + l + '</dc:language>'); }); md.push('<dc:publisher>' + esc(cfg.editora.nome) + '</dc:publisher>', '<dc:date>' + esc(/^\d{4}$/.test(o.ano) ? o.ano : String(new Date().getFullYear())) + '</dc:date>');
   String(o.palavrasChave || '').split(/;|\n/).map(function (x) { return x.trim(); }).filter(Boolean).forEach(function (k) { md.push('<dc:subject>' + esc(k) + '</dc:subject>'); });
   if (o.sinopse) md.push('<dc:description>' + esc(o.sinopse) + '</dc:description>');
   md.push('<dc:rights>' + esc(livro.direitos) + '</dc:rights>');
@@ -4615,6 +4682,7 @@ async function traduzirEdicao(b, prog, opts) {
     var opcoes = { numeracao: obra.numeracao, indice: obra.indice, dedicatoria: obra.dedicatoria, epigrafe: obra.epigrafe, correcoes: obra.correcoes, estiloCitacao: obra.estiloCitacao };
     var livro = await processar(estado.entrada, opcoes, function () {});
     await processarIlustracoes(livro);
+    marcarLinguas(livro, obra);
     (estado.titulosSug || []).forEach(function (x) { (livro.titulosAuto || []).forEach(function (y) { if (y.item.id === x.id) { y.no.nodeValue = x.t; y.item.titulo = x.t; } }); });
     var doc = livro.doc;
     protegerRotulos(livro, doc);
@@ -4980,6 +5048,7 @@ async function produzir(opcoesExtras) {
     estado.livro = livro;
     etapa('ilustracoes', 'rodando');
     await processarIlustracoes(livro);
+    marcarLinguas(livro, obra);
     if (chaveServico() && (livro.titulosAuto || []).length) { try { await autoTitulosTabelas(livro); } catch (e) { livro.A.add('info', 'Ilustrações', 'serviço indisponível para títulos de tabela: ' + e.message, {}); } }
     estado.titulosSug = (livro.titulosAuto || []).filter(function (x) { return x.sug; }).map(function (x) { return { id: x.item.id, t: x.no.nodeValue }; });
     registrarTitulosAuto(livro);
@@ -5195,6 +5264,7 @@ function montarUI(alvo) {
       campo('palavrasChave', 'Palavras-chave (separadas por ;)', 'area') +
       campo('sinopse', 'Sinopse (quarta capa e lojas)', 'area') +
       campo('termosIndice', 'Termos do índice remissivo (um por linha)', 'area') +
+      campo('termosLinguas', 'Palavras em línguas indígenas ou estrangeiras (uma por linha: palavra; código ISO 639-3, como ter para Terena, kgk para Kaiowá). No texto, trechos longos podem ser marcados assim: [[ter: trecho]]', 'area') +
       campo('dedicatoria', 'Dedicatória (se não estiver no manuscrito)', 'area') +
       campo('epigrafe', 'Epígrafe (se não estiver no manuscrito)', 'area', 'Última linha iniciada por — vira a autoria.') +
       campo('notasRevisao', 'Notas da revisão técnica para os autores (uma por linha; saem no relatório)', 'area') +
