@@ -68,6 +68,45 @@ async function ghGravar(p, conteudoB64, mensagem, sha) {
   return j;
 }
 
+/* ───────── cópia de segurança automática do projeto aberto no motor ─────────
+   A cada 10 minutos, se o projeto mudou e o ADM está aberto, grava o projeto cifrado com a chave do acervo em
+   editora/acervo/copias/, um arquivo por obra (nome derivado do título por SHA-256, sem revelar o título).
+   Cada gravação substitui a anterior, e o histórico do repositório guarda todas as versões. */
+var COPIAS = DIR + 'copias/', copia = { ultimo: '', capa: '', quando: null, erro: '', lista: null };
+async function ghSha(p) { var r = await fetch(api(p) + '?ref=main', { headers: cab() }); if (r.status === 404) return null; var j = await r.json().catch(function () { return {}; }); return j.sha || null; }
+async function copiaSeguranca(forcar) {
+  if (!ghOk() || !senha() || !I() || !I().obra) return false;
+  if (!st.chave) { await abrir(); if (!st.chave) return false; }
+  var o = I().obra(); if (!o || !String(o.titulo || '').trim()) return false;
+  var h = await sha256(new TextEncoder().encode(JSON.stringify(o)));
+  if (!forcar && h === copia.ultimo) return false;
+  var base = COPIAS + (await sha256(new TextEncoder().encode(slug(o.titulo)))).slice(0, 24), nome = base + '.bin';
+  // a capa (imagem grande, quase nunca muda) vai num arquivo à parte, gravado só quando muda
+  var semCapa = JSON.parse(JSON.stringify(o)), capa = semCapa.capaPropria || ''; semCapa.capaPropria = '';
+  if (capa) {
+    var hc = await sha256(new TextEncoder().encode(capa));
+    if (hc !== copia.capa) { await ghGravar(base + '-capa.bin', b64(await cifrar(new TextEncoder().encode(capa))), 'Acervo: cópia de segurança da capa', await ghSha(base + '-capa.bin')); copia.capa = hc; }
+  }
+  var pj = { tipo: 'projeto-editora-cacique-enir-terena', salvo: new Date().toISOString(), copiaAutomatica: true, capaSeparada: !!capa, obra: semCapa };
+  await ghGravar(nome, b64(await cifrar(new TextEncoder().encode(JSON.stringify(pj)))), 'Acervo: cópia de segurança do projeto', await ghSha(nome));
+  copia.ultimo = h; copia.quando = new Date(); copia.erro = '';
+  return true;
+}
+setInterval(function () { copiaSeguranca(false).catch(function (e) { copia.erro = e.message; }); }, 10 * 60 * 1000);
+async function listarCopias() {
+  var r = await fetch(api(COPIAS.replace(/\/$/, '')) + '?ref=main', { headers: cab() });
+  if (r.status === 404) return [];
+  var itens = (await r.json()).filter(function (x) { return /\.bin$/.test(x.name) && !/-capa\.bin$/.test(x.name); }), out = [];
+  for (var i = 0; i < itens.length; i++) {
+    try {
+      var pj = JSON.parse(new TextDecoder().decode(await decifrar(await ghLerBytes(COPIAS + itens[i].name))));
+      if (pj.capaSeparada) { try { pj.obra.capaPropria = new TextDecoder().decode(await decifrar(await ghLerBytes(COPIAS + itens[i].name.replace(/\.bin$/, '-capa.bin')))); } catch (e) {} }
+      out.push({ arq: itens[i].name, titulo: pj.obra.titulo, salvo: pj.salvo, obra: pj.obra }); }
+    catch (e) { out.push({ arq: itens[i].name, titulo: '(não foi possível abrir)', salvo: '', obra: null }); }
+  }
+  return out.sort(function (a, b) { return String(b.salvo).localeCompare(String(a.salvo)); });
+}
+
 /* ───────── catálogo ───────── */
 function catVazio() {
   return { versao: 1, criado: new Date().toISOString(), editora: { sigla: 'ECET', prefixoIsbn: '978-65-84351', proximoCodigo: 1 }, isbns: [], obras: [], historico: [] };
@@ -381,7 +420,11 @@ function vHistorico() {
   return '<table><tr><th>Quando</th><th>Ação</th><th>Título</th><th>Detalhe</th></tr>' + st.cat.historico.slice(0, 500).map(function (h) { return '<tr><td>' + esc(h.quando.slice(0, 16).replace('T', ' ')) + '</td><td>' + esc(h.acao) + '</td><td>' + esc(h.obra) + '</td><td>' + esc(h.detalhe) + '</td></tr>'; }).join('') + '</table>';
 }
 function vDados() {
-  return '<div class="bloco"><h4>Importar pacote do acervo (.zip)</h4><p class="mut">Pacote com <code>acervo.json</code> (título, edição, versão e exemplares) e os arquivos da versão. Os arquivos são cifrados antes do envio.</p><div class="acoes"><button class="bt pri" data-ac="importar">📦 Escolher pacote</button></div></div>' +
+  var cp = '<div class="bloco"><h4>Cópias de segurança do projeto</h4><p class="mut">Com o ADM aberto, o projeto aberto no motor é gravado cifrado no acervo a cada 10 minutos, quando há mudança. O histórico do repositório guarda as cópias anteriores.</p>' +
+    '<p>' + (copia.quando ? 'Última cópia desta sessão: ' + copia.quando.toLocaleString('pt-BR') + '.' : 'Nenhuma cópia nesta sessão ainda.') + (copia.erro ? ' <span class="alerta">Falha na última tentativa: ' + esc(copia.erro) + '</span>' : '') + '</p>' +
+    '<div class="acoes"><button class="bt pri" data-ac="copia-agora">💾 Fazer cópia agora</button><button class="bt" data-ac="copias-listar">🗂 Ver cópias guardadas</button></div>' +
+    (copia.lista ? (copia.lista.length ? '<table class="tab"><tr><th>Obra</th><th>Gravada em</th><th></th></tr>' + copia.lista.map(function (c) { return '<tr><td>' + esc(c.titulo) + '</td><td>' + (c.salvo ? esc(new Date(c.salvo).toLocaleString('pt-BR')) : '') + '</td><td>' + (c.obra ? '<button class="bt mini" data-ac="copia-restaurar" data-arq="' + esc(c.arq) + '">Restaurar no motor</button>' : '') + '</td></tr>'; }).join('') + '</table>' : '<p class="mut">Nenhuma cópia guardada.</p>') : '') + '</div>';
+  return cp + '<div class="bloco"><h4>Importar pacote do acervo (.zip)</h4><p class="mut">Pacote com <code>acervo.json</code> (título, edição, versão e exemplares) e os arquivos da versão. Os arquivos são cifrados antes do envio.</p><div class="acoes"><button class="bt pri" data-ac="importar">📦 Escolher pacote</button></div></div>' +
     '<div class="bloco"><h4>Exportar</h4><div class="acoes"><button class="bt" data-ac="csv-cat">⬇ Catálogo (CSV)</button><button class="bt" data-ac="csv-ex">⬇ Exemplares (CSV)</button><button class="bt" data-ac="csv-isbn">⬇ ISBN (CSV)</button><button class="bt" data-ac="json-cat">⬇ Catálogo completo (JSON, sem arquivos)</button></div></div>' +
     '<div class="bloco"><h4>Numeração</h4><div class="form" data-form="numeracao">' + campoF('Sigla dos códigos de título', 'sigla', st.cat.editora.sigla) + campoF('Próximo código', 'proximoCodigo', st.cat.editora.proximoCodigo, 'number') + '</div><div class="acoes"><button class="bt" data-ac="salvar-num">💾 Salvar numeração</button></div></div>';
 }
@@ -428,6 +471,11 @@ async function acao(ac, b) {
     case 'abrir': return abrir();
     case 'criar': return criar();
     case 'vista': st.vista = b.getAttribute('data-v'); return desenhar();
+    case 'copia-agora': msg('Gravando a cópia…'); msg(await copiaSeguranca(true) ? 'Cópia de segurança gravada.' : 'Sem projeto com título aberto no motor.', 'ok'); return desenhar();
+    case 'copias-listar': msg('Lendo as cópias…'); copia.lista = await listarCopias(); msg(copia.lista.length + ' cópia(s) encontrada(s).', 'ok'); return desenhar();
+    case 'copia-restaurar': var cr = (copia.lista || []).find(function (x) { return x.arq === b.getAttribute('data-arq'); }); if (!cr || !cr.obra) return;
+      if (!confirm('Restaurar no motor o projeto "' + cr.titulo + '" gravado em ' + new Date(cr.salvo).toLocaleString('pt-BR') + '? O projeto aberto agora será substituído.')) return;
+      I().setObra(cr.obra); msg('Projeto restaurado no motor.', 'ok'); return;
     case 'ver': st.obraId = b.getAttribute('data-id'); st.vista = 'obra'; return desenhar();
     case 'reproteger': return dialogo('Reproteger o acervo', '<label>Senha anterior do ADM<input type="password" data-k="ant" autocomplete="off"></label>', async function (v) {
       var k = await desembrulhar(st.envelope.chave, v.ant); if (!k) throw new Error('A senha anterior não abre o acervo.');
@@ -685,5 +733,5 @@ async function importarDocs(z, lista, oPadrao) {
   }
   return n;
 }
-window.ACERVO_ICET = { verPreparacao: async function () { if (!st.cat) await abrir(); st.vista = 'preparacao'; desenhar(); }, pendenciasPorTitulo: pendenciasPorTitulo, montar: montar, emitirPorTitulo: function (t) { return emitirPorTitulo(t); }, abrir: abrir, senhaPronta: function () { if (st.raiz) abrir(); }, registrarMotor: async function () { if (!st.cat) await abrir(); if (st.cat) return registrarMotor(null, null).catch(function (e) { msg(e.message, 'err'); }); }, _st: st };
+window.ACERVO_ICET = { copiaSeguranca: copiaSeguranca, listarCopias: listarCopias, verPreparacao: async function () { if (!st.cat) await abrir(); st.vista = 'preparacao'; desenhar(); }, pendenciasPorTitulo: pendenciasPorTitulo, montar: montar, emitirPorTitulo: function (t) { return emitirPorTitulo(t); }, abrir: abrir, senhaPronta: function () { if (st.raiz) abrir(); }, registrarMotor: async function () { if (!st.cat) await abrir(); if (st.cat) return registrarMotor(null, null).catch(function (e) { msg(e.message, 'err'); }); }, _st: st };
 })();

@@ -301,3 +301,7 @@ O modo texto tem o botão "Ouvir" (`leitura-ouvir.js`, comum a todas as obras): 
 ## Catálogo OPDS
 
 `editora/opds.xml` (OPDS 1.2) e `editora/opds.json` (OPDS 2.0) são gerados de `catalogo.json` por `editora/ferramentas/opds.py`. Em aplicativos de leitura como KOReader, Moon+ Reader, Thorium e Aldiko, basta adicionar o endereço `https://institutocaciqueenirterena.com.br/editora/opds.xml` como catálogo para ver as obras da Editora, com capa, autores, sinopse e ISBN. O download direto aparece quando a obra tem arquivo público (campos `pdf` ou `epub` no catálogo); as demais abrem na leitura online. Rode o gerador de novo sempre que o catálogo mudar.
+
+## Cópia de segurança automática do projeto
+
+Com o ADM aberto, o Acervo grava a cada 10 minutos, quando há mudança, uma cópia cifrada do projeto aberto no motor em `editora/acervo/copias/` (um arquivo por obra, com nome derivado do título por SHA-256, sem revelar o título). A capa, que é grande e quase nunca muda, vai num arquivo à parte, gravado só quando muda; cada cópia do projeto ocupa poucos KB. Cada gravação substitui a anterior, e o histórico do repositório guarda as versões antigas. Na aba "Importar e exportar" do Acervo ficam a data da última cópia, o botão "Fazer cópia agora" e a lista de cópias guardadas, com "Restaurar no motor".
