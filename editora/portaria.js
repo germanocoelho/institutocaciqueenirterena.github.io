@@ -24,7 +24,7 @@ function fmtIsbn(s) { var d = String(s || '').replace(/[^0-9X]/gi, ''); return d
 function texto(d) {
   var c = {}; for (var k in PADRAO) c[k] = d[k] || PADRAO[k];
   var autores = (d.autores || []).filter(Boolean), titulo = d.titulo + (d.subtitulo ? ': ' + d.subtitulo : '');
-  var autoria = autores.length ? ', de autoria de **' + autores[0] + '**' + (autores.length > 1 ? ', com coautoria de **' + listaNomes(autores.slice(1)) + '**' : '') : '';
+  var autoria = autores.length ? ', de autoria de **' + listaNomes(autores) + '**' : '';
   var edicao = d.edicao && +d.edicao > 1 ? 'a ' + d.edicao + 'ª edição da obra' : 'a obra';
   var art2 = d.isbn ? 'Determinar que esta aprovação produza efeitos jurídicos e administrativos, autorizando a publicação da obra sob o ISBN ' + fmtIsbn(d.isbn) + ', atribuído pela Agência Brasileira do ISBN, e os registros nos demais órgãos competentes.'
     : 'Determinar que esta aprovação produza efeitos jurídicos e administrativos, autorizando o registro da obra junto à Agência Brasileira do ISBN e demais órgãos competentes.';
