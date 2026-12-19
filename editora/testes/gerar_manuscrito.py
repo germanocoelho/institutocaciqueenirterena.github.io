@@ -14,6 +14,7 @@ d.add_paragraph('Este manuscrito serve apenas para testar o motor editorial. Seg
                 'os processos editoriais precisam de conferência; Lima (2019) chega a conclusão parecida (COSTA, 2018).')
 d.add_paragraph('A palavra-teste aparece aqui para conferir a marcação automática de língua, e o trecho '
                 '[[ter: marcador de teste em outra língua]] confere a marcação feita no manuscrito.')
+d.add_paragraph('Para conferir a consistência, o texto cita o povo Exemplar-Fictício e, mais adiante, o povo Exemplar Fictício; repete a palavra palavra; e registra a data 31/02/2020.')
 d.add_paragraph('• primeiro item da lista simulada')
 d.add_paragraph('• segundo item da lista simulada')
 d.add_heading('Seção que pula um nível', 3)

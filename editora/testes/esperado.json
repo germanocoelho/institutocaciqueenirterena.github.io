@@ -44,6 +44,9 @@
   "aviso | Ficha | Notação de autor (Cutter-Sanborn ou PHA) não informada.",
   "aviso | Referências | 1 referência(s) de jurisprudência sem a data de julgamento (“julgado em”): “BRASIL. Supremo Tribunal Federal. Recurso Extraordinário 000.000/MS. R…”",
   "aviso | Referências | Destaque misturado nas referências: 1 em negrito e 2 em itálico.",
+  "aviso | Revisão | 1 palavra(s) repetida(s) em sequência: Introdução: “… r Fictício; repete a palavra palavra; e registra a data …”.",
+  "aviso | Revisão | Data impossível no texto: DATA.",
+  "aviso | Revisão | Nome próprio escrito de formas diferentes (acento, hífen ou espaço): “Exemplar-Fictício” (1) × “Exemplar Fictício” (1).",
   "info | Conselho | Conselho Editorial indicado pelo ato de constituição (aprovado por portaria interna da Diretoria do Instituto Cacique Enir Terena), sem a relação nominal dos me",
   "info | Ficha | Responsável pela ficha catalográfica declarado como “em desenvolvimento” (emissão com pendências declaradas).",
   "info | ISBN | Versão de preparação, sem ISBN: a ficha catalográfica indica “ISBN em registro”. Esta versão instrui o pedido do ISBN e não deve circular como edição publicada.",
@@ -54,6 +57,7 @@
  "ocorrencias": {
   "aviso | Ficha": 1,
   "aviso | Referências": 2,
+  "aviso | Revisão": 3,
   "info | Conselho": 1,
   "info | Ficha": 1,
   "info | ISBN": 1,

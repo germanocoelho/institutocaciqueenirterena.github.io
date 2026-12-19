@@ -2752,6 +2752,51 @@ function marcarLinguas(livro, o) {
   livro.linguas = Object.keys(cont).filter(function (k) { return !/^pt/.test(k); });
 }
 
+/* Consistência do texto: grafias diferentes do mesmo nome próprio (acento, hífen ou espaço: Terena e Terêna,
+   Guarani-Kaiowá e Guarani Kaiowá), palavras repetidas em sequência e datas impossíveis. Só aponta; não corrige,
+   porque a forma certa depende do autor e, para nomes de povos e pessoas, da própria comunidade. */
+function conferirConsistencia(livro) {
+  var A = livro.A, formas = {}, repetidas = [], datas = [], minusc = {};
+  function chave(f) { return f.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s\-‐]+/g, '').toLowerCase(); }
+  var MESES = { janeiro: 31, fevereiro: 29, 'março': 31, marco: 31, abril: 30, maio: 31, junho: 30, julho: 31, agosto: 31, setembro: 30, outubro: 31, novembro: 30, dezembro: 31 };
+  livro.secoes.forEach(function (s) {
+    if (/^(referencias|indice|sumario|lista|ficha|creditos|colofao|rosto|capa|siglas)/.test(s.tipo)) return;
+    s.cont.querySelectorAll('p,li,td,th,dd,blockquote,figcaption,caption').forEach(function (b) {
+      if (b.querySelector('p,li') || b.closest('.ref,.referencias')) return;
+      var t = txt(b);
+      var notaOuLista = b.closest('.nota-lista,aside,.notas,dl,nav,.lista-siglas') || /^\s*\d+\.\s+[A-ZÀ-Ý]{2,}/.test(t);
+      // para os nomes, ignora títulos de obras (itálico), citações e trechos em outra língua, que mantêm a grafia original
+      var tw = b.ownerDocument.createTreeWalker(b, NodeFilter.SHOW_TEXT, null), tn, tNomes = '';
+      while ((tn = tw.nextNode())) tNomes += tn.parentNode.closest('em,i,cite,q,blockquote,[lang]:not([lang^="pt"])') ? ' · ' : tn.nodeValue;
+      // nomes próprios no meio da frase (uma palavra ou duas seguidas), com hífen ou espaço
+      var rx = /(?:^|[^.!?:;“"(\s]\s+)((?:[A-ZÀ-Ý][a-zà-ÿ]{2,}(?:[\-‐][A-ZÀ-Ý][a-zà-ÿ]{2,})?)(?:\s[A-ZÀ-Ý][a-zà-ÿ]{2,})?)/g, m;
+      while (!notaOuLista && (m = rx.exec(tNomes))) {
+        var f = m[1], partes = f.split(' ');
+        [f].concat(partes.length > 1 ? partes : []).forEach(function (x) {
+          if (x.length < 4) return;
+          var k = chave(x); (formas[k] = formas[k] || {})[x] = (formas[k][x] || 0) + 1;
+        });
+      }
+      (t.match(/(^|[^\p{L}])[a-zà-ÿ]{3,}(?=[^\p{L}]|$)/gu) || []).forEach(function (w) { w = w.replace(/^[^\p{L}]/u, ''); minusc[w] = (minusc[w] || 0) + 1; });
+      var r = /(^|[^\p{L}])(\p{L}{3,})\s+\2(?=[^\p{L}]|$)/giu, mr;
+      while ((mr = r.exec(t)) && repetidas.length < 20) repetidas.push((s.titulo || '') + ': “… ' + t.slice(Math.max(0, mr.index - 20), mr.index + mr[0].length + 20).trim() + ' …”');
+      var rd = /\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/g, md;
+      while ((md = rd.exec(t))) { var d = +md[1], mm = +md[2]; if (!mm || mm > 12 || !d || d > [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mm - 1]) datas.push(md[0]); }
+      var re = /\b(\d{1,2})\s+de\s+(janeiro|fevereiro|março|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\b/gi, me;
+      while ((me = re.exec(t))) if (+me[1] < 1 || +me[1] > MESES[me[2].toLowerCase()]) datas.push(me[0]);
+    });
+  });
+  // palavra comum que só aparece com maiúscula no início de título ("Para", "Sabias") não é nome próprio
+  var variantes = Object.keys(formas).filter(function (k) { return Object.keys(formas[k]).length > 1 && !Object.keys(formas[k]).some(function (f) { return (minusc[f.toLowerCase()] || 0) >= 3; }); }).map(function (k) {
+    var fs = Object.keys(formas[k]).sort(function (a, b) { return formas[k][b] - formas[k][a]; });
+    return fs.map(function (f) { return '“' + f + '” (' + formas[k][f] + ')'; }).join(' × ');
+  });
+  if (variantes.length) A.add('aviso', 'Revisão', 'Nome próprio escrito de formas diferentes (acento, hífen ou espaço): ' + variantes.slice(0, 8).join('; ') + (variantes.length > 8 ? '; e mais ' + (variantes.length - 8) : '') + '.', { sug: 'Escolha uma grafia e use-a em toda a obra. Para nomes de povos, línguas e pessoas, siga a forma adotada pela comunidade ou pelo autor.' });
+  if (repetidas.length) A.add('aviso', 'Revisão', repetidas.length + ' palavra(s) repetida(s) em sequência: ' + repetidas.slice(0, 4).join('; ') + '.', { sug: 'Retire a repetição, salvo quando for intencional.' });
+  if (datas.length) A.add('aviso', 'Revisão', 'Data impossível no texto: ' + datas.slice(0, 5).join(', ') + '.', { sug: 'Confira o dia e o mês.' });
+  livro.consistencia = { variantes: variantes.length, repetidas: repetidas.length, datas: datas.length, lista: variantes };
+}
+
 /* Auditoria de acessibilidade complementar (WCAG 2.1 AA, EPUB Accessibility 1.1, LBI art. 68): hierarquia de
    títulos, qualidade dos textos alternativos, listas simuladas com marcadores (convertidas em listas reais),
    textos de link sem sentido fora do contexto e tabelas usadas só para diagramação. */
@@ -4685,6 +4730,7 @@ async function traduzirEdicao(b, prog, opts) {
     var livro = await processar(estado.entrada, opcoes, function () {});
     await processarIlustracoes(livro);
     marcarLinguas(livro, obra);
+    conferirConsistencia(livro);
     (estado.titulosSug || []).forEach(function (x) { (livro.titulosAuto || []).forEach(function (y) { if (y.item.id === x.id) { y.no.nodeValue = x.t; y.item.titulo = x.t; } }); });
     var doc = livro.doc;
     protegerRotulos(livro, doc);
@@ -5080,6 +5126,7 @@ async function produzir(opcoesExtras) {
     etapa('ilustracoes', 'rodando');
     await processarIlustracoes(livro);
     marcarLinguas(livro, obra);
+    conferirConsistencia(livro);
     if (chaveServico() && (livro.titulosAuto || []).length) { try { await autoTitulosTabelas(livro); } catch (e) { livro.A.add('info', 'Ilustrações', 'serviço indisponível para títulos de tabela: ' + e.message, {}); } }
     estado.titulosSug = (livro.titulosAuto || []).filter(function (x) { return x.sug; }).map(function (x) { return { id: x.item.id, t: x.no.nodeValue }; });
     registrarTitulosAuto(livro);

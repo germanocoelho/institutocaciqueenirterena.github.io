@@ -273,3 +273,13 @@ Cada obra publicada tem, além do leitor de páginas, uma página de leitura em 
     python3 editora/ferramentas/leitura_texto.py livro-en.epub editora/<obra>/en --idioma en --css ../../livro.css
 
 A página traz títulos, listas, tabelas, notas e marcações de língua do EPUB, letra ajustável, temas claro, sépia e escuro, e marcadores de página localizados pelo texto de cada página do PDF (`texto.json`). O botão "Texto" do leitor abre o modo texto na mesma página, e "Ver como livro impresso" volta ao leitor na página que estava na tela. A página passou no axe (WCAG 2.1 AA) nos três temas, é incluída na leitura sem internet e é indicada aos buscadores (`citation_fulltext_html_url`, `sitemap.xml`). Regenere a página sempre que sair uma nova versão do livro.
+
+## Consistência do texto
+
+A auditoria aponta, sem corrigir sozinha (a forma certa depende do autor e, para nomes de povos e pessoas, da comunidade):
+
+- **nomes próprios escritos de formas diferentes** por acento, hífen ou espaço (por exemplo, "Guarani-Kaiowá", "Guarani Kaiowá" e "Guarani-Kaiowa"), ignorando títulos de obras em itálico, citações, notas bibliográficas, a lista de siglas e trechos em outra língua;
+- **palavras repetidas em sequência** ("palavra palavra");
+- **datas impossíveis** ("31/02/2020", "30 de fevereiro").
+
+Toda segunda-feira, o fluxo `.github/workflows/links-obras.yml` confere os endereços citados nas obras publicadas e lista no resumo da execução os quebrados (página inexistente, domínio que não existe mais).
