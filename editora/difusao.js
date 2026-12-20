@@ -43,7 +43,7 @@ var FASES = [
   ['f4', 'Fase 4. Bibliotecas e catálogos', 'Leva o livro aos catálogos das bibliotecas universitárias.'],
   ['f5', 'Fase 5. Indexação automática (sem envio)', 'Estes serviços colhem os metadados sozinhos a partir do DOI e do repositório. Basta conferir depois de algumas semanas.'],
   ['f6', 'Fase 6. Circuitos regionais e por idioma', 'Onde cada edição tem mais leitores: Brasil e América Latina, mundo hispânico, mundo francófono.'],
-  ['f7', 'Fase 7. Indexadores seletivos (médio prazo)', 'Exigem uma estrutura editorial que se constrói com o tempo.'],
+  ['f7', 'Fase 7. Coleção e indexadores de séries (médio prazo)', 'Alguns índices só aceitam publicações seriadas. A Coleção Saberes Originários reúne os livros da Editora sob um título único, com ISSN, e abre esses destinos. Cada passo depende do anterior.'],
   ['f8', 'Fase 8. Divulgação a organismos do tema', 'Não são índices: são instituições que trabalham com povos indígenas e propriedade intelectual. O envio é uma carta de apresentação; confirme o canal de contato antes.']
 ];
 var DEST = [
@@ -138,12 +138,24 @@ var DEST = [
     url: 'https://hal.science/', fonte: 'https://hal.science/' },
   { id: 'openedition', fase: 'f6', nome: 'OpenEdition Books (ciências humanas, francófono)', idiomas: ['fr', 'en', 'es', 'pt'], req: ['pares', 'politicas', 'publicada'], custo: 'Candidatura sem custo; as condições de adesão são enviadas pela OpenEdition.', carta: 'fr',
     porque: 'Plataforma europeia de livros de ciências humanas e sociais; a entrada é seletiva, decidida pelo Conselho Científico da OpenEdition.',
-    como: 'Candidatura de uma coleção da Editora pelo link "Candidater à OpenEdition Books". Faz sentido quando houver uma coleção com mais de um título.',
+    como: 'Candidatura da Coleção Saberes Originários pelo link "Candidater à OpenEdition Books", quando ela tiver mais de um volume publicado.',
     url: 'https://www.openedition.org/', fonte: 'https://books.openedition.org/' },
 
-  { id: 'scopus', fase: 'f7', nome: 'Scopus (Elsevier)', idiomas: '*', req: ['serie'], custo: 'Sem custo de avaliação.', carta: 'en',
-    porque: 'Indexador de citações usado em rankings. Só títulos seriados podem ser sugeridos para avaliação (revistas, séries de livros e séries de eventos).',
-    como: 'Criar uma coleção (série) de livros da Editora com ISSN e conselho próprio; com alguns títulos publicados, sugerir a série pelo formulário de sugestão do Scopus.',
+  { id: 'colecao', fase: 'f7', nome: 'Coleção: título e volume impressos em cada livro', marco: true, idiomas: '*', req: ['colecao'], custo: 'Sem custo.', carta: '',
+    porque: 'O ISSN identifica o título da coleção. Para o pedido ser aceito, esse título precisa aparecer de forma explícita em cada volume, sempre igual.',
+    como: 'Preencha, em "Dados da obra", os campos Série / coleção, Volume na coleção e Coordenação da coleção. O motor imprime a menção na falsa folha de rosto, nos créditos e na ficha catalográfica, e grava a coleção no EPUB, no ONIX e no MARC. O título da coleção não é traduzido: fica igual nas edições em português, inglês, espanhol e francês, para que um só ISSN valha para todas.',
+    url: 'https://institutocaciqueenirterena.com.br/editora/colecao/saberes-originarios/', fonte: 'https://portal.issn.org/faq1' },
+  { id: 'issn', fase: 'f7', nome: 'ISSN da coleção (Centro Brasileiro do ISSN, Ibict)', idiomas: ['pt'], req: ['colecao', 'publicada', 'url'], custo: 'Sem custo.', carta: 'pt',
+    porque: 'Sem ISSN a coleção não pode ser sugerida ao Scopus nem entra nos diretórios de publicações seriadas. Cada volume continua com o seu ISBN; o ISSN é da coleção.',
+    como: 'Pedido gratuito ao Centro Brasileiro do ISSN, pelo serviço de solicitação do site do Centro. Informe o título Coleção Saberes Originários, a Editora, a coordenação, o endereço da página da coleção e os volumes publicados. Peça o ISSN da versão online (cada suporte tem o seu). Pergunte ao Centro se a coleção já recebe o número com um volume publicado ou só a partir do segundo. Quando o número chegar, preencha "ISSN da coleção" em cada obra e gere de novo os livros.',
+    url: 'https://cbissn.ibict.br/', fonte: 'https://www.gov.br/pt-br/servicos/centro-brasileiro-do-issn' },
+  { id: 'road', fase: 'f7', nome: 'ROAD (diretório de publicações seriadas em acesso aberto, Rede ISSN)', idiomas: ['pt'], req: ['serie', 'licenca'], custo: 'Sem custo.', carta: '',
+    porque: 'Diretório da Rede ISSN para publicações seriadas acadêmicas em acesso aberto, que inclui séries monográficas. O Scopus usa o ROAD para marcar títulos de acesso aberto.',
+    como: 'Só vale se a coleção sair com licença aberta. Com o ISSN atribuído, confira no portal do ISSN se o registro da coleção aparece no ROAD; se não aparecer, peça a inclusão ao Centro Brasileiro do ISSN.',
+    url: 'https://road.issn.org/', fonte: 'https://road.issn.org/' },
+  { id: 'scopus', fase: 'f7', nome: 'Scopus (Elsevier): sugestão da coleção', idiomas: ['pt'], req: ['serie', 'pares', 'politicas'], custo: 'Sem custo de avaliação.', carta: 'en',
+    porque: 'Indexador de citações usado em rankings. Só títulos seriados podem ser sugeridos para avaliação: revistas, séries de livros e séries de eventos. Uma série de livros é aceita como tal quando tem título de série, ISSN e um ISBN em cada volume.',
+    como: 'Depois do ISSN. Critérios mínimos: avaliação por pares, título e resumo em inglês em cada volume, publicação regular, referências em alfabeto latino e declaração pública de ética e de boas práticas editoriais. Os guias de indexação pedem pelo menos dois anos de publicação. A sugestão é feita pela Editora ou pela coordenação da coleção, no formulário de sugestão de títulos, com a página da coleção em inglês. Prepare antes: política editorial e declaração de ética publicadas no site, conselho com membros de fora do Instituto e pelo menos três volumes.',
     url: 'https://www.elsevier.com/products/scopus/content/content-policy-and-selection', fonte: 'https://www.elsevier.com/products/scopus/content/content-policy-and-selection' },
 
   { id: 'ompi', fase: 'f8', nome: 'OMPI: Divisão de Conhecimentos Tradicionais', idiomas: ['en', 'es', 'fr'], req: ['publicada', 'url'], custo: 'Sem custo.', carta: '*',
@@ -214,7 +226,8 @@ var REQ = {
   doi: { nome: 'DOI', teste: function (e) { return /^10\.\d{4,9}\/\S+$/.test(e.doi) ? '' : 'sem DOI'; } },
   capa: { nome: 'capa em alta resolução', teste: function (e, X) { return X.D.ajustes.capaAlta ? '' : 'capa com 2.000 pixels ou mais não confirmada'; } },
   membro: { nome: 'filiação à CLACSO', teste: function (e, X) { return X.D.ajustes.membroClacso ? '' : 'ICET ainda não é centro membro'; } },
-  serie: { nome: 'coleção com ISSN', teste: function (e, X) { return X.D.ajustes.issnSerie ? '' : 'sem coleção com ISSN'; } }
+  serie: { nome: 'coleção com ISSN', teste: function (e, X) { return (X.D.ajustes.issnSerie || String(X.base.o.serieIssn || '').trim()) ? '' : 'coleção ainda sem ISSN'; } },
+  colecao: { nome: 'coleção e volume informados na obra', teste: function (e, X) { return String(X.base.o.serie || '').trim() && String(X.base.o.serieVolume || '').trim() ? '' : 'obra sem coleção ou sem número de volume'; } }
 };
 function aplica(dest, b) { return dest.idiomas === '*' || dest.idiomas.indexOf(b) >= 0; }
 function avaliar(dest, e, X) {
@@ -276,7 +289,7 @@ function marc(X, e) {
   r += df('264', ' ', '1', [['a', d.cidade + ', ' + (d.uf || 'MS') + ' :'], ['b', d.ed.nome + ','], ['c', ano + '.']]);
   r += df('300', ' ', ' ', [['a', '1 recurso online' + (d.paginas ? ' (' + d.paginas + ' páginas)' : '') + '.']]);
   r += df('336', ' ', ' ', [['a', 'texto'], ['b', 'txt'], ['2', 'rdacontent']]) + df('337', ' ', ' ', [['a', 'computador'], ['b', 'c'], ['2', 'rdamedia']]) + df('338', ' ', ' ', [['a', 'recurso online'], ['b', 'cr'], ['2', 'rdacarrier']]);
-  if (d.serie) r += df('490', '0', ' ', [['a', d.serie]]);
+  if (d.serie) r += df('490', '0', ' ', [['a', d.serie]].concat(d.serieIssn ? [['x', d.serieIssn]] : [], d.serieVolume ? [['v', 'v. ' + d.serieVolume]] : []));
   if (d.sinopse) r += df('520', '3', ' ', [['a', d.sinopse]]);
   if (LIC_NOME[lic]) { r += df('506', '0', ' ', [['a', 'Acesso aberto'], ['f', 'Unrestricted online access'], ['2', 'star']]); r += df('540', ' ', ' ', [['a', 'Creative Commons ' + LIC_NOME[lic]], ['u', LIC_URL[lic]]]); }
   r += df('546', ' ', ' ', [['a', { pt: 'Texto em português.', en: 'Texto em inglês.', es: 'Texto em espanhol.', fr: 'Texto em francês.' }[e.b]]]);
@@ -516,7 +529,7 @@ function render() {
     '<label>Cargo<input data-a="cargo" value="' + esc(aj.cargo || '') + '"></label>' +
     '<label>E-mail de contato nas cartas<input data-a="email" type="email" value="' + esc(aj.email || X.base.ed.email || X.cfg.email || '') + '"></label>' +
     '<label>Comunidade da Editora no Zenodo (identificador)<input data-a="comunidadeZenodo" value="' + esc(aj.comunidadeZenodo || '') + '" placeholder="editora-cacique-enir-terena"></label>' +
-    '<label>ISSN da coleção (para o Scopus)<input data-a="issnSerie" value="' + esc(aj.issnSerie || '') + '"></label>' +
+    '<label>ISSN da coleção (se ainda não estiver nos dados da obra)<input data-a="issnSerie" value="' + esc(aj.issnSerie || '') + '"></label>' +
     '<label class="ck"><input type="checkbox" data-a="capaAlta"' + (aj.capaAlta ? ' checked' : '') + '> Capa com 2.000 pixels ou mais (SciELO Livros)</label>' +
     '<label class="ck"><input type="checkbox" data-a="membroClacso"' + (aj.membroClacso ? ' checked' : '') + '> ICET é centro membro da CLACSO</label>' +
     '</div>';

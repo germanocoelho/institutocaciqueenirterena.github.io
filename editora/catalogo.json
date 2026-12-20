@@ -1,7 +1,7 @@
 {
   "versao": 1,
   "analise": [],
-  "atualizado": "2026-12-20T05:00:00.000Z",
+  "atualizado": "2026-12-20T06:00:00.000Z",
   "publicadas": [
     {
       "id": "autodeterminacao-cultural",
@@ -24,7 +24,10 @@
       "isbn": "",
       "leitura": "autodeterminacao-cultural/",
       "paginas": 426,
-      "capitulos": 23
+      "capitulos": 23,
+      "serie": "Coleção Saberes Originários",
+      "serieVolume": "1",
+      "colecao": "colecao/saberes-originarios/"
     },
     {
       "id": "brasil-indigena-integrado",

@@ -153,7 +153,7 @@ function logoDados(l) {
 /* ───────────────────────── dados da obra ───────────────────────── */
 var OBRA_PADRAO = {
   titulo: '', subtitulo: '', autores: '', organizadores: '', editores: '', edicao: '1', ano: String(new Date().getFullYear()),
-  local: '', isbn: '', isbnImpresso: '', isbnHtml: '', exemplares: [], cdd: '', cdu: '', cutter: '', assuntos: '', palavrasChave: '', serie: '',
+  local: '', isbn: '', isbnImpresso: '', isbnHtml: '', exemplares: [], cdd: '', cdu: '', cutter: '', assuntos: '', palavrasChave: '', serie: '', serieVolume: '', serieIssn: '', serieCoord: '',
   sinopse: '', notaPrograma: '', notasRevisao: '', logosObra: [], traducoes: {}, marcaEditora: { rosto: 'auto', falsaRosto: '', creditos: '', colofao: 'auto', capa: 'auto', capaAutores: '', capaPosicao: 'auto', html: 'auto' }, licenca: 'todos', direitosTexto: '', capaGerada: false, correcoes: { tabelas: {}, refsNovas: [], refsEdit: {}, citIgnorar: {}, textos: [] }, termosIndice: '', termosLinguas: '', ctDeclaracao: false, ctTexto: '', dedicatoria: '', epigrafe: '',
   numeracao: 'auto', estiloCitacao: 'norma', emitirComPendencias: false, preparacaoSemIsbn: false, ocultarResponsavelFicha: false, semTravessao: true, revisaoAuto: true, indice: true, listas: 'auto', capaPropria: ''
 };
@@ -3067,7 +3067,7 @@ var I18N = {
     'Capa do livro “{t}”{por}. {ed}.': 'Cover of the book “{t}”{por}. {ed}.', ', de {a}': ', by {a}', ', organização de {a}': ', edited by {a}',
     '(organizadores)': '(editors)', '(organização)': '(editor)', 'Organização: {a}': 'Edited by {a}', 'Edição: {a}': 'Edited by {a}',
     '{ed}, selo editorial de autoria indígena do {mant}.': '{ed}, the Indigenous-authorship publishing imprint of the {mant}.', ' Autoria indígena: {l}.': ' Indigenous authorship: {l}.',
-    'Conselho Editorial': 'Editorial Board', 'Em desenvolvimento.': 'In preparation.', 'Equipe editorial': 'Editorial team',
+    'Conselho Editorial': 'Editorial Board', 'Em desenvolvimento.': 'In preparation.', 'Equipe editorial': 'Editorial team', 'volume': 'volume', 'Coordenação da coleção: {a}.': 'Series editor: {a}.',
     'Edição': 'Editing', 'Revisão': 'Proofreading', 'Projeto gráfico': 'Book design', 'Coordenação Editorial Digital': 'Digital Publishing Coordination', 'Tradução': 'Translation', 'Revisão da tradução': 'Translation review', 'Título original': 'Original title', ' [recurso eletrônico]': ' [electronic resource]', '1 recurso online (EPUB)': '1 online resource (EPUB)', 'ISBN em registro': 'ISBN pending', 'Título': 'Title', 'Série': 'Series', 'tradução de ': 'translated by ', 'organizadores ': 'edited by ', 'organização ': 'edited by ', 'editores ': 'editors ', 'editor ': 'editor ', 'Dados Internacionais de Catalogação na Publicação (CIP)': 'International Cataloging-in-Publication (CIP) Data',
     'Logomarcas institucionais reproduzidas com autorização: {l}.': 'Institutional logos reproduced with permission: {l}.', 'Autorização de uso das marcas institucionais ({l}): em desenvolvimento.': 'Permission to use institutional logos ({l}): pending.',
     'Editora': 'Publisher', 'Logomarca: ': 'Logo: ', 'Selo: ': 'Imprint: ',
@@ -3099,7 +3099,7 @@ var I18N = {
     'Capa do livro “{t}”{por}. {ed}.': 'Couverture du livre « {t} »{por}. {ed}.', ', de {a}': ', de {a}', ', organização de {a}': ', sous la direction de {a}',
     '(organizadores)': '(sous la direction de)', '(organização)': '(sous la direction de)', 'Organização: {a}': 'Sous la direction de {a}', 'Edição: {a}': 'Édition : {a}',
     '{ed}, selo editorial de autoria indígena do {mant}.': '{ed}, label éditorial consacré aux auteurs autochtones, rattaché à l’institution {mant}.', ' Autoria indígena: {l}.': ' Auteurs autochtones : {l}.',
-    'Conselho Editorial': 'Comité éditorial', 'Em desenvolvimento.': 'En cours de constitution.', 'Equipe editorial': 'Équipe éditoriale',
+    'Conselho Editorial': 'Comité éditorial', 'Em desenvolvimento.': 'En cours de constitution.', 'Equipe editorial': 'Équipe éditoriale', 'volume': 'volume', 'Coordenação da coleção: {a}.': 'Direction de la collection : {a}.',
     'Edição': 'Édition', 'Revisão': 'Révision', 'Projeto gráfico': 'Conception graphique', 'Coordenação Editorial Digital': 'Coordination éditoriale numérique', 'Tradução': 'Traduction', 'Revisão da tradução': 'Révision de la traduction', 'Título original': 'Titre original',
     'Logomarcas institucionais reproduzidas com autorização: {l}.': 'Logos institutionnels reproduits avec autorisation : {l}.', 'Autorização de uso das marcas institucionais ({l}): em desenvolvimento.': 'Autorisation d’utilisation des logos institutionnels ({l}) : en cours.',
     'Editora': 'Éditeur', 'Logomarca: ': 'Logo : ', 'Selo: ': 'Label : ',
@@ -3131,7 +3131,7 @@ var I18N = {
     'Capa do livro “{t}”{por}. {ed}.': 'Cubierta del libro «{t}»{por}. {ed}.', ', de {a}': ', de {a}', ', organização de {a}': ', edición a cargo de {a}',
     '(organizadores)': '(coordinadores)', '(organização)': '(coordinación)', 'Organização: {a}': 'Coordinación: {a}', 'Edição: {a}': 'Edición: {a}',
     '{ed}, selo editorial de autoria indígena do {mant}.': '{ed}, sello editorial de autoría indígena del {mant}.', ' Autoria indígena: {l}.': ' Autoría indígena: {l}.',
-    'Conselho Editorial': 'Consejo Editorial', 'Em desenvolvimento.': 'En proceso de conformación.', 'Equipe editorial': 'Equipo editorial',
+    'Conselho Editorial': 'Consejo Editorial', 'Em desenvolvimento.': 'En proceso de conformación.', 'Equipe editorial': 'Equipo editorial', 'volume': 'volumen', 'Coordenação da coleção: {a}.': 'Coordinación de la colección: {a}.',
     'Edição': 'Edición', 'Revisão': 'Corrección', 'Projeto gráfico': 'Diseño gráfico', 'Coordenação Editorial Digital': 'Coordinación Editorial Digital', 'Tradução': 'Traducción', 'Revisão da tradução': 'Revisión de la traducción', 'Título original': 'Título original',
     'Logomarcas institucionais reproduzidas com autorização: {l}.': 'Logotipos institucionales reproducidos con autorización: {l}.', 'Autorização de uso das marcas institucionais ({l}): em desenvolvimento.': 'Autorización de uso de los logotipos institucionales ({l}): en trámite.',
     'Editora': 'Editorial', 'Logomarca: ': 'Logotipo: ', 'Selo: ': 'Sello: ',
@@ -3163,7 +3163,7 @@ var I18N = {
     'Capa do livro “{t}”{por}. {ed}.': 'Umschlag des Buches „{t}“{por}. {ed}.', ', de {a}': ' von {a}', ', organização de {a}': ', herausgegeben von {a}',
     '(organizadores)': '(Hrsg.)', '(organização)': '(Hrsg.)', 'Organização: {a}': 'Herausgegeben von {a}', 'Edição: {a}': 'Herausgegeben von {a}',
     '{ed}, selo editorial de autoria indígena do {mant}.': '{ed}, Verlagsmarke für indigene Autorschaft der Einrichtung {mant}.', ' Autoria indígena: {l}.': ' Indigene Autorschaft: {l}.',
-    'Conselho Editorial': 'Herausgeberbeirat', 'Em desenvolvimento.': 'In Vorbereitung.', 'Equipe editorial': 'Redaktion',
+    'Conselho Editorial': 'Herausgeberbeirat', 'Em desenvolvimento.': 'In Vorbereitung.', 'Equipe editorial': 'Redaktion', 'volume': 'Band', 'Coordenação da coleção: {a}.': 'Reihenherausgeber: {a}.',
     'Edição': 'Lektorat', 'Revisão': 'Korrektorat', 'Projeto gráfico': 'Gestaltung', 'Coordenação Editorial Digital': 'Digitale Verlagskoordination', 'Tradução': 'Übersetzung', 'Revisão da tradução': 'Revision der Übersetzung', 'Título original': 'Originaltitel',
     'Logomarcas institucionais reproduzidas com autorização: {l}.': 'Institutionelle Logos mit Genehmigung wiedergegeben: {l}.', 'Autorização de uso das marcas institucionais ({l}): em desenvolvimento.': 'Genehmigung zur Verwendung der institutionellen Logos ({l}): in Bearbeitung.',
     'Editora': 'Verlag', 'Logomarca: ': 'Logo: ', 'Selo: ': 'Verlagsmarke: ',
@@ -3336,6 +3336,14 @@ function dataExtensa(iso) {
   var meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   return (+m[3]) + ' de ' + meses[+m[2] - 1] + ' de ' + m[1];
 }
+/* Coleção (série monográfica): o título da coleção é o mesmo em todos os volumes e idiomas, porque é ele que o ISSN identifica. */
+function issnValido(s) {
+  s = String(s || '').trim().toUpperCase(); if (!/^\d{4}-\d{3}[\dX]$/.test(s)) return false;
+  var d = s.replace('-', ''), t = 0; for (var i = 0; i < 7; i++) t += (8 - i) * (+d[i]);
+  var c = (11 - (t % 11)) % 11; return (c === 10 ? 'X' : String(c)) === d[7];
+}
+function serieMencao(o) { var v = String(o.serieVolume || '').trim(); return o.serie + (v ? ', ' + T('volume') + ' ' + v : ''); }
+function serieFicha(o) { var v = String(o.serieVolume || '').trim(); return o.serie + (issnValido(o.serieIssn) ? ', ISSN ' + o.serieIssn.trim() : '') + (v ? ' ; v. ' + v : ''); }
 function fichaCatalografica(o, livro) {
   var aut = pessoas(o.autores), org = pessoas(o.organizadores), edt = pessoas(o.editores);
   var entradaTitulo = !aut.length || aut.length > 3;
@@ -3349,7 +3357,8 @@ function fichaCatalografica(o, livro) {
   var local = o.local || (cfg.editora.cidade + ', ' + cfg.editora.uf);
   var sepF = o.semTravessao === false ? ' – ' : '. ';
   var imprenta = edCip(ed).replace(/\.$/, '') + sepF + local + ' : ' + cfg.editora.nome + ', ' + o.ano + '.';
-  var desc = T('1 recurso online (EPUB)') + (livro.ilustracoes.length ? ' : il.' : '') + (o.serie ? sepF + '(' + o.serie + ')' : '');
+  var descBase = T('1 recurso online (EPUB)') + (livro.ilustracoes.length ? ' : il.' : '');
+  var desc = descBase + (o.serie ? (/\.$/.test(descBase) ? sepF.replace(/^\. /, ' ') : sepF) + '(' + serieFicha(o) + ')' : '');
   var assuntos = String(o.assuntos || '').split(/\n|;/).map(function (x) { return x.trim(); }).filter(Boolean);
   var secund = [];
   aut.slice(entradaTitulo ? 0 : 1).forEach(function (p) { secund.push(nomeFicha(p.nome)); });
@@ -3397,6 +3406,7 @@ async function montarEditoriais(livro, o, logos) {
   // falsa folha de rosto
   var falsa = sec('falsa-rosto', 'halftitlepage', '', T('Falsa folha de rosto'), 'falsa-rosto');
   falsa.cont.appendChild(el(doc, 'p', null, [o.titulo]));
+  if (o.serie) falsa.cont.appendChild(el(doc, 'p', { 'class': 'f-colecao' }, [serieMencao(o)]));
   var om = marcaCfgObra();
   marcaImgs(doc, logos, varMarca(om.falsaRosto, LUM_PAGINA, 'pb'), 'f-marca').forEach(function (n) { falsa.cont.appendChild(n); });
   extras.push(falsa);
@@ -3442,6 +3452,7 @@ async function montarEditoriais(livro, o, logos) {
   cred.cont.appendChild(el(doc, 'p', { 'class': 'direitos' }, ['© ' + o.ano + ' ' + frase(autoresTodos), el(doc, 'br'), licTxt]));
   var indig = aut.concat(org, edt).filter(function (p) { return p.indigena; });
   cred.cont.appendChild(el(doc, 'p', { 'class': 'selo-politica' }, [T('{ed}, selo editorial de autoria indígena do {mant}.', { ed: cfg.editora.nome, mant: cfg.editora.mantenedora }) + (indig.length ? T(' Autoria indígena: {l}.', { l: frase(indig.map(function (p) { return p.nome + ' (' + p.povo + ')'; })) }) : '')]));
+  if (o.serie) cred.cont.appendChild(el(doc, 'p', { 'class': 'colecao' }, [serieMencao(o) + '.' + ((o.serieCoord || '').trim() ? ' ' + T('Coordenação da coleção: {a}.', { a: o.serieCoord.trim() }) : '') + (issnValido(o.serieIssn) ? ' ISSN ' + o.serieIssn.trim() + '.' : '')]));
   if (o.ctDeclaracao && o.ctTexto) cred.cont.appendChild(el(doc, 'p', null, [TL(o.ctTexto)]));
   if ((o.notaPrograma || '').trim()) cred.cont.appendChild(el(doc, 'p', { 'class': 'nota-programa' }, [TL(o.notaPrograma.trim())]));
   if (cfg.conselho.length) {
@@ -3708,7 +3719,7 @@ async function empacotar(livro, o, logos, editoriais, opcoes) {
   function add(caminho, dados, mime, id, props) { zip.file('OEBPS/' + caminho, dados); manifesto.push({ id: id, href: caminho, mime: mime, props: props }); arquivos[caminho] = true; }
 
   // CSS e fontes
-  var css = await (await fetch(BASE + 'livro.css?v=' + VERSAO + '-20261219')).text();
+  var css = await (await fetch(BASE + 'livro.css?v=' + VERSAO + '-20261220')).text();
   add('css/livro.css', css, 'text/css', 'css');
   for (var i = 0; i < FONTES_EPUB.length; i++) {
     var fb = new Uint8Array(await (await fetch(BASE + 'fontes/' + FONTES_EPUB[i])).arrayBuffer());
@@ -3836,6 +3847,8 @@ async function empacotar(livro, o, logos, editoriais, opcoes) {
   }
   md.push('<meta property="dcterms:modified">' + new Date().toISOString().replace(/\.\d+Z$/, 'Z') + '</meta>');
   if (o.serie) md.push('<meta property="belongs-to-collection" id="serie">' + esc(o.serie) + '</meta>', '<meta refines="#serie" property="collection-type">series</meta>');
+  if (o.serie && /^\d+$/.test(String(o.serieVolume || '').trim())) md.push('<meta refines="#serie" property="group-position">' + String(o.serieVolume).trim() + '</meta>');
+  if (o.serie && issnValido(o.serieIssn)) md.push('<meta refines="#serie" property="dcterms:identifier">urn:issn:' + o.serieIssn.trim() + '</meta>');
   md.push('<meta name="cover" content="img-capa"/>');
   // acessibilidade (metadados schema.org)
   md.push('<meta property="schema:accessMode">textual</meta>', '<meta property="schema:accessMode">visual</meta>');
@@ -5317,7 +5330,7 @@ function montarUI(alvo) {
       campo('edicao', 'Edição (número)', 'text') + campo('ano', 'Ano de publicação', 'text') +
       campo('local', 'Local de publicação', 'text', 'Padrão: ' + cfg.editora.cidade + ', ' + cfg.editora.uf) +
       campo('isbn', 'ISBN do e-book', 'text', 'Obrigatório (Lei 10.753/2003). Diferente do impresso.') + campo('isbnImpresso', 'ISBN do impresso (se houver)', 'text') + campo('isbnHtml', 'ISBN da versão HTML (se registrada)', 'text', 'Cada formato distribuído separadamente tem ISBN próprio, registrado na Agência Brasileira do ISBN.') +
-      campo('serie', 'Série / coleção', 'text') +
+      campo('serie', 'Série / coleção', 'text', 'Título da coleção, igual em todos os volumes e idiomas (o ISSN identifica este título).') + campo('serieVolume', 'Volume na coleção', 'text') + campo('serieIssn', 'ISSN da coleção', 'text', 'Preencha quando o Centro Brasileiro do ISSN atribuir o número.') + campo('serieCoord', 'Coordenação da coleção', 'text') +
       campo('cdd', 'CDD', 'text') + campo('cdu', 'CDU', 'text') + campo('cutter', 'Notação de autor (Cutter)', 'text') +
       campo('assuntos', 'Assuntos da ficha (um por linha)', 'area', 'Definidos pelo(a) bibliotecário(a).') +
       campo('palavrasChave', 'Palavras-chave (separadas por ;)', 'area') +
