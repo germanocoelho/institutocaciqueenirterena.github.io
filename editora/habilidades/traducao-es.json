@@ -9,8 +9,8 @@
  ],
  "varianteRecomendada": "es-419",
  "nome": "Tradução para o espanhol",
- "versao": "1.0.0",
- "data": "2026-12-18",
+ "versao": "1.1.0",
+ "data": "2026-12-20",
  "descricao": "Mesmo processo da tradução para o inglês, com as normas da Real Academia Española e da Asociación de Academias de la Lengua Española e a terminologia oficial em espanhol da ONU, OIT, OMPI e CDB. Variante recomendada: espanhol da América Latina (es-419), por causa do público indígena e acadêmico do continente.",
  "regras": [
   {
@@ -40,11 +40,31 @@
   {
    "texto": "Cuidado com falsos cognatos do português (exquisito, embarazada, oficina, pelado, rato, salsa, polvo, borracha, cena, apellido, contestar).",
    "origem": "decisão do responsável técnico, dez/2026"
+  },
+  {
+   "texto": "Auditoria linguística obrigatória após a tradução: gramática (dequeísmo e queísmo, gerúndio de posterioridade, concordância, laísmo e leísmo), acentuação, portuguesismos e falsos amigos (apenas, oficina, largo, hacer con que), tipografia e coerência terminológica. Corrigir só o que estiver errado e listar os defeitos do texto de origem.",
+   "origem": "decisão do responsável técnico, dez/2026 (auditoria linguística da edição em espanhol)"
+  },
+  {
+   "texto": "Preferir \"después de que\" a \"después que\"; evitar \"a nivel de\", \"en base a\" e \"de acuerdo a\"; sem vírgula antes de \"y\" em série simples, só entre orações ou antes de \"y no\".",
+   "origem": "decisão do responsável técnico, dez/2026 (auditoria linguística da edição em espanhol)"
+  },
+  {
+   "texto": "Tipografia: aspas latinas «...» com o ponto depois da aspa de fechamento; sem aspas retas ou inglesas; espaço fino sem quebra antes de % e nos milhares de 5 dígitos ou mais; 4 dígitos sem separador; número de lei, processo e ADI com ponto; meses e dias em minúscula; \"n.º\", \"1.º\", \"2.ª\".",
+   "origem": "decisão do responsável técnico, dez/2026 (auditoria linguística da edição em espanhol)"
+  },
+  {
+   "texto": "Coerência terminológica por contagem de variantes (Convenio n.º 169, aldea, marca colectiva, Indicación Geográfica, ceramista, licenciamiento, pliego de especificaciones): adotar a variante dominante em todo o livro. Termos locais sem equivalente (roça de toco) ficam no original com explicação entre parênteses na primeira ocorrência ou no título.",
+   "origem": "decisão do responsável técnico, dez/2026 (auditoria linguística da edição em espanhol)"
+  },
+  {
+   "texto": "Ficha, créditos e rótulos do livro em espanhol (Datos Internacionales de Catalogación en la Publicación, recurso electrónico, ISBN en trámite, Colección, Alianza institucional); nome da coleção e do programa mantidos como no original.",
+   "origem": "decisão do responsável técnico, dez/2026 (auditoria linguística da edição em espanhol)"
   }
  ],
  "instrucoes": {
   "traducao": "ESPANHOL (regras da habilidade)\n- Normas da RAE e da ASALE; em es-419, léxico neutro latino-americano; em es-ES, uso peninsular.\n- \"pueblos indígenas\" com minúscula; etnônimos invariáveis (los Terena, las mujeres Terena).\n- ¿ ? e ¡ ! obrigatórios; aspas « » e, dentro delas, “ ”.\n- Números: 1 693 535 (espaço fino) e 63,78 %; leis brasileiras: Ley n.º 9.279/1996, Decreto n.º 11.790/2023, artículo 5, inciso III.\n- Maiúscula só na primeira palavra dos títulos.\n- Evite falsos cognatos e calques do português (oficina ≠ taller, exquisito ≠ esquisito, rato ≠ ratón, contestar ≠ responder em sentido de discutir).\n- Citações diretas só em espanhol, na redação oficial quando houver.",
-  "revisao": "Confira sinais de abertura, aspas angulares, minúscula em \"pueblos indígenas\", números com vírgula decimal, falsos cognatos e qualquer resíduo de português (ão, ç, nh, lh fora de nomes próprios)."
+  "revisao": "Confira sinais de abertura, aspas angulares, minúscula em \"pueblos indígenas\", números com vírgula decimal, falsos cognatos e qualquer resíduo de português (ão, ç, nh, lh fora de nomes próprios).\n- AUDITORIA LINGUÍSTICA (espanhol): conferir dequeísmo e queísmo, gerúndio de posterioridade, \"a nivel de\", \"en base a\", concordância (el agua, el área), laísmo e leísmo, acentuação diacrítica (solo, porque, sino), portuguesismos e falsos amigos (apenas, oficina, largo), aspas «», ¿ ¡, números, datas e ordinais, e coerência das variantes terminológicas. Não reescrever por gosto: corrigir só erro real e relatar defeitos do original."
  },
  "verificacoes": [
   {
@@ -74,6 +94,61 @@
    "descricao": "aspas retas (use « »)",
    "gravidade": "baixa",
    "regex": "\""
+  },
+  {
+   "id": "despues-que",
+   "descricao": "preferir \"después de que\" a \"después que\"",
+   "gravidade": "baixa",
+   "regex": "\\bdespués que\\b",
+   "flags": "i",
+   "minimo": 1
+  },
+  {
+   "id": "a-nivel",
+   "descricao": "evitar \"a nivel de/nacional\": preferir \"en el ámbito\"",
+   "gravidade": "baixa",
+   "regex": "\\ba nivel\\b",
+   "flags": "i",
+   "minimo": 1
+  },
+  {
+   "id": "en-base-a",
+   "descricao": "evitar \"en base a\" e \"de acuerdo a\"",
+   "gravidade": "baixa",
+   "regex": "\\ben base a\\b|\\bde acuerdo a\\b",
+   "flags": "i",
+   "minimo": 1
+  },
+  {
+   "id": "dequeismo",
+   "descricao": "possível dequeísmo (verbo de dicção ou pensamento seguido de \"de que\")",
+   "gravidade": "media",
+   "regex": "\\b(pienso|creo|opino|digo|dijo|afirm[óa]|sostiene|sostienen|indica|indican|muestra|muestran|demuestra|demuestran|señala|señalan|concluy[eó]|establece|establecen) de que\\b",
+   "flags": "i",
+   "minimo": 1
+  },
+  {
+   "id": "aspas-nao-latinas",
+   "descricao": "aspas retas ou inglesas no texto em espanhol: usar «...»",
+   "gravidade": "baixa",
+   "regex": "[“”]|\"",
+   "minimo": 1
+  },
+  {
+   "id": "vosotros",
+   "descricao": "forma de \"vosotros\" fora do uso latino-americano",
+   "gravidade": "media",
+   "regex": "\\b(vosotros|vuestr[oa]s?|habéis|tenéis|podéis)\\b",
+   "flags": "i",
+   "minimo": 1
+  },
+  {
+   "id": "hacer-con-que",
+   "descricao": "calco do português \"fazer com que\"",
+   "gravidade": "media",
+   "regex": "\\b(hace|hacen|hizo|hacer|haciendo) con que\\b",
+   "flags": "i",
+   "minimo": 1
   }
  ],
  "glossarioBase": [
@@ -384,6 +459,11 @@
    "versao": "1.0.0",
    "data": "2026-12-18",
    "mudancas": "Habilidade criada com o processo da tradução para o inglês e as normas do espanhol."
+  },
+  {
+   "versao": "1.1.0",
+   "data": "2026-12-20",
+   "mudancas": "Auditoria linguística do espanhol incorporada: 5 regras, 7 verificações automáticas (después que, a nivel, en base a, dequeísmo, aspas, vosotros, hacer con que) e instrução de revisão. Rótulos de ficha catalográfica em espanhol acrescentados ao motor."
   }
  ]
 }
