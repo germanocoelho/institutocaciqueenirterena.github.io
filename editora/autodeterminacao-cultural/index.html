@@ -377,6 +377,7 @@ html{overflow-x:clip}.hero{overflow:hidden}
   "url": "https://institutocaciqueenirterena.com.br"
  },
  "numberOfPages": 426,
+ "isbn": "978-65-970714-1-8",
  "url": "https://institutocaciqueenirterena.com.br/editora/autodeterminacao-cultural/",
  "image": "https://institutocaciqueenirterena.com.br/editora/autodeterminacao-cultural/capa.webp",
  "bookFormat": "https://schema.org/EBook",
@@ -545,6 +546,7 @@ html{overflow-x:clip}.hero{overflow:hidden}
     </div>
     <div class="faixa" aria-hidden="true"></div>
     <div class="ficha rv" id="ficha"></div>
+    <p class="ficha-pdf rv" style="margin-top:12px;font-size:.85rem"><a href="../../docs/editora/ficha-catalografica-cbl-autodeterminacao-cultural.pdf" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Ficha catalográfica oficial da CBL (PDF) ↗</a></p>
   </div>
 </section>
 </main>
@@ -594,7 +596,7 @@ var $$ = function(s, c){ return Array.prototype.slice.call((c || document).query
 function ls(k, v){ try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function pad(n){ n = String(n); while(n.length < 3) n = '0' + n; return n; }
-var VER='20261220v192'; /* muda a cada nova edição, para o navegador não mostrar páginas antigas guardadas */
+var VER='20261221v196'; /* muda a cada nova edição, para o navegador não mostrar páginas antigas guardadas */
 function src(n, mini){ return (mini ? 't/' : 'p/') + pad(n) + '.webp?v=' + VER; }
 window.LEITOR_ICET = { ver: VER, src: src, get paginas(){ return LIVRO.paginas; }, get atual(){ return atual; }, ir: function(n){ ir(n); } };
 

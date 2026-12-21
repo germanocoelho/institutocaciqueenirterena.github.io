@@ -8,7 +8,7 @@
   <link rel="self" href="https://institutocaciqueenirterena.com.br/editora/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://institutocaciqueenirterena.com.br/editora/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <entry>
-    <id>urn:icet:autodeterminacao-cultural</id>
+    <id>urn:isbn:9786597071418</id>
     <title>Autodeterminação Cultural: Bioeconomia e Indicação Geográfica Indígena e seus Impactos na Língua, Saúde e Educação: fundamentos históricos e jurídicos da cerâmica Terena e da ancestralidade Arawak</title>
     <updated>2026-12-21T02:40:00Z</updated>
     <author><name>Germano Coelho Ramos Rocha-Silva</name></author>
@@ -21,6 +21,7 @@
     <author><name>Guilherme Maier de Barros</name></author>
     <dc:language>pt</dc:language>
     <dc:publisher>Editora Cacique Enir Terena</dc:publisher>
+    <dc:identifier>urn:isbn:9786597071418</dc:identifier>
     <summary>Obra sobre a cerâmica Terena, a ancestralidade Arawak, a propriedade intelectual coletiva e a indicação geográfica indígena. O livro traz ainda um capítulo sobre a autorização comunitária para o uso das riquezas das terras Terena, o licenciamento ambiental e uma agricultura sustentável enraizada na tradição agrícola do povo.</summary>
     <link rel="http://opds-spec.org/image" href="https://institutocaciqueenirterena.com.br/editora/autodeterminacao-cultural/capa.webp" type="image/webp"/>
     <link rel="http://opds-spec.org/image/thumbnail" href="https://institutocaciqueenirterena.com.br/editora/autodeterminacao-cultural/capa.webp" type="image/webp"/>

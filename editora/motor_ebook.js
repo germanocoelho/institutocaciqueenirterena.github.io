@@ -173,12 +173,17 @@ var ISBN_REGISTRADOS = [
       assuntos: ['Conhecimentos tradicionais', 'Educação indígena', 'Meio ambiente', 'Mineração - Aspectos ambientais', 'Mineração - Aspectos sociais', 'Propriedade intelectual', 'Recursos naturais', 'Territorialidade'],
       secundarias: 'I. Rocha-Silva, Germano Coelho Ramos. II. Ribeiro, Cristina Ramos da Silva. III. Silva, Oswaldo Ribeiro da. IV. Neves, Delso Silva. V. Vasconcelos, Alexandre Meira de. VI. Barros, Guilherme Maier de.',
       indice: '1. Brasil : Povos indígenas : Direitos civis e políticos 323.4' } },
-  { titulo: 'Autodeterminação Cultural', isbn: '978-65-84351-01-1', registro: '2026-06-09', agencia: 'Câmara Brasileira do Livro (CBL)', codigo: 'DECISBN-26061009182',
-    declaracao: 'https://institutocaciqueenirterena.com.br/docs/editora/declaracao-isbn-autodeterminacao-cultural.pdf',
-    /* autoria registrada na CBL: seis nomes (sem Alexandre Meira de Vasconcelos); a obra adota Rocha-Silva */
-    /* a obra sai como 1ª edição com oito autores e o Capítulo 23: o número definitivo (novo ISBN ou metadados retificados na CBL) entra manualmente no campo ISBN; até lá a ficha mostra "ISBN em registro" */
-    aguardaNovoIsbn: true,
-    autoriasCbl: ['Germano Coelho Ramos Rocha-Silva', 'Cristina Ramos da Silva Ribeiro', 'Maria Auxiliadora Bezerra', 'Lisio Lili', 'Oswaldo Ribeiro da Silva', 'Delso Silva Neves'] }
+  { titulo: 'Autodeterminação Cultural', isbn: '978-65-970714-1-8', registro: '', agencia: 'Câmara Brasileira do Livro (CBL)', codigo: '',
+    /* ISBN definitivo da 1ª edição em português (ePub), com a ficha catalográfica oficial da CBL nº 26-428379.0, recebida em 20/12/2026. O número substitui o 978-65-84351-01-1, registrado em 09/06/2026 com seis nomes de autores (sem Alexandre Meira de Vasconcelos), que não vale para esta edição. */
+    isbnAnterior: { isbn: '978-65-84351-01-1', registro: '2026-06-09', codigo: 'DECISBN-26061009182', declaracao: 'https://institutocaciqueenirterena.com.br/docs/editora/declaracao-isbn-autodeterminacao-cultural.pdf', autoriasCbl: ['Germano Coelho Ramos Rocha-Silva', 'Cristina Ramos da Silva Ribeiro', 'Maria Auxiliadora Bezerra', 'Lisio Lili', 'Oswaldo Ribeiro da Silva', 'Delso Silva Neves'] },
+    /* ficha catalográfica oficial da CBL: o texto é reproduzido sem alteração em todas as versões em português da 1ª edição. Entrada pelo título; classificação pela CDU 347.772 (sem CDD). */
+    cip: { numero: '26-428379.0', classe: 'CDU', cdu: '347.772', cdd: '', bibliotecaria: 'Eliane de Freitas Leite', crb: 'CRB 8/8415', arquivo: 'docs/editora/ficha-catalografica-cbl-autodeterminacao-cultural.pdf',
+      titulo: 'Autodeterminação cultural [livro eletrônico] : bioeconomia e indicação geográfica indígena e seus impactos na língua, saúde e educação : fundamentos históricos e jurídicos da cerâmica Terena e da ancestralidade Arawak. -- 1. ed. -- Campo Grande, MS : Editora Cacique Enir Terena, 2026.',
+      formato: 'ePub',
+      notas: ['Bibliografia.', 'ISBN 978-65-970714-1-8'],
+      assuntos: ['Ancestralidade', 'Biodiversidade', 'Bioeconomia', 'Cultura indígena', 'Direito', 'Indicações geográficas (Marcas coletivas)', 'Povos indígenas', 'Recursos naturais', 'Sustentabilidade'],
+      secundarias: '',
+      indice: '1. Direitos de propriedade intelectual : Indicações geográficas : Direito comercial 347.772' } }
 ];
 function normTitulo(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
 function isbnRegistrado(titulo) { var n = normTitulo(titulo); return ISBN_REGISTRADOS.find(function (r) { return n && normTitulo(r.titulo) === n; }) || null; }
@@ -200,7 +205,7 @@ function aplicarIsbnRegistrado() {
   if (!isbnValido(obra.isbn)) { obra.isbn = r.isbn; obra.preparacaoSemIsbn = false; }
   var ls = function (s) { return String(s || '').split('\n').filter(function (l) { return l.trim(); }); }, sp = separarEditores(r, ls(obra.organizadores), ls(obra.editores));
   obra.organizadores = sp.organizadores.join('\n'); obra.editores = sp.editores.join('\n');
-  var c = cipOficial(obra); if (c) { obra.cdd = c.cdd; obra.assuntos = c.assuntos.join('\n'); }
+  var c = cipOficial(obra); if (c) { obra.cdd = c.cdd || ''; if (c.cdu) obra.cdu = c.cdu; obra.assuntos = c.assuntos.join('\n'); }
   return r;
 }
 function obraCarregar() { try { var o = JSON.parse(localStorage.getItem(LS_OBRA) || 'null'); if (o) obra = mesclar(clone(OBRA_PADRAO), o); } catch (e) {} obra.correcoes = mesclar({ tabelas: {}, refsNovas: [], refsEdit: {}, citIgnorar: {}, textos: [] }, obra.correcoes || {}); aplicarIsbnRegistrado(); }
@@ -3496,8 +3501,8 @@ async function montarEditoriais(livro, o, logos) {
     var qd = el(doc, 'div', { 'class': 'quadro' });
     qd.appendChild(pc('tit', cip.titulo)); qd.appendChild(pc('fmt', cip.formato));
     cip.notas.forEach(function (n) { qd.appendChild(pc('nota', n)); });
-    qd.appendChild(pc('pistas', cip.assuntos.map(function (a, i) { return (i + 1) + '. ' + a; }).join(' ') + ' ' + cip.secundarias));
-    qd.appendChild(el(doc, 'p', { 'class': 'num' }, [el(doc, 'span', { 'class': 'cdd' }, ['CDD-' + cip.cdd]), cip.numero + ' ']));
+    qd.appendChild(pc('pistas', cip.assuntos.map(function (a, i) { return (i + 1) + '. ' + a; }).join(' ') + (cip.secundarias ? ' ' + cip.secundarias : '.')));
+    qd.appendChild(el(doc, 'p', { 'class': 'num' }, [el(doc, 'span', { 'class': 'cdd' }, [(cip.classe === 'CDU' ? 'CDU-' + cip.cdu : 'CDD-' + cip.cdd)]), cip.numero + ' ']));
     ficha.appendChild(qd);
     ficha.appendChild(pc('cip', 'Índices para catálogo sistemático:')); ficha.appendChild(pc('ind', cip.indice));
     ficha.appendChild(pc('bib', cip.bibliotecaria + ' - Bibliotecária - ' + cip.crb));
@@ -3932,7 +3937,7 @@ function auditarObra(o, A, logos) {
   else if (!cfg.conselho.length && dec) A.add('info', 'Conselho', 'Conselho editorial declarado como “em desenvolvimento” no verso da folha de rosto (emissão com pendências declaradas).', { sug: 'Ao definir o conselho, cadastre-o na aba “Editora e conselho” e emita nova versão.' });
   else if (!cfg.conselho.length) A.add('bloqueante', 'Conselho', 'Conselho editorial não cadastrado. O selo exige a relação do conselho no verso da folha de rosto.', { norma: 'Política editorial da Editora', sug: 'Cadastre os membros na aba “Editora e conselho”.' });
   var cipA = cipOficial(o);
-  if (cipA) A.add('info', 'Ficha', 'Ficha catalográfica oficial da Câmara Brasileira do Livro, nº ' + cipA.numero + ', CDD ' + cipA.cdd + ', ' + cipA.bibliotecaria + ', ' + cipA.crb + '. O texto da CBL é reproduzido sem alteração.', { norma: 'Lei 4.084/1962; Lei 10.753/2003, art. 6º' });
+  if (cipA) A.add('info', 'Ficha', 'Ficha catalográfica oficial da Câmara Brasileira do Livro, nº ' + cipA.numero + ', ' + (cipA.classe === 'CDU' ? 'CDU ' + cipA.cdu : 'CDD ' + cipA.cdd) + ', ' + cipA.bibliotecaria + ', ' + cipA.crb + '. O texto da CBL é reproduzido sem alteração.', { norma: 'Lei 4.084/1962; Lei 10.753/2003, art. 6º' });
   else if ((!cfg.equipe.bibliotecario || !cfg.equipe.crb) && o.ocultarResponsavelFicha) A.add('info', 'Ficha', 'Responsável pela ficha catalográfica omitido nesta versão por decisão do editor.', { norma: 'Lei 4.084/1962; Lei 10.753/2003, art. 6º' });
   else if ((!cfg.equipe.bibliotecario || !cfg.equipe.crb) && dec) A.add('info', 'Ficha', 'Responsável pela ficha catalográfica declarado como “em desenvolvimento” (emissão com pendências declaradas).', { norma: 'Lei 4.084/1962; Lei 10.753/2003, art. 6º' });
   else if (!cfg.equipe.bibliotecario || !cfg.equipe.crb) A.add('grave', 'Ficha', 'Ficha catalográfica sem bibliotecário(a) responsável e registro no CRB.', { norma: 'Lei 4.084/1962 (profissão de bibliotecário); Lei 10.753/2003, art. 6º', sug: 'A ficha (CIP) deve ser elaborada e assinada por bibliotecário(a) com registro no CRB.' });
@@ -5424,7 +5429,7 @@ function montarUI(alvo) {
   Q('[data-a="anunciar"]').addEventListener('click', function () {
     if (!ghOk()) { ui.msg('Entre como ADM para anunciar a obra na página.', 'err'); return; }
     if (!obra.titulo) { ui.msg('Preencha o título da obra em “Dados da obra” antes de anunciar.', 'err'); return; }
-    var reg = isbnRegistrado(obra.titulo); if (reg) { ui.msg('“' + obra.titulo + '” já tem ISBN ' + reg.isbn + ' (' + reg.agencia + ', ' + reg.registro.split('-').reverse().join('/') + ') e está no catálogo como obra publicada; não precisa ser anunciada como obra em análise.', 'ok'); return; }
+    var reg = isbnRegistrado(obra.titulo); if (reg) { ui.msg('“' + obra.titulo + '” já tem ISBN ' + reg.isbn + ' (' + reg.agencia + (reg.registro ? ', ' + reg.registro.split('-').reverse().join('/') : '') + ') e está no catálogo como obra publicada; não precisa ser anunciada como obra em análise.', 'ok'); return; }
     var id = slug(obra.titulo), ps = pessoas(obra.autores).concat(pessoas(obra.organizadores));
     var item = { id: id, titulo: obra.titulo, subtitulo: obra.subtitulo || '', autores: ps.map(function (p) { return p.nome + (p.povo ? ' (' + p.povo + ')' : ''); }),
       sinopse: String(obra.sinopse || '').replace(/\s+/g, ' ').trim().slice(0, 420), situacao: 'analise', capa: '' };
