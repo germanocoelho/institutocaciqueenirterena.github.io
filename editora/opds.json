@@ -1,7 +1,7 @@
 {
  "metadata": {
   "title": "Editora Cacique Enir Terena",
-  "modified": "2026-12-21T01:55:00Z"
+  "modified": "2026-12-21T02:40:00Z"
  },
  "links": [
   {
@@ -44,7 +44,7 @@
     ],
     "publisher": "Editora Cacique Enir Terena",
     "language": "pt",
-    "modified": "2026-12-21T01:55:00Z",
+    "modified": "2026-12-21T02:40:00Z",
     "description": "Obra sobre a cerâmica Terena, a ancestralidade Arawak, a propriedade intelectual coletiva e a indicação geográfica indígena. O livro traz ainda um capítulo sobre a autorização comunitária para o uso das riquezas das terras Terena, o licenciamento ambiental e uma agricultura sustentável enraizada na tradição agrícola do povo.",
     "numberOfPages": 426
    },
@@ -59,6 +59,162 @@
    "images": [
     {
      "href": "https://institutocaciqueenirterena.com.br/editora/autodeterminacao-cultural/capa.webp",
+     "type": "image/webp"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:icet:cultural-self-determination",
+    "title": "Cultural Self-Determination: Indigenous Bioeconomy and Geographical Indication and Their Impacts on Language, Health, and Education: Historical and Legal Foundations of Terena Ceramics and Arawak Ancestry",
+    "author": [
+     {
+      "name": "Germano Coelho Ramos Rocha-Silva"
+     },
+     {
+      "name": "Cristina Ramos da Silva Ribeiro"
+     },
+     {
+      "name": "Maria Auxiliadora Bezerra"
+     },
+     {
+      "name": "Lisio Lili"
+     },
+     {
+      "name": "Oswaldo Ribeiro da Silva"
+     },
+     {
+      "name": "Delso Silva Neves"
+     },
+     {
+      "name": "Alexandre Meira de Vasconcelos"
+     },
+     {
+      "name": "Guilherme Maier de Barros"
+     }
+    ],
+    "publisher": "Editora Cacique Enir Terena",
+    "language": "pt",
+    "modified": "2026-12-21T02:40:00Z",
+    "description": "A work on Terena ceramics, Arawak ancestry, collective intellectual property and Indigenous geographical indication. English edition, translated from the 1st Portuguese edition.",
+    "numberOfPages": 437
+   },
+   "links": [
+    {
+     "rel": "alternate",
+     "href": "https://institutocaciqueenirterena.com.br/editora/autodeterminacao-cultural/en/",
+     "type": "text/html",
+     "title": "Ler online"
+    }
+   ],
+   "images": [
+    {
+     "href": "https://institutocaciqueenirterena.com.br/editora/autodeterminacao-cultural/en/capa.webp",
+     "type": "image/webp"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:icet:autodeterminacion-cultural",
+    "title": "Autodeterminación cultural: Bioeconomía e indicación geográfica indígena y sus impactos en la lengua, la salud y la educación: fundamentos históricos y jurídicos de la cerámica Terena y de la ancestralidad Arawak",
+    "author": [
+     {
+      "name": "Germano Coelho Ramos Rocha-Silva"
+     },
+     {
+      "name": "Cristina Ramos da Silva Ribeiro"
+     },
+     {
+      "name": "Maria Auxiliadora Bezerra"
+     },
+     {
+      "name": "Lisio Lili"
+     },
+     {
+      "name": "Oswaldo Ribeiro da Silva"
+     },
+     {
+      "name": "Delso Silva Neves"
+     },
+     {
+      "name": "Alexandre Meira de Vasconcelos"
+     },
+     {
+      "name": "Guilherme Maier de Barros"
+     }
+    ],
+    "publisher": "Editora Cacique Enir Terena",
+    "language": "pt",
+    "modified": "2026-12-21T02:40:00Z",
+    "description": "Obra sobre la cerámica Terena, la ancestralidad Arawak, la propiedad intelectual colectiva y la indicación geográfica indígena. Edición en español, traducida de la 1.ª edición en portugués.",
+    "numberOfPages": 442
+   },
+   "links": [
+    {
+     "rel": "alternate",
+     "href": "https://institutocaciqueenirterena.com.br/editora/autodeterminacao-cultural/es/",
+     "type": "text/html",
+     "title": "Ler online"
+    }
+   ],
+   "images": [
+    {
+     "href": "https://institutocaciqueenirterena.com.br/editora/autodeterminacao-cultural/es/capa.webp",
+     "type": "image/webp"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:icet:bioeconomia-e-direito-com-identidade",
+    "title": "Bioeconomia e Direito com Identidade: A Experiência da Aldeia Marçal de Souza. Propriedade Intelectual, Empreendedorismo, Comunicação e Inovação: Tecnologia Social para Direitos Humanos na Cultura",
+    "author": [
+     {
+      "name": "Germano Coelho Ramos Rocha-Silva"
+     },
+     {
+      "name": "Cristina Ramos da Silva Ribeiro"
+     },
+     {
+      "name": "Maria Auxiliadora Bezerra"
+     },
+     {
+      "name": "Lisio Lili"
+     },
+     {
+      "name": "Oswaldo Ribeiro da Silva"
+     },
+     {
+      "name": "Delso Silva Neves"
+     },
+     {
+      "name": "Alexandre Meira de Vasconcelos"
+     },
+     {
+      "name": "Guilherme Maier de Barros"
+     }
+    ],
+    "publisher": "Editora Cacique Enir Terena",
+    "language": "pt",
+    "modified": "2026-12-21T02:40:00Z",
+    "description": "O livro conta como as artesãs Terena da Aldeia Urbana Marçal de Souza, em Campo Grande, fundaram o Instituto Cacique Enir Terena e levaram ao INPI o pedido de registro da marca coletiva OREKA. Reúne o caminho jurídico, a pesquisa-ação feita com a comunidade, o planejamento do negócio e a estratégia de comunicação, e traz em apêndice o estatuto do Instituto e o regulamento de uso da marca, para que outras comunidades possam seguir o mesmo caminho.",
+    "numberOfPages": 310
+   },
+   "links": [
+    {
+     "rel": "alternate",
+     "href": "https://institutocaciqueenirterena.com.br/editora/bioeconomia-e-direito-com-identidade/",
+     "type": "text/html",
+     "title": "Ler online"
+    }
+   ],
+   "images": [
+    {
+     "href": "https://institutocaciqueenirterena.com.br/editora/bioeconomia-e-direito-com-identidade/capa.webp",
      "type": "image/webp"
     }
    ]
@@ -90,7 +246,7 @@
     ],
     "publisher": "Editora Cacique Enir Terena",
     "language": "pt",
-    "modified": "2026-12-21T01:55:00Z",
+    "modified": "2026-12-21T02:40:00Z",
     "description": "Solicitado pelo Fórum dos Caciques de Mato Grosso do Sul (FOCAMS) e pelo Conselho Municipal dos Direitos e Defesa dos Povos Indígenas de Campo Grande (CMDDI), escrito por uma equipe de pesquisadores liderada por Germano Coelho Ramos Rocha-Silva, com coordenação do Instituto Cacique Enir Terena, e aprovado por aclamação em 31 de outubro de 2026, o Programa Integrado de Políticas para os Povos Indígenas reúne seis planos nacionais para 2027 a 2030: saúde, educação escolar indígena, proteção dos conhecimentos tradicionais, empreendedorismo, produção agropecuária cooperativa e mineração em terras indígenas. Cada plano traz diagnóstico com dados oficiais, base legal, eixos, metas verificáveis, calendário dos 100 dias que respeita a consulta prévia aos povos e minutas de decretos e projetos de lei.",
     "numberOfPages": 253
    },

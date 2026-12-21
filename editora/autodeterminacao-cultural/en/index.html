@@ -675,7 +675,7 @@ function aplicar(){
   $$('.idiomas button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-lang') === lang); });
   var bx = $('#lt-busca'); if(bx) bx.placeholder = t('busca_ph');
 }
-$$('.idiomas button').forEach(function(b){ b.addEventListener('click', function(){ if(b.getAttribute('data-lang') === 'pt'){ location.href = '../'; return; } lang = b.getAttribute('data-lang'); ls('icet_lang', lang); aplicar(); }); });
+$$('.idiomas button').forEach(function(b){ b.addEventListener('click', function(){ if(b.getAttribute('data-lang') === 'pt'){ location.href = '../'; return; } if(b.getAttribute('data-lang') === 'es'){ location.href = '../es/'; return; } lang = b.getAttribute('data-lang'); ls('icet_lang', lang); aplicar(); }); });
 
 /* ───── céu de vagalumes ───── */
 (function(){

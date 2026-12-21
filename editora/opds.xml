@@ -3,14 +3,14 @@
   <id>urn:uuid:icet-editora-catalogo</id>
   <title>Editora Cacique Enir Terena</title>
   <subtitle>Selo editorial de autoria indígena do Instituto Cacique Enir Terena (ICET). Leitura aberta e gratuita.</subtitle>
-  <updated>2026-12-21T01:55:00Z</updated>
+  <updated>2026-12-21T02:40:00Z</updated>
   <author><name>Editora Cacique Enir Terena</name><uri>https://institutocaciqueenirterena.com.br/editora/</uri></author>
   <link rel="self" href="https://institutocaciqueenirterena.com.br/editora/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://institutocaciqueenirterena.com.br/editora/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <entry>
     <id>urn:icet:autodeterminacao-cultural</id>
     <title>Autodeterminação Cultural: Bioeconomia e Indicação Geográfica Indígena e seus Impactos na Língua, Saúde e Educação: fundamentos históricos e jurídicos da cerâmica Terena e da ancestralidade Arawak</title>
-    <updated>2026-12-21T01:55:00Z</updated>
+    <updated>2026-12-21T02:40:00Z</updated>
     <author><name>Germano Coelho Ramos Rocha-Silva</name></author>
     <author><name>Cristina Ramos da Silva Ribeiro</name></author>
     <author><name>Maria Auxiliadora Bezerra</name></author>
@@ -27,9 +27,66 @@
     <link rel="alternate" href="https://institutocaciqueenirterena.com.br/editora/autodeterminacao-cultural/" type="text/html" title="Ler online"/>
   </entry>
   <entry>
+    <id>urn:icet:cultural-self-determination</id>
+    <title>Cultural Self-Determination: Indigenous Bioeconomy and Geographical Indication and Their Impacts on Language, Health, and Education: Historical and Legal Foundations of Terena Ceramics and Arawak Ancestry</title>
+    <updated>2026-12-21T02:40:00Z</updated>
+    <author><name>Germano Coelho Ramos Rocha-Silva</name></author>
+    <author><name>Cristina Ramos da Silva Ribeiro</name></author>
+    <author><name>Maria Auxiliadora Bezerra</name></author>
+    <author><name>Lisio Lili</name></author>
+    <author><name>Oswaldo Ribeiro da Silva</name></author>
+    <author><name>Delso Silva Neves</name></author>
+    <author><name>Alexandre Meira de Vasconcelos</name></author>
+    <author><name>Guilherme Maier de Barros</name></author>
+    <dc:language>pt</dc:language>
+    <dc:publisher>Editora Cacique Enir Terena</dc:publisher>
+    <summary>A work on Terena ceramics, Arawak ancestry, collective intellectual property and Indigenous geographical indication. English edition, translated from the 1st Portuguese edition.</summary>
+    <link rel="http://opds-spec.org/image" href="https://institutocaciqueenirterena.com.br/editora/autodeterminacao-cultural/en/capa.webp" type="image/webp"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://institutocaciqueenirterena.com.br/editora/autodeterminacao-cultural/en/capa.webp" type="image/webp"/>
+    <link rel="alternate" href="https://institutocaciqueenirterena.com.br/editora/autodeterminacao-cultural/en/" type="text/html" title="Ler online"/>
+  </entry>
+  <entry>
+    <id>urn:icet:autodeterminacion-cultural</id>
+    <title>Autodeterminación cultural: Bioeconomía e indicación geográfica indígena y sus impactos en la lengua, la salud y la educación: fundamentos históricos y jurídicos de la cerámica Terena y de la ancestralidad Arawak</title>
+    <updated>2026-12-21T02:40:00Z</updated>
+    <author><name>Germano Coelho Ramos Rocha-Silva</name></author>
+    <author><name>Cristina Ramos da Silva Ribeiro</name></author>
+    <author><name>Maria Auxiliadora Bezerra</name></author>
+    <author><name>Lisio Lili</name></author>
+    <author><name>Oswaldo Ribeiro da Silva</name></author>
+    <author><name>Delso Silva Neves</name></author>
+    <author><name>Alexandre Meira de Vasconcelos</name></author>
+    <author><name>Guilherme Maier de Barros</name></author>
+    <dc:language>pt</dc:language>
+    <dc:publisher>Editora Cacique Enir Terena</dc:publisher>
+    <summary>Obra sobre la cerámica Terena, la ancestralidad Arawak, la propiedad intelectual colectiva y la indicación geográfica indígena. Edición en español, traducida de la 1.ª edición en portugués.</summary>
+    <link rel="http://opds-spec.org/image" href="https://institutocaciqueenirterena.com.br/editora/autodeterminacao-cultural/es/capa.webp" type="image/webp"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://institutocaciqueenirterena.com.br/editora/autodeterminacao-cultural/es/capa.webp" type="image/webp"/>
+    <link rel="alternate" href="https://institutocaciqueenirterena.com.br/editora/autodeterminacao-cultural/es/" type="text/html" title="Ler online"/>
+  </entry>
+  <entry>
+    <id>urn:icet:bioeconomia-e-direito-com-identidade</id>
+    <title>Bioeconomia e Direito com Identidade: A Experiência da Aldeia Marçal de Souza. Propriedade Intelectual, Empreendedorismo, Comunicação e Inovação: Tecnologia Social para Direitos Humanos na Cultura</title>
+    <updated>2026-12-21T02:40:00Z</updated>
+    <author><name>Germano Coelho Ramos Rocha-Silva</name></author>
+    <author><name>Cristina Ramos da Silva Ribeiro</name></author>
+    <author><name>Maria Auxiliadora Bezerra</name></author>
+    <author><name>Lisio Lili</name></author>
+    <author><name>Oswaldo Ribeiro da Silva</name></author>
+    <author><name>Delso Silva Neves</name></author>
+    <author><name>Alexandre Meira de Vasconcelos</name></author>
+    <author><name>Guilherme Maier de Barros</name></author>
+    <dc:language>pt</dc:language>
+    <dc:publisher>Editora Cacique Enir Terena</dc:publisher>
+    <summary>O livro conta como as artesãs Terena da Aldeia Urbana Marçal de Souza, em Campo Grande, fundaram o Instituto Cacique Enir Terena e levaram ao INPI o pedido de registro da marca coletiva OREKA. Reúne o caminho jurídico, a pesquisa-ação feita com a comunidade, o planejamento do negócio e a estratégia de comunicação, e traz em apêndice o estatuto do Instituto e o regulamento de uso da marca, para que outras comunidades possam seguir o mesmo caminho.</summary>
+    <link rel="http://opds-spec.org/image" href="https://institutocaciqueenirterena.com.br/editora/bioeconomia-e-direito-com-identidade/capa.webp" type="image/webp"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://institutocaciqueenirterena.com.br/editora/bioeconomia-e-direito-com-identidade/capa.webp" type="image/webp"/>
+    <link rel="alternate" href="https://institutocaciqueenirterena.com.br/editora/bioeconomia-e-direito-com-identidade/" type="text/html" title="Ler online"/>
+  </entry>
+  <entry>
     <id>urn:isbn:9786597071401</id>
     <title>Brasil Indígena Integrado: Políticas públicas para os povos indígenas, 2027 a 2030: saúde, educação, propriedade intelectual e proteção dos conhecimentos tradicionais, inovação e empreendedorismo, produção sustentável e governança dos recursos naturais</title>
-    <updated>2026-12-21T01:55:00Z</updated>
+    <updated>2026-12-21T02:40:00Z</updated>
     <author><name>Germano Coelho Ramos Rocha-Silva</name></author>
     <author><name>Cristina Ramos da Silva Ribeiro</name></author>
     <author><name>Oswaldo Ribeiro da Silva</name></author>
