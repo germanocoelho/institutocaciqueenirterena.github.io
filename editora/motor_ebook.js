@@ -3076,7 +3076,7 @@ var I18N = {
     'Edição': 'Editing', 'Revisão': 'Proofreading', 'Projeto gráfico': 'Book design', 'Coordenação Editorial Digital': 'Digital Publishing Coordination', 'Tradução': 'Translation', 'Revisão da tradução': 'Translation review', 'Título original': 'Original title', ' [recurso eletrônico]': ' [electronic resource]', '1 recurso online (EPUB)': '1 online resource (EPUB)', 'ISBN em registro': 'ISBN pending', 'Título': 'Title', 'Série': 'Series', 'tradução de ': 'translated by ', 'organizadores ': 'edited by ', 'organização ': 'edited by ', 'editores ': 'editors ', 'editor ': 'editor ', 'Dados Internacionais de Catalogação na Publicação (CIP)': 'International Cataloging-in-Publication (CIP) Data',
     'Logomarcas institucionais reproduzidas com autorização: {l}.': 'Institutional logos reproduced with permission: {l}.', 'Autorização de uso das marcas institucionais ({l}): em desenvolvimento.': 'Permission to use institutional logos ({l}): pending.',
     'Editora': 'Publisher', 'Logomarca: ': 'Logo: ', 'Selo: ': 'Imprint: ',
-    'Realização': 'Produced by', 'Coedição': 'Co-published by', 'Apoio institucional': 'Institutional support', 'Apoio': 'Support', 'Parceria': 'Partnership', 'Parceria institucional': 'Institutional partnership', 'Patrocínio': 'Sponsorship', 'Fomento': 'Funding',
+    'Coleção Saberes Originários': 'Saberes Originários Collection', 'Realização': 'Produced by', 'Coedição': 'Co-published by', 'Apoio institucional': 'Institutional support', 'Apoio': 'Support', 'Parceria': 'Partnership', 'Parceria institucional': 'Institutional partnership', 'Patrocínio': 'Sponsorship', 'Fomento': 'Funding',
     'Este livro foi editado pela {ed}, selo editorial do {mant}, em {cid}, {uf}, em {mes}.': 'This book was published by {ed}, the publishing imprint of the {mant}, in {cid}, {uf}, Brazil, in {mes}.',
     'Composto em Literata e Cinzel, fontes de licença livre (SIL Open Font License 1.1).': 'Set in Literata and Cinzel, typefaces released under the SIL Open Font License 1.1.',
     'Livro digital em EPUB 3, editado e revisado tecnicamente pela Coordenação Editorial Digital da Editora, conforme as normas da ABNT e as diretrizes de acessibilidade EPUB.': 'Digital book in EPUB 3, edited and technically reviewed by the Publisher’s Digital Publishing Coordination in accordance with the standards of the Brazilian Association of Technical Standards (ABNT) and the EPUB accessibility guidelines.',
@@ -3140,7 +3140,7 @@ var I18N = {
     'Edição': 'Edición', 'Revisão': 'Corrección', 'Projeto gráfico': 'Diseño gráfico', 'Coordenação Editorial Digital': 'Coordinación Editorial Digital', 'Tradução': 'Traducción', 'Revisão da tradução': 'Revisión de la traducción', 'Título original': 'Título original', ' [recurso eletrônico]': ' [recurso electrónico]', '1 recurso online (EPUB)': '1 recurso en línea (EPUB)', 'ISBN em registro': 'ISBN en trámite', 'Título': 'Título', 'Série': 'Colección', 'tradução de ': 'traducción de ', 'organizadores ': 'coordinación de ', 'organização ': 'coordinación de ', 'editores ': 'editores ', 'editor ': 'editor ', 'Dados Internacionais de Catalogação na Publicação (CIP)': 'Datos Internacionales de Catalogación en la Publicación (CIP)', 'Parceria institucional': 'Alianza institucional',
     'Logomarcas institucionais reproduzidas com autorização: {l}.': 'Logotipos institucionales reproducidos con autorización: {l}.', 'Autorização de uso das marcas institucionais ({l}): em desenvolvimento.': 'Autorización de uso de los logotipos institucionales ({l}): en trámite.',
     'Editora': 'Editorial', 'Logomarca: ': 'Logotipo: ', 'Selo: ': 'Sello: ',
-    'Realização': 'Realización', 'Coedição': 'Coedición', 'Apoio institucional': 'Apoyo institucional', 'Apoio': 'Apoyo', 'Parceria': 'Alianza', 'Patrocínio': 'Patrocinio', 'Fomento': 'Financiamiento',
+    'Coleção Saberes Originários': 'Colección Saberes Originarios', 'Realização': 'Realización', 'Coedição': 'Coedición', 'Apoio institucional': 'Apoyo institucional', 'Apoio': 'Apoyo', 'Parceria': 'Alianza', 'Patrocínio': 'Patrocinio', 'Fomento': 'Financiamiento',
     'Este livro foi editado pela {ed}, selo editorial do {mant}, em {cid}, {uf}, em {mes}.': 'Este libro fue editado por {ed}, sello editorial del {mant}, en {cid}, {uf}, Brasil, en {mes}.',
     'Composto em Literata e Cinzel, fontes de licença livre (SIL Open Font License 1.1).': 'Compuesto en Literata y Cinzel, fuentes de licencia libre (SIL Open Font License 1.1).',
     'Livro digital em EPUB 3, editado e revisado tecnicamente pela Coordenação Editorial Digital da Editora, conforme as normas da ABNT e as diretrizes de acessibilidade EPUB.': 'Libro digital en EPUB 3, editado y revisado técnicamente por la Coordinación Editorial Digital de la editorial, conforme a las normas de la Asociación Brasileña de Normas Técnicas (ABNT) y a las directrices de accesibilidad EPUB.',
@@ -3347,7 +3347,7 @@ function issnValido(s) {
   var d = s.replace('-', ''), t = 0; for (var i = 0; i < 7; i++) t += (8 - i) * (+d[i]);
   var c = (11 - (t % 11)) % 11; return (c === 10 ? 'X' : String(c)) === d[7];
 }
-function serieMencao(o) { var v = String(o.serieVolume || '').trim(); return o.serie + (v ? ', ' + T('volume') + ' ' + v : ''); }
+function serieMencao(o) { var v = String(o.serieVolume || '').trim(); return T(o.serie) + (v ? ', ' + T('volume') + ' ' + v : ''); }
 function serieFicha(o) { var v = String(o.serieVolume || '').trim(); return o.serie + (issnValido(o.serieIssn) ? ', ISSN ' + o.serieIssn.trim() : '') + (v ? ' ; v. ' + v : ''); }
 function fichaCatalografica(o, livro) {
   var aut = pessoas(o.autores), org = pessoas(o.organizadores), edt = pessoas(o.editores);
@@ -3375,6 +3375,20 @@ function fichaCatalografica(o, livro) {
   return { principal: principal, titulo: titulo, imprenta: imprenta, desc: desc, isbn: o.isbn ? 'ISBN ' + isbnFormatado(o.isbn) : (o.preparacaoSemIsbn ? T('ISBN em registro') : ''), pistas: pistas.trim(), cdd: o.cdd, cdu: o.cdu, cutter: o.cutter };
 }
 
+var PROGRAMA_TXT = {
+  pt: { t: 'Programa Saberes Originários de Mato Grosso do Sul', p: [
+    'O saber originário é ciência viva. Foi construído por gerações, na terra, na língua e na prática, e merece ocupar o lugar que lhe cabe na ciência, na tecnologia e na educação do país.',
+    'O Programa Saberes Originários nasce dessa convicção. É executado pelo Instituto Federal de Educação, Ciência e Tecnologia de Mato Grosso do Sul (IFMS), instituição pública de ensino, pesquisa, inovação e extensão tecnológica, e pelo Instituto Cacique Enir Terena (ICET), nos termos do Acordo de Cooperação Técnica nº 051/2026. Une o rigor da ciência e da tecnologia à autoria indígena para registrar, proteger e difundir os conhecimentos dos povos originários.',
+    'A Editora Cacique Enir Terena, selo editorial de autoria indígena, é uma de suas frentes. A Coleção Saberes Originários reúne os resultados em livros que levam, juntas, a chancela da instituição científica e a voz de quem detém o saber.'] },
+  en: { t: 'Original Knowledge Program of Mato Grosso do Sul', p: [
+    'Original knowledge is living science. It was built over generations, on the land, in language and in practice, and it deserves its rightful place in the science, technology and education of the country.',
+    'The Original Knowledge Program (Programa Saberes Originários) was born of that conviction. It is carried out by the Federal Institute of Education, Science and Technology of Mato Grosso do Sul (IFMS), a public institution of teaching, research, innovation and technological outreach, and by the Cacique Enir Terena Institute (ICET), under Technical Cooperation Agreement No. 051/2026. It joins the rigor of science and technology to Indigenous authorship in order to record, protect and share the knowledge of the Original Peoples.',
+    'Editora Cacique Enir Terena, the Indigenous-authorship publishing imprint, is one of its fronts. The Saberes Originários Collection gathers the results in books that carry, together, the endorsement of a scientific institution and the voice of those who hold the knowledge.'] },
+  es: { t: 'Programa Saberes Originarios de Mato Grosso do Sul', p: [
+    'El saber originario es ciencia viva. Fue construido a lo largo de generaciones, en la tierra, en la lengua y en la práctica, y merece ocupar el lugar que le corresponde en la ciencia, la tecnología y la educación del país.',
+    'El Programa Saberes Originarios nace de esa convicción. Lo ejecutan el Instituto Federal de Educación, Ciencia y Tecnología de Mato Grosso do Sul (IFMS), institución pública de enseñanza, investigación, innovación y extensión tecnológica, y el Instituto Cacique Enir Terena (ICET), en los términos del Acuerdo de Cooperación Técnica n.º 051/2026. Une el rigor de la ciencia y la tecnología con la autoría indígena para registrar, proteger y difundir los conocimientos de los pueblos originarios.',
+    'La Editora Cacique Enir Terena, sello editorial de autoría indígena, es uno de sus frentes. La Colección Saberes Originarios reúne los resultados en libros que llevan, juntos, el aval de una institución científica y la voz de quienes poseen el saber.'] }
+};
 function orn(doc, nome, cls) { return el(doc, 'img', { 'class': cls, src: '../img/' + nome + '.svg', alt: '', role: 'presentation' }); }
 function regua(doc, logos) {
   logos = logos.filter(function (l) { return !l.marcaEditora; });
@@ -3382,12 +3396,12 @@ function regua(doc, logos) {
   var papeis = [];
   logos.forEach(function (l) { if (papeis.indexOf(l.papel) < 0) papeis.push(l.papel); });
   papeis.forEach(function (p) {
-    var grupo = el(doc, 'div', { 'class': 'grupo' }); div.appendChild(grupo);
+    var grupo = el(doc, 'div', { 'class': 'grupo' + (/^Parceria/.test(p) ? ' parceria' : '') }); div.appendChild(grupo);
     grupo.appendChild(el(doc, 'p', { 'class': 'papel' }, [T(p)]));
     var linha = el(doc, 'div', { 'class': 'logos' });
     logos.filter(function (l) { return l.papel === p; }).forEach(function (l) {
       var bg = /^#[0-9a-f]{3,8}$/i.test(l.fundo || '') ? l.fundo : '#ffffff';
-      var cl = 'logo-tile' + (l.destaque ? ' grande' : '') + (l.proporcao > 1.6 ? ' larga' : '');
+      var cl = 'logo-tile' + (l.destaque ? ' grande' : '') + (l.proporcao > 1.6 ? ' larga' : '') + (l.id === 'ifms' ? ' ifms-dest' : '');
       if (l.arquivoEpub) linha.appendChild(el(doc, 'span', { 'class': cl, style: 'background-color:' + bg }, [el(doc, 'img', { src: '../' + l.arquivoEpub, alt: T('Logomarca: ') + l.nome + ' (' + l.sigla + ')' + (l.rotulo ? ', ' + l.rotulo : '') })]));
       else linha.appendChild(el(doc, 'span', { 'class': 'logo-tile texto', style: 'background-color:#f7f2e8;color:#3d1d08' }, [l.sigla]));
     });
@@ -3581,7 +3595,22 @@ async function montarEditoriais(livro, o, logos) {
   try { ofl = await (await fetch(BASE + 'fontes/OFL-Literata.txt')).text(); } catch (e) {}
   lic.cont.appendChild(el(doc, 'p', null, ['Literata, Copyright 2017 The Literata Project Authors (https://github.com/googlefonts/literata). Cinzel, Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel). ' + T('Ambas licenciadas sob a SIL Open Font License, versão 1.1, reproduzida a seguir.')]));
   if (ofl) lic.cont.appendChild(el(doc, 'pre', null, [ofl.replace(/^Copyright[^\n]*\n+/, '')]));
-  return { capa: capa, falsa: falsa, rosto: rosto, creditos: cred, sumario: sum, colofao: col, licencas: lic };
+  var prog = null, PT_ = PROGRAMA_TXT[lingBase()];
+  if (PT_ && (o.serie || '').trim()) {
+    prog = sec('programa', '', '', PT_.t, 'programa-saberes');
+    prog.cont.appendChild(orn(doc, 'faixa', 'faixa'));
+    prog.cont.appendChild(el(doc, 'h1', { 'class': 'titulo-centro' }, [PT_.t]));
+    prog.cont.appendChild(orn(doc, 'pontos', 'pontilhado'));
+    PT_.p.forEach(function (tx, i) { prog.cont.appendChild(el(doc, 'p', { 'class': i === 0 ? 'abertura' : '' }, [tx])); });
+    var linhaP = el(doc, 'div', { 'class': 'logos-programa' });
+    ['ifms', 'icet'].forEach(function (id) {
+      var l = logos.find(function (x) { return x.id === id && x.arquivoEpub; }); if (!l) return;
+      var bg = /^#[0-9a-f]{3,8}$/i.test(l.fundo || '') ? l.fundo : '#ffffff';
+      linhaP.appendChild(el(doc, 'span', { 'class': 'logo-tile ' + (id === 'ifms' ? 'ifms-dest' : 'icet-dest'), style: 'background-color:' + bg }, [el(doc, 'img', { src: '../' + l.arquivoEpub, alt: T('Logomarca: ') + l.nome + ' (' + l.sigla + ')' })]));
+    });
+    prog.cont.appendChild(linhaP);
+  }
+  return { capa: capa, falsa: falsa, rosto: rosto, creditos: cred, programa: prog, sumario: sum, colofao: col, licencas: lic };
 }
 
 /* ───────────────────────── 10. EMPACOTAMENTO EPUB 3 ───────────────────────── */
@@ -3611,7 +3640,7 @@ function montarSecaoHtml(livro, s) {
   if (s.tipo === 'sumario') { secEl.setAttribute('class', 'sumario'); secEl.setAttribute('role', 'doc-toc'); secEl.setAttribute('aria-labelledby', 't-sumario'); }
   if (s.gerada) {
     while (s.cont.firstChild) secEl.appendChild(s.cont.firstChild);
-    if (s.tipo === 'creditos' || s.tipo === 'falsa-rosto' || s.tipo === 'rosto' || s.tipo === 'capa' || s.tipo === 'colofao') secEl.setAttribute('aria-label', s.titulo);
+    if (s.tipo === 'creditos' || s.tipo === 'programa' || s.tipo === 'falsa-rosto' || s.tipo === 'rosto' || s.tipo === 'capa' || s.tipo === 'colofao') secEl.setAttribute('aria-label', s.titulo);
     if (s.cont.className) secEl.setAttribute('class', (secEl.getAttribute('class') || '') + ' ' + s.cont.className);
     return secEl;
   }
@@ -3756,7 +3785,7 @@ async function empacotar(livro, o, logos, editoriais, opcoes) {
   var corpo = livro.secoes.filter(function (s) { return s.def.parte === 'body'; });
   var pos = livro.secoes.filter(function (s) { return s.def.parte === 'back'; });
   var indiceSec = null;
-  var ordem = [ed.capa, ed.falsa, ed.rosto, ed.creditos].concat(pre, livro.listasGeradas || [], [ed.sumario], ed.notaTraducao ? [ed.notaTraducao] : [], aprPref, corpo, pos);
+  var ordem = [ed.capa, ed.falsa, ed.rosto, ed.creditos].concat(ed.programa ? [ed.programa] : [], pre, livro.listasGeradas || [], [ed.sumario], ed.notaTraducao ? [ed.notaTraducao] : [], aprPref, corpo, pos);
   // nomes de arquivo
   var nCap = 0;
   ordem.forEach(function (s) { s.arquivo = (s.tipo === 'capitulo' || s.tipo === 'abertura') ? 'cap-' + pad(++nCap) + '.xhtml' : (s.gerada ? s.id : s.id.replace(/[^a-z0-9\-]/gi, '')) + '.xhtml'; });
@@ -4154,7 +4183,7 @@ var AJUSTE_HIFENS_JS = '(function(){var b=document.body,w0=b.style.width;b.style
    página de cada entrada (NBR 6027 e 6029) quando a paginação é informada em opc.paginas ({alvo: página});
    opc.reservar compõe um primeiro passe com o espaço do número já reservado, para que a paginação medida
    não mude no passe final. Chromium não implementa target-counter(), daí os dois passes. */
-var SEM_FOLIO = ['capa', 'falsa-rosto', 'rosto', 'creditos', 'dedicatoria', 'epigrafe'];
+var SEM_FOLIO = ['capa', 'falsa-rosto', 'rosto', 'creditos', 'programa', 'dedicatoria', 'epigrafe'];
 function htmlImpressao(livro, logos, o, opc) {
   opc = opc || {};
   var css = cssParaNavegador(livro.css) + '@page{size:148mm 210mm;margin:18mm 15mm 20mm 17mm;@bottom-center{content:counter(page);font-family:"Literata",Georgia,serif;font-size:8.5pt;color:#8C2F1C;vertical-align:top;padding-top:5mm}}' +

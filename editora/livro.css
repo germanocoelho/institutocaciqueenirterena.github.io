@@ -284,3 +284,17 @@ table.bilingue td, table.bilingue th { vertical-align: top; width: 50%; }
 p a, li a, td a, dd a, aside a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
 nav.sumario a, nav a, a.noteref, .capa a { text-decoration: none; }
 .tabela:focus { outline: 2px solid #8C2F1C; outline-offset: 2px; }
+
+/* painel de realização: IFMS em destaque e parceria em linha própria */
+.regua .grupo.parceria { display: block; margin: .9em auto 0; }
+.logo-tile.ifms-dest { width: 16em; height: 5.4em; border-color: #c9bda6; margin: .3em auto; }
+.logo-tile.icet-dest { width: 7.2em; height: 7.2em; border-color: #c9bda6; margin: .3em .6em; }
+/* página do Programa Saberes Originários */
+.programa-saberes { text-align: center; padding-top: .4em; page-break-inside: avoid; break-inside: avoid; }
+.programa-saberes img.faixa { margin: 0 auto 1em; }
+.programa-saberes h1.titulo-centro { font-family: "Cinzel", Georgia, serif; font-size: 1.25em; letter-spacing: .05em; margin: 0 0 .4em; color: #8c2f1c; }
+.programa-saberes p { text-indent: 0; text-align: justify; font-size: .9em; line-height: 1.42; margin: 0 0 .7em; }
+.programa-saberes p.abertura { font-style: italic; font-size: 1em; text-align: center; color: #3d1d08; margin: .8em 0 .9em; }
+.programa-saberes .logos-programa { margin-top: 1.1em; text-align: center; line-height: 0; }
+.programa-saberes .logo-tile.ifms-dest { width: 13em; height: 4.4em; }
+.programa-saberes .logo-tile.icet-dest { width: 5.6em; height: 5.6em; }
