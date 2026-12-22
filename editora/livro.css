@@ -116,12 +116,14 @@ figcaption, .tabela caption {
 /* rolagem lateral só na tela (celular); impressa, a tabela não pode virar caixa com barra de rolagem */
 @media screen { .tabela { overflow-x: auto; } }
 @media print { .tabela { overflow: visible; } }
-table { border-collapse: collapse; width: 100%; font-size: .85em; line-height: 1.3; }
-th, td { padding: .3em .5em; text-align: justify; vertical-align: top; }
+table { border-collapse: collapse; width: 100%; font-size: .83em; line-height: 1.26; }
+th, td { padding: .25em .46em; text-align: left; vertical-align: top; }
+td:first-child, th:first-child, td:first-child p, th:first-child p { -webkit-hyphens: manual; -epub-hyphens: manual; hyphens: manual; text-align: left; } /* coluna indicadora: sem hifenizar nem justificar (IBGE) */
 thead th, tr:first-child th { border-bottom: 1px solid #8C2F1C; background-color: #F4EADA; font-weight: 700; }
 table { border-top: 1.5px solid #8C2F1C; border-bottom: 1.5px solid #8C2F1C; }
 tbody tr + tr td { border-top: 1px dotted #D9C5A8; }
-td p, th p { text-indent: 0; text-align: justify; text-align-last: left; -webkit-hyphens: auto; -epub-hyphens: auto; hyphens: auto; }
+td p, th p { text-indent: 0; text-align: left; text-align-last: left; -webkit-hyphens: auto; -epub-hyphens: auto; hyphens: auto; }
+td.longo.estreito, td.longo.estreito p { text-align: left; } /* coluna estreita: sem justificar (evita "rios"), IBGE/NBR 14724 */
 td.longo, td.longo p { text-align: justify; text-justify: inter-word; -webkit-hyphens: auto; -epub-hyphens: auto; hyphens: auto; }
 
 /* ---------- notas (NBR 10520) ---------- */

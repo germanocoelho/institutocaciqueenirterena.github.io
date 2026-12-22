@@ -2786,6 +2786,39 @@ async function processarIlustracoes(livro) {
       // entre palavras e a boa prática tipográfica é alinhar à esquerda com hifenização
       var nCol = Math.max.apply(null, Array.from(tb.querySelectorAll('tr')).map(function (tr) { return Array.from(tr.children).reduce(function (s, c) { return s + (parseInt(c.getAttribute('colspan'), 10) || 1); }, 0); }).concat([1]));
       tb.querySelectorAll('td').forEach(function (td) { if (txt(td).length > 90) td.setAttribute('class', nCol <= 2 ? 'longo' : 'longo estreito'); });
+      // larguras de coluna (IBGE, Normas de apresentação tabular: nenhuma palavra partida no meio; coluna indicadora legível):
+      // cada coluna recebe, no mínimo, a largura da sua maior palavra; o resto da largura se reparte conforme o volume de texto
+      (function () {
+        var linhas = Array.prototype.slice.call(tb.querySelectorAll('tr'));
+        if (nCol < 2 || nCol > 8 || tb.querySelector('[colspan],[rowspan]') || tb.querySelector('colgroup')) return;
+        var maxP = [], soma = [], cont = [], i;
+        for (i = 0; i < nCol; i++) { maxP.push(0); soma.push(0); cont.push(0); }
+        linhas.forEach(function (tr) {
+          if (tr.children.length !== nCol) return;
+          Array.prototype.forEach.call(tr.children, function (c, k) {
+            var t = txt(c); soma[k] += t.length; cont[k]++;
+            t.split(/\s+/).forEach(function (w) { w.split(/[-\u2010\u2011\u2013\/]/).forEach(function (x) { if (x.length > maxP[k]) maxP[k] = x.length; }); });
+            if (/\S{23,}/.test(t)) c.setAttribute('class', ((c.getAttribute('class') || '') + ' quebra').trim());
+          });
+        });
+        // modelo de medida: texto 8,9 pt em área de 116 mm (329 pt), caractere médio ≈ 0,58 em nas maiores palavras (maiúsculas e negrito); folga de 1 em por célula
+        var fs = 8.93, area = 329, folga = fs * 1.25, mins = [], pesos = [], tm = 0, tp = 0;
+        for (i = 0; i < nCol; i++) {
+          mins.push(Math.min((maxP[i] * 0.62 * fs + folga) / area, 0.36)); tm += mins[i];
+          pesos.push(Math.max(cont[i] ? soma[i] / cont[i] : 8, 8)); tp += pesos[i];
+        }
+        var ws = [], tot = 0;
+        if (tm > 1) { // sem espaço para todas as palavras inteiras: a coluna indicadora (1ª) fica inteira, as demais dividem o que sobra
+          var m0 = Math.min(mins[0], 0.24), outras = tm - mins[0], disp = 1 - m0;
+          ws.push(m0); for (i = 1; i < nCol; i++) ws.push(mins[i] / outras * disp);
+        } else { var resto = 1 - tm; for (i = 0; i < nCol; i++) ws.push(mins[i] + resto * pesos[i] / tp); }
+        for (i = 0; i < nCol; i++) tot += ws[i];
+        var cg = el(doc, 'colgroup');
+        for (i = 0; i < nCol; i++) cg.appendChild(el(doc, 'col', { style: 'width:' + (ws[i] / tot * 100).toFixed(2) + '%' }));
+        var cap = tb.querySelector('caption');
+        if (cap && cap.parentNode === tb) tb.insertBefore(cg, cap.nextSibling); else tb.insertBefore(cg, tb.firstChild);
+        A.corr('Larguras de coluna da tabela calculadas pela maior palavra de cada coluna (IBGE)');
+      })();
       livro.tabelas.push(item);
     });
   }
@@ -4171,7 +4204,7 @@ function hifenizarHtml(html) {
    A quebra de linha é gulosa, então retirar as oportunidades não usadas não altera a diagramação,
    e a camada de texto do PDF fica limpa para busca, cópia e leitores de tela. */
 var AJUSTE_HIFENS_JS = '(function(){var b=document.body,w0=b.style.width;b.style.width="116mm";' +
-  'var tw=document.createTreeWalker(b,4),nos=[],t;while((t=tw.nextNode()))if(t.nodeValue.indexOf("\\u00AD")>=0)nos.push(t);' +
+  'var tw=document.createTreeWalker(b,4),nos=[],t;while((t=tw.nextNode()))if(t.nodeValue.indexOf("\\u00AD")>=0){var cx=t.parentNode&&t.parentNode.closest?t.parentNode.closest("td:first-child,th:first-child"):null;if(cx)t.nodeValue=t.nodeValue.replace(/\\u00AD/g,"");else nos.push(t);}' +
   'var r=document.createRange(),usados=0;var dec=nos.map(function(no){var v=no.nodeValue,k={};' +
   'for(var i=v.indexOf("\\u00AD");i>=0;i=v.indexOf("\\u00AD",i+1)){if(i===0||i===v.length-1)continue;' +
   'r.setStart(no,i-1);r.setEnd(no,i+2);var q=r.getClientRects(),t0=q.length?q[0].top:0,br=false;' +
@@ -4194,7 +4227,7 @@ function htmlImpressao(livro, logos, o, opc) {
     '.pg-capa section{margin:0!important;padding:0!important;text-align:center;line-height:0}' +
     '.pg-capa img{display:block;width:auto!important;height:auto!important;max-width:116mm!important;max-height:171mm!important;margin:0 auto!important;box-shadow:0 0 0 .2mm #c9b79c}}' +
     // no PDF, o título da tabela sai do <caption> para um parágrafo preso à tabela (o navegador não segura caption + 1ª linha na mesma página)
-    '.cap-tab{font-size:.85em;color:#2E1A10;line-height:1.3;text-align:justify;text-align-last:center;text-indent:0;margin:0 0 .5em;break-inside:avoid;page-break-inside:avoid;break-after:avoid;page-break-after:avoid}tr{break-inside:avoid;page-break-inside:avoid}' +
+    '.cap-tab{font-size:.85em;color:#2E1A10;line-height:1.3;text-align:justify;text-align-last:center;text-indent:0;margin:0 0 .5em;break-inside:avoid;page-break-inside:avoid;break-after:avoid-page;page-break-after:avoid}tr{break-inside:avoid;page-break-inside:avoid}thead,thead tr{break-after:avoid;page-break-after:avoid}.cap-tab+table{break-before:avoid-page;page-break-before:avoid}' +
     // entradas com número de página: título justificado à esquerda, número alinhado à margem direita na última linha
     '.com-pag{display:grid!important;grid-template-columns:1fr auto;column-gap:.7em;padding-left:0!important;text-indent:0!important}' +
     '.com-pag .s-tit{display:block;text-align:justify;text-align-last:left}nav.sumario .com-pag .s-tit{padding-left:3em;text-indent:-3em}nav.sumario .s-parte .com-pag .s-tit{padding-left:0;text-indent:0}' +
@@ -4202,7 +4235,7 @@ function htmlImpressao(livro, logos, o, opc) {
     // no PDF nada pode rolar: a caixa da tabela com rolagem (overflow-x:auto, para telas estreitas) virava, ao imprimir no Windows,
     // uma barra de rolagem cinza sobre o texto e cortava a margem direita; tudo flui normalmente na página
     '@media print{html,body,.pg,section,.tabela{overflow:visible!important}.tabela{max-width:100%}::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}' +
-    'table{max-width:100%!important}td,th{overflow-wrap:anywhere}img,svg{max-width:100%!important}}';
+    (typeof window !== 'undefined' && window.EBOOK_TAB_CSS ? window.EBOOK_TAB_CSS : '') + 'table{max-width:100%!important}td,th{overflow-wrap:normal}td.quebra,th.quebra{overflow-wrap:anywhere}img,svg{max-width:100%!important}}';
   var corpo = livro.paginas.filter(function (p) { return !p.s.naoLinear; }).map(function (p) {
     var h = corpoDe(p.arq).replace(/href="[\w\-]+\.xhtml#/g, 'href="#').replace(/href="([\w\-]+)\.xhtml"/g, 'href="#pgf-$1"').replace(/<table>\s*<caption>([\s\S]*?)<\/caption>/g, '<p class="cap-tab">$1</p><table>');
     if (/^(sumario|lista)/.test(p.s.tipo) && (opc.paginas || opc.reservar)) {
