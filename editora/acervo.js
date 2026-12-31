@@ -131,8 +131,41 @@ async function abrir0() {
     st.cat = JSON.parse(new TextDecoder().decode(await decifrar(deB64(r.dados.dados))));
     desenhar(); msg('Acervo aberto: ' + st.cat.obras.length + ' título(s).', 'ok');
     await arquivarFichas();
+    await registrarAutorizacoes();
   } catch (e) { msg('Não foi possível abrir o acervo: ' + e.message, 'err'); }
   finally { st.carregando = false; }
+}
+/* autorizações comunitárias: o registro nasce na abertura do acervo; o PDF assinado é carregado pelo ADM e fica cifrado (não é publicado no site) */
+var AUTORIZACOES = [{ sha256: '7bbf29c65dedec83c853a23990146e0e896cca1a7919df68b1a283c220ac6666', nome: 'Ata FOCAMS 12-12-2026 assinada.pdf', data: '2026-12-12', titulo: 'Autorização comunitária (ata FOCAMS de 12/12/2026)', emissor: 'Fórum dos Caciques de Mato Grosso do Sul (FOCAMS)',
+  obras: ['Autodeterminação Cultural', 'Bioeconomia e Direito com Identidade', 'Brasil Indígena Integrado', 'Plano Estadual Integrado dos Povos Indígenas de Mato Grosso do Sul', 'Plano Nacional de Mineração em Terras Indígenas'],
+  resumo: 'Ata da reunião do FOCAMS de 12/12/2026, Aldeia Lagoinha, Aquidauana/MS, assinada digitalmente em 31/12/2026 pelo Primeiro Secretário Josias Costa França. Relaciona como aprovadas no Convênio as obras ' }];
+async function registrarAutorizacoes() {
+  var n = function (s) { return String(s || '').replace(/\s+/g, ' ').trim().toLowerCase(); };
+  if (!st.cat.documentos) st.cat.documentos = [];
+  for (var i = 0; i < AUTORIZACOES.length; i++) {
+    var A = AUTORIZACOES[i], antes = JSON.stringify(st.cat);
+    if (st.cat.documentos.some(function (d) { return (d.esperado && d.esperado.sha256 === A.sha256) || (d.arquivos || []).some(function (a) { return a.sha256 === A.sha256; }); })) continue;
+    try {
+      var alvos = [null].concat(st.cat.obras.filter(function (o) { return A.obras.some(function (t) { return n(t) === n(o.titulo); }); }));
+      alvos.forEach(function (o) {
+        st.cat.documentos.push({ id: idAleatorio(), arquivado: hoje(), arquivos: [], tipo: 'outro', titulo: A.titulo + ': ' + (o ? o.titulo : 'todas as obras relacionadas'), numero: '', data: A.data, emissor: A.emissor, obra: o ? o.id : '', edicao: o ? 1 : 0, isbn: '', formato: 'a definir', verificacao: 'SHA-256 ' + A.sha256, resumo: A.resumo + A.obras.join('; ') + '. Registra a aprovação unânime das propostas da reunião.', textoLivros: '', esperado: { sha256: A.sha256, nome: A.nome } });
+      });
+      log('autorização comunitária registrada', '', A.titulo);
+      await salvar('Acervo: autorização comunitária'); desenhar(); msg('Autorização comunitária registrada em Documentos. Falta carregar o PDF assinado.', 'ok');
+    } catch (e) { st.cat = JSON.parse(antes); desenhar(); msg('A autorização comunitária não foi registrada: ' + e.message, 'err'); }
+  }
+}
+function carregarAutorizacao(doc) {
+  var E = doc.esperado;
+  return dialogo('Carregar o PDF assinado: ' + E.nome, '<label>PDF assinado<input type="file" accept=".pdf,application/pdf" data-k="arqs"></label>', async function (v) {
+    var arqs = await lerArquivos(v.arqs);
+    if (!arqs.length) throw new Error('Escolha o PDF assinado.');
+    if (await sha256(arqs[0].bytes) !== E.sha256) throw new Error('Este não é o arquivo registrado. Escolha a ata assinada em 31/12/2026, sem alterações.');
+    var a = await guardarArquivo(arqs[0].bytes, E.nome, 'Documento');
+    st.cat.documentos.forEach(function (d) { if (d.esperado && d.esperado.sha256 === E.sha256 && !d.arquivos.length) d.arquivos.push(a); });
+    log('PDF assinado carregado', doc.obra, doc.titulo);
+    await salvar('Acervo: documento'); desenhar(); msg('PDF carregado e conferido. Para baixar, use o link ⬇.', 'ok');
+  });
 }
 /* fichas catalográficas oficiais da CBL: na primeira abertura do acervo pelo ADM, o PDF é arquivado em Documentos, vinculado à obra */
 async function arquivarFichas() {
@@ -336,7 +369,7 @@ function vEdicao(o, ed) {
 function linhaDoc(d) {
   var o = d.obra && obraPorId(d.obra);
   return '<tr><td>' + esc(nomeTipoDoc(d.tipo)) + (d.numero ? '<br><small class="mut">nº ' + esc(d.numero) + '</small>' : '') + '</td><td>' + esc(d.titulo) + (d.resumo ? '<br><small class="mut">' + esc(d.resumo) + '</small>' : '') + (d.alerta ? '<br><small class="alerta">' + esc(d.alerta) + '</small>' : '') + (d.situacao ? '<br><span class="selo">' + esc(d.situacao) + '</span>' : '') + (d.assinatura ? '<br><small class="okk">Assinado' + (d.assinatura.governo ? ' (gov.br)' : '') + (d.assinatura.titulares && d.assinatura.titulares.length ? ' por ' + esc(d.assinatura.titulares.join(', ')) : '') + (d.assinatura.data ? ' em ' + esc(d.assinatura.data) : '') + '</small>' : '') + '</td><td>' + dataBr(d.data) + (d.emissor ? '<br><small class="mut">' + esc(d.emissor) + '</small>' : '') + '</td><td>' + (o ? esc(o.id) + (d.edicao ? ' · ' + ord(d.edicao) + ' ed.' : '') : '<span class="mut">Editora</span>') + (d.isbn ? '<br><small>ISBN ' + isbnFmt(d.isbn) + '</small>' : '') + (d.verificacao ? '<br><small class="mut">verificação: ' + esc(d.verificacao) + '</small>' : '') + '</td><td>' +
-    (d.arquivos || []).map(function (a) { return '<div><a href="#" data-ac="baixar" data-arq="' + a.id + '">⬇ ' + esc(a.nome) + '</a></div>'; }).join('') + (d.situacao === 'aguardando assinatura' ? '<button class="bt mini" data-ac="doc-assinada" data-d="' + d.id + '">✍ anexar versão assinada</button> ' : '') + '<button class="bt mini" data-ac="doc-arq" data-d="' + d.id + '">＋ arquivo</button> <button class="bt mini" data-ac="doc-editar" data-d="' + d.id + '">editar</button></td></tr>';
+    (d.arquivos || []).map(function (a) { return '<div><a href="#" data-ac="baixar" data-arq="' + a.id + '">⬇ ' + esc(a.nome) + '</a></div>'; }).join('') + (d.esperado && !(d.arquivos || []).length ? '<button class="bt mini pri" data-ac="doc-carregar" data-d="' + d.id + '">⬆ Carregar PDF assinado</button> ' : '') + (d.situacao === 'aguardando assinatura' ? '<button class="bt mini" data-ac="doc-assinada" data-d="' + d.id + '">✍ anexar versão assinada</button> ' : '') + '<button class="bt mini" data-ac="doc-arq" data-d="' + d.id + '">＋ arquivo</button> <button class="bt mini" data-ac="doc-editar" data-d="' + d.id + '">editar</button></td></tr>';
 }
 function tabelaDocs(L) { return L.length ? '<table><tr><th>Tipo</th><th>Documento</th><th>Data · emissor</th><th>Vínculo</th><th>Arquivos</th></tr>' + L.map(linhaDoc).join('') + '</table>' : '<p class="mut">Nenhum documento arquivado.</p>'; }
 function vDocumentos() {
@@ -549,6 +582,7 @@ async function acao(ac, b) {
       return dialogo('Editar documento', formDoc(de), async function (v) { lerDocForm(v, de); var feito = await aplicarDoc(de); log('documento alterado', de.obra, de.titulo + (feito.length ? ' → ' + feito.join('; ') : '')); await salvar('Acervo: documento alterado'); desenhar(); }); }
     case 'doc-arq': { var da = st.cat.documentos.find(function (x) { return x.id === b.getAttribute('data-d'); });
       return dialogo('Incluir arquivo em: ' + da.titulo, '<label>Arquivos<input type="file" multiple data-k="arqs"></label>', async function (v) { var arqs = await lerArquivos(v.arqs); for (var i = 0; i < arqs.length; i++) da.arquivos.push(await guardarArquivo(arqs[i].bytes, arqs[i].nome, 'Documento')); log('arquivo incluído em documento', da.obra, da.titulo); await salvar('Acervo: documento'); desenhar(); }); }
+    case 'doc-carregar': return carregarAutorizacao(st.cat.documentos.find(function (x) { return x.id === b.getAttribute('data-d'); }));
     case 'emitir-portaria': return emitirPortaria(o, ed);
     case 'doc-assinada': { var dp = st.cat.documentos.find(function (x) { return x.id === b.getAttribute('data-d'); });
       return dialogo('Anexar a versão assinada: ' + dp.titulo, '<label>PDF assinado no gov.br<input type="file" accept=".pdf,application/pdf" data-k="arqs"></label>', async function (v) {
