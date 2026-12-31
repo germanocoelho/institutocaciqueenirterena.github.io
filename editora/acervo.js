@@ -144,6 +144,7 @@ async function registrarAutorizacoes() {
   if (!st.cat.documentos) st.cat.documentos = [];
   var antigos = st.cat.documentos.filter(function (d) { return d.esperado && d.tipo === 'outro'; });
   if (antigos.length) { antigos.forEach(function (d) { d.tipo = 'comunitaria'; }); try { await salvar('Acervo: tipo da autorização comunitária'); desenhar(); } catch (e) { msg('O tipo não foi atualizado: ' + e.message, 'err'); } }
+  await reunirAutorizacoes();
   for (var i = 0; i < AUTORIZACOES.length; i++) {
     var A = AUTORIZACOES[i], antes = JSON.stringify(st.cat);
     if (st.cat.documentos.some(function (d) { return (d.esperado && d.esperado.sha256 === A.sha256) || (d.arquivos || []).some(function (a) { return a.sha256 === A.sha256; }); })) continue;
@@ -156,6 +157,22 @@ async function registrarAutorizacoes() {
       await salvar('Acervo: autorização comunitária'); desenhar(); msg('Autorização comunitária registrada em Documentos. Falta carregar o PDF assinado.', 'ok');
     } catch (e) { st.cat = JSON.parse(antes); desenhar(); msg('A autorização comunitária não foi registrada: ' + e.message, 'err'); }
   }
+}
+/* a ata arquivada como documento avulso passa para os registros da autorização, e o avulso sai da lista */
+async function reunirAutorizacoes() {
+  var antes = JSON.stringify(st.cat), mudou = false;
+  AUTORIZACOES.forEach(function (A) {
+    var certos = st.cat.documentos.filter(function (d) { return d.esperado && d.esperado.sha256 === A.sha256; });
+    var avulsos = st.cat.documentos.filter(function (d) { return !d.esperado && (d.arquivos || []).length === 1 && d.arquivos[0].sha256 === A.sha256; });
+    if (!certos.length || !avulsos.length) return;
+    var arq = avulsos[0].arquivos[0]; arq.nome = A.nome;
+    certos.forEach(function (d) { if (!d.arquivos.length) d.arquivos.push(arq); });
+    st.cat.documentos = st.cat.documentos.filter(function (d) { return avulsos.indexOf(d) < 0; });
+    log('ata movida para a autorização comunitária', '', A.titulo); mudou = true;
+  });
+  if (!mudou) return;
+  try { await salvar('Acervo: ata na autorização comunitária'); desenhar(); msg('A ata foi colocada na autorização comunitária.', 'ok'); }
+  catch (e) { st.cat = JSON.parse(antes); desenhar(); msg('A ata não foi movida: ' + e.message, 'err'); }
 }
 function carregarAutorizacao(doc) {
   var E = doc.esperado;
