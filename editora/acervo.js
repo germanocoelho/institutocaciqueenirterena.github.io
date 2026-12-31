@@ -9,7 +9,7 @@ var DIR = 'editora/acervo/', CAT = DIR + 'catalogo.cifrado.json', ARQ = DIR + 'a
 var SITUACOES = ['em produção', 'em avaliação pelo conselho', 'aprovada', 'publicada', 'suspensa', 'esgotada', 'retirada de circulação'];
 var FORMATOS = [['epub', 'EPUB'], ['pdf', 'PDF'], ['html', 'HTML de leitura'], ['impresso', 'Impresso']];
 var TIPOS_VERSAO = [['preparacao', 'Preparação (arquivada antes do ISBN)'], ['lancamento', 'Lançamento da edição'], ['correcao', 'Correção (sem mudança de conteúdo)'], ['reimpressao', 'Reimpressão'], ['atualizacao', 'Atualização de arquivo (mesmo conteúdo)']];
-var TIPOS_DOC = [['resolucao', 'Resolução de criação da Editora'], ['ato-conselho', 'Ato ou portaria do Conselho Editorial'], ['aprovacao', 'Aprovação de obra pelo Conselho Editorial'], ['isbn', 'Declaração de registro de ISBN (CBL)'], ['ficha', 'Ficha catalográfica (CIP, CBL)'], ['deposito', 'Comprovante de depósito legal (Biblioteca Nacional)'], ['direitos', 'Registro de direitos autorais'], ['contrato', 'Contrato ou cessão de direitos'], ['marca', 'Autorização de uso de marca'], ['outro', 'Outro documento']];
+var TIPOS_DOC = [['resolucao', 'Resolução de criação da Editora'], ['ato-conselho', 'Ato ou portaria do Conselho Editorial'], ['aprovacao', 'Aprovação de obra pelo Conselho Editorial'], ['isbn', 'Declaração de registro de ISBN (CBL)'], ['ficha', 'Ficha catalográfica (CIP, CBL)'], ['deposito', 'Comprovante de depósito legal (Biblioteca Nacional)'], ['direitos', 'Registro de direitos autorais'], ['contrato', 'Contrato ou cessão de direitos'], ['marca', 'Autorização de uso de marca'], ['comunitaria', 'Autorização comunitária (ata de assembleia)'], ['outro', 'Outro documento']];
 function nomeTipoDoc(t) { return (TIPOS_DOC.find(function (x) { return x[0] === t; }) || [0, t])[1]; }
 var FINALIDADES = ['venda', 'doação', 'cortesia', 'autor(a)', 'avaliação/parecer', 'depósito legal', 'imprensa', 'biblioteca', 'arquivo da editora', 'outra'];
 var I = function () { return window.EBOOK_ICET && window.EBOOK_ICET._interno; };
@@ -142,13 +142,15 @@ var AUTORIZACOES = [{ sha256: '7bbf29c65dedec83c853a23990146e0e896cca1a7919df68b
 async function registrarAutorizacoes() {
   var n = function (s) { return String(s || '').replace(/\s+/g, ' ').trim().toLowerCase(); };
   if (!st.cat.documentos) st.cat.documentos = [];
+  var antigos = st.cat.documentos.filter(function (d) { return d.esperado && d.tipo === 'outro'; });
+  if (antigos.length) { antigos.forEach(function (d) { d.tipo = 'comunitaria'; }); try { await salvar('Acervo: tipo da autorização comunitária'); desenhar(); } catch (e) { msg('O tipo não foi atualizado: ' + e.message, 'err'); } }
   for (var i = 0; i < AUTORIZACOES.length; i++) {
     var A = AUTORIZACOES[i], antes = JSON.stringify(st.cat);
     if (st.cat.documentos.some(function (d) { return (d.esperado && d.esperado.sha256 === A.sha256) || (d.arquivos || []).some(function (a) { return a.sha256 === A.sha256; }); })) continue;
     try {
       var alvos = [null].concat(st.cat.obras.filter(function (o) { return A.obras.some(function (t) { return n(t) === n(o.titulo); }); }));
       alvos.forEach(function (o) {
-        st.cat.documentos.push({ id: idAleatorio(), arquivado: hoje(), arquivos: [], tipo: 'outro', titulo: A.titulo + ': ' + (o ? o.titulo : 'todas as obras relacionadas'), numero: '', data: A.data, emissor: A.emissor, obra: o ? o.id : '', edicao: o ? 1 : 0, isbn: '', formato: 'a definir', verificacao: 'SHA-256 ' + A.sha256, resumo: A.resumo + A.obras.join('; ') + '. Registra a aprovação unânime das propostas da reunião.', textoLivros: '', esperado: { sha256: A.sha256, nome: A.nome } });
+        st.cat.documentos.push({ id: idAleatorio(), arquivado: hoje(), arquivos: [], tipo: 'comunitaria', titulo: A.titulo + ': ' + (o ? o.titulo : 'todas as obras relacionadas'), numero: '', data: A.data, emissor: A.emissor, obra: o ? o.id : '', edicao: o ? 1 : 0, isbn: '', formato: 'a definir', verificacao: 'SHA-256 ' + A.sha256, resumo: A.resumo + A.obras.join('; ') + '. Registra a aprovação unânime das propostas da reunião.', textoLivros: '', esperado: { sha256: A.sha256, nome: A.nome } });
       });
       log('autorização comunitária registrada', '', A.titulo);
       await salvar('Acervo: autorização comunitária'); desenhar(); msg('Autorização comunitária registrada em Documentos. Falta carregar o PDF assinado.', 'ok');
