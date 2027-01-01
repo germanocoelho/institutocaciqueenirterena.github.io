@@ -22,6 +22,7 @@
       "situacao": "publicada",
       "capa": "autodeterminacao-cultural/capa.webp",
       "isbn": "978-65-970714-1-8",
+      "doi": "10.5281/zenodo.25870593",
       "fichaCatalografica": "../docs/editora/ficha-catalografica-cbl-autodeterminacao-cultural.pdf",
       "cdu": "347.772",
       "leitura": "autodeterminacao-cultural/",
