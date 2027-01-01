@@ -1,5 +1,5 @@
 {
- "paginas": 442,
+ "paginas": 448,
  "prop": 0.7075,
  "capitulos": 23,
  "toc": [
@@ -24,27 +24,27 @@
   {
    "n": "",
    "t": "Índice",
-   "p": 14
+   "p": 15
   },
   {
    "n": "",
    "t": "Nota de la traducción",
-   "p": 26
+   "p": 27
   },
   {
    "n": "",
    "t": "Presentación",
-   "p": 30
+   "p": 31
   },
   {
    "n": "",
    "t": "Prefacio",
-   "p": 33
+   "p": 34
   },
   {
    "n": "",
    "t": "Introducción",
-   "p": 38
+   "p": 39
   },
   {
    "parte": "Capítulos"
@@ -52,27 +52,27 @@
   {
    "n": "1",
    "t": "Historia del pueblo Terena",
-   "p": 42
+   "p": 43
   },
   {
    "n": "2",
    "t": "Entre el Chaco y el Pantanal",
-   "p": 56
+   "p": 57
   },
   {
    "n": "3",
    "t": "Éxodo indígena y urbanización",
-   "p": 89
+   "p": 90
   },
   {
    "n": "4",
    "t": "La Aldea Urbana Marçal de Souza",
-   "p": 95
+   "p": 96
   },
   {
    "n": "5",
    "t": "Saberes tradicionales y cadenas productivas Terena",
-   "p": 107
+   "p": 108
   },
   {
    "n": "6",
@@ -180,22 +180,22 @@
   {
    "n": "",
    "t": "Glosario de términos en Terena y términos técnicos",
-   "p": 424
+   "p": 426
   },
   {
    "n": "A",
    "t": "Apéndice A: Cronología",
-   "p": 428
-  },
-  {
-   "n": "",
-   "t": "Índice analítico",
    "p": 430
   },
   {
    "n": "",
+   "t": "Índice analítico",
+   "p": 433
+  },
+  {
+   "n": "",
    "t": "Nota sobre los autores",
-   "p": 436
+   "p": 439
   }
  ],
  "autores": [
