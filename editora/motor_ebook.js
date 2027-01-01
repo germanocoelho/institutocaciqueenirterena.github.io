@@ -174,6 +174,11 @@ var ISBN_REGISTRADOS = [
       secundarias: 'I. Rocha-Silva, Germano Coelho Ramos. II. Ribeiro, Cristina Ramos da Silva. III. Silva, Oswaldo Ribeiro da. IV. Neves, Delso Silva. V. Vasconcelos, Alexandre Meira de. VI. Barros, Guilherme Maier de.',
       indice: '1. Brasil : Povos indígenas : Direitos civis e políticos 323.4' } },
   { titulo: 'Autodeterminação Cultural', isbn: '978-65-970714-1-8', registro: '', agencia: 'Câmara Brasileira do Livro (CBL)', codigo: '',
+    /* DOI da 1ª edição em português, reservado no Zenodo (CERN) em 01/01/2027; passa a resolver quando o depósito for publicado. */
+    doi: '10.5281/zenodo.25870593',
+    /* correções de fato já feitas na edição publicada no site: reaplicadas aos projetos arquivados, sem alterar o manuscrito.
+       OMPI: 3ª sessão do Comitê de Peritos, Genebra, novembro de 1996 (o manuscrito traz 1997). */
+    correcoes: [{ de: 'acompanhou em 1997, como observador credenciado pela ABPI, sessões do Comitê de Patentes da OMPI', para: 'participou como observador, pela ABPI, da 3ª sessão do Comitê de Peritos sobre o Tratado de Direito de Patentes da OMPI, em Genebra, em novembro de 1996 (PLT/CE/III/6)' }],
     /* ISBN definitivo da 1ª edição em português (ePub), com a ficha catalográfica oficial da CBL nº 26-428379.0, recebida em 20/12/2026. O número substitui o 978-65-84351-01-1, registrado em 09/06/2026 com seis nomes de autores (sem Alexandre Meira de Vasconcelos), que não vale para esta edição. */
     isbnAnterior: { isbn: '978-65-84351-01-1', registro: '2026-06-09', codigo: 'DECISBN-26061009182', declaracao: 'https://institutocaciqueenirterena.com.br/docs/editora/declaracao-isbn-autodeterminacao-cultural.pdf', autoriasCbl: ['Germano Coelho Ramos Rocha-Silva', 'Cristina Ramos da Silva Ribeiro', 'Maria Auxiliadora Bezerra', 'Lisio Lili', 'Oswaldo Ribeiro da Silva', 'Delso Silva Neves'] },
     /* ficha catalográfica oficial da CBL: o texto é reproduzido sem alteração em todas as versões em português da 1ª edição. Entrada pelo título; classificação pela CDU 347.772 (sem CDD). */
@@ -198,6 +203,12 @@ function cipOficial(o) {
   var r = o && !o._traducao && isbnRegistrado(o.titulo);
   return r && r.cip && !r.aguardaNovoIsbn && isbnLimpo(o.isbn) === isbnLimpo(r.isbn) && (String(o.edicao || '1').replace(/\D/g, '') || '1') === '1' ? r.cip : null;
 }
+/* DOI da edição em português (campo "DOI já atribuído" de Metadados e registros); cada tradução tem o seu */
+function doiObra(o) {
+  if (!o || o._traducao) return '';
+  var d = String((o.registro || {}).doiCompleto || '').trim().replace(/^(https?:\/\/(dx\.)?doi\.org\/|doi:\s*)/i, '');
+  return /^10\.\d{4,9}\/\S+$/.test(d) ? d : '';
+}
 function aplicarIsbnRegistrado() {
   var r = isbnRegistrado(obra.titulo); if (!r || r.aguardaNovoIsbn) return null;
   // o ISBN registrado vale só para a edição em que foi registrado (1ª); edições seguintes exigem número próprio
@@ -206,6 +217,11 @@ function aplicarIsbnRegistrado() {
   var ls = function (s) { return String(s || '').split('\n').filter(function (l) { return l.trim(); }); }, sp = separarEditores(r, ls(obra.organizadores), ls(obra.editores));
   obra.organizadores = sp.organizadores.join('\n'); obra.editores = sp.editores.join('\n');
   var c = cipOficial(obra); if (c) { obra.cdd = c.cdd || ''; if (c.cdu) obra.cdu = c.cdu; obra.assuntos = c.assuntos.join('\n'); }
+  // DOI e correções de fato da edição registrada: só na 1ª edição com este ISBN; o DOI digitado pelo editor prevalece
+  if (isbnLimpo(obra.isbn) === isbnLimpo(r.isbn)) {
+    if (r.doi) { obra.registro = obra.registro || {}; if (!String(obra.registro.doiCompleto || '').trim()) obra.registro.doiCompleto = r.doi; }
+    (r.correcoes || []).forEach(function (c) { var l = corrAtual().textos; if (!l.some(function (x) { return x.de === c.de; })) l.push({ de: c.de, para: c.para, origem: 'editora' }); });
+  }
   return r;
 }
 function obraCarregar() { try { var o = JSON.parse(localStorage.getItem(LS_OBRA) || 'null'); if (o) obra = mesclar(clone(OBRA_PADRAO), o); } catch (e) {} obra.correcoes = mesclar({ tabelas: {}, refsNovas: [], refsEdit: {}, citIgnorar: {}, textos: [] }, obra.correcoes || {}); aplicarIsbnRegistrado(); }
@@ -1737,8 +1753,9 @@ function aplicarTextos(raiz, lista, A, achadas) {
       }
     });
     achadas[ic] = (achadas[ic] || 0) + achou;
+    if (c.origem === 'editora' && !achou && nos.some(function (n) { return n.nodeValue.indexOf(c.para) >= 0; })) achadas['ja' + ic] = 1; // o manuscrito já traz o texto certo
     if (achou) feitas += achou;
-    else if (!parcial) A.add('aviso', 'Revisão', 'Correção do editor não localizada no texto: “' + c.de.slice(0, 80) + '”.', { sug: 'O trecho pode ter mudado no manuscrito; remova ou refaça a correção no painel.', acao: { tipo: 'remover-texto', de: c.de } });
+    else if (!parcial && !achadas['ja' + ic]) A.add('aviso', 'Revisão', 'Correção do editor não localizada no texto: “' + c.de.slice(0, 80) + '”.', { sug: 'O trecho pode ter mudado no manuscrito; remova ou refaça a correção no painel.', acao: { tipo: 'remover-texto', de: c.de } });
   });
   if (!parcial) A.corr('Correções de texto do editor aplicadas', feitas);
 }
@@ -1747,7 +1764,7 @@ function avisarTextos(lista, achadas, A) {
   (lista || []).forEach(function (c, ic) {
     if (!c || !c.de || (c.de === c.para && !c.ate)) return;
     if (achadas[ic]) feitas += achadas[ic];
-    else A.add('aviso', 'Revisão', 'Correção do editor não localizada no texto: “' + c.de.slice(0, 80) + '”.', { sug: 'O trecho pode ter mudado no manuscrito; remova ou refaça a correção no painel.', acao: { tipo: 'remover-texto', de: c.de } });
+    else if (!achadas['ja' + ic]) A.add('aviso', 'Revisão', 'Correção do editor não localizada no texto: “' + c.de.slice(0, 80) + '”.', { sug: 'O trecho pode ter mudado no manuscrito; remova ou refaça a correção no painel.', acao: { tipo: 'remover-texto', de: c.de } });
   });
   A.corr('Correções de texto do editor aplicadas', feitas);
 }
@@ -3502,6 +3519,7 @@ async function montarEditoriais(livro, o, logos) {
   if (LI && !(o.direitosTexto || '').trim()) licTxt = /^cc-/.test(o.licenca) && LI[o.licenca] ? LI.frase.replace('{l}', LI[o.licenca]) : LI.todos;
   livro.direitos = '© ' + o.ano + ' ' + frase(autoresTodos) + '. ' + licTxt;
   cred.cont.appendChild(el(doc, 'p', { 'class': 'direitos' }, ['© ' + o.ano + ' ' + frase(autoresTodos), el(doc, 'br'), licTxt]));
+  var doiCr = doiObra(o); if (doiCr) cred.cont.appendChild(el(doc, 'p', { 'class': 'doi' }, ['DOI: ', el(doc, 'a', { href: 'https://doi.org/' + doiCr }, ['https://doi.org/' + doiCr])]));
   var indig = aut.concat(org, edt).filter(function (p) { return p.indigena; });
   cred.cont.appendChild(el(doc, 'p', { 'class': 'selo-politica' }, [T('{ed}, selo editorial de autoria indígena do {mant}.', { ed: cfg.editora.nome, mant: cfg.editora.mantenedora }) + (indig.length ? T(' Autoria indígena: {l}.', { l: frase(indig.map(function (p) { return p.nome + ' (' + p.povo + ')'; })) }) : '')]));
   if (o.serie) cred.cont.appendChild(el(doc, 'p', { 'class': 'colecao' }, [serieMencao(o) + '.' + ((o.serieCoord || '').trim() ? ' ' + T('Coordenação da coleção: {a}.', { a: o.serieCoord.trim() }) : '') + (issnValido(o.serieIssn) ? ' ISSN ' + o.serieIssn.trim() + '.' : '')]));
@@ -3899,6 +3917,7 @@ async function empacotar(livro, o, logos, editoriais, opcoes) {
   var aut = pessoas(o.autores), org = pessoas(o.organizadores), edt = pessoas(o.editores);
   var md = ['<dc:identifier id="pub-id">' + esc(idPub) + '</dc:identifier>',
     '<dc:title id="titulo">' + esc(o.titulo) + '</dc:title>', '<meta refines="#titulo" property="title-type">main</meta>'];
+  if (doiObra(o)) md.splice(1, 0, '<dc:identifier id="doi">doi:' + esc(doiObra(o)) + '</dc:identifier>', '<meta refines="#doi" property="identifier-type" scheme="onix:codelist5">06</meta>');
   if (o.subtitulo) md.push('<dc:title id="subtitulo">' + esc(o.subtitulo) + '</dc:title>', '<meta refines="#subtitulo" property="title-type">subtitle</meta>');
   aut.forEach(function (p, i) { md.push('<dc:creator id="aut' + i + '">' + esc(p.nome) + '</dc:creator>', '<meta refines="#aut' + i + '" property="role" scheme="marc:relators">aut</meta>', '<meta refines="#aut' + i + '" property="file-as">' + esc(nomeFicha(p.nome)) + '</meta>'); });
   org.forEach(function (p, i) { md.push('<dc:creator id="org' + i + '">' + esc(p.nome) + '</dc:creator>', '<meta refines="#org' + i + '" property="role" scheme="marc:relators">edt</meta>', '<meta refines="#org' + i + '" property="file-as">' + esc(nomeFicha(p.nome)) + '</meta>'); });
@@ -5522,7 +5541,7 @@ function montarUI(alvo) {
     var f = e.target.files[0]; if (!f) return; e.target.value = '';
     f.text().then(function (t) {
       var pj = JSON.parse(t); if (!pj || !pj.obra) throw new Error('arquivo de projeto inválido');
-      obra = mesclar(clone(OBRA_PADRAO), pj.obra); obra.correcoes = mesclar(correcoesVazias(), obra.correcoes || {});
+      obra = mesclar(clone(OBRA_PADRAO), pj.obra); obra.correcoes = mesclar(correcoesVazias(), obra.correcoes || {}); aplicarIsbnRegistrado();
       obraGuardar(); ui.preencherForm(); ui.pendentes(); if (ui.renderPrep) ui.renderPrep();
       ui.msg('Projeto “' + (obra.titulo || f.name) + '” aberto.' + (estado.entrada ? ' Clique em Regerar.' : ' Envie o manuscrito ' + (obra._arquivo ? '(' + obra._arquivo + ')' : '') + ' para gerar o livro.'), 'ok');
     }).catch(function (er) { ui.msg('Não foi possível abrir o projeto: ' + er.message, 'err'); });
@@ -6063,7 +6082,7 @@ window.EBOOK_ICET = {
   registradas: ISBN_REGISTRADOS, separarEditores: separarEditores,
   versao: VERSAO, iniciar: iniciar, admEntrou: admEntrou,
   // API para testes e automação
-  _interno: { lerBytes: lerBytes, juntarArquivos: juntarArquivos, importarAssistida: importarAssistida, relatorioPendencias: relatorioPendencias, irProducao: function () { if (ui.irProducao) ui.irProducao(); }, htmlLeitura: htmlLeitura, paginarEpub: paginarEpub, htmlImpressao: htmlImpressao, silabarPt: silabarPt, ajusteHifensJs: AJUSTE_HIFENS_JS, lerArquivo: lerArquivo, processar: processar, processarIlustracoes: processarIlustracoes, montarEditoriais: montarEditoriais, empacotar: empacotar, auditarObra: auditarObra, resumoAuditoria: resumoAuditoria, relatorioHtml: relatorioHtml, isbnValido: isbnValido, extrairCitacoes: extrairCitacoes, libs: libs, cfg: function () { return cfg; }, cfgSalvarNuvem: cfgSalvarNuvem, obra: function () { return obra; }, setObra: function (o) { obra = mesclar(clone(OBRA_PADRAO), o); obraGuardar(); if (ui.preencherForm) ui.preencherForm(); }, estado: estado, receberArquivo: receberArquivo, produzir: produzir, logosDaObra: logosDaObra, gerarCapa: gerarCapa, carimbarMarca: carimbarMarca, traduzirEdicao: traduzirEdicao, exportarMemoriaCompleta: exportarMemoriaCompleta, importarMemoria: importarMemoria, cifrarSegredo: cifrarSegredo, decifrarSegredo: decifrarSegredo, senhaAdm: function () { return _senhaAdm; }, bufParaB64: bufParaB64, baixar: baixar, slug: slug, setLingua: function (l) { LINGUA = l; }, setTermosInd: function (l) { TRAD_TERMOS_IND = l; }, deMarcacao: deMarcacao, verificarSeg: verificarSeg, auto: AUTO, autoParar: autoParar }
+  _interno: { lerBytes: lerBytes, juntarArquivos: juntarArquivos, importarAssistida: importarAssistida, relatorioPendencias: relatorioPendencias, irProducao: function () { if (ui.irProducao) ui.irProducao(); }, htmlLeitura: htmlLeitura, paginarEpub: paginarEpub, htmlImpressao: htmlImpressao, silabarPt: silabarPt, ajusteHifensJs: AJUSTE_HIFENS_JS, lerArquivo: lerArquivo, processar: processar, processarIlustracoes: processarIlustracoes, montarEditoriais: montarEditoriais, empacotar: empacotar, auditarObra: auditarObra, resumoAuditoria: resumoAuditoria, relatorioHtml: relatorioHtml, isbnValido: isbnValido, extrairCitacoes: extrairCitacoes, libs: libs, cfg: function () { return cfg; }, cfgSalvarNuvem: cfgSalvarNuvem, obra: function () { return obra; }, setObra: function (o) { obra = mesclar(clone(OBRA_PADRAO), o); aplicarIsbnRegistrado(); obraGuardar(); if (ui.preencherForm) ui.preencherForm(); }, estado: estado, receberArquivo: receberArquivo, produzir: produzir, logosDaObra: logosDaObra, gerarCapa: gerarCapa, carimbarMarca: carimbarMarca, traduzirEdicao: traduzirEdicao, exportarMemoriaCompleta: exportarMemoriaCompleta, importarMemoria: importarMemoria, cifrarSegredo: cifrarSegredo, decifrarSegredo: decifrarSegredo, senhaAdm: function () { return _senhaAdm; }, bufParaB64: bufParaB64, baixar: baixar, slug: slug, setLingua: function (l) { LINGUA = l; }, setTermosInd: function (l) { TRAD_TERMOS_IND = l; }, deMarcacao: deMarcacao, verificarSeg: verificarSeg, auto: AUTO, autoParar: autoParar }
 };
 function auto() {
   var alvo = document.getElementById('editora-ebook-motor');
