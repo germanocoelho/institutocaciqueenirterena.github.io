@@ -163,6 +163,8 @@ var _origemSug = {};
    uma obra com o mesmo título, o motor preenche o número e deixa de emitir a versão "ISBN em registro". */
 var ISBN_REGISTRADOS = [
   { titulo: 'Brasil Indígena Integrado', isbn: '978-65-970714-0-1', registro: '2026-12-02', agencia: 'Câmara Brasileira do Livro (CBL)', codigo: 'DECISBN-26120310852',
+    /* DOI da 1ª edição, registrado no Zenodo (CERN) em 02/01/2027. */
+    doi: '10.5281/zenodo.25885700',
     declaracao: 'https://institutocaciqueenirterena.com.br/docs/consultorias/focams-programa-integrado/declaracao-isbn-brasil-indigena-integrado.pdf',
     editores: ['Maria Auxiliadora Bezerra', 'Lisio Lili', 'Aguinaldo Arruda Areco'],
     /* ficha catalográfica oficial da CBL: o texto é reproduzido sem alteração em todas as versões em português da 1ª edição */
